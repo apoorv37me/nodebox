@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://ccr.sigcomm.org/online/files/p83-keshavA.pdf",
+    "canonical_url": "https://ccr.sigcomm.org/online/files/p83-keshavA.pdf",
+    "domain": "ccr.sigcomm.org",
+    "reason": "network_or_tls_error:ConnectError",
+    "http_status": null,
+    "timestamp": "2026-11-27T22:48:24.716543+00:00"
+  },
+  {
+    "url": "https://ieeexplore.ieee.org/document/9429985",
+    "canonical_url": "https://ieeexplore.ieee.org/document/9429985",
+    "domain": "ieeexplore.ieee.org",
+    "reason": "blocked_domain_policy:ieeexplore.ieee.org",
+    "http_status": null,
+    "timestamp": "2026-11-27T22:48:26.439944+00:00"
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10994-021-05946-3",
+    "canonical_url": "https://link.springer.com/article/10.1007/s10994-021-05946-3",
+    "domain": "link.springer.com",
+    "reason": "blocked_domain_policy:link.springer.com",
+    "http_status": null,
+    "timestamp": "2026-11-27T22:48:26.712624+00:00"
+  },
+  {
+    "url": "https://medium.com/@example/understanding-transformers-paywalled-article",
+    "canonical_url": "https://medium.com/@example/understanding-transformers-paywalled-article",
+    "domain": "medium.com",
+    "reason": "blocked_domain_policy:medium.com",
+    "http_status": null,
+    "timestamp": "2026-11-27T22:48:26.439979+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/NON_EXISTENT_SPEC_404.md",
+    "canonical_url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/NON_EXISTENT_SPEC_404.md",
+    "domain": "raw.githubusercontent.com",
+    "reason": "http_error_404",
+    "http_status": 404,
+    "timestamp": "2026-11-27T22:48:26.712567+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pytorch/pytorch/main/docs/source/notes/autograd.rst",
+    "canonical_url": "https://pytorch.org/docs/stable/notes/autograd.html",
+    "domain": "raw.githubusercontent.com",
+    "reason": "http_error_404",
+    "http_status": 404,
+    "timestamp": "2026-11-27T22:48:26.439876+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pytorch/pytorch/main/docs/source/notes/numerical_accuracy.rst",
+    "canonical_url": "https://pytorch.org/docs/stable/notes/numerical_accuracy.html",
+    "domain": "raw.githubusercontent.com",
+    "reason": "http_error_404",
+    "http_status": 404,
+    "timestamp": "2026-11-27T22:48:26.150902+00:00"
+  }
+]

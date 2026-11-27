@@ -1,0 +1,21 @@
+{
+  "source_id": "mcp-spec-roots",
+  "title": "Model Context Protocol Specification: Client Roots & Workspace Boundaries",
+  "authors": "Model Context Protocol Authors",
+  "year": 2025,
+  "url": "https://modelcontextprotocol.io/specification/2025-03-26/client/roots",
+  "fetch_url": "https://modelcontextprotocol.io/specification/2025-03-26/client/roots",
+  "domain": "modelcontextprotocol.io",
+  "topic_slug": "mcp-and-tooling",
+  "source_type": "official_spec",
+  "raw_path": "data/raw/mcp-spec-roots.json",
+  "sha256": "f79f8d846619d0f3330e5823e53b2f51ea1f3bdf9a141af8dcf1fda32b02c308",
+  "word_count": 383,
+  "ingested_at": "2026-11-27T22:49:06.286215+00:00",
+  "pages": [
+    {
+      "page_number": null,
+      "markdown": "The Model Context Protocol (MCP) provides a standardized way for clients to expose filesystem \u201croots\u201d to servers. Roots define the boundaries of where servers can operate within the filesystem, allowing them to understand which directories and files they have access to. Servers can request the list of roots from supporting clients and receive notifications when that list changes.\n\n## User Interaction Model\n\nRoots in MCP are typically exposed through workspace or project configuration interfaces. For example, implementations could offer a workspace/project picker that allows users to select directories and files the server should have access to. This can be combined with automatic workspace detection from version control systems or project files. However, implementations are free to expose roots through any interface pattern that suits their needs\u2014the protocol itself does not mandate any specific user interaction model.\n## Capabilities\n\nClients that support roots\n**MUST**declare the\n\n`roots` capability during\ninitialization:\n`listChanged` indicates whether the client will emit notifications when the list of roots\nchanges.\n## Protocol Messages\n\n### Listing Roots\n\nTo retrieve roots, servers send a`roots/list` request:\n**Request:**\n\n**Response:**\n\n### Root List Changes\n\nWhen roots change, clients that support`listChanged` **MUST**send a notification:\n\n## Message Flow\n\n## Data Types\n\n### Root\n\nA root definition includes:\n- `uri`: Unique identifier for the root. This **MUST** be a `file://` URI in the current\nspecification.\n- `name`: Optional human-readable name for display purposes.\n\nExample roots for different use cases:\n\n#### Project Directory\n\n#### Multiple Repositories\n\n## Error Handling\n\nClients\n**SHOULD**return standard JSON-RPC errors for common failure cases:\n\n- Client does not support roots: `-32601` (Method not found)\n- Internal errors: `-32603`\n\nExample error:\n\n## Security Considerations\n\n1. \nClients **MUST**:\n   - Only expose roots with appropriate permissions\n   - Validate all root URIs to prevent path traversal\n   - Implement proper access controls\n   - Monitor root accessibility\n2. \nServers **SHOULD**:\n   - Handle cases where roots become unavailable\n   - Respect root boundaries during operations\n   - Validate all paths against provided roots\n\n## Implementation Guidelines\n\n1. \nClients **SHOULD**:\n   - Prompt users for consent before exposing roots to servers\n   - Provide clear user interfaces for root management\n   - Validate root accessibility before exposing\n   - Monitor for root changes\n2. \nServers **SHOULD**:\n   - Check for roots capability before usage\n   - Handle root list changes gracefully\n   - Respect root boundaries in operations\n   - Cache root information appropriately"
+    }
+  ]
+}

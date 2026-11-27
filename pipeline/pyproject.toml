@@ -1,0 +1,22 @@
+[project]
+name = "nodebox-pipeline"
+version = "0.1.0"
+description = "Open-access discovery, hybrid sqlite-vec/FTS5 RAG, and 4-tier Markdown DAG synthesis for nodebox."
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf4llm",
+    "trafilatura",
+    "sqlite-vec",
+    "networkx",
+    "fastembed",
+    "tiktoken",
+    "pyyaml",
+    "pydantic",
+    "httpx",
+    "feedparser",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", ".."]
+testpaths = ["tests"]

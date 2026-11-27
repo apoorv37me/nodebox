@@ -1,0 +1,1299 @@
+{
+  "schema_version": 1,
+  "total_nodes": 40,
+  "total_edges": 65,
+  "topics": [
+    {
+      "topic_slug": "llm-architecture",
+      "title": "LLM Architecture",
+      "subtitle": "Toy transformers, scaling laws, DeepSeek MLA/MoE, data decanting, and 32B post-training",
+      "total_nodes": 8,
+      "tier_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "topic_slug": "mcp-and-tooling",
+      "title": "MCP & Tooling",
+      "subtitle": "Model Context Protocol specs, JSON-RPC client/server design, and safe local tool interfaces",
+      "total_nodes": 8,
+      "tier_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "topic_slug": "ml-math-intuition",
+      "title": "ML Math Intuition",
+      "subtitle": "Motivation-first linear algebra, matrix calculus, information theory, and optimization stability",
+      "total_nodes": 8,
+      "tier_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "topic_slug": "autonomous-workflows",
+      "title": "Autonomous Workflows",
+      "subtitle": "Event-driven agents, FSM structured outputs, OS-style memory tiers, and prompt-injection guardrails",
+      "total_nodes": 8,
+      "tier_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    },
+    {
+      "topic_slug": "researcher-mindset",
+      "title": "Researcher Mindset",
+      "subtitle": "Empirical-first debugging, three-pass paper reading, toy ablations, and scaling hygiene",
+      "total_nodes": 8,
+      "tier_counts": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "auto-t1-react-event-loops-overview",
+      "title": "Event-Driven ReAct Loops vs Open-Loop Chains: The 30,000-ft Map",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1097,
+      "prerequisites": [],
+      "leads_to": [
+        "auto-t1-prompt-injection-and-messaging-overview",
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t2-react-event-loops-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t1-react-event-loops-overview.md",
+      "topo_order": 0,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 90.0
+      }
+    },
+    {
+      "id": "llm-t1-scaled-attention-overview",
+      "title": "Scaled Dot-Product Attention: The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1090,
+      "prerequisites": [],
+      "leads_to": [
+        "llm-t1-mla-and-moe-overview",
+        "llm-t2-mla-and-moe-idea",
+        "llm-t2-why-sqrt-dk"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-scaled-attention-overview.md",
+      "topo_order": 1,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 90.0
+      }
+    },
+    {
+      "id": "mcp-t1-host-client-server-bus-overview",
+      "title": "MCP Host-Client-Server Topology & M\u00d7N Problem: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1086,
+      "prerequisites": [],
+      "leads_to": [
+        "mcp-t1-tools-resources-aci-overview",
+        "mcp-t2-host-client-server-bus-idea",
+        "mcp-t2-tools-resources-aci-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-host-client-server-bus-overview.md",
+      "topo_order": 2,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 90.0
+      }
+    },
+    {
+      "id": "math-t1-dot-products-and-variance-overview",
+      "title": "Dot-Product Geometry & Dimensional Variance Growth: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1111,
+      "prerequisites": [],
+      "leads_to": [
+        "math-t1-softmax-and-saturation-overview",
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-softmax-and-saturation-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-dot-products-and-variance-overview.md",
+      "topo_order": 3,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 90.0
+      }
+    },
+    {
+      "id": "res-t1-three-pass-paper-reading-overview",
+      "title": "Reading Papers Strategically & Backwards from Failure Modes: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1132,
+      "prerequisites": [],
+      "leads_to": [
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t2-three-pass-paper-reading-idea",
+        "res-t2-toy-problems-and-ablations-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-three-pass-paper-reading-overview.md",
+      "topo_order": 4,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 90.0
+      }
+    },
+    {
+      "id": "auto-t1-prompt-injection-and-messaging-overview",
+      "title": "Indirect Prompt Injection & Safe Email/Message Guardrails: The 30,000-ft Map",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1124,
+      "prerequisites": [
+        "auto-t1-react-event-loops-overview"
+      ],
+      "leads_to": [
+        "auto-t2-prompt-injection-and-messaging-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t1-prompt-injection-and-messaging-overview.md",
+      "topo_order": 5,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 240.0
+      }
+    },
+    {
+      "id": "auto-t2-react-event-loops-idea",
+      "title": "Event-Driven ReAct Loops vs Open-Loop Chains: Core Intuition & Why It Exists",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 934,
+      "prerequisites": [
+        "auto-t1-react-event-loops-overview"
+      ],
+      "leads_to": [
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t3-react-event-loops-details"
+      ],
+      "cross_topic_links": [
+        "mcp-t2-host-client-server-bus-idea"
+      ],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t2-react-event-loops-idea.md",
+      "topo_order": 6,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 500.0
+      }
+    },
+    {
+      "id": "llm-t1-mla-and-moe-overview",
+      "title": "Multi-Head Latent Attention & Sparse MoE: The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1112,
+      "prerequisites": [
+        "llm-t1-scaled-attention-overview"
+      ],
+      "leads_to": [
+        "llm-t2-mla-and-moe-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-mla-and-moe-overview.md",
+      "topo_order": 7,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 240.0
+      }
+    },
+    {
+      "id": "llm-t2-why-sqrt-dk",
+      "title": "Why Attention Divides by sqrt(d_k)",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 937,
+      "prerequisites": [
+        "llm-t1-scaled-attention-overview"
+      ],
+      "leads_to": [
+        "llm-t2-mla-and-moe-idea",
+        "llm-t3-mla-and-moe-details",
+        "llm-t3-scaled-attention-details"
+      ],
+      "cross_topic_links": [
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-softmax-and-saturation-idea"
+      ],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-why-sqrt-dk.md",
+      "topo_order": 8,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 500.0
+      }
+    },
+    {
+      "id": "mcp-t1-tools-resources-aci-overview",
+      "title": "Server Tools, Resources & Agent-Computer Interfaces: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1097,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview"
+      ],
+      "leads_to": [
+        "mcp-t2-tools-resources-aci-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-tools-resources-aci-overview.md",
+      "topo_order": 9,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 240.0
+      }
+    },
+    {
+      "id": "mcp-t2-host-client-server-bus-idea",
+      "title": "MCP Host-Client-Server Topology & M\u00d7N Problem: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 1076,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview"
+      ],
+      "leads_to": [
+        "mcp-t2-tools-resources-aci-idea",
+        "mcp-t3-host-client-server-bus-details",
+        "mcp-t3-tools-resources-aci-details"
+      ],
+      "cross_topic_links": [
+        "auto-t2-react-event-loops-idea"
+      ],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-host-client-server-bus-idea.md",
+      "topo_order": 10,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 500.0
+      }
+    },
+    {
+      "id": "math-t1-softmax-and-saturation-overview",
+      "title": "Softmax Temperature, Shift Invariance & Gradient Saturation: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1121,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview"
+      ],
+      "leads_to": [
+        "math-t2-softmax-and-saturation-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-softmax-and-saturation-overview.md",
+      "topo_order": 11,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 240.0
+      }
+    },
+    {
+      "id": "math-t2-dot-products-and-variance-idea",
+      "title": "Dot-Product Geometry & Dimensional Variance Growth: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 946,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview"
+      ],
+      "leads_to": [
+        "math-t2-softmax-and-saturation-idea",
+        "math-t3-dot-products-and-variance-details",
+        "math-t3-softmax-and-saturation-details"
+      ],
+      "cross_topic_links": [
+        "llm-t2-why-sqrt-dk"
+      ],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-dot-products-and-variance-idea.md",
+      "topo_order": 12,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 500.0
+      }
+    },
+    {
+      "id": "res-t1-toy-problems-and-ablations-overview",
+      "title": "Overfitting One Batch, Toy Problems & Rigorous Ablations: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1113,
+      "prerequisites": [
+        "res-t1-three-pass-paper-reading-overview"
+      ],
+      "leads_to": [
+        "res-t2-toy-problems-and-ablations-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-toy-problems-and-ablations-overview.md",
+      "topo_order": 13,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 240.0
+      }
+    },
+    {
+      "id": "res-t2-three-pass-paper-reading-idea",
+      "title": "Reading Papers Strategically & Backwards from Failure Modes: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 967,
+      "prerequisites": [
+        "res-t1-three-pass-paper-reading-overview"
+      ],
+      "leads_to": [
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t3-three-pass-paper-reading-details",
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-three-pass-paper-reading-idea.md",
+      "topo_order": 14,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 500.0
+      }
+    },
+    {
+      "id": "auto-t2-prompt-injection-and-messaging-idea",
+      "title": "Indirect Prompt Injection & Safe Email/Message Guardrails: Core Intuition & Why It Exists",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 969,
+      "prerequisites": [
+        "auto-t1-prompt-injection-and-messaging-overview",
+        "auto-t1-react-event-loops-overview",
+        "auto-t2-react-event-loops-idea"
+      ],
+      "leads_to": [
+        "auto-t3-prompt-injection-and-messaging-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t2-prompt-injection-and-messaging-idea.md",
+      "topo_order": 15,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 650.0
+      }
+    },
+    {
+      "id": "auto-t3-react-event-loops-details",
+      "title": "Event-Driven ReAct Loops vs Open-Loop Chains: Mechanics, Math & Worked Trace",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1055,
+      "prerequisites": [
+        "auto-t2-react-event-loops-idea"
+      ],
+      "leads_to": [
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t4-prompt-injection-and-messaging-eng",
+        "auto-t4-react-event-loops-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t3-react-event-loops-details.md",
+      "topo_order": 16,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 910.0
+      }
+    },
+    {
+      "id": "llm-t2-mla-and-moe-idea",
+      "title": "Multi-Head Latent Attention & Sparse MoE: Core Intuition & Why It Exists",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 956,
+      "prerequisites": [
+        "llm-t1-mla-and-moe-overview",
+        "llm-t1-scaled-attention-overview",
+        "llm-t2-why-sqrt-dk"
+      ],
+      "leads_to": [
+        "llm-t3-mla-and-moe-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-mla-and-moe-idea.md",
+      "topo_order": 17,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 650.0
+      }
+    },
+    {
+      "id": "llm-t3-scaled-attention-details",
+      "title": "Scaled Dot-Product Attention: Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 5,
+      "word_count": 936,
+      "prerequisites": [
+        "llm-t2-why-sqrt-dk"
+      ],
+      "leads_to": [
+        "llm-t3-mla-and-moe-details",
+        "llm-t4-mla-and-moe-eng",
+        "llm-t4-scaled-attention-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-scaled-attention-details.md",
+      "topo_order": 18,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 910.0
+      }
+    },
+    {
+      "id": "mcp-t2-tools-resources-aci-idea",
+      "title": "Server Tools, Resources & Agent-Computer Interfaces: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 934,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview",
+        "mcp-t1-tools-resources-aci-overview",
+        "mcp-t2-host-client-server-bus-idea"
+      ],
+      "leads_to": [
+        "mcp-t3-tools-resources-aci-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-tools-resources-aci-idea.md",
+      "topo_order": 19,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 650.0
+      }
+    },
+    {
+      "id": "mcp-t3-host-client-server-bus-details",
+      "title": "MCP Host-Client-Server Topology & M\u00d7N Problem: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1019,
+      "prerequisites": [
+        "mcp-t2-host-client-server-bus-idea"
+      ],
+      "leads_to": [
+        "mcp-t3-tools-resources-aci-details",
+        "mcp-t4-host-client-server-bus-eng",
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-host-client-server-bus-details.md",
+      "topo_order": 20,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 910.0
+      }
+    },
+    {
+      "id": "math-t2-softmax-and-saturation-idea",
+      "title": "Softmax Temperature, Shift Invariance & Gradient Saturation: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 965,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview",
+        "math-t1-softmax-and-saturation-overview",
+        "math-t2-dot-products-and-variance-idea"
+      ],
+      "leads_to": [
+        "math-t3-softmax-and-saturation-details"
+      ],
+      "cross_topic_links": [
+        "llm-t2-why-sqrt-dk"
+      ],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-softmax-and-saturation-idea.md",
+      "topo_order": 21,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 650.0
+      }
+    },
+    {
+      "id": "math-t3-dot-products-and-variance-details",
+      "title": "Dot-Product Geometry & Dimensional Variance Growth: Mechanics, Math & Worked Trace",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1053,
+      "prerequisites": [
+        "math-t2-dot-products-and-variance-idea"
+      ],
+      "leads_to": [
+        "math-t3-softmax-and-saturation-details",
+        "math-t4-dot-products-and-variance-eng",
+        "math-t4-softmax-and-saturation-eng"
+      ],
+      "cross_topic_links": [
+        "llm-t3-mla-and-moe-details"
+      ],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t3-dot-products-and-variance-details.md",
+      "topo_order": 22,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 910.0
+      }
+    },
+    {
+      "id": "res-t2-toy-problems-and-ablations-idea",
+      "title": "Overfitting One Batch, Toy Problems & Rigorous Ablations: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 952,
+      "prerequisites": [
+        "res-t1-three-pass-paper-reading-overview",
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t2-three-pass-paper-reading-idea"
+      ],
+      "leads_to": [
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-toy-problems-and-ablations-idea.md",
+      "topo_order": 23,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 650.0
+      }
+    },
+    {
+      "id": "res-t3-three-pass-paper-reading-details",
+      "title": "Reading Papers Strategically & Backwards from Failure Modes: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1064,
+      "prerequisites": [
+        "res-t2-three-pass-paper-reading-idea"
+      ],
+      "leads_to": [
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t4-three-pass-paper-reading-eng",
+        "res-t4-toy-problems-and-ablations-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-three-pass-paper-reading-details.md",
+      "topo_order": 24,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 910.0
+      }
+    },
+    {
+      "id": "auto-t3-prompt-injection-and-messaging-details",
+      "title": "Indirect Prompt Injection & Safe Email/Message Guardrails: Mechanics, Math & Worked Trace",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1087,
+      "prerequisites": [
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t2-react-event-loops-idea",
+        "auto-t3-react-event-loops-details"
+      ],
+      "leads_to": [
+        "auto-t4-prompt-injection-and-messaging-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t3-prompt-injection-and-messaging-details.md",
+      "topo_order": 25,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1060.0
+      }
+    },
+    {
+      "id": "auto-t4-react-event-loops-eng",
+      "title": "Event-Driven ReAct Loops vs Open-Loop Chains: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1018,
+      "prerequisites": [
+        "auto-t3-react-event-loops-details"
+      ],
+      "leads_to": [
+        "auto-t4-prompt-injection-and-messaging-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-react-event-loops-eng.md",
+      "topo_order": 26,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1320.0
+      }
+    },
+    {
+      "id": "llm-t3-mla-and-moe-details",
+      "title": "Multi-Head Latent Attention & Sparse MoE: Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 5,
+      "word_count": 934,
+      "prerequisites": [
+        "llm-t2-mla-and-moe-idea",
+        "llm-t2-why-sqrt-dk",
+        "llm-t3-scaled-attention-details"
+      ],
+      "leads_to": [
+        "llm-t4-mla-and-moe-eng"
+      ],
+      "cross_topic_links": [
+        "math-t3-dot-products-and-variance-details"
+      ],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-mla-and-moe-details.md",
+      "topo_order": 27,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1060.0
+      }
+    },
+    {
+      "id": "llm-t4-scaled-attention-eng",
+      "title": "Scaled Dot-Product Attention: Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 989,
+      "prerequisites": [
+        "llm-t3-scaled-attention-details"
+      ],
+      "leads_to": [
+        "llm-t4-mla-and-moe-eng"
+      ],
+      "cross_topic_links": [
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-scaled-attention-eng.md",
+      "topo_order": 28,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1320.0
+      }
+    },
+    {
+      "id": "mcp-t3-tools-resources-aci-details",
+      "title": "Server Tools, Resources & Agent-Computer Interfaces: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1020,
+      "prerequisites": [
+        "mcp-t2-host-client-server-bus-idea",
+        "mcp-t2-tools-resources-aci-idea",
+        "mcp-t3-host-client-server-bus-details"
+      ],
+      "leads_to": [
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-tools-resources-aci-details.md",
+      "topo_order": 29,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1060.0
+      }
+    },
+    {
+      "id": "mcp-t4-host-client-server-bus-eng",
+      "title": "MCP Host-Client-Server Topology & M\u00d7N Problem: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 5,
+      "word_count": 955,
+      "prerequisites": [
+        "mcp-t3-host-client-server-bus-details"
+      ],
+      "leads_to": [
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-host-client-server-bus-eng.md",
+      "topo_order": 30,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1320.0
+      }
+    },
+    {
+      "id": "math-t3-softmax-and-saturation-details",
+      "title": "Softmax Temperature, Shift Invariance & Gradient Saturation: Mechanics, Math & Worked Trace",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1086,
+      "prerequisites": [
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-softmax-and-saturation-idea",
+        "math-t3-dot-products-and-variance-details"
+      ],
+      "leads_to": [
+        "math-t4-softmax-and-saturation-eng"
+      ],
+      "cross_topic_links": [
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t3-softmax-and-saturation-details.md",
+      "topo_order": 31,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1060.0
+      }
+    },
+    {
+      "id": "math-t4-dot-products-and-variance-eng",
+      "title": "Dot-Product Geometry & Dimensional Variance Growth: Production Systems & Edge Cases",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 981,
+      "prerequisites": [
+        "math-t3-dot-products-and-variance-details"
+      ],
+      "leads_to": [
+        "math-t4-softmax-and-saturation-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t4-dot-products-and-variance-eng.md",
+      "topo_order": 32,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1320.0
+      }
+    },
+    {
+      "id": "res-t3-toy-problems-and-ablations-details",
+      "title": "Overfitting One Batch, Toy Problems & Rigorous Ablations: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1056,
+      "prerequisites": [
+        "res-t2-three-pass-paper-reading-idea",
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t3-three-pass-paper-reading-details"
+      ],
+      "leads_to": [
+        "res-t4-toy-problems-and-ablations-eng"
+      ],
+      "cross_topic_links": [
+        "llm-t4-scaled-attention-eng",
+        "math-t3-softmax-and-saturation-details"
+      ],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-toy-problems-and-ablations-details.md",
+      "topo_order": 33,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1060.0
+      }
+    },
+    {
+      "id": "res-t4-three-pass-paper-reading-eng",
+      "title": "Reading Papers Strategically & Backwards from Failure Modes: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 991,
+      "prerequisites": [
+        "res-t3-three-pass-paper-reading-details"
+      ],
+      "leads_to": [
+        "res-t4-toy-problems-and-ablations-eng"
+      ],
+      "cross_topic_links": [
+        "llm-t4-mla-and-moe-eng"
+      ],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-three-pass-paper-reading-eng.md",
+      "topo_order": 34,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 0,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1320.0
+      }
+    },
+    {
+      "id": "auto-t4-prompt-injection-and-messaging-eng",
+      "title": "Indirect Prompt Injection & Safe Email/Message Guardrails: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1012,
+      "prerequisites": [
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t3-react-event-loops-details",
+        "auto-t4-react-event-loops-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-prompt-injection-and-messaging-eng.md",
+      "topo_order": 35,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1470.0
+      }
+    },
+    {
+      "id": "llm-t4-mla-and-moe-eng",
+      "title": "Multi-Head Latent Attention & Sparse MoE: Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 997,
+      "prerequisites": [
+        "llm-t3-mla-and-moe-details",
+        "llm-t3-scaled-attention-details",
+        "llm-t4-scaled-attention-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [
+        "res-t4-three-pass-paper-reading-eng"
+      ],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-mla-and-moe-eng.md",
+      "topo_order": 36,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1470.0
+      }
+    },
+    {
+      "id": "mcp-t4-tools-resources-aci-eng",
+      "title": "Server Tools, Resources & Agent-Computer Interfaces: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1009,
+      "prerequisites": [
+        "mcp-t3-host-client-server-bus-details",
+        "mcp-t3-tools-resources-aci-details",
+        "mcp-t4-host-client-server-bus-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [
+        "auto-t4-prompt-injection-and-messaging-eng"
+      ],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-tools-resources-aci-eng.md",
+      "topo_order": 37,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1470.0
+      }
+    },
+    {
+      "id": "math-t4-softmax-and-saturation-eng",
+      "title": "Softmax Temperature, Shift Invariance & Gradient Saturation: Production Systems & Edge Cases",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 984,
+      "prerequisites": [
+        "math-t3-dot-products-and-variance-details",
+        "math-t3-softmax-and-saturation-details",
+        "math-t4-dot-products-and-variance-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t4-softmax-and-saturation-eng.md",
+      "topo_order": 38,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1470.0
+      }
+    },
+    {
+      "id": "res-t4-toy-problems-and-ablations-eng",
+      "title": "Overfitting One Batch, Toy Problems & Rigorous Ablations: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1017,
+      "prerequisites": [
+        "res-t3-three-pass-paper-reading-details",
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t4-three-pass-paper-reading-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-toy-problems-and-ablations-eng.md",
+      "topo_order": 39,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 1,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1470.0
+      }
+    }
+  ]
+}
