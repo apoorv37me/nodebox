@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-scaling-small-to-large-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-research-loop-velocity-overview
 - res-t2-question-driven-reading-idea
+- res-t2-research-loop-velocity-idea
 cross_topic_links: []
 sources:
 - ref: 1

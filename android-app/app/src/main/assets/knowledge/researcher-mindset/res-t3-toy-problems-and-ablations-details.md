@@ -27,6 +27,7 @@ leads_to:
 - res-t3-reading-tables-before-prose-details
 - res-t3-reference-equivalence-tests-details
 - res-t3-regularization-last-discipline-details
+- res-t3-research-loop-velocity-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-simplicity-bias-occams-razor-details
 - res-t3-synthetic-probe-tasks-details
@@ -48,6 +49,7 @@ leads_to:
 - res-t4-reading-tables-before-prose-eng
 - res-t4-reference-equivalence-tests-eng
 - res-t4-regularization-last-discipline-eng
+- res-t4-research-loop-velocity-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-simplicity-bias-occams-razor-eng
 - res-t4-synthetic-probe-tasks-eng

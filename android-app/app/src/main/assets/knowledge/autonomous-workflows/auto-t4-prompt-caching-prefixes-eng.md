@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-react-event-loops-details
 - auto-t4-exponential-retry-jitter-eng
 - auto-t4-react-event-loops-eng
-leads_to: []
+leads_to:
+- auto-t4-end-to-end-offline-assistant-eng
 cross_topic_links: []
 sources:
 - ref: 1

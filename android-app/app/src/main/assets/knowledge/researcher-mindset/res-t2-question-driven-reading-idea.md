@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-scaling-small-to-large-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-research-loop-velocity-idea
 - res-t3-question-driven-reading-details
+- res-t3-research-loop-velocity-details
 cross_topic_links: []
 sources:
 - ref: 1

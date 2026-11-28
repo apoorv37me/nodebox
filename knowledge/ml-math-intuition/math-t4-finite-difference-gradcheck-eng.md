@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-gradient-norm-clipping-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-gradient-norm-clipping-eng
-leads_to: []
+leads_to:
+- math-t4-conditioning-layernorm-eng
 cross_topic_links: []
 sources:
 - ref: 1

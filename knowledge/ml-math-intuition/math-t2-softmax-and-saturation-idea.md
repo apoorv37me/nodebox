@@ -34,6 +34,7 @@ leads_to:
 - math-t2-taylor-second-order-approx-idea
 - math-t2-upstream-local-gradients-idea
 - math-t3-adam-bias-correction-details
+- math-t3-conditioning-layernorm-details
 - math-t3-cosine-warmup-geometry-details
 - math-t3-floating-point-mantissa-details
 - math-t3-gumbel-top-k-sampling-details

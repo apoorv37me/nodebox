@@ -14,6 +14,7 @@ prerequisites:
 - math-t2-gradient-norm-clipping-idea
 leads_to:
 - math-t2-conditioning-layernorm-idea
+- math-t3-conditioning-layernorm-details
 - math-t3-finite-difference-gradcheck-details
 cross_topic_links: []
 sources:

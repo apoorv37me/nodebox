@@ -12,6 +12,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-adam-bias-correction-eng
+- math-t4-conditioning-layernorm-eng
 - math-t4-cosine-warmup-geometry-eng
 - math-t4-floating-point-mantissa-eng
 - math-t4-gumbel-top-k-sampling-eng

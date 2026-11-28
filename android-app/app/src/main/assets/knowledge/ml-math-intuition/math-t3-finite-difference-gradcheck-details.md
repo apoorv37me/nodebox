@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-gradient-norm-clipping-details
 leads_to:
+- math-t3-conditioning-layernorm-details
+- math-t4-conditioning-layernorm-eng
 - math-t4-finite-difference-gradcheck-eng
 cross_topic_links: []
 sources:

@@ -13,6 +13,8 @@ prerequisites:
 - auto-t3-exponential-retry-jitter-details
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-end-to-end-offline-assistant-details
+- auto-t4-end-to-end-offline-assistant-eng
 - auto-t4-prompt-caching-prefixes-eng
 cross_topic_links: []
 sources:

@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 - res-t4-scaling-small-to-large-eng
 - res-t4-three-pass-paper-reading-eng
-leads_to: []
+leads_to:
+- res-t4-research-loop-velocity-eng
 cross_topic_links: []
 sources:
 - ref: 1

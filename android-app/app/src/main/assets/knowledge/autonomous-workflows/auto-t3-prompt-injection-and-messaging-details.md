@@ -17,6 +17,7 @@ leads_to:
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-deterministic-replay-mocks-details
+- auto-t3-end-to-end-offline-assistant-details
 - auto-t3-event-queue-backpressure-details
 - auto-t3-hybrid-episodic-recall-details
 - auto-t3-json-repair-vs-constrained-details
@@ -38,6 +39,7 @@ leads_to:
 - auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-deterministic-replay-mocks-eng
+- auto-t4-end-to-end-offline-assistant-eng
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-hybrid-episodic-recall-eng
 - auto-t4-json-repair-vs-constrained-eng

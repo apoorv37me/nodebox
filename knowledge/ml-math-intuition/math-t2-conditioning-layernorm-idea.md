@@ -12,7 +12,8 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t2-finite-difference-gradcheck-idea
 - math-t2-softmax-and-saturation-idea
-leads_to: []
+leads_to:
+- math-t3-conditioning-layernorm-details
 cross_topic_links: []
 sources:
 - ref: 1

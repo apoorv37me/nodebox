@@ -10,6 +10,8 @@ prerequisites:
 - auto-t1-exponential-retry-jitter-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-end-to-end-offline-assistant-overview
+- auto-t2-end-to-end-offline-assistant-idea
 - auto-t2-prompt-caching-prefixes-idea
 cross_topic_links: []
 sources:
