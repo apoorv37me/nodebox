@@ -14,7 +14,9 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t2-dead-letter-audit-trails-idea
+- auto-t2-deterministic-replay-mocks-idea
 - auto-t3-dead-letter-audit-trails-details
+- auto-t3-deterministic-replay-mocks-details
 - auto-t3-draft-review-commit-ux-details
 cross_topic_links: []
 sources:

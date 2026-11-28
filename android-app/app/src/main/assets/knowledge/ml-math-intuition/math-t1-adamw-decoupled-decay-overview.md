@@ -11,8 +11,10 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-cosine-warmup-geometry-overview
+- math-t1-snr-gradient-steps-overview
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-cosine-warmup-geometry-idea
+- math-t2-snr-gradient-steps-idea
 cross_topic_links: []
 sources:
 - ref: 1

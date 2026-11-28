@@ -16,7 +16,8 @@ leads_to:
 - mcp-t2-rate-limiting-local-apis-idea
 - mcp-t3-mime-sniffer-safety-details
 - mcp-t3-rate-limiting-local-apis-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-deterministic-replay-mocks-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Server Resources'

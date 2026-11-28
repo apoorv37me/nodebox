@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-adversarial-eval-suites-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-thread-context-threading-overview
 - auto-t2-capability-tokens-least-priv-idea
+- auto-t2-thread-context-threading-idea
 cross_topic_links: []
 sources:
 - ref: 1

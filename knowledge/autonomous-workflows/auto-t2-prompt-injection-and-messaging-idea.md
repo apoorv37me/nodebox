@@ -16,6 +16,7 @@ leads_to:
 - auto-t2-cost-latency-routing-tiers-idea
 - auto-t2-cron-vs-reactive-triggers-idea
 - auto-t2-dead-letter-audit-trails-idea
+- auto-t2-deterministic-replay-mocks-idea
 - auto-t2-event-queue-backpressure-idea
 - auto-t2-hybrid-episodic-recall-idea
 - auto-t2-json-repair-vs-constrained-idea
@@ -35,6 +36,7 @@ leads_to:
 - auto-t3-cost-latency-routing-tiers-details
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
+- auto-t3-deterministic-replay-mocks-details
 - auto-t3-event-queue-backpressure-details
 - auto-t3-hybrid-episodic-recall-details
 - auto-t3-json-repair-vs-constrained-details

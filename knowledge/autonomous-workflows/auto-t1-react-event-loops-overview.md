@@ -28,6 +28,7 @@ leads_to:
 - auto-t1-semantic-loop-detection-overview
 - auto-t1-spotlighting-datamarking-overview
 - auto-t1-temporal-fact-invalidation-overview
+- auto-t1-thread-context-threading-overview
 - auto-t1-tool-output-provenance-tags-overview
 - auto-t1-working-memory-scratchpads-overview
 - auto-t2-abstention-uncertainty-routing-idea
@@ -51,6 +52,7 @@ leads_to:
 - auto-t2-semantic-loop-detection-idea
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
+- auto-t2-thread-context-threading-idea
 - auto-t2-tool-output-provenance-tags-idea
 - auto-t2-working-memory-scratchpads-idea
 cross_topic_links: []

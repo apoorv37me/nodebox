@@ -12,7 +12,8 @@ prerequisites:
 - math-t1-stop-gradient-detach-overview
 - math-t2-dot-products-and-variance-idea
 - math-t2-stop-gradient-detach-idea
-leads_to: []
+leads_to:
+- math-t3-implicit-broadcasting-bugs-details
 cross_topic_links: []
 sources:
 - ref: 1

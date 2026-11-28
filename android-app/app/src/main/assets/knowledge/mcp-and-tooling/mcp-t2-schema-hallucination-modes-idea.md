@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t2-toolformer-self-supervision-idea
 leads_to:
 - mcp-t2-idempotent-local-mutations-idea
+- mcp-t2-version-skew-fallbacks-idea
 - mcp-t3-idempotent-local-mutations-details
 - mcp-t3-schema-hallucination-modes-details
+- mcp-t3-version-skew-fallbacks-details
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-online-softmax-rescaling-eng
 - llm-t4-scaled-attention-eng
 leads_to:
+- llm-t4-critical-batch-size-eng
 - llm-t4-fp8-mixed-precision-eng
 cross_topic_links: []
 sources:

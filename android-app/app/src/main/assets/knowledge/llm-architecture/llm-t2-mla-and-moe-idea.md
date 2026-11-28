@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - llm-t2-attention-sinks-streaming-idea
 - llm-t2-bias-load-balancing-idea
+- llm-t2-critical-batch-size-idea
 - llm-t2-distilling-32b-dense-idea
 - llm-t2-fp8-mixed-precision-idea
 - llm-t2-grpo-critic-free-rl-idea
@@ -32,6 +33,7 @@ leads_to:
 - llm-t2-zero-fsdp-sharding-idea
 - llm-t3-attention-sinks-streaming-details
 - llm-t3-bias-load-balancing-details
+- llm-t3-critical-batch-size-details
 - llm-t3-distilling-32b-dense-details
 - llm-t3-fp8-mixed-precision-details
 - llm-t3-grpo-critic-free-rl-details

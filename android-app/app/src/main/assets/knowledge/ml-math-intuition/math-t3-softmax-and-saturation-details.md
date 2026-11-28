@@ -26,6 +26,7 @@ leads_to:
 - math-t3-saddle-points-high-dim-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-shannon-surprise-entropy-details
+- math-t3-snr-gradient-steps-details
 - math-t3-softmax-ce-fused-gradient-details
 - math-t3-stop-gradient-detach-details
 - math-t3-taylor-second-order-approx-details
@@ -45,6 +46,7 @@ leads_to:
 - math-t4-saddle-points-high-dim-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
+- math-t4-snr-gradient-steps-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-softmax-ce-fused-gradient-eng
 - math-t4-stop-gradient-detach-eng

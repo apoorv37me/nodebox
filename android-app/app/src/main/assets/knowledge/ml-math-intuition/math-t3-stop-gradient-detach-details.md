@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-perplexity-branching-factor-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-implicit-broadcasting-bugs-details
+- math-t4-implicit-broadcasting-bugs-eng
 - math-t4-stop-gradient-detach-eng
 cross_topic_links: []
 sources:

@@ -44,6 +44,7 @@ leads_to:
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-gradient-norm-clipping-details
+- math-t3-implicit-broadcasting-bugs-details
 - math-t3-importance-sampling-ratios-details
 - math-t3-lipschitz-smoothness-step-details
 - math-t3-logsumexp-trick-details

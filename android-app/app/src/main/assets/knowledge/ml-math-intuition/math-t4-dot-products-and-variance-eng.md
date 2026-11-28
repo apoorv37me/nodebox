@@ -20,6 +20,7 @@ leads_to:
 - math-t4-diagonal-preconditioning-eng
 - math-t4-eigenvalues-conditioning-eng
 - math-t4-gradient-norm-clipping-eng
+- math-t4-implicit-broadcasting-bugs-eng
 - math-t4-importance-sampling-ratios-eng
 - math-t4-lipschitz-smoothness-step-eng
 - math-t4-logsumexp-trick-eng

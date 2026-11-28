@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-writing-falsifiable-claims-details
 - res-t4-backward-from-bottleneck-eng
 - res-t4-toy-problems-and-ablations-eng
-leads_to: []
+leads_to:
+- res-t4-sanity-checking-loss-reduction-eng
 cross_topic_links: []
 sources:
 - ref: 1

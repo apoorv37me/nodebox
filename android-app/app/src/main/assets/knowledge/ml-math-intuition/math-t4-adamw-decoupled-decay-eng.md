@@ -14,6 +14,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-cosine-warmup-geometry-eng
+- math-t4-snr-gradient-steps-eng
 cross_topic_links: []
 sources:
 - ref: 1

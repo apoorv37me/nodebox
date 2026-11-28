@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-toolformer-self-supervision-eng
 leads_to:
 - mcp-t4-idempotent-local-mutations-eng
+- mcp-t4-version-skew-fallbacks-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,8 +13,10 @@ prerequisites:
 - llm-t3-online-softmax-rescaling-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-critical-batch-size-details
 - llm-t3-fp8-mixed-precision-details
 - llm-t4-activation-recomputation-eng
+- llm-t4-critical-batch-size-eng
 - llm-t4-fp8-mixed-precision-eng
 cross_topic_links: []
 sources:

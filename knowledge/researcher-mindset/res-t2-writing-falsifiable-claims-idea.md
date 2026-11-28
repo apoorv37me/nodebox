@@ -13,6 +13,8 @@ prerequisites:
 - res-t2-backward-from-bottleneck-idea
 - res-t2-toy-problems-and-ablations-idea
 leads_to:
+- res-t2-sanity-checking-loss-reduction-idea
+- res-t3-sanity-checking-loss-reduction-details
 - res-t3-writing-falsifiable-claims-details
 cross_topic_links: []
 sources:

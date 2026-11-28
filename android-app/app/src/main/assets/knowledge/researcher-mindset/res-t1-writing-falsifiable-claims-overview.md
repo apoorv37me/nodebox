@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-backward-from-bottleneck-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-sanity-checking-loss-reduction-overview
+- res-t2-sanity-checking-loss-reduction-idea
 - res-t2-writing-falsifiable-claims-idea
 cross_topic_links: []
 sources:

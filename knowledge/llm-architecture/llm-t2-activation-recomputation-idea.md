@@ -13,8 +13,10 @@ prerequisites:
 - llm-t2-online-softmax-rescaling-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-critical-batch-size-idea
 - llm-t2-fp8-mixed-precision-idea
 - llm-t3-activation-recomputation-details
+- llm-t3-critical-batch-size-details
 - llm-t3-fp8-mixed-precision-details
 cross_topic_links: []
 sources:

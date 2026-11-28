@@ -25,6 +25,7 @@ leads_to:
 - res-t2-paper-reimplementation-traps-idea
 - res-t2-quasi-random-search-bounds-idea
 - res-t2-reproducing-minimal-core-idea
+- res-t2-sanity-checking-loss-reduction-idea
 - res-t2-sanity-checking-masks-idea
 - res-t2-scaling-small-to-large-idea
 - res-t2-silent-bugs-in-ml-idea
@@ -47,6 +48,7 @@ leads_to:
 - res-t3-paper-reimplementation-traps-details
 - res-t3-quasi-random-search-bounds-details
 - res-t3-reproducing-minimal-core-details
+- res-t3-sanity-checking-loss-reduction-details
 - res-t3-sanity-checking-masks-details
 - res-t3-scaling-small-to-large-details
 - res-t3-silent-bugs-in-ml-details

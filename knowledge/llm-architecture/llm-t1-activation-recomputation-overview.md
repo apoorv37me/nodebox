@@ -10,8 +10,10 @@ prerequisites:
 - llm-t1-online-softmax-rescaling-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-critical-batch-size-overview
 - llm-t1-fp8-mixed-precision-overview
 - llm-t2-activation-recomputation-idea
+- llm-t2-critical-batch-size-idea
 - llm-t2-fp8-mixed-precision-idea
 cross_topic_links: []
 sources:

@@ -11,7 +11,9 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-dead-letter-audit-trails-overview
+- auto-t1-deterministic-replay-mocks-overview
 - auto-t2-dead-letter-audit-trails-idea
+- auto-t2-deterministic-replay-mocks-idea
 - auto-t2-draft-review-commit-ux-idea
 cross_topic_links: []
 sources:

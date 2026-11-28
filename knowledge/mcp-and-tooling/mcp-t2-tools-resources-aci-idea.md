@@ -30,6 +30,7 @@ leads_to:
 - mcp-t2-tool-description-token-budget-idea
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t2-toolformer-self-supervision-idea
+- mcp-t2-version-skew-fallbacks-idea
 - mcp-t3-aci-windowed-viewing-details
 - mcp-t3-argument-autocompletion-details
 - mcp-t3-cursor-pagination-details
@@ -50,6 +51,7 @@ leads_to:
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t3-tools-resources-aci-details
+- mcp-t3-version-skew-fallbacks-details
 cross_topic_links: []
 sources:
 - ref: 1

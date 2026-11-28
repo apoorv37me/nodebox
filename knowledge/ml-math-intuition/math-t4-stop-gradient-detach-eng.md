@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-stop-gradient-detach-details
 - math-t4-perplexity-branching-factor-eng
 - math-t4-softmax-and-saturation-eng
-leads_to: []
+leads_to:
+- math-t4-implicit-broadcasting-bugs-eng
 cross_topic_links: []
 sources:
 - ref: 1

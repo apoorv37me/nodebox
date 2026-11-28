@@ -14,6 +14,7 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 leads_to:
 - math-t2-implicit-broadcasting-bugs-idea
+- math-t3-implicit-broadcasting-bugs-details
 - math-t3-stop-gradient-detach-details
 cross_topic_links: []
 sources:

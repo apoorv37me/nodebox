@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-adversarial-eval-suites-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-thread-context-threading-details
 - auto-t4-capability-tokens-least-priv-eng
+- auto-t4-thread-context-threading-eng
 cross_topic_links: []
 sources:
 - ref: 1

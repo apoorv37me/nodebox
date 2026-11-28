@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng
+- llm-t4-critical-batch-size-eng
 - llm-t4-distilling-32b-dense-eng
 - llm-t4-fp8-mixed-precision-eng
 - llm-t4-grpo-critic-free-rl-eng

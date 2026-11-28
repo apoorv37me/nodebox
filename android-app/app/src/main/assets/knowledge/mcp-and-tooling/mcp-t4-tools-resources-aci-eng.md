@@ -30,6 +30,7 @@ leads_to:
 - mcp-t4-tool-description-token-budget-eng
 - mcp-t4-tool-schema-contracts-eng
 - mcp-t4-toolformer-self-supervision-eng
+- mcp-t4-version-skew-fallbacks-eng
 cross_topic_links:
 - auto-t4-prompt-injection-and-messaging-eng
 sources:
