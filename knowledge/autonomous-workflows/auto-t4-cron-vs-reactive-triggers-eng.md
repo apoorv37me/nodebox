@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t4-calendar-conflict-invariants-eng
 - auto-t4-prompt-injection-and-messaging-eng
-leads_to: []
+leads_to:
+- auto-t4-checkpoint-saga-rollbacks-eng
 cross_topic_links: []
 sources:
 - ref: 1

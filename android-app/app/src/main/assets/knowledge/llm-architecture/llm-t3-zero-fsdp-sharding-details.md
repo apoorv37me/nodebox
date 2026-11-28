@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-all-to-all-ep-comm-details
 - llm-t3-mla-and-moe-details
 leads_to:
+- llm-t3-sft-instruction-masking-details
+- llm-t4-sft-instruction-masking-eng
 - llm-t4-zero-fsdp-sharding-eng
 cross_topic_links: []
 sources:

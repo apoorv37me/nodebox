@@ -10,6 +10,7 @@ prerequisites: []
 leads_to:
 - math-t1-adamw-decoupled-decay-overview
 - math-t1-adaptive-second-moments-overview
+- math-t1-bayes-prior-regularization-overview
 - math-t1-catastrophic-cancellation-overview
 - math-t1-cosine-similarity-temperature-overview
 - math-t1-cross-entropy-coding-overview
@@ -26,6 +27,7 @@ leads_to:
 - math-t1-weight-tying-transposes-overview
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-adaptive-second-moments-idea
+- math-t2-bayes-prior-regularization-idea
 - math-t2-catastrophic-cancellation-idea
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-cross-entropy-coding-idea

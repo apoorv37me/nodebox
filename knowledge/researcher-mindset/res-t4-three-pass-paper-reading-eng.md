@@ -12,6 +12,7 @@ leads_to:
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-batch-size-lr-coupling-eng
 - res-t4-cherry-picked-qualitative-eng
+- res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-floating-point-determinism-eng

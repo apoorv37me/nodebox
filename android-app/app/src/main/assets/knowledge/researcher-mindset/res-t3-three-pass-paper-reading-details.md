@@ -12,6 +12,7 @@ leads_to:
 - res-t3-analytic-zero-step-loss-details
 - res-t3-batch-size-lr-coupling-details
 - res-t3-cherry-picked-qualitative-details
+- res-t3-compute-bottleneck-profiling-details
 - res-t3-compute-matched-fairness-details
 - res-t3-eval-train-mode-bugs-details
 - res-t3-floating-point-determinism-details
@@ -28,6 +29,7 @@ leads_to:
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-batch-size-lr-coupling-eng
 - res-t4-cherry-picked-qualitative-eng
+- res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-floating-point-determinism-eng

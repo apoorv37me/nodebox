@@ -13,6 +13,8 @@ prerequisites:
 - auto-t3-calendar-conflict-invariants-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-checkpoint-saga-rollbacks-details
+- auto-t4-checkpoint-saga-rollbacks-eng
 - auto-t4-cron-vs-reactive-triggers-eng
 cross_topic_links: []
 sources:

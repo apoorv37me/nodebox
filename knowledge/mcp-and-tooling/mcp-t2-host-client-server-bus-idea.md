@@ -20,6 +20,7 @@ leads_to:
 - mcp-t2-resource-subscriptions-idea
 - mcp-t2-sampling-nested-llm-idea
 - mcp-t2-schema-hallucination-modes-idea
+- mcp-t2-schema-strict-additionalprops-idea
 - mcp-t2-secret-env-scoping-idea
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-structured-logging-idea
@@ -37,6 +38,7 @@ leads_to:
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
 - mcp-t3-schema-hallucination-modes-details
+- mcp-t3-schema-strict-additionalprops-details
 - mcp-t3-secret-env-scoping-details
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-structured-logging-details

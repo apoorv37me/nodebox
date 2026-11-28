@@ -18,6 +18,7 @@ leads_to:
 - mcp-t1-progress-tokens-overview
 - mcp-t1-prompt-templates-slash-overview
 - mcp-t1-resource-uri-templates-overview
+- mcp-t1-sqlite-readonly-mcp-server-overview
 - mcp-t1-symlink-escape-prevention-overview
 - mcp-t1-tool-description-token-budget-overview
 - mcp-t1-tool-schema-contracts-overview

@@ -10,6 +10,8 @@ prerequisites:
 - auto-t1-calendar-conflict-invariants-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-checkpoint-saga-rollbacks-overview
+- auto-t2-checkpoint-saga-rollbacks-idea
 - auto-t2-cron-vs-reactive-triggers-idea
 cross_topic_links: []
 sources:

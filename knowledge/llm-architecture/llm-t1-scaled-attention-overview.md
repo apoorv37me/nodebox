@@ -22,6 +22,7 @@ leads_to:
 - llm-t1-multi-token-prediction-overview
 - llm-t1-residual-highways-overview
 - llm-t1-rope-rotary-positions-overview
+- llm-t1-sft-instruction-masking-overview
 - llm-t1-swiglu-ffn-overview
 - llm-t1-web-crawl-deduplication-overview
 - llm-t2-activation-recomputation-idea
@@ -38,6 +39,7 @@ leads_to:
 - llm-t2-multi-token-prediction-idea
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea
+- llm-t2-sft-instruction-masking-idea
 - llm-t2-swiglu-ffn-idea
 - llm-t2-web-crawl-deduplication-idea
 - llm-t2-why-sqrt-dk

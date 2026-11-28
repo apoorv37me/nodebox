@@ -23,6 +23,7 @@ leads_to:
 - llm-t3-multi-token-prediction-details
 - llm-t3-residual-highways-details
 - llm-t3-rope-rotary-positions-details
+- llm-t3-sft-instruction-masking-details
 - llm-t3-swiglu-ffn-details
 - llm-t3-web-crawl-deduplication-details
 - llm-t4-activation-recomputation-eng
@@ -40,6 +41,7 @@ leads_to:
 - llm-t4-residual-highways-eng
 - llm-t4-rope-rotary-positions-eng
 - llm-t4-scaled-attention-eng
+- llm-t4-sft-instruction-masking-eng
 - llm-t4-swiglu-ffn-eng
 - llm-t4-web-crawl-deduplication-eng
 cross_topic_links: []

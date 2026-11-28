@@ -14,7 +14,9 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-kaplan-scaling-laws-details
+- llm-t3-lora-low-rank-adapters-details
 - llm-t4-kaplan-scaling-laws-eng
+- llm-t4-lora-low-rank-adapters-eng
 - llm-t4-multi-token-prediction-eng
 cross_topic_links: []
 sources:

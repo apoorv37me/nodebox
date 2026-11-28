@@ -13,6 +13,8 @@ prerequisites:
 - res-t3-cherry-picked-qualitative-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-compute-bottleneck-profiling-details
+- res-t4-compute-bottleneck-profiling-eng
 - res-t4-error-taxonomy-bucketing-eng
 cross_topic_links: []
 sources:

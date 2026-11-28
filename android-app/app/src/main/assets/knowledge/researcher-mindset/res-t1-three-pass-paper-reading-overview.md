@@ -11,6 +11,7 @@ leads_to:
 - res-t1-analytic-zero-step-loss-overview
 - res-t1-batch-size-lr-coupling-overview
 - res-t1-cherry-picked-qualitative-overview
+- res-t1-compute-bottleneck-profiling-overview
 - res-t1-compute-matched-fairness-overview
 - res-t1-eval-train-mode-bugs-overview
 - res-t1-floating-point-determinism-overview
@@ -27,6 +28,7 @@ leads_to:
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-batch-size-lr-coupling-idea
 - res-t2-cherry-picked-qualitative-idea
+- res-t2-compute-bottleneck-profiling-idea
 - res-t2-compute-matched-fairness-idea
 - res-t2-eval-train-mode-bugs-idea
 - res-t2-floating-point-determinism-idea

@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-all-to-all-ep-comm-overview
 - llm-t1-mla-and-moe-overview
 leads_to:
+- llm-t1-sft-instruction-masking-overview
+- llm-t2-sft-instruction-masking-idea
 - llm-t2-zero-fsdp-sharding-idea
 cross_topic_links: []
 sources:

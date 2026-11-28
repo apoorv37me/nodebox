@@ -12,6 +12,7 @@ leads_to:
 - auto-t3-abstention-uncertainty-routing-details
 - auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
+- auto-t3-checkpoint-saga-rollbacks-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-email-triage-state-machine-details
@@ -28,6 +29,7 @@ leads_to:
 - auto-t4-abstention-uncertainty-routing-eng
 - auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
+- auto-t4-checkpoint-saga-rollbacks-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng
 - auto-t4-email-triage-state-machine-eng

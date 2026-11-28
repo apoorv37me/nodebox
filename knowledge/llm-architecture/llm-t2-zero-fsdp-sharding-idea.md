@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-all-to-all-ep-comm-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-sft-instruction-masking-idea
+- llm-t3-sft-instruction-masking-details
 - llm-t3-zero-fsdp-sharding-details
 cross_topic_links: []
 sources:

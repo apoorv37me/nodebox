@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-schema-strict-additionalprops-details
 - mcp-t4-graceful-shutdown-sigterm-eng
+- mcp-t4-schema-strict-additionalprops-eng
 cross_topic_links: []
 sources:
 - ref: 1

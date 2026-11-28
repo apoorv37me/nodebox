@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-importance-sampling-ratios-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-bayes-prior-regularization-idea
+- math-t3-bayes-prior-regularization-details
 - math-t3-gumbel-top-k-sampling-details
 cross_topic_links: []
 sources:

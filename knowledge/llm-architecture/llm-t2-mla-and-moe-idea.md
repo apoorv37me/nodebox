@@ -17,6 +17,7 @@ leads_to:
 - llm-t2-inference-aware-overtraining-idea
 - llm-t2-kaplan-scaling-laws-idea
 - llm-t2-kv-cache-bottleneck-idea
+- llm-t2-lora-low-rank-adapters-idea
 - llm-t2-mla-decoupled-rope-idea
 - llm-t2-nanogpt-from-scratch-idea
 - llm-t2-online-softmax-rescaling-idea
@@ -30,6 +31,7 @@ leads_to:
 - llm-t3-inference-aware-overtraining-details
 - llm-t3-kaplan-scaling-laws-details
 - llm-t3-kv-cache-bottleneck-details
+- llm-t3-lora-low-rank-adapters-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mla-decoupled-rope-details
 - llm-t3-nanogpt-from-scratch-details

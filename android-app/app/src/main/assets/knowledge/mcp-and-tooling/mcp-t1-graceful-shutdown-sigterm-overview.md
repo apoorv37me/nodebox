@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-jsonrpc-batching-concurrency-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-schema-strict-additionalprops-overview
 - mcp-t2-graceful-shutdown-sigterm-idea
+- mcp-t2-schema-strict-additionalprops-idea
 cross_topic_links: []
 sources:
 - ref: 1

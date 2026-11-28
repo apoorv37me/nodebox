@@ -11,7 +11,9 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-kaplan-scaling-laws-overview
+- llm-t1-lora-low-rank-adapters-overview
 - llm-t2-kaplan-scaling-laws-idea
+- llm-t2-lora-low-rank-adapters-idea
 - llm-t2-multi-token-prediction-idea
 cross_topic_links: []
 sources:

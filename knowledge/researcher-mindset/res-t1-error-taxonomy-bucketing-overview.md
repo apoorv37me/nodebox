@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-cherry-picked-qualitative-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-compute-bottleneck-profiling-overview
+- res-t2-compute-bottleneck-profiling-idea
 - res-t2-error-taxonomy-bucketing-idea
 cross_topic_links: []
 sources:

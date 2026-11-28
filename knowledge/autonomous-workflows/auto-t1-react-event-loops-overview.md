@@ -11,6 +11,7 @@ leads_to:
 - auto-t1-abstention-uncertainty-routing-overview
 - auto-t1-calendar-conflict-invariants-overview
 - auto-t1-cfg-pushdown-grammars-overview
+- auto-t1-checkpoint-saga-rollbacks-overview
 - auto-t1-deterministic-router-first-overview
 - auto-t1-draft-review-commit-ux-overview
 - auto-t1-email-triage-state-machine-overview
@@ -27,6 +28,7 @@ leads_to:
 - auto-t2-abstention-uncertainty-routing-idea
 - auto-t2-calendar-conflict-invariants-idea
 - auto-t2-cfg-pushdown-grammars-idea
+- auto-t2-checkpoint-saga-rollbacks-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-draft-review-commit-ux-idea
 - auto-t2-email-triage-state-machine-idea

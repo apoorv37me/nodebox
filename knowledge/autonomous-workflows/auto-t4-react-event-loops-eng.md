@@ -12,6 +12,7 @@ leads_to:
 - auto-t4-abstention-uncertainty-routing-eng
 - auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
+- auto-t4-checkpoint-saga-rollbacks-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng
 - auto-t4-email-triage-state-machine-eng

@@ -14,6 +14,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-kaplan-scaling-laws-eng
+- llm-t4-lora-low-rank-adapters-eng
 cross_topic_links: []
 sources:
 - ref: 1
