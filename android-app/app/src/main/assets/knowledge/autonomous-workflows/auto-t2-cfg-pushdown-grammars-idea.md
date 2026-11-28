@@ -13,8 +13,10 @@ prerequisites:
 - auto-t2-memgpt-tiered-context-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-idempotent-message-dedup-idea
 - auto-t2-schema-semantic-drift-idea
 - auto-t3-cfg-pushdown-grammars-details
+- auto-t3-idempotent-message-dedup-details
 - auto-t3-schema-semantic-drift-details
 cross_topic_links: []
 sources:

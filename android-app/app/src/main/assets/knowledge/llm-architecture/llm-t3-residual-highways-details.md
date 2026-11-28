@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-embedding-geometry-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-mqa-gqa-sharing-details
 - llm-t3-rmsnorm-mechanics-details
+- llm-t4-mqa-gqa-sharing-eng
 - llm-t4-residual-highways-eng
 - llm-t4-rmsnorm-mechanics-eng
 cross_topic_links: []

@@ -13,8 +13,10 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-lifecycle-handshake-idea
 leads_to:
+- mcp-t2-client-roots-isolation-idea
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t3-capability-feature-flags-details
+- mcp-t3-client-roots-isolation-details
 - mcp-t3-tool-schema-contracts-details
 cross_topic_links: []
 sources:

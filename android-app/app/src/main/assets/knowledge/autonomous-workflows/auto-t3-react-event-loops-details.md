@@ -12,12 +12,14 @@ leads_to:
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-email-triage-state-machine-details
 - auto-t3-generative-memory-scoring-details
+- auto-t3-idempotent-message-dedup-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-reflexion-episodic-critique-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-generative-memory-scoring-eng
+- auto-t4-idempotent-message-dedup-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-react-event-loops-eng
 - auto-t4-reflexion-episodic-critique-eng

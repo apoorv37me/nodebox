@@ -14,8 +14,10 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
 - res-t2-exploration-vs-exploitation-idea
+- res-t2-update-to-weight-ratios-idea
 - res-t3-exploration-vs-exploitation-details
 - res-t3-mathiness-vs-explanation-details
+- res-t3-update-to-weight-ratios-details
 cross_topic_links: []
 sources:
 - ref: 1

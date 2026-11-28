@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t4-capability-feature-flags-eng
+- mcp-t4-client-roots-isolation-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-stdio-transport-framing-eng

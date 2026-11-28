@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-embedding-geometry-eng
 - llm-t4-scaled-attention-eng
 leads_to:
+- llm-t4-mqa-gqa-sharing-eng
 - llm-t4-rmsnorm-mechanics-eng
 cross_topic_links: []
 sources:

@@ -14,8 +14,10 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t3-exploration-vs-exploitation-details
+- res-t3-update-to-weight-ratios-details
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-mathiness-vs-explanation-eng
+- res-t4-update-to-weight-ratios-eng
 cross_topic_links: []
 sources:
 - ref: 1

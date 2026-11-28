@@ -13,6 +13,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 - math-t4-norms-and-unit-spheres-eng
 leads_to:
+- math-t4-logsumexp-trick-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 cross_topic_links: []
 sources:

@@ -15,6 +15,7 @@ leads_to:
 - res-t3-silent-bugs-in-ml-details
 - res-t3-single-example-memorization-details
 - res-t3-toy-problems-and-ablations-details
+- res-t3-update-to-weight-ratios-details
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
@@ -22,6 +23,7 @@ leads_to:
 - res-t4-single-example-memorization-eng
 - res-t4-three-pass-paper-reading-eng
 - res-t4-toy-problems-and-ablations-eng
+- res-t4-update-to-weight-ratios-eng
 cross_topic_links: []
 sources:
 - ref: 1

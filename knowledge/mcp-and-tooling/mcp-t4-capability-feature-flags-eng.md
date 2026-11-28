@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-lifecycle-handshake-eng
 leads_to:
+- mcp-t4-client-roots-isolation-eng
 - mcp-t4-tool-schema-contracts-eng
 cross_topic_links: []
 sources:

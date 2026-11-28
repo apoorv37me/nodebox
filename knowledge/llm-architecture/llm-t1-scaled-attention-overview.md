@@ -10,12 +10,14 @@ prerequisites: []
 leads_to:
 - llm-t1-byte-bpe-tokenization-overview
 - llm-t1-mla-and-moe-overview
+- llm-t1-mqa-gqa-sharing-overview
 - llm-t1-multi-head-subspaces-overview
 - llm-t1-residual-highways-overview
 - llm-t1-rope-rotary-positions-overview
 - llm-t1-swiglu-ffn-overview
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
+- llm-t2-mqa-gqa-sharing-idea
 - llm-t2-multi-head-subspaces-idea
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea

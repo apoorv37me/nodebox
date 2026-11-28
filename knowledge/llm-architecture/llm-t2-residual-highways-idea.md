@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-embedding-geometry-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-mqa-gqa-sharing-idea
 - llm-t2-rmsnorm-mechanics-idea
+- llm-t3-mqa-gqa-sharing-details
 - llm-t3-residual-highways-details
 - llm-t3-rmsnorm-mechanics-details
 cross_topic_links: []

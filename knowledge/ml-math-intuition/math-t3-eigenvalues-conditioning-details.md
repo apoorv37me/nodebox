@@ -13,8 +13,10 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-norms-and-unit-spheres-details
 leads_to:
+- math-t3-logsumexp-trick-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t4-eigenvalues-conditioning-eng
+- math-t4-logsumexp-trick-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 cross_topic_links: []
 sources:

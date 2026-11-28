@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-embedding-geometry-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-mqa-gqa-sharing-overview
 - llm-t1-rmsnorm-mechanics-overview
+- llm-t2-mqa-gqa-sharing-idea
 - llm-t2-residual-highways-idea
 - llm-t2-rmsnorm-mechanics-idea
 cross_topic_links: []

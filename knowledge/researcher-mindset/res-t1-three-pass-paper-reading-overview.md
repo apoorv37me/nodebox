@@ -14,6 +14,7 @@ leads_to:
 - res-t1-silent-bugs-in-ml-overview
 - res-t1-single-example-memorization-overview
 - res-t1-toy-problems-and-ablations-overview
+- res-t1-update-to-weight-ratios-overview
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea
@@ -21,6 +22,7 @@ leads_to:
 - res-t2-single-example-memorization-idea
 - res-t2-three-pass-paper-reading-idea
 - res-t2-toy-problems-and-ablations-idea
+- res-t2-update-to-weight-ratios-idea
 cross_topic_links: []
 sources:
 - ref: 1
