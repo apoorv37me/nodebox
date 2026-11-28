@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-cron-vs-reactive-triggers-overview
 - auto-t1-dead-letter-audit-trails-overview
 - auto-t1-event-queue-backpressure-overview
 - auto-t1-json-repair-vs-constrained-overview
@@ -21,6 +22,7 @@ leads_to:
 - auto-t1-rag-poisoning-defenses-overview
 - auto-t1-schema-semantic-drift-overview
 - auto-t1-subagent-context-isolation-overview
+- auto-t2-cron-vs-reactive-triggers-idea
 - auto-t2-dead-letter-audit-trails-idea
 - auto-t2-event-queue-backpressure-idea
 - auto-t2-json-repair-vs-constrained-idea

@@ -16,7 +16,8 @@ leads_to:
 - llm-t2-z-loss-router-stability-idea
 - llm-t3-mu-parametrization-init-details
 - llm-t3-z-loss-router-stability-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-cherry-picked-qualitative-details
 sources:
 - ref: 1
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)

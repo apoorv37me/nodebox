@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-periodic-memory-consolidation-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-cron-vs-reactive-triggers-idea
 - auto-t3-calendar-conflict-invariants-details
+- auto-t3-cron-vs-reactive-triggers-details
 cross_topic_links:
 - mcp-t3-jsonrpc-batching-concurrency-details
 sources:

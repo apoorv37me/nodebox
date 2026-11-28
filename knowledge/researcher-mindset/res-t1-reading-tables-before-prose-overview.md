@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-exploration-vs-exploitation-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-cherry-picked-qualitative-overview
 - res-t1-reproducing-minimal-core-overview
+- res-t2-cherry-picked-qualitative-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-reproducing-minimal-core-idea
 cross_topic_links: []

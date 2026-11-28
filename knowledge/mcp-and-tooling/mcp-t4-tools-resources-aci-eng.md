@@ -14,6 +14,7 @@ leads_to:
 - mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-argument-autocompletion-eng
 - mcp-t4-cursor-pagination-eng
+- mcp-t4-graceful-shutdown-sigterm-eng
 - mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-idempotent-local-mutations-eng
 - mcp-t4-progress-tokens-eng

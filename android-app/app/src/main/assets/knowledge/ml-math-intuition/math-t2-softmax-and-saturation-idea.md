@@ -14,6 +14,7 @@ leads_to:
 - math-t2-adam-bias-correction-idea
 - math-t2-cosine-warmup-geometry-idea
 - math-t2-floating-point-mantissa-idea
+- math-t2-gumbel-top-k-sampling-idea
 - math-t2-jensen-inequality-convexity-idea
 - math-t2-kahan-fp32-accumulation-idea
 - math-t2-kaiming-he-init-idea
@@ -26,6 +27,7 @@ leads_to:
 - math-t3-adam-bias-correction-details
 - math-t3-cosine-warmup-geometry-details
 - math-t3-floating-point-mantissa-details
+- math-t3-gumbel-top-k-sampling-details
 - math-t3-jensen-inequality-convexity-details
 - math-t3-kahan-fp32-accumulation-details
 - math-t3-kaiming-he-init-details

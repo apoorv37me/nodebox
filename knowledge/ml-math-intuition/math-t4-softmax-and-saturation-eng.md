@@ -14,6 +14,7 @@ leads_to:
 - math-t4-adam-bias-correction-eng
 - math-t4-cosine-warmup-geometry-eng
 - math-t4-floating-point-mantissa-eng
+- math-t4-gumbel-top-k-sampling-eng
 - math-t4-jensen-inequality-convexity-eng
 - math-t4-kahan-fp32-accumulation-eng
 - math-t4-kaiming-he-init-eng

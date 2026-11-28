@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - res-t3-autograd-in-place-pitfalls-details
 - res-t3-confounded-multi-trick-bundles-details
+- res-t3-error-taxonomy-bucketing-details
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details
@@ -25,6 +26,7 @@ leads_to:
 - res-t3-synthetic-probe-tasks-details
 - res-t4-autograd-in-place-pitfalls-eng
 - res-t4-confounded-multi-trick-bundles-eng
+- res-t4-error-taxonomy-bucketing-eng
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-gradient-flow-histograms-eng
 - res-t4-input-independent-baselines-eng

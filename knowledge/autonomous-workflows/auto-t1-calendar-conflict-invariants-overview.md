@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-periodic-memory-consolidation-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-cron-vs-reactive-triggers-overview
 - auto-t2-calendar-conflict-invariants-idea
+- auto-t2-cron-vs-reactive-triggers-idea
 cross_topic_links: []
 sources:
 - ref: 1

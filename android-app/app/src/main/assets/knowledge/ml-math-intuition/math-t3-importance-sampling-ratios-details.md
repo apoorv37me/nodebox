@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-kl-divergence-asymmetry-details
 leads_to:
+- math-t3-gumbel-top-k-sampling-details
+- math-t4-gumbel-top-k-sampling-eng
 - math-t4-importance-sampling-ratios-eng
 cross_topic_links:
 - llm-t2-z-loss-router-stability-idea

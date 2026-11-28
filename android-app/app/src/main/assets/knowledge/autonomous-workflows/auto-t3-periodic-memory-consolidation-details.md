@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - auto-t3-calendar-conflict-invariants-details
 - auto-t3-temporal-fact-invalidation-details
+- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links:

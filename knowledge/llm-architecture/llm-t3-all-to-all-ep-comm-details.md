@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-bias-load-balancing-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-zero-fsdp-sharding-details
 - llm-t4-all-to-all-ep-comm-eng
+- llm-t4-zero-fsdp-sharding-eng
 cross_topic_links:
 - math-t2-importance-sampling-ratios-idea
 sources:

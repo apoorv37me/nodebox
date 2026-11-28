@@ -10,6 +10,8 @@ prerequisites:
 - mcp-t1-aci-windowed-viewing-overview
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-graceful-shutdown-sigterm-overview
+- mcp-t2-graceful-shutdown-sigterm-idea
 - mcp-t2-jsonrpc-batching-concurrency-idea
 cross_topic_links: []
 sources:

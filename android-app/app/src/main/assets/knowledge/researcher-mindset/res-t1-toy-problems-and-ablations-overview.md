@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - res-t1-autograd-in-place-pitfalls-overview
 - res-t1-confounded-multi-trick-bundles-overview
+- res-t1-error-taxonomy-bucketing-overview
 - res-t1-exploration-vs-exploitation-overview
 - res-t1-gradient-flow-histograms-overview
 - res-t1-input-independent-baselines-overview
@@ -23,6 +24,7 @@ leads_to:
 - res-t1-synthetic-probe-tasks-overview
 - res-t2-autograd-in-place-pitfalls-idea
 - res-t2-confounded-multi-trick-bundles-idea
+- res-t2-error-taxonomy-bucketing-idea
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-gradient-flow-histograms-idea
 - res-t2-input-independent-baselines-idea

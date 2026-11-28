@@ -11,6 +11,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 - auto-t4-react-event-loops-eng
 leads_to:
+- auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-json-repair-vs-constrained-eng

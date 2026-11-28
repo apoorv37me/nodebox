@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-aci-windowed-viewing-idea
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-graceful-shutdown-sigterm-idea
+- mcp-t3-graceful-shutdown-sigterm-details
 - mcp-t3-jsonrpc-batching-concurrency-details
 cross_topic_links: []
 sources:

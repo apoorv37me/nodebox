@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-kl-divergence-asymmetry-overview
 leads_to:
+- math-t1-gumbel-top-k-sampling-overview
+- math-t2-gumbel-top-k-sampling-idea
 - math-t2-importance-sampling-ratios-idea
 cross_topic_links: []
 sources:

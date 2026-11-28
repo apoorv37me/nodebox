@@ -26,6 +26,7 @@ leads_to:
 - auto-t3-temporal-fact-invalidation-details
 - auto-t3-tool-output-provenance-tags-details
 - auto-t4-abstention-uncertainty-routing-eng
+- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng

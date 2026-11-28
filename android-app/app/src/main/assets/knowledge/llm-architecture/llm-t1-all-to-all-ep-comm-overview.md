@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-bias-load-balancing-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-zero-fsdp-sharding-overview
 - llm-t2-all-to-all-ep-comm-idea
+- llm-t2-zero-fsdp-sharding-idea
 cross_topic_links: []
 sources:
 - ref: 1

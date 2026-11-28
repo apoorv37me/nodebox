@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-schema-semantic-drift-eng
 leads_to:
+- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links: []
 sources:

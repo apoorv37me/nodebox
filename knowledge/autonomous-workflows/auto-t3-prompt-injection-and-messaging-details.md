@@ -11,6 +11,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details
 - auto-t3-json-repair-vs-constrained-details
@@ -23,6 +24,7 @@ leads_to:
 - auto-t3-rag-poisoning-defenses-details
 - auto-t3-schema-semantic-drift-details
 - auto-t3-subagent-context-isolation-details
+- auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-json-repair-vs-constrained-eng

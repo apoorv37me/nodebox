@@ -13,6 +13,7 @@ prerequisites:
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-toy-problems-and-ablations-eng
 leads_to:
+- res-t4-cherry-picked-qualitative-eng
 - res-t4-reproducing-minimal-core-eng
 cross_topic_links: []
 sources:

@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-toy-problems-and-ablations-idea
 leads_to:
+- res-t2-cherry-picked-qualitative-idea
 - res-t2-reproducing-minimal-core-idea
+- res-t3-cherry-picked-qualitative-details
 - res-t3-reading-tables-before-prose-details
 - res-t3-reproducing-minimal-core-details
 cross_topic_links: []

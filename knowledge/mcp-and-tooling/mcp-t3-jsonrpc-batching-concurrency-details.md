@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-aci-windowed-viewing-details
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t3-graceful-shutdown-sigterm-details
+- mcp-t4-graceful-shutdown-sigterm-eng
 - mcp-t4-jsonrpc-batching-concurrency-eng
 cross_topic_links:
 - auto-t2-calendar-conflict-invariants-idea

@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-exploration-vs-exploitation-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-cherry-picked-qualitative-details
 - res-t3-reproducing-minimal-core-details
+- res-t4-cherry-picked-qualitative-eng
 - res-t4-reading-tables-before-prose-eng
 - res-t4-reproducing-minimal-core-eng
 cross_topic_links:

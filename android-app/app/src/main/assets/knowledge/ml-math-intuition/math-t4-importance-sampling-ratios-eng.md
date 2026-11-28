@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-kl-divergence-asymmetry-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-kl-divergence-asymmetry-eng
-leads_to: []
+leads_to:
+- math-t4-gumbel-top-k-sampling-eng
 cross_topic_links: []
 sources:
 - ref: 1

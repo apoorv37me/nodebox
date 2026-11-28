@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-host-client-server-bus-eng
-leads_to: []
+leads_to:
+- mcp-t4-graceful-shutdown-sigterm-eng
 cross_topic_links: []
 sources:
 - ref: 1

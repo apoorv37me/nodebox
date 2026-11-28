@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-periodic-memory-consolidation-details
 - auto-t3-react-event-loops-details
-leads_to: []
+leads_to:
+- auto-t3-cron-vs-reactive-triggers-details
+- auto-t4-calendar-conflict-invariants-eng
+- auto-t4-cron-vs-reactive-triggers-eng
 cross_topic_links:
 - mcp-t2-multi-server-namespacing-idea
 sources:

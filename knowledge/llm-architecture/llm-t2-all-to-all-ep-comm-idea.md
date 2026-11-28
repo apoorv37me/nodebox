@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-bias-load-balancing-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-zero-fsdp-sharding-idea
 - llm-t3-all-to-all-ep-comm-details
+- llm-t3-zero-fsdp-sharding-details
 cross_topic_links: []
 sources:
 - ref: 1

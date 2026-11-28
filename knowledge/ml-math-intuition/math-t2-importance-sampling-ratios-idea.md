@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-kl-divergence-asymmetry-idea
 leads_to:
+- math-t2-gumbel-top-k-sampling-idea
+- math-t3-gumbel-top-k-sampling-details
 - math-t3-importance-sampling-ratios-details
 cross_topic_links:
 - llm-t3-all-to-all-ep-comm-details
