@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-logsumexp-trick-overview
 leads_to:
+- math-t1-floating-point-mantissa-overview
+- math-t2-floating-point-mantissa-idea
 - math-t2-gradient-norm-clipping-idea
 cross_topic_links: []
 sources:

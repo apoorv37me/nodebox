@@ -12,7 +12,10 @@ prerequisites:
 - math-t1-logsumexp-trick-overview
 - math-t2-dot-products-and-variance-idea
 - math-t2-logsumexp-trick-idea
-leads_to: []
+leads_to:
+- math-t2-floating-point-mantissa-idea
+- math-t3-floating-point-mantissa-details
+- math-t3-gradient-norm-clipping-details
 cross_topic_links: []
 sources:
 - ref: 1

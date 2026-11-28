@@ -18,6 +18,7 @@ leads_to:
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
+- mcp-t2-symlink-escape-prevention-idea
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t2-toolformer-self-supervision-idea
 - mcp-t3-aci-windowed-viewing-details
@@ -27,6 +28,7 @@ leads_to:
 - mcp-t3-progress-tokens-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
+- mcp-t3-symlink-escape-prevention-details
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t3-tools-resources-aci-details

@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-secret-env-scoping-details
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-host-client-server-bus-eng
-leads_to: []
+leads_to:
+- mcp-t4-symlink-escape-prevention-eng
 cross_topic_links: []
 sources:
 - ref: 1

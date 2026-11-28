@@ -27,6 +27,7 @@ leads_to:
 - math-t3-cross-entropy-coding-details
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
+- math-t3-gradient-norm-clipping-details
 - math-t3-logsumexp-trick-details
 - math-t3-matrix-multiply-views-details
 - math-t3-mle-to-nll-equivalence-details

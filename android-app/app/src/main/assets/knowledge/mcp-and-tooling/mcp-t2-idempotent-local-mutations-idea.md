@@ -14,7 +14,8 @@ prerequisites:
 - mcp-t2-tools-resources-aci-idea
 leads_to:
 - mcp-t3-idempotent-local-mutations-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-subagent-context-isolation-details
 sources:
 - ref: 1
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'

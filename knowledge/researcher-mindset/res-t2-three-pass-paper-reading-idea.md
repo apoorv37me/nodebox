@@ -17,6 +17,7 @@ leads_to:
 - res-t2-one-change-at-a-time-idea
 - res-t2-quasi-random-search-bounds-idea
 - res-t2-reproducing-minimal-core-idea
+- res-t2-scaling-small-to-large-idea
 - res-t2-silent-bugs-in-ml-idea
 - res-t2-single-example-memorization-idea
 - res-t2-toy-problems-and-ablations-idea
@@ -29,6 +30,7 @@ leads_to:
 - res-t3-one-change-at-a-time-details
 - res-t3-quasi-random-search-bounds-details
 - res-t3-reproducing-minimal-core-details
+- res-t3-scaling-small-to-large-details
 - res-t3-silent-bugs-in-ml-details
 - res-t3-single-example-memorization-details
 - res-t3-three-pass-paper-reading-details

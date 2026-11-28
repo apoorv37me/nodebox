@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-exponential-retry-jitter-idea
 - auto-t2-loop-budget-breakers-idea
+- auto-t3-exponential-retry-jitter-details
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-loop-budget-breakers-details
 cross_topic_links: []

@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-mqa-gqa-sharing-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-heuristic-quality-filters-idea
+- llm-t3-heuristic-quality-filters-details
 - llm-t3-web-crawl-deduplication-details
-cross_topic_links: []
+cross_topic_links:
+- math-t3-floating-point-mantissa-details
 sources:
 - ref: 1
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'

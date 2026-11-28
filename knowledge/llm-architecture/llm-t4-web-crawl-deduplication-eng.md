@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-web-crawl-deduplication-details
 - llm-t4-mqa-gqa-sharing-eng
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-heuristic-quality-filters-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - math-t2-gradient-norm-clipping-idea
 - math-t2-shannon-surprise-entropy-idea
+- math-t3-gradient-norm-clipping-details
 - math-t3-logsumexp-trick-details
 - math-t3-shannon-surprise-entropy-details
 cross_topic_links: []

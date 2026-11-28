@@ -13,6 +13,7 @@ leads_to:
 - math-t3-adaptive-second-moments-details
 - math-t3-cross-entropy-coding-details
 - math-t3-eigenvalues-conditioning-details
+- math-t3-gradient-norm-clipping-details
 - math-t3-logsumexp-trick-details
 - math-t3-matrix-multiply-views-details
 - math-t3-mle-to-nll-equivalence-details
@@ -26,6 +27,7 @@ leads_to:
 - math-t4-cross-entropy-coding-eng
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng
+- math-t4-gradient-norm-clipping-eng
 - math-t4-logsumexp-trick-eng
 - math-t4-matrix-multiply-views-eng
 - math-t4-mle-to-nll-equivalence-eng

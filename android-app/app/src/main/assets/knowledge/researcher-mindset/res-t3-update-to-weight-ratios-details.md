@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-mathiness-vs-explanation-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-scaling-small-to-large-details
 - res-t3-seed-variance-error-bars-details
+- res-t4-scaling-small-to-large-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-update-to-weight-ratios-eng
 cross_topic_links: []

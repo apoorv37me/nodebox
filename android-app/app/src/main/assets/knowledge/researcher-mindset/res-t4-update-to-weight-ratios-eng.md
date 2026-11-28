@@ -13,6 +13,7 @@ prerequisites:
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-three-pass-paper-reading-eng
 leads_to:
+- res-t4-scaling-small-to-large-eng
 - res-t4-seed-variance-error-bars-eng
 cross_topic_links: []
 sources:

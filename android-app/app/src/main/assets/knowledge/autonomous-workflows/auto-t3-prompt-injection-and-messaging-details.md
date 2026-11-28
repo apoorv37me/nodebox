@@ -20,6 +20,7 @@ leads_to:
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-rag-poisoning-defenses-details
 - auto-t3-schema-semantic-drift-details
+- auto-t3-subagent-context-isolation-details
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-loop-budget-breakers-eng

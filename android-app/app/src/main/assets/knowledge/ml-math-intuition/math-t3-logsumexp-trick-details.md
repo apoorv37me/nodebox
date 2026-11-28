@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 leads_to:
+- math-t3-gradient-norm-clipping-details
 - math-t3-shannon-surprise-entropy-details
+- math-t4-gradient-norm-clipping-eng
 - math-t4-logsumexp-trick-eng
 - math-t4-shannon-surprise-entropy-eng
 cross_topic_links: []

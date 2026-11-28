@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - math-t4-adam-bias-correction-eng
 - math-t4-cosine-warmup-geometry-eng
+- math-t4-floating-point-mantissa-eng
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-momentum-exponential-averaging-eng

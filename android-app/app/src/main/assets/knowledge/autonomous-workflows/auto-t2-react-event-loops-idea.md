@@ -13,6 +13,7 @@ leads_to:
 - auto-t2-deterministic-router-first-idea
 - auto-t2-draft-review-commit-ux-idea
 - auto-t2-email-triage-state-machine-idea
+- auto-t2-exponential-retry-jitter-idea
 - auto-t2-generative-memory-scoring-idea
 - auto-t2-idempotent-message-dedup-idea
 - auto-t2-observation-masking-compaction-idea
@@ -25,6 +26,7 @@ leads_to:
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-email-triage-state-machine-details
+- auto-t3-exponential-retry-jitter-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-observation-masking-compaction-details
