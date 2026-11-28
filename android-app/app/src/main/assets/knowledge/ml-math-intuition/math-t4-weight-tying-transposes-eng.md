@@ -13,6 +13,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 - math-t4-upstream-local-gradients-eng
 leads_to:
+- math-t4-adam-bias-correction-eng
 - math-t4-kaiming-he-init-eng
 cross_topic_links: []
 sources:

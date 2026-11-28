@@ -13,6 +13,8 @@ prerequisites:
 - res-t3-loss-curve-forensics-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-eval-train-mode-bugs-details
+- res-t4-eval-train-mode-bugs-eng
 - res-t4-nan-inf-anomaly-hunting-eng
 cross_topic_links: []
 sources:

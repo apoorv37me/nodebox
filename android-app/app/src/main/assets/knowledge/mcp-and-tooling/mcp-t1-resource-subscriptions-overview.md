@@ -11,8 +11,10 @@ prerequisites:
 - mcp-t1-resource-uri-templates-overview
 leads_to:
 - mcp-t1-prompt-templates-slash-overview
+- mcp-t1-toolformer-self-supervision-overview
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-subscriptions-idea
+- mcp-t2-toolformer-self-supervision-idea
 cross_topic_links: []
 sources:
 - ref: 1

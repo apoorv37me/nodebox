@@ -11,7 +11,9 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-kv-cache-bottleneck-overview
+- llm-t1-online-softmax-rescaling-overview
 - llm-t2-kv-cache-bottleneck-idea
+- llm-t2-online-softmax-rescaling-idea
 - llm-t2-swiglu-ffn-idea
 cross_topic_links: []
 sources:

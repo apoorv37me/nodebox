@@ -11,6 +11,7 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 - math-t3-dot-products-and-variance-details
 leads_to:
+- math-t3-adam-bias-correction-details
 - math-t3-kaiming-he-init-details
 - math-t3-kl-divergence-asymmetry-details
 - math-t3-momentum-exponential-averaging-details
@@ -18,6 +19,7 @@ leads_to:
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-ce-fused-gradient-details
 - math-t3-upstream-local-gradients-details
+- math-t4-adam-bias-correction-eng
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-momentum-exponential-averaging-eng

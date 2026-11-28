@@ -14,7 +14,9 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-kv-cache-bottleneck-details
+- llm-t3-online-softmax-rescaling-details
 - llm-t4-kv-cache-bottleneck-eng
+- llm-t4-online-softmax-rescaling-eng
 - llm-t4-swiglu-ffn-eng
 cross_topic_links:
 - math-t2-weight-tying-transposes-idea

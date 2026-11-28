@@ -14,6 +14,7 @@ prerequisites:
 - auto-t4-react-event-loops-eng
 leads_to:
 - auto-t4-outbound-recipient-allowlists-eng
+- auto-t4-rag-poisoning-defenses-eng
 cross_topic_links: []
 sources:
 - ref: 1

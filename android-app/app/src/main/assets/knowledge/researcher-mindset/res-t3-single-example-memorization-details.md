@@ -14,7 +14,9 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t3-gradient-flow-histograms-details
+- res-t3-metric-loss-misalignment-details
 - res-t4-gradient-flow-histograms-eng
+- res-t4-metric-loss-misalignment-eng
 - res-t4-single-example-memorization-eng
 cross_topic_links:
 - llm-t2-rope-rotary-positions-idea

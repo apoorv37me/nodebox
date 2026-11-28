@@ -16,6 +16,7 @@ leads_to:
 - llm-t3-kaplan-scaling-laws-details
 - llm-t3-kv-cache-bottleneck-details
 - llm-t3-mla-decoupled-rope-details
+- llm-t3-online-softmax-rescaling-details
 - llm-t3-rmsnorm-mechanics-details
 - llm-t3-rope-context-extension-details
 - llm-t4-bias-load-balancing-eng
@@ -24,6 +25,7 @@ leads_to:
 - llm-t4-kv-cache-bottleneck-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-mla-decoupled-rope-eng
+- llm-t4-online-softmax-rescaling-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-context-extension-eng
 cross_topic_links:

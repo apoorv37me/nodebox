@@ -12,6 +12,7 @@ leads_to:
 - res-t1-exploration-vs-exploitation-overview
 - res-t1-gradient-flow-histograms-overview
 - res-t1-input-independent-baselines-overview
+- res-t1-metric-loss-misalignment-overview
 - res-t1-nan-inf-anomaly-hunting-overview
 - res-t1-reading-tables-before-prose-overview
 - res-t1-seed-variance-error-bars-overview
@@ -19,6 +20,7 @@ leads_to:
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-gradient-flow-histograms-idea
 - res-t2-input-independent-baselines-idea
+- res-t2-metric-loss-misalignment-idea
 - res-t2-nan-inf-anomaly-hunting-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-seed-variance-error-bars-idea

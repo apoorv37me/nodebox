@@ -12,7 +12,8 @@ prerequisites:
 - auto-t2-tool-output-provenance-tags-idea
 - auto-t3-plan-act-verify-separation-details
 - auto-t3-react-event-loops-details
-leads_to: []
+leads_to:
+- auto-t4-tool-output-provenance-tags-eng
 cross_topic_links:
 - mcp-t2-cancellation-notifications-idea
 sources:

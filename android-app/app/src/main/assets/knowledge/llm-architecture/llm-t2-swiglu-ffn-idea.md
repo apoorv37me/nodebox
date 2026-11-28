@@ -14,7 +14,9 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t2-kv-cache-bottleneck-idea
+- llm-t2-online-softmax-rescaling-idea
 - llm-t3-kv-cache-bottleneck-details
+- llm-t3-online-softmax-rescaling-details
 - llm-t3-swiglu-ffn-details
 cross_topic_links: []
 sources:

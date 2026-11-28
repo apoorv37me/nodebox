@@ -17,6 +17,7 @@ leads_to:
 - auto-t2-periodic-memory-consolidation-idea
 - auto-t2-plan-act-verify-separation-idea
 - auto-t2-privilege-separation-dual-llm-idea
+- auto-t2-rag-poisoning-defenses-idea
 - auto-t2-schema-semantic-drift-idea
 - auto-t3-event-queue-backpressure-details
 - auto-t3-loop-budget-breakers-details
@@ -25,6 +26,7 @@ leads_to:
 - auto-t3-plan-act-verify-separation-details
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-prompt-injection-and-messaging-details
+- auto-t3-rag-poisoning-defenses-details
 - auto-t3-schema-semantic-drift-details
 cross_topic_links: []
 sources:

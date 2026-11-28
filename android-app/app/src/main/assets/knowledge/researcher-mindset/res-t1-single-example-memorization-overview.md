@@ -11,7 +11,9 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t1-gradient-flow-histograms-overview
+- res-t1-metric-loss-misalignment-overview
 - res-t2-gradient-flow-histograms-idea
+- res-t2-metric-loss-misalignment-idea
 - res-t2-single-example-memorization-idea
 cross_topic_links: []
 sources:

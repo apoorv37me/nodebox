@@ -16,7 +16,8 @@ leads_to:
 - llm-t2-inference-aware-overtraining-idea
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-inference-aware-overtraining-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-eval-train-mode-bugs-details
 sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)

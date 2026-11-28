@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-upstream-local-gradients-details
 leads_to:
+- math-t3-adam-bias-correction-details
 - math-t3-kaiming-he-init-details
+- math-t4-adam-bias-correction-eng
 - math-t4-kaiming-he-init-eng
 - math-t4-weight-tying-transposes-eng
 cross_topic_links:

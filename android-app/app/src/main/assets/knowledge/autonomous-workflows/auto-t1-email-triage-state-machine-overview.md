@@ -11,8 +11,10 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-outbound-recipient-allowlists-overview
+- auto-t1-rag-poisoning-defenses-overview
 - auto-t2-email-triage-state-machine-idea
 - auto-t2-outbound-recipient-allowlists-idea
+- auto-t2-rag-poisoning-defenses-idea
 cross_topic_links: []
 sources:
 - ref: 1

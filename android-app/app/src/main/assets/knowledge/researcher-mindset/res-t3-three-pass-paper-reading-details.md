@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - res-t3-analytic-zero-step-loss-details
 - res-t3-compute-matched-fairness-details
+- res-t3-eval-train-mode-bugs-details
 - res-t3-loss-curve-forensics-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
@@ -21,6 +22,7 @@ leads_to:
 - res-t3-update-to-weight-ratios-details
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-compute-matched-fairness-eng
+- res-t4-eval-train-mode-bugs-eng
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng

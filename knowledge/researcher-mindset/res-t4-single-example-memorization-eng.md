@@ -14,6 +14,7 @@ prerequisites:
 - res-t4-three-pass-paper-reading-eng
 leads_to:
 - res-t4-gradient-flow-histograms-eng
+- res-t4-metric-loss-misalignment-eng
 cross_topic_links: []
 sources:
 - ref: 1

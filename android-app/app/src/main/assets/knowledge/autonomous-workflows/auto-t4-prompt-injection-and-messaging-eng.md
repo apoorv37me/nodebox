@@ -17,6 +17,7 @@ leads_to:
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-plan-act-verify-separation-eng
 - auto-t4-privilege-separation-dual-llm-eng
+- auto-t4-rag-poisoning-defenses-eng
 - auto-t4-schema-semantic-drift-eng
 cross_topic_links:
 - mcp-t4-tools-resources-aci-eng

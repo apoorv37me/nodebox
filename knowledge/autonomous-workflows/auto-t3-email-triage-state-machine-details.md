@@ -14,8 +14,10 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-outbound-recipient-allowlists-details
+- auto-t3-rag-poisoning-defenses-details
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-outbound-recipient-allowlists-eng
+- auto-t4-rag-poisoning-defenses-eng
 cross_topic_links:
 - mcp-t2-tool-error-self-repair-idea
 sources:

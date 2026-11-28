@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-resource-uri-templates-eng
 leads_to:
 - mcp-t4-prompt-templates-slash-eng
+- mcp-t4-toolformer-self-supervision-eng
 cross_topic_links: []
 sources:
 - ref: 1

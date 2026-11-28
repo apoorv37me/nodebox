@@ -18,6 +18,7 @@ leads_to:
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
 - mcp-t2-tool-schema-contracts-idea
+- mcp-t2-toolformer-self-supervision-idea
 - mcp-t3-aci-windowed-viewing-details
 - mcp-t3-cursor-pagination-details
 - mcp-t3-human-in-the-loop-consent-details
@@ -25,6 +26,7 @@ leads_to:
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
 - mcp-t3-tool-schema-contracts-details
+- mcp-t3-toolformer-self-supervision-details
 - mcp-t3-tools-resources-aci-details
 cross_topic_links: []
 sources:

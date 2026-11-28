@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t3-resource-uri-templates-details
 leads_to:
 - mcp-t3-prompt-templates-slash-details
+- mcp-t3-toolformer-self-supervision-details
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-subscriptions-eng
+- mcp-t4-toolformer-self-supervision-eng
 cross_topic_links:
 - auto-t2-email-triage-state-machine-idea
 sources:
