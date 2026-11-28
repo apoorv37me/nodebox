@@ -10,6 +10,9 @@ import signal
 import subprocess
 import sys
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from pipeline.config import (
     ANDROID_APP_DIR,
     ANDROID_ASSETS_KNOWLEDGE_DIR,
@@ -98,6 +101,10 @@ def rebuild_android_apk_if_present() -> Path | None:
         return None
     print("[ANDROID] Rebuilding debug APK with latest bundled knowledge assets...", flush=True)
     env = os.environ.copy()
+    if "JAVA_HOME" not in env and Path("/usr/libexec/java_home").exists():
+        jh = subprocess.run(["/usr/libexec/java_home", "-v", "21"], capture_output=True, text=True)
+        if jh.returncode == 0 and jh.stdout.strip():
+            env["JAVA_HOME"] = jh.stdout.strip()
     sdk_default = Path.home() / "Library" / "Android" / "sdk"
     if sdk_default.exists():
         env.setdefault("ANDROID_HOME", str(sdk_default))

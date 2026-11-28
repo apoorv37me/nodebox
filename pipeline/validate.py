@@ -7,8 +7,13 @@ import re
 import sqlite3
 import sys
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import networkx as nx
 import yaml
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 from pipeline.config import (
     BLOCKED_SOURCES_PATH,
@@ -42,7 +47,7 @@ def parse_markdown_cell(md_path: Path) -> tuple[dict, str]:
     m = FRONTMATTER_RE.match(raw)
     if not m:
         raise ValueError(f"{md_path}: Missing valid YAML frontmatter block (`--- ... ---`).")
-    fm = yaml.safe_load(m.group(1))
+    fm = yaml.load(m.group(1), Loader=_YAML_LOADER)
     if not isinstance(fm, dict):
         raise ValueError(f"{md_path}: Frontmatter did not parse to a YAML mapping.")
     body = m.group(2).strip()
