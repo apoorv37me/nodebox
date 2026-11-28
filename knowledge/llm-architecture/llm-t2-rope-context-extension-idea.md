@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 - llm-t2-multi-head-subspaces-idea
 leads_to:
+- llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-swiglu-ffn-idea
+- llm-t3-chinchilla-compute-optimal-details
 - llm-t3-rope-context-extension-details
 - llm-t3-swiglu-ffn-details
 cross_topic_links:

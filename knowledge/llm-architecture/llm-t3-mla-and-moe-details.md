@@ -12,11 +12,13 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-bias-load-balancing-details
+- llm-t3-kaplan-scaling-laws-details
 - llm-t3-kv-cache-bottleneck-details
 - llm-t3-mla-decoupled-rope-details
 - llm-t3-rmsnorm-mechanics-details
 - llm-t3-rope-context-extension-details
 - llm-t4-bias-load-balancing-eng
+- llm-t4-kaplan-scaling-laws-eng
 - llm-t4-kv-cache-bottleneck-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-mla-decoupled-rope-eng

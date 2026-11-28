@@ -15,6 +15,7 @@ leads_to:
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
+- math-t4-softmax-ce-fused-gradient-eng
 - math-t4-upstream-local-gradients-eng
 cross_topic_links: []
 sources:

@@ -16,6 +16,7 @@ leads_to:
 - res-t4-input-independent-baselines-eng
 - res-t4-reading-tables-before-prose-eng
 - res-t4-seed-variance-error-bars-eng
+- res-t4-synthetic-probe-tasks-eng
 cross_topic_links: []
 sources:
 - ref: 1

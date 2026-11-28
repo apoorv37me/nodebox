@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 - res-t4-reading-tables-before-prose-eng
 - res-t4-three-pass-paper-reading-eng
-leads_to: []
+leads_to:
+- res-t4-synthetic-probe-tasks-eng
 cross_topic_links: []
 sources:
 - ref: 1

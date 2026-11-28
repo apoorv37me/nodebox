@@ -12,6 +12,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-bias-load-balancing-eng
+- llm-t4-kaplan-scaling-laws-eng
 - llm-t4-kv-cache-bottleneck-eng
 - llm-t4-mla-decoupled-rope-eng
 - llm-t4-rmsnorm-mechanics-eng

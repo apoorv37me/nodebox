@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-temporal-fact-invalidation-details
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-react-event-loops-eng
-leads_to: []
+leads_to:
+- auto-t4-event-queue-backpressure-eng
 cross_topic_links: []
 sources:
 - ref: 1

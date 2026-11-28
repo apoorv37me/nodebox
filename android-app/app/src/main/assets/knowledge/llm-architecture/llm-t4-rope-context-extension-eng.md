@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-mla-and-moe-eng
 - llm-t4-multi-head-subspaces-eng
 leads_to:
+- llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-swiglu-ffn-eng
 cross_topic_links: []
 sources:

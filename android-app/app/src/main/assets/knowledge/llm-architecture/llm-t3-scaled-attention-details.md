@@ -10,6 +10,7 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-byte-bpe-tokenization-details
+- llm-t3-chinchilla-compute-optimal-details
 - llm-t3-fine-grained-experts-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
@@ -19,6 +20,7 @@ leads_to:
 - llm-t3-rope-rotary-positions-details
 - llm-t3-swiglu-ffn-details
 - llm-t4-byte-bpe-tokenization-eng
+- llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-fine-grained-experts-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng

@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - mcp-t1-aci-linter-gated-edits-overview
+- mcp-t1-cancellation-notifications-overview
 - mcp-t1-capability-feature-flags-overview
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-jsonrpc-envelope-rules-overview

@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-mle-to-nll-equivalence-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-kl-divergence-asymmetry-eng
-leads_to: []
+leads_to:
+- math-t4-softmax-ce-fused-gradient-eng
 cross_topic_links: []
 sources:
 - ref: 1

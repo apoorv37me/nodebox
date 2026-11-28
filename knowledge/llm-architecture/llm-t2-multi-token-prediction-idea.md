@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-bias-load-balancing-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-kaplan-scaling-laws-idea
+- llm-t3-kaplan-scaling-laws-details
 - llm-t3-multi-token-prediction-details
 cross_topic_links: []
 sources:

@@ -10,6 +10,7 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t4-byte-bpe-tokenization-eng
+- llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-fine-grained-experts-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng

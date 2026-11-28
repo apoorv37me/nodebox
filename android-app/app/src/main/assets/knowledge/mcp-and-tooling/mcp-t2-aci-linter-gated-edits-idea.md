@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-aci-windowed-viewing-idea
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-cursor-pagination-idea
 - mcp-t3-aci-linter-gated-edits-details
+- mcp-t3-cursor-pagination-details
 cross_topic_links: []
 sources:
 - ref: 1
