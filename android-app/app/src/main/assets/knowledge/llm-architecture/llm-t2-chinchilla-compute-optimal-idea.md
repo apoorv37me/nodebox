@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-rope-context-extension-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-inference-aware-overtraining-idea
 - llm-t3-chinchilla-compute-optimal-details
+- llm-t3-inference-aware-overtraining-details
 cross_topic_links: []
 sources:
 - ref: 1

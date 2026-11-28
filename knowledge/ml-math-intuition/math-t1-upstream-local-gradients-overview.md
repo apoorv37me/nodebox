@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-orthogonal-projections-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-sgd-minibatch-variance-overview
 - math-t1-weight-tying-transposes-overview
+- math-t2-sgd-minibatch-variance-idea
 - math-t2-upstream-local-gradients-idea
 - math-t2-weight-tying-transposes-idea
 cross_topic_links: []

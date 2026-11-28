@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-cancellation-notifications-idea
 - mcp-t2-resource-subscriptions-idea
+- mcp-t3-cancellation-notifications-details
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-resource-uri-templates-details
 cross_topic_links: []

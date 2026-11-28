@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-compute-matched-fairness-idea
+- res-t2-loss-curve-forensics-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea
 - res-t2-reproducing-minimal-core-idea
@@ -20,6 +21,7 @@ leads_to:
 - res-t2-update-to-weight-ratios-idea
 - res-t3-analytic-zero-step-loss-details
 - res-t3-compute-matched-fairness-details
+- res-t3-loss-curve-forensics-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
 - res-t3-reproducing-minimal-core-details

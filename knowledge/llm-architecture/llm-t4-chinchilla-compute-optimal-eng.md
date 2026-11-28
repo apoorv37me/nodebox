@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-rope-context-extension-eng
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-inference-aware-overtraining-eng
 cross_topic_links: []
 sources:
 - ref: 1

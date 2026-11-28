@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-sgd-minibatch-variance-details
 - math-t3-weight-tying-transposes-details
+- math-t4-sgd-minibatch-variance-eng
 - math-t4-upstream-local-gradients-eng
 - math-t4-weight-tying-transposes-eng
 cross_topic_links: []

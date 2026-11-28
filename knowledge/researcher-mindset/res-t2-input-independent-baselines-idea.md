@@ -13,8 +13,10 @@ prerequisites:
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-toy-problems-and-ablations-idea
 leads_to:
+- res-t2-loss-curve-forensics-idea
 - res-t2-single-example-memorization-idea
 - res-t3-input-independent-baselines-details
+- res-t3-loss-curve-forensics-details
 - res-t3-single-example-memorization-details
 cross_topic_links: []
 sources:

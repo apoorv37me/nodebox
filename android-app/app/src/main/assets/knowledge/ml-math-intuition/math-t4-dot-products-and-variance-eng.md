@@ -15,6 +15,7 @@ leads_to:
 - math-t4-matrix-multiply-views-eng
 - math-t4-mle-to-nll-equivalence-eng
 - math-t4-orthogonal-projections-eng
+- math-t4-sgd-minibatch-variance-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-vector-chain-rule-eng
 - math-t4-weight-tying-transposes-eng

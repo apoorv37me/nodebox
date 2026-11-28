@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - auto-t1-cfg-pushdown-grammars-overview
+- auto-t1-deterministic-router-first-overview
 - auto-t1-email-triage-state-machine-overview
 - auto-t1-generative-memory-scoring-overview
 - auto-t1-idempotent-message-dedup-overview
@@ -18,6 +19,7 @@ leads_to:
 - auto-t1-spotlighting-datamarking-overview
 - auto-t1-temporal-fact-invalidation-overview
 - auto-t2-cfg-pushdown-grammars-idea
+- auto-t2-deterministic-router-first-idea
 - auto-t2-email-triage-state-machine-idea
 - auto-t2-generative-memory-scoring-idea
 - auto-t2-idempotent-message-dedup-idea

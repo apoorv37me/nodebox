@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-tools-resources-aci-eng
 leads_to:
+- mcp-t4-cancellation-notifications-eng
 - mcp-t4-resource-subscriptions-eng
 cross_topic_links: []
 sources:

@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-generative-memory-scoring-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-deterministic-router-first-idea
 - auto-t2-email-triage-state-machine-idea
+- auto-t3-deterministic-router-first-details
 - auto-t3-email-triage-state-machine-details
 - auto-t3-privilege-separation-dual-llm-details
 cross_topic_links: []

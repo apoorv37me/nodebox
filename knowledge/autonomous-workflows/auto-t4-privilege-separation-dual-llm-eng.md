@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-generative-memory-scoring-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
+- auto-t4-deterministic-router-first-eng
 - auto-t4-email-triage-state-machine-eng
 cross_topic_links: []
 sources:

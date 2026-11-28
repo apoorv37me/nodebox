@@ -13,6 +13,7 @@ prerequisites:
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-toy-problems-and-ablations-eng
 leads_to:
+- res-t4-loss-curve-forensics-eng
 - res-t4-single-example-memorization-eng
 cross_topic_links: []
 sources:

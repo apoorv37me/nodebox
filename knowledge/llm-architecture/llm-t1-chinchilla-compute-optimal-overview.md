@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-rope-context-extension-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-inference-aware-overtraining-overview
 - llm-t2-chinchilla-compute-optimal-idea
+- llm-t2-inference-aware-overtraining-idea
 cross_topic_links: []
 sources:
 - ref: 1

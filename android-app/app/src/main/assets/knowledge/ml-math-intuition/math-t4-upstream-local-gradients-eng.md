@@ -13,6 +13,7 @@ prerequisites:
 - math-t4-orthogonal-projections-eng
 - math-t4-softmax-and-saturation-eng
 leads_to:
+- math-t4-sgd-minibatch-variance-eng
 - math-t4-weight-tying-transposes-eng
 cross_topic_links: []
 sources:

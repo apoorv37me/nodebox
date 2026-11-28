@@ -15,6 +15,7 @@ leads_to:
 - math-t3-matrix-multiply-views-details
 - math-t3-mle-to-nll-equivalence-details
 - math-t3-orthogonal-projections-details
+- math-t3-sgd-minibatch-variance-details
 - math-t3-softmax-and-saturation-details
 - math-t3-vector-chain-rule-details
 - math-t3-weight-tying-transposes-details
@@ -25,6 +26,7 @@ leads_to:
 - math-t4-matrix-multiply-views-eng
 - math-t4-mle-to-nll-equivalence-eng
 - math-t4-orthogonal-projections-eng
+- math-t4-sgd-minibatch-variance-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-vector-chain-rule-eng
 - math-t4-weight-tying-transposes-eng

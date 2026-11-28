@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-generative-memory-scoring-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-deterministic-router-first-overview
 - auto-t1-email-triage-state-machine-overview
+- auto-t2-deterministic-router-first-idea
 - auto-t2-email-triage-state-machine-idea
 - auto-t2-privilege-separation-dual-llm-idea
 cross_topic_links: []

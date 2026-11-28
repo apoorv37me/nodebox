@@ -12,12 +12,14 @@ leads_to:
 - mcp-t1-aci-windowed-viewing-overview
 - mcp-t1-cursor-pagination-overview
 - mcp-t1-human-in-the-loop-consent-overview
+- mcp-t1-progress-tokens-overview
 - mcp-t1-prompt-templates-slash-overview
 - mcp-t1-resource-uri-templates-overview
 - mcp-t1-tool-schema-contracts-overview
 - mcp-t2-aci-windowed-viewing-idea
 - mcp-t2-cursor-pagination-idea
 - mcp-t2-human-in-the-loop-consent-idea
+- mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
 - mcp-t2-tool-schema-contracts-idea

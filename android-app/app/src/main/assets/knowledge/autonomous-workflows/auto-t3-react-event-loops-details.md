@@ -10,6 +10,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t3-cfg-pushdown-grammars-details
+- auto-t3-deterministic-router-first-details
 - auto-t3-email-triage-state-machine-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-idempotent-message-dedup-details
@@ -19,6 +20,7 @@ leads_to:
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
 - auto-t4-cfg-pushdown-grammars-eng
+- auto-t4-deterministic-router-first-eng
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-generative-memory-scoring-eng
 - auto-t4-idempotent-message-dedup-eng

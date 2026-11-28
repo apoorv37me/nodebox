@@ -12,6 +12,7 @@ prerequisites:
 leads_to:
 - mcp-t1-cancellation-notifications-overview
 - mcp-t1-resource-subscriptions-overview
+- mcp-t2-cancellation-notifications-idea
 - mcp-t2-resource-subscriptions-idea
 - mcp-t2-resource-uri-templates-idea
 cross_topic_links: []

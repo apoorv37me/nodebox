@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea
+- math-t2-momentum-exponential-averaging-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-ce-fused-gradient-idea

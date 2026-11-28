@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
 - mcp-t2-aci-linter-gated-edits-idea
+- mcp-t2-cancellation-notifications-idea
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-client-roots-isolation-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
@@ -19,6 +20,7 @@ leads_to:
 - mcp-t2-tool-error-self-repair-idea
 - mcp-t2-tools-resources-aci-idea
 - mcp-t3-aci-linter-gated-edits-details
+- mcp-t3-cancellation-notifications-details
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-host-client-server-bus-details
