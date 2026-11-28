@@ -12,6 +12,7 @@ prerequisites:
 - auto-t4-react-event-loops-eng
 leads_to:
 - auto-t4-canary-tokens-tripwires-eng
+- auto-t4-capability-tokens-least-priv-eng
 - auto-t4-cost-latency-routing-tiers-eng
 - auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng

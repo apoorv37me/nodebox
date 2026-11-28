@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-metric-loss-misalignment-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-writing-falsifiable-claims-details
 - res-t4-backward-from-bottleneck-eng
+- res-t4-writing-falsifiable-claims-eng
 cross_topic_links: []
 sources:
 - ref: 1

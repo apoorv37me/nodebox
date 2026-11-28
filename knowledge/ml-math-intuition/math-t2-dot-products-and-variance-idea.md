@@ -20,6 +20,7 @@ leads_to:
 - math-t2-diagonal-preconditioning-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-gradient-norm-clipping-idea
+- math-t2-implicit-broadcasting-bugs-idea
 - math-t2-importance-sampling-ratios-idea
 - math-t2-lipschitz-smoothness-step-idea
 - math-t2-logsumexp-trick-idea

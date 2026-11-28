@@ -19,6 +19,7 @@ leads_to:
 - math-t1-diagonal-preconditioning-overview
 - math-t1-eigenvalues-conditioning-overview
 - math-t1-gradient-norm-clipping-overview
+- math-t1-implicit-broadcasting-bugs-overview
 - math-t1-importance-sampling-ratios-overview
 - math-t1-lipschitz-smoothness-step-overview
 - math-t1-logsumexp-trick-overview
@@ -42,6 +43,7 @@ leads_to:
 - math-t2-dot-products-and-variance-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-gradient-norm-clipping-idea
+- math-t2-implicit-broadcasting-bugs-idea
 - math-t2-importance-sampling-ratios-idea
 - math-t2-lipschitz-smoothness-step-idea
 - math-t2-logsumexp-trick-idea

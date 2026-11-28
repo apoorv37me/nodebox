@@ -12,6 +12,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-canary-tokens-tripwires-details
+- auto-t3-capability-tokens-least-priv-details
 - auto-t3-cost-latency-routing-tiers-details
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
@@ -30,6 +31,7 @@ leads_to:
 - auto-t3-schema-semantic-drift-details
 - auto-t3-subagent-context-isolation-details
 - auto-t4-canary-tokens-tripwires-eng
+- auto-t4-capability-tokens-least-priv-eng
 - auto-t4-cost-latency-routing-tiers-eng
 - auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng

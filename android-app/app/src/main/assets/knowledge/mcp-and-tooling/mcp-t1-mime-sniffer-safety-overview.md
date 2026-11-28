@@ -9,7 +9,10 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-search-before-read-pattern-overview
 - mcp-t1-tools-resources-aci-overview
-leads_to: []
+leads_to:
+- mcp-t1-rate-limiting-local-apis-overview
+- mcp-t2-mime-sniffer-safety-idea
+- mcp-t2-rate-limiting-local-apis-idea
 cross_topic_links: []
 sources:
 - ref: 1

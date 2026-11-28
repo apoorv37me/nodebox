@@ -35,6 +35,7 @@ leads_to:
 - mcp-t2-graceful-shutdown-sigterm-idea
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-idempotent-local-mutations-idea
+- mcp-t2-mime-sniffer-safety-idea
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea

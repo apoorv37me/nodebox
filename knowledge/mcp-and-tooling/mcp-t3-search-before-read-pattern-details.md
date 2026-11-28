@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-toolformer-self-supervision-details
 leads_to:
+- mcp-t3-mime-sniffer-safety-details
+- mcp-t4-mime-sniffer-safety-eng
 - mcp-t4-search-before-read-pattern-eng
 cross_topic_links: []
 sources:

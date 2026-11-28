@@ -17,6 +17,7 @@ leads_to:
 - llm-t1-dpo-implicit-reward-overview
 - llm-t1-fine-grained-experts-overview
 - llm-t1-flashattention-tiling-overview
+- llm-t1-fused-cross-entropy-overview
 - llm-t1-kv-cache-quantization-overview
 - llm-t1-mla-and-moe-overview
 - llm-t1-mqa-gqa-sharing-overview
@@ -39,6 +40,7 @@ leads_to:
 - llm-t2-dpo-implicit-reward-idea
 - llm-t2-fine-grained-experts-idea
 - llm-t2-flashattention-tiling-idea
+- llm-t2-fused-cross-entropy-idea
 - llm-t2-kv-cache-quantization-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-mqa-gqa-sharing-idea

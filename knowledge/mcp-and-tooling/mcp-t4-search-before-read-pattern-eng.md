@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-toolformer-self-supervision-eng
-leads_to: []
+leads_to:
+- mcp-t4-mime-sniffer-safety-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-kv-cache-quantization-details
 - llm-t3-mla-and-moe-details
 leads_to:
+- llm-t3-fused-cross-entropy-details
 - llm-t4-attention-sinks-streaming-eng
+- llm-t4-fused-cross-entropy-eng
 cross_topic_links: []
 sources:
 - ref: 1

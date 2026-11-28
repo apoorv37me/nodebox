@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-metric-loss-misalignment-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-writing-falsifiable-claims-idea
 - res-t3-backward-from-bottleneck-details
+- res-t3-writing-falsifiable-claims-details
 cross_topic_links: []
 sources:
 - ref: 1

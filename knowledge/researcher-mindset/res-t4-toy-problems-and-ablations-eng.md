@@ -29,6 +29,7 @@ leads_to:
 - res-t4-simplicity-bias-occams-razor-eng
 - res-t4-synthetic-probe-tasks-eng
 - res-t4-tokenizer-boundary-artifacts-eng
+- res-t4-writing-falsifiable-claims-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-adam-bias-correction-overview
 - math-t1-dot-products-and-variance-overview
 leads_to:
+- math-t1-stop-gradient-detach-overview
 - math-t2-perplexity-branching-factor-idea
+- math-t2-stop-gradient-detach-idea
 cross_topic_links: []
 sources:
 - ref: 1

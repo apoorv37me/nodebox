@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-metric-loss-misalignment-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-writing-falsifiable-claims-overview
 - res-t2-backward-from-bottleneck-idea
+- res-t2-writing-falsifiable-claims-idea
 cross_topic_links: []
 sources:
 - ref: 1

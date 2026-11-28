@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-rag-poisoning-defenses-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-capability-tokens-least-priv-overview
 - auto-t2-adversarial-eval-suites-idea
+- auto-t2-capability-tokens-least-priv-idea
 cross_topic_links: []
 sources:
 - ref: 1

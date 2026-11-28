@@ -11,6 +11,7 @@ prerequisites:
 - mcp-t1-toolformer-self-supervision-overview
 leads_to:
 - mcp-t1-mime-sniffer-safety-overview
+- mcp-t2-mime-sniffer-safety-idea
 - mcp-t2-search-before-read-pattern-idea
 cross_topic_links: []
 sources:

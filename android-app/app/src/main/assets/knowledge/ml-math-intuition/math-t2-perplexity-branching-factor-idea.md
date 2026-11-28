@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-adam-bias-correction-idea
 - math-t2-dot-products-and-variance-idea
 leads_to:
+- math-t2-stop-gradient-detach-idea
 - math-t3-perplexity-branching-factor-details
+- math-t3-stop-gradient-detach-details
 cross_topic_links: []
 sources:
 - ref: 1

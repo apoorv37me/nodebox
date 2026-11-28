@@ -27,6 +27,7 @@ leads_to:
 - res-t1-simplicity-bias-occams-razor-overview
 - res-t1-synthetic-probe-tasks-overview
 - res-t1-tokenizer-boundary-artifacts-overview
+- res-t1-writing-falsifiable-claims-overview
 - res-t2-ablation-additive-vs-subtractive-idea
 - res-t2-autograd-in-place-pitfalls-idea
 - res-t2-confounded-multi-trick-bundles-idea
@@ -46,6 +47,7 @@ leads_to:
 - res-t2-synthetic-probe-tasks-idea
 - res-t2-tokenizer-boundary-artifacts-idea
 - res-t2-toy-problems-and-ablations-idea
+- res-t2-writing-falsifiable-claims-idea
 cross_topic_links: []
 sources:
 - ref: 1

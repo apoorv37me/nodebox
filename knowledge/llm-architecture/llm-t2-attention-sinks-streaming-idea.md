@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-kv-cache-quantization-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-fused-cross-entropy-idea
 - llm-t3-attention-sinks-streaming-details
+- llm-t3-fused-cross-entropy-details
 cross_topic_links: []
 sources:
 - ref: 1

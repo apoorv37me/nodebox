@@ -25,6 +25,7 @@ leads_to:
 - math-t1-scalar-vs-numerator-jacobian-overview
 - math-t1-shannon-surprise-entropy-overview
 - math-t1-softmax-ce-fused-gradient-overview
+- math-t1-stop-gradient-detach-overview
 - math-t1-taylor-second-order-approx-overview
 - math-t1-upstream-local-gradients-overview
 - math-t2-adam-bias-correction-idea
@@ -44,6 +45,7 @@ leads_to:
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-softmax-ce-fused-gradient-idea
+- math-t2-stop-gradient-detach-idea
 - math-t2-taylor-second-order-approx-idea
 - math-t2-upstream-local-gradients-idea
 cross_topic_links: []

@@ -20,6 +20,7 @@ leads_to:
 - mcp-t2-jsonrpc-batching-concurrency-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-multi-server-namespacing-idea
+- mcp-t2-rate-limiting-local-apis-idea
 - mcp-t2-resource-subscriptions-idea
 - mcp-t2-sampling-nested-llm-idea
 - mcp-t2-schema-hallucination-modes-idea
@@ -43,6 +44,7 @@ leads_to:
 - mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-multi-server-namespacing-details
+- mcp-t3-rate-limiting-local-apis-details
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
 - mcp-t3-schema-hallucination-modes-details
