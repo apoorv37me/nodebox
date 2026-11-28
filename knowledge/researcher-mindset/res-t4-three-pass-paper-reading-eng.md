@@ -13,6 +13,7 @@ leads_to:
 - res-t4-batch-size-lr-coupling-eng
 - res-t4-compute-matched-fairness-eng
 - res-t4-eval-train-mode-bugs-eng
+- res-t4-floating-point-determinism-eng
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng

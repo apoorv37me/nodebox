@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-prompt-injection-and-messaging-eng
-leads_to: []
+leads_to:
+- auto-t4-logit-bias-distortion-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-nanogpt-from-scratch-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-z-loss-router-stability-details
 - llm-t4-mu-parametrization-init-eng
+- llm-t4-z-loss-router-stability-eng
 cross_topic_links: []
 sources:
 - ref: 1

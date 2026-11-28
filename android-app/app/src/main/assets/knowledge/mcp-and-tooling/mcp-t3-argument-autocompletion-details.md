@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-multi-server-namespacing-details
 - mcp-t4-argument-autocompletion-eng
+- mcp-t4-multi-server-namespacing-eng
 cross_topic_links: []
 sources:
 - ref: 1

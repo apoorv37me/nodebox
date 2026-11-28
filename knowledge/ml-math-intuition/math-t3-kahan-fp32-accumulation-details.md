@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-cosine-similarity-temperature-details
+- math-t4-cosine-similarity-temperature-eng
 - math-t4-kahan-fp32-accumulation-eng
 cross_topic_links: []
 sources:

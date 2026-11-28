@@ -15,6 +15,7 @@ leads_to:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-jsonrpc-envelope-rules-details
+- mcp-t3-multi-server-namespacing-details
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
 - mcp-t3-schema-hallucination-modes-details
@@ -30,6 +31,7 @@ leads_to:
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
+- mcp-t4-multi-server-namespacing-eng
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-sampling-nested-llm-eng
 - mcp-t4-schema-hallucination-modes-eng

@@ -20,6 +20,7 @@ leads_to:
 - llm-t1-online-softmax-rescaling-overview
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-context-extension-overview
+- llm-t1-z-loss-router-stability-overview
 - llm-t2-bias-load-balancing-idea
 - llm-t2-fp8-mixed-precision-idea
 - llm-t2-heuristic-quality-filters-idea
@@ -32,6 +33,7 @@ leads_to:
 - llm-t2-online-softmax-rescaling-idea
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-context-extension-idea
+- llm-t2-z-loss-router-stability-idea
 cross_topic_links: []
 sources:
 - ref: 1

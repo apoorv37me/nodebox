@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-loop-budget-breakers-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-logit-bias-distortion-details
 - auto-t4-json-repair-vs-constrained-eng
+- auto-t4-logit-bias-distortion-eng
 cross_topic_links: []
 sources:
 - ref: 1

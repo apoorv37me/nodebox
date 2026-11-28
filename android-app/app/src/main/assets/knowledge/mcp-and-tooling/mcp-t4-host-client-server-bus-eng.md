@@ -15,6 +15,7 @@ leads_to:
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
+- mcp-t4-multi-server-namespacing-eng
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-sampling-nested-llm-eng
 - mcp-t4-schema-hallucination-modes-eng

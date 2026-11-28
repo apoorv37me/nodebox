@@ -12,6 +12,7 @@ prerequisites:
 leads_to:
 - mcp-t1-multi-server-namespacing-overview
 - mcp-t2-argument-autocompletion-idea
+- mcp-t2-multi-server-namespacing-idea
 cross_topic_links: []
 sources:
 - ref: 1

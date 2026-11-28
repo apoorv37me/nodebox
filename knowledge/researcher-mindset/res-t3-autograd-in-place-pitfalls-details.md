@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-seed-variance-error-bars-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-floating-point-determinism-details
 - res-t4-autograd-in-place-pitfalls-eng
+- res-t4-floating-point-determinism-eng
 cross_topic_links: []
 sources:
 - ref: 1

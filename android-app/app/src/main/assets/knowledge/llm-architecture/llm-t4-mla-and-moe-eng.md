@@ -22,6 +22,7 @@ leads_to:
 - llm-t4-online-softmax-rescaling-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-context-extension-eng
+- llm-t4-z-loss-router-stability-eng
 cross_topic_links:
 - res-t4-three-pass-paper-reading-eng
 sources:

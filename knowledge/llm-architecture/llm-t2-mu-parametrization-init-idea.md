@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-nanogpt-from-scratch-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-z-loss-router-stability-idea
 - llm-t3-mu-parametrization-init-details
+- llm-t3-z-loss-router-stability-details
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-loop-budget-breakers-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-logit-bias-distortion-overview
 - auto-t2-json-repair-vs-constrained-idea
+- auto-t2-logit-bias-distortion-idea
 cross_topic_links: []
 sources:
 - ref: 1

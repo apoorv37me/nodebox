@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-seed-variance-error-bars-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-floating-point-determinism-overview
 - res-t2-autograd-in-place-pitfalls-idea
+- res-t2-floating-point-determinism-idea
 cross_topic_links: []
 sources:
 - ref: 1

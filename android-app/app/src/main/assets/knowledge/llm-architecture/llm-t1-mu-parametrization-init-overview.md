@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-nanogpt-from-scratch-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-z-loss-router-stability-overview
 - llm-t2-mu-parametrization-init-idea
+- llm-t2-z-loss-router-stability-idea
 cross_topic_links: []
 sources:
 - ref: 1

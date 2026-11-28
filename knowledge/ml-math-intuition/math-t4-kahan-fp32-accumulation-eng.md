@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-softmax-and-saturation-details
 - math-t4-shannon-surprise-entropy-eng
 - math-t4-softmax-and-saturation-eng
-leads_to: []
+leads_to:
+- math-t4-cosine-similarity-temperature-eng
 cross_topic_links: []
 sources:
 - ref: 1

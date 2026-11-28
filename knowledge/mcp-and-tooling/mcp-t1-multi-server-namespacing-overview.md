@@ -9,7 +9,10 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-argument-autocompletion-overview
 - mcp-t1-host-client-server-bus-overview
-leads_to: []
+leads_to:
+- mcp-t1-tool-description-token-budget-overview
+- mcp-t2-multi-server-namespacing-idea
+- mcp-t2-tool-description-token-budget-idea
 cross_topic_links: []
 sources:
 - ref: 1

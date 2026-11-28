@@ -14,6 +14,7 @@ leads_to:
 - math-t2-adam-bias-correction-idea
 - math-t2-cosine-warmup-geometry-idea
 - math-t2-floating-point-mantissa-idea
+- math-t2-jensen-inequality-convexity-idea
 - math-t2-kahan-fp32-accumulation-idea
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea

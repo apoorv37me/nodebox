@@ -17,6 +17,7 @@ leads_to:
 - auto-t2-exponential-retry-jitter-idea
 - auto-t2-generative-memory-scoring-idea
 - auto-t2-idempotent-message-dedup-idea
+- auto-t2-logit-bias-distortion-idea
 - auto-t2-observation-masking-compaction-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-reflexion-episodic-critique-idea
@@ -31,6 +32,7 @@ leads_to:
 - auto-t3-exponential-retry-jitter-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-idempotent-message-dedup-details
+- auto-t3-logit-bias-distortion-details
 - auto-t3-observation-masking-compaction-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-react-event-loops-details

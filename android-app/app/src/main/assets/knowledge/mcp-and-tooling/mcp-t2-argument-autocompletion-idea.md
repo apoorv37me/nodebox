@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-multi-server-namespacing-idea
 - mcp-t3-argument-autocompletion-details
+- mcp-t3-multi-server-namespacing-details
 cross_topic_links: []
 sources:
 - ref: 1

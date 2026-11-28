@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-tools-resources-aci-eng
-leads_to: []
+leads_to:
+- mcp-t4-multi-server-namespacing-eng
 cross_topic_links: []
 sources:
 - ref: 1

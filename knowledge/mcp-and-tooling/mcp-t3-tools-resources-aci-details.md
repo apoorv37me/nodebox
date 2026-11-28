@@ -20,6 +20,7 @@ leads_to:
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
 - mcp-t3-symlink-escape-prevention-details
+- mcp-t3-tool-description-token-budget-details
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t4-aci-windowed-viewing-eng
@@ -31,6 +32,7 @@ leads_to:
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng
 - mcp-t4-symlink-escape-prevention-eng
+- mcp-t4-tool-description-token-budget-eng
 - mcp-t4-tool-schema-contracts-eng
 - mcp-t4-toolformer-self-supervision-eng
 - mcp-t4-tools-resources-aci-eng

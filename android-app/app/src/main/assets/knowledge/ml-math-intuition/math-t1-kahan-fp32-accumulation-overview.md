@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-shannon-surprise-entropy-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-cosine-similarity-temperature-overview
+- math-t2-cosine-similarity-temperature-idea
 - math-t2-kahan-fp32-accumulation-idea
 cross_topic_links: []
 sources:

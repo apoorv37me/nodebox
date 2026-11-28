@@ -12,6 +12,7 @@ leads_to:
 - res-t1-batch-size-lr-coupling-overview
 - res-t1-compute-matched-fairness-overview
 - res-t1-eval-train-mode-bugs-overview
+- res-t1-floating-point-determinism-overview
 - res-t1-loss-curve-forensics-overview
 - res-t1-mathiness-vs-explanation-overview
 - res-t1-one-change-at-a-time-overview
@@ -26,6 +27,7 @@ leads_to:
 - res-t2-batch-size-lr-coupling-idea
 - res-t2-compute-matched-fairness-idea
 - res-t2-eval-train-mode-bugs-idea
+- res-t2-floating-point-determinism-idea
 - res-t2-loss-curve-forensics-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea

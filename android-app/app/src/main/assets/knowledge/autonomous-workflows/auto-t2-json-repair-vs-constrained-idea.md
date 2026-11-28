@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-logit-bias-distortion-idea
 - auto-t3-json-repair-vs-constrained-details
+- auto-t3-logit-bias-distortion-details
 cross_topic_links: []
 sources:
 - ref: 1
