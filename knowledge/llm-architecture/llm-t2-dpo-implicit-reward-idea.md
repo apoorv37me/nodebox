@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-grpo-critic-free-rl-idea
 - llm-t3-dpo-implicit-reward-details
+- llm-t3-grpo-critic-free-rl-details
 cross_topic_links: []
 sources:
 - ref: 1

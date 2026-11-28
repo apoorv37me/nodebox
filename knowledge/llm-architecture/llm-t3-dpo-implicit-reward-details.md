@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-grpo-critic-free-rl-details
 - llm-t4-dpo-implicit-reward-eng
+- llm-t4-grpo-critic-free-rl-eng
 cross_topic_links: []
 sources:
 - ref: 1

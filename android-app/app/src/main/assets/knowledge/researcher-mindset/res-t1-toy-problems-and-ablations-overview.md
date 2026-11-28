@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-ablation-additive-vs-subtractive-overview
 - res-t1-autograd-in-place-pitfalls-overview
 - res-t1-confounded-multi-trick-bundles-overview
 - res-t1-error-taxonomy-bucketing-overview
@@ -24,6 +25,7 @@ leads_to:
 - res-t1-seed-variance-error-bars-overview
 - res-t1-synthetic-probe-tasks-overview
 - res-t1-tokenizer-boundary-artifacts-overview
+- res-t2-ablation-additive-vs-subtractive-idea
 - res-t2-autograd-in-place-pitfalls-idea
 - res-t2-confounded-multi-trick-bundles-idea
 - res-t2-error-taxonomy-bucketing-idea

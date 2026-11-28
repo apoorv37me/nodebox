@@ -13,6 +13,8 @@ prerequisites:
 - res-t2-loss-curve-forensics-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-ablation-additive-vs-subtractive-idea
+- res-t3-ablation-additive-vs-subtractive-details
 - res-t3-checkpoint-divergence-restarts-details
 cross_topic_links: []
 sources:

@@ -13,6 +13,7 @@ leads_to:
 - mcp-t1-cancellation-notifications-overview
 - mcp-t1-capability-feature-flags-overview
 - mcp-t1-client-roots-isolation-overview
+- mcp-t1-confused-deputy-oauth-overview
 - mcp-t1-git-diff-mcp-inspector-overview
 - mcp-t1-jsonrpc-batching-concurrency-overview
 - mcp-t1-jsonrpc-envelope-rules-overview

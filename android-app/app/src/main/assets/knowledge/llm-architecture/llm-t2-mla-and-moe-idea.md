@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - llm-t2-bias-load-balancing-idea
 - llm-t2-fp8-mixed-precision-idea
+- llm-t2-grpo-critic-free-rl-idea
 - llm-t2-heuristic-quality-filters-idea
 - llm-t2-inference-aware-overtraining-idea
 - llm-t2-kaplan-scaling-laws-idea
@@ -28,6 +29,7 @@ leads_to:
 - llm-t2-zero-fsdp-sharding-idea
 - llm-t3-bias-load-balancing-details
 - llm-t3-fp8-mixed-precision-details
+- llm-t3-grpo-critic-free-rl-details
 - llm-t3-heuristic-quality-filters-details
 - llm-t3-inference-aware-overtraining-details
 - llm-t3-kaplan-scaling-laws-details

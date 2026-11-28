@@ -20,6 +20,7 @@ leads_to:
 - auto-t1-periodic-memory-consolidation-overview
 - auto-t1-pii-redaction-boundaries-overview
 - auto-t1-plan-act-verify-separation-overview
+- auto-t1-priority-inbox-triage-rubrics-overview
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-rag-poisoning-defenses-overview
 - auto-t1-schema-semantic-drift-overview
@@ -35,6 +36,7 @@ leads_to:
 - auto-t2-periodic-memory-consolidation-idea
 - auto-t2-pii-redaction-boundaries-idea
 - auto-t2-plan-act-verify-separation-idea
+- auto-t2-priority-inbox-triage-rubrics-idea
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-rag-poisoning-defenses-idea

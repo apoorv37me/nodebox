@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-sgd-minibatch-variance-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-sgd-minibatch-variance-eng
-leads_to: []
+leads_to:
+- math-t4-rank-one-outer-updates-eng
 cross_topic_links: []
 sources:
 - ref: 1

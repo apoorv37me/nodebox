@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-grpo-critic-free-rl-eng
 cross_topic_links: []
 sources:
 - ref: 1

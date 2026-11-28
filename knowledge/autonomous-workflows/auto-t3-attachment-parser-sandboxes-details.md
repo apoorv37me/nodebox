@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-deterministic-router-first-details
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-priority-inbox-triage-rubrics-details
 - auto-t4-attachment-parser-sandboxes-eng
+- auto-t4-priority-inbox-triage-rubrics-eng
 cross_topic_links: []
 sources:
 - ref: 1

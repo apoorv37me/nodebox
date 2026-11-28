@@ -11,6 +11,7 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t4-three-pass-paper-reading-eng
 leads_to:
+- res-t4-ablation-additive-vs-subtractive-eng
 - res-t4-autograd-in-place-pitfalls-eng
 - res-t4-confounded-multi-trick-bundles-eng
 - res-t4-error-taxonomy-bucketing-eng

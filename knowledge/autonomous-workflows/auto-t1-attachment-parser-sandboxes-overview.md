@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-deterministic-router-first-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-priority-inbox-triage-rubrics-overview
 - auto-t2-attachment-parser-sandboxes-idea
+- auto-t2-priority-inbox-triage-rubrics-idea
 cross_topic_links: []
 sources:
 - ref: 1

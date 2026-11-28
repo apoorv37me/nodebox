@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-rug-pull-dynamic-lists-idea
+- mcp-t3-rug-pull-dynamic-lists-details
 - mcp-t3-tool-poisoning-descriptions-details
 cross_topic_links: []
 sources:

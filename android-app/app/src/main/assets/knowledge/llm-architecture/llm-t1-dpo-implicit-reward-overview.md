@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-chinchilla-compute-optimal-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-grpo-critic-free-rl-overview
 - llm-t2-dpo-implicit-reward-idea
+- llm-t2-grpo-critic-free-rl-idea
 cross_topic_links: []
 sources:
 - ref: 1

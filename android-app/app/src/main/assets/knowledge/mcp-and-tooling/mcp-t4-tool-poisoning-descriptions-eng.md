@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-tool-poisoning-descriptions-details
 - mcp-t4-cancellation-notifications-eng
 - mcp-t4-host-client-server-bus-eng
-leads_to: []
+leads_to:
+- mcp-t4-rug-pull-dynamic-lists-eng
 cross_topic_links: []
 sources:
 - ref: 1

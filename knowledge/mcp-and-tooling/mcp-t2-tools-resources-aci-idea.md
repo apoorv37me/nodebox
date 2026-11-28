@@ -20,6 +20,7 @@ leads_to:
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
+- mcp-t2-rug-pull-dynamic-lists-idea
 - mcp-t2-sqlite-readonly-mcp-server-idea
 - mcp-t2-symlink-escape-prevention-idea
 - mcp-t2-timeout-backpressure-idea
@@ -35,6 +36,7 @@ leads_to:
 - mcp-t3-progress-tokens-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
+- mcp-t3-rug-pull-dynamic-lists-details
 - mcp-t3-sqlite-readonly-mcp-server-details
 - mcp-t3-symlink-escape-prevention-details
 - mcp-t3-timeout-backpressure-details

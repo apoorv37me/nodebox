@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-sgd-minibatch-variance-details
 leads_to:
+- math-t3-rank-one-outer-updates-details
 - math-t4-block-matrix-partitioning-eng
+- math-t4-rank-one-outer-updates-eng
 cross_topic_links: []
 sources:
 - ref: 1

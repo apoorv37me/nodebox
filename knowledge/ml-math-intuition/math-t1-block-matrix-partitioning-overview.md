@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-sgd-minibatch-variance-overview
 leads_to:
+- math-t1-rank-one-outer-updates-overview
 - math-t2-block-matrix-partitioning-idea
+- math-t2-rank-one-outer-updates-idea
 cross_topic_links: []
 sources:
 - ref: 1

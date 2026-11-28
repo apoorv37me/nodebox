@@ -13,6 +13,7 @@ leads_to:
 - llm-t3-all-to-all-ep-comm-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
+- llm-t3-cold-start-reasoning-sft-details
 - llm-t3-domain-annealing-details
 - llm-t3-dpo-implicit-reward-details
 - llm-t3-fine-grained-experts-details
@@ -32,6 +33,7 @@ leads_to:
 - llm-t4-all-to-all-ep-comm-eng
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-chinchilla-compute-optimal-eng
+- llm-t4-cold-start-reasoning-sft-eng
 - llm-t4-domain-annealing-eng
 - llm-t4-dpo-implicit-reward-eng
 - llm-t4-fine-grained-experts-eng

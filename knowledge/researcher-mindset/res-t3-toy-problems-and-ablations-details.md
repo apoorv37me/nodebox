@@ -11,6 +11,7 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-ablation-additive-vs-subtractive-details
 - res-t3-autograd-in-place-pitfalls-details
 - res-t3-confounded-multi-trick-bundles-details
 - res-t3-error-taxonomy-bucketing-details
@@ -26,6 +27,7 @@ leads_to:
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details
 - res-t3-tokenizer-boundary-artifacts-details
+- res-t4-ablation-additive-vs-subtractive-eng
 - res-t4-autograd-in-place-pitfalls-eng
 - res-t4-confounded-multi-trick-bundles-eng
 - res-t4-error-taxonomy-bucketing-eng

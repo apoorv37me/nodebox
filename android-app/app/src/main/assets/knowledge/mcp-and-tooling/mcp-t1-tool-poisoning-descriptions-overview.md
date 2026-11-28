@@ -10,6 +10,8 @@ prerequisites:
 - mcp-t1-cancellation-notifications-overview
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-rug-pull-dynamic-lists-overview
+- mcp-t2-rug-pull-dynamic-lists-idea
 - mcp-t2-tool-poisoning-descriptions-idea
 cross_topic_links: []
 sources:

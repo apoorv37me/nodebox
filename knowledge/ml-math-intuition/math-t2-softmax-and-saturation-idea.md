@@ -20,6 +20,7 @@ leads_to:
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea
 - math-t2-momentum-exponential-averaging-idea
+- math-t2-rank-one-outer-updates-idea
 - math-t2-rotational-orthogonal-matrices-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
@@ -35,6 +36,7 @@ leads_to:
 - math-t3-kaiming-he-init-details
 - math-t3-kl-divergence-asymmetry-details
 - math-t3-momentum-exponential-averaging-details
+- math-t3-rank-one-outer-updates-details
 - math-t3-rotational-orthogonal-matrices-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-shannon-surprise-entropy-details
