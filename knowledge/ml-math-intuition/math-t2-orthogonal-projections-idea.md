@@ -17,6 +17,7 @@ leads_to:
 - math-t2-upstream-local-gradients-idea
 - math-t3-orthogonal-projections-details
 - math-t3-svd-low-rank-geometry-details
+- math-t3-upstream-local-gradients-details
 cross_topic_links: []
 sources:
 - ref: 1

@@ -14,7 +14,8 @@ prerequisites:
 - mcp-t2-tool-schema-contracts-idea
 leads_to:
 - mcp-t3-tool-error-self-repair-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-email-triage-state-machine-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Server Tools'

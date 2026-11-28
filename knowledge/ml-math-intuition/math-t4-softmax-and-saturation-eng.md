@@ -12,6 +12,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-scalar-vs-numerator-jacobian-eng
+- math-t4-upstream-local-gradients-eng
 cross_topic_links: []
 sources:
 - ref: 1

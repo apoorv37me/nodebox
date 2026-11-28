@@ -10,6 +10,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t3-cfg-pushdown-grammars-details
+- auto-t3-email-triage-state-machine-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-reflexion-episodic-critique-details

@@ -14,6 +14,7 @@ leads_to:
 - llm-t4-multi-head-subspaces-eng
 - llm-t4-residual-highways-eng
 - llm-t4-rope-rotary-positions-eng
+- llm-t4-swiglu-ffn-eng
 cross_topic_links:
 - res-t3-toy-problems-and-ablations-details
 sources:

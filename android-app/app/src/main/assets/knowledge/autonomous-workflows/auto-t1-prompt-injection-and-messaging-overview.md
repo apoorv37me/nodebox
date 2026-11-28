@@ -9,7 +9,9 @@ read_time_mins: 6
 prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-schema-semantic-drift-overview
+- auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-schema-semantic-drift-idea
 cross_topic_links: []

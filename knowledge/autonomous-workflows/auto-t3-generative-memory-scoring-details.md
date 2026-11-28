@@ -14,8 +14,10 @@ prerequisites:
 - auto-t3-reflexion-episodic-critique-details
 leads_to:
 - auto-t3-fsm-guided-decoding-details
+- auto-t3-privilege-separation-dual-llm-details
 - auto-t4-fsm-guided-decoding-eng
 - auto-t4-generative-memory-scoring-eng
+- auto-t4-privilege-separation-dual-llm-eng
 cross_topic_links: []
 sources:
 - ref: 1

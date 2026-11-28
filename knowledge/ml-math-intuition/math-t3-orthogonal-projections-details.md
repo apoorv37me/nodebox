@@ -14,8 +14,10 @@ prerequisites:
 - math-t3-matrix-multiply-views-details
 leads_to:
 - math-t3-svd-low-rank-geometry-details
+- math-t3-upstream-local-gradients-details
 - math-t4-orthogonal-projections-eng
 - math-t4-svd-low-rank-geometry-eng
+- math-t4-upstream-local-gradients-eng
 cross_topic_links: []
 sources:
 - ref: 1

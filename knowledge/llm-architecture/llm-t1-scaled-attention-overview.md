@@ -13,11 +13,13 @@ leads_to:
 - llm-t1-multi-head-subspaces-overview
 - llm-t1-residual-highways-overview
 - llm-t1-rope-rotary-positions-overview
+- llm-t1-swiglu-ffn-overview
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-multi-head-subspaces-idea
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea
+- llm-t2-swiglu-ffn-idea
 - llm-t2-why-sqrt-dk
 cross_topic_links: []
 sources:

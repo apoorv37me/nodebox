@@ -14,12 +14,14 @@ leads_to:
 - math-t2-orthogonal-projections-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-vector-chain-rule-idea
+- math-t2-weight-tying-transposes-idea
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-matrix-multiply-views-details
 - math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
 - math-t3-vector-chain-rule-details
+- math-t3-weight-tying-transposes-details
 cross_topic_links:
 - llm-t2-why-sqrt-dk
 sources:

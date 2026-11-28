@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-resource-subscriptions-details
+- mcp-t4-resource-subscriptions-eng
 - mcp-t4-resource-uri-templates-eng
 cross_topic_links: []
 sources:

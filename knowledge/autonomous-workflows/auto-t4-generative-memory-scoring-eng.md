@@ -14,6 +14,7 @@ prerequisites:
 - auto-t4-reflexion-episodic-critique-eng
 leads_to:
 - auto-t4-fsm-guided-decoding-eng
+- auto-t4-privilege-separation-dual-llm-eng
 cross_topic_links: []
 sources:
 - ref: 1

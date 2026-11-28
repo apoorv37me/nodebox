@@ -11,8 +11,10 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t1-degradation-paradox-resnet-overview
+- res-t1-input-independent-baselines-overview
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-degradation-paradox-resnet-idea
+- res-t2-input-independent-baselines-idea
 cross_topic_links: []
 sources:
 - ref: 1

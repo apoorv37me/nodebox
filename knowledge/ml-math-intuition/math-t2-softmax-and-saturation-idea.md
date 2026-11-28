@@ -15,6 +15,7 @@ leads_to:
 - math-t2-upstream-local-gradients-idea
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-softmax-and-saturation-details
+- math-t3-upstream-local-gradients-details
 cross_topic_links:
 - llm-t2-why-sqrt-dk
 sources:

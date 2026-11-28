@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 - llm-t2-multi-head-subspaces-idea
 leads_to:
+- llm-t2-swiglu-ffn-idea
 - llm-t3-rope-context-extension-details
-cross_topic_links: []
+- llm-t3-swiglu-ffn-details
+cross_topic_links:
+- math-t3-weight-tying-transposes-details
 sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'

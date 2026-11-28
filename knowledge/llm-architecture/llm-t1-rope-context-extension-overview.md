@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-multi-head-subspaces-overview
 leads_to:
+- llm-t1-swiglu-ffn-overview
 - llm-t2-rope-context-extension-idea
+- llm-t2-swiglu-ffn-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -12,6 +12,7 @@ prerequisites:
 - res-t4-three-pass-paper-reading-eng
 leads_to:
 - res-t4-exploration-vs-exploitation-eng
+- res-t4-input-independent-baselines-eng
 cross_topic_links: []
 sources:
 - ref: 1

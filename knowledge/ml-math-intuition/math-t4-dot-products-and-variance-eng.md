@@ -14,6 +14,7 @@ leads_to:
 - math-t4-orthogonal-projections-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-vector-chain-rule-eng
+- math-t4-weight-tying-transposes-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,12 +10,14 @@ prerequisites: []
 leads_to:
 - mcp-t1-capability-feature-flags-overview
 - mcp-t1-jsonrpc-envelope-rules-overview
+- mcp-t1-resource-subscriptions-overview
 - mcp-t1-stdio-transport-framing-overview
 - mcp-t1-tool-error-self-repair-overview
 - mcp-t1-tools-resources-aci-overview
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
+- mcp-t2-resource-subscriptions-idea
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-tool-error-self-repair-idea
 - mcp-t2-tools-resources-aci-idea
