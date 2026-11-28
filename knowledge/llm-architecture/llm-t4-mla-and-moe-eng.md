@@ -10,7 +10,8 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-scaled-attention-details
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-rmsnorm-mechanics-eng
 cross_topic_links:
 - res-t4-three-pass-paper-reading-eng
 sources:

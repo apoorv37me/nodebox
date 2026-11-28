@@ -11,7 +11,9 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-rmsnorm-mechanics-details
 - llm-t4-mla-and-moe-eng
+- llm-t4-rmsnorm-mechanics-eng
 cross_topic_links:
 - math-t3-dot-products-and-variance-details
 sources:

@@ -11,7 +11,9 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-schema-semantic-drift-idea
 - auto-t3-prompt-injection-and-messaging-details
+- auto-t3-schema-semantic-drift-details
 cross_topic_links: []
 sources:
 - ref: 1

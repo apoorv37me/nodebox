@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-lifecycle-handshake-overview
 leads_to:
+- mcp-t1-tool-schema-contracts-overview
 - mcp-t2-capability-feature-flags-idea
+- mcp-t2-tool-schema-contracts-idea
 cross_topic_links: []
 sources:
 - ref: 1

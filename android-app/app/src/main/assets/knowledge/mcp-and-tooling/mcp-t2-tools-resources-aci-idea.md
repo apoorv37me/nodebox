@@ -11,6 +11,8 @@ prerequisites:
 - mcp-t1-tools-resources-aci-overview
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-tool-schema-contracts-idea
+- mcp-t3-tool-schema-contracts-details
 - mcp-t3-tools-resources-aci-details
 cross_topic_links: []
 sources:

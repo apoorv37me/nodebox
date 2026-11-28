@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-norms-and-unit-spheres-overview
 leads_to:
+- math-t1-scalar-vs-numerator-jacobian-overview
 - math-t2-eigenvalues-conditioning-idea
+- math-t2-scalar-vs-numerator-jacobian-idea
 cross_topic_links: []
 sources:
 - ref: 1

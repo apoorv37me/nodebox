@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-norms-and-unit-spheres-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-norms-and-unit-spheres-eng
-leads_to: []
+leads_to:
+- math-t4-scalar-vs-numerator-jacobian-eng
 cross_topic_links: []
 sources:
 - ref: 1

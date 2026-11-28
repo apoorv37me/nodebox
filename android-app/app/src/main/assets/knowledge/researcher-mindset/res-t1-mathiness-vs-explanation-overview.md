@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-inspect-data-with-eyes-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-exploration-vs-exploitation-overview
+- res-t2-exploration-vs-exploitation-idea
 - res-t2-mathiness-vs-explanation-idea
 cross_topic_links: []
 sources:

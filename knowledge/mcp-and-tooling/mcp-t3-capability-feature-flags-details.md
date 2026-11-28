@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-lifecycle-handshake-details
 leads_to:
+- mcp-t3-tool-schema-contracts-details
 - mcp-t4-capability-feature-flags-eng
+- mcp-t4-tool-schema-contracts-eng
 cross_topic_links: []
 sources:
 - ref: 1

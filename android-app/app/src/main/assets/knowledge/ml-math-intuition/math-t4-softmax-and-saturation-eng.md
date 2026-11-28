@@ -10,7 +10,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-softmax-and-saturation-details
 - math-t4-dot-products-and-variance-eng
-leads_to: []
+leads_to:
+- math-t4-scalar-vs-numerator-jacobian-eng
 cross_topic_links: []
 sources:
 - ref: 1

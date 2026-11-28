@@ -11,6 +11,8 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 - math-t3-dot-products-and-variance-details
 leads_to:
+- math-t3-scalar-vs-numerator-jacobian-details
+- math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-softmax-and-saturation-eng
 cross_topic_links:
 - res-t3-toy-problems-and-ablations-details

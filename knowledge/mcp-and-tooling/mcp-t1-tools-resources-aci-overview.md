@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-tool-schema-contracts-overview
+- mcp-t2-tool-schema-contracts-idea
 - mcp-t2-tools-resources-aci-idea
 cross_topic_links: []
 sources:

@@ -9,7 +9,9 @@ read_time_mins: 6
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-rmsnorm-mechanics-overview
 - llm-t2-mla-and-moe-idea
+- llm-t2-rmsnorm-mechanics-idea
 cross_topic_links: []
 sources:
 - ref: 1

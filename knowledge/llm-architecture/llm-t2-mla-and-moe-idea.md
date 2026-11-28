@@ -11,7 +11,9 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-rmsnorm-mechanics-idea
 - llm-t3-mla-and-moe-details
+- llm-t3-rmsnorm-mechanics-details
 cross_topic_links: []
 sources:
 - ref: 1

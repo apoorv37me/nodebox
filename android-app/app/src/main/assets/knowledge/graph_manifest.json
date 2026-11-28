@@ -1,66 +1,66 @@
 {
   "schema_version": 1,
-  "total_nodes": 140,
-  "total_edges": 385,
+  "total_nodes": 165,
+  "total_edges": 489,
   "topics": [
     {
       "topic_slug": "llm-architecture",
       "title": "LLM Architecture",
       "subtitle": "Toy transformers, scaling laws, DeepSeek MLA/MoE, data decanting, and 32B post-training",
-      "total_nodes": 28,
+      "total_nodes": 36,
       "tier_counts": {
-        "1": 7,
-        "2": 7,
-        "3": 7,
-        "4": 7
+        "1": 9,
+        "2": 9,
+        "3": 9,
+        "4": 9
       }
     },
     {
       "topic_slug": "mcp-and-tooling",
       "title": "MCP & Tooling",
       "subtitle": "Model Context Protocol specs, JSON-RPC client/server design, and safe local tool interfaces",
-      "total_nodes": 28,
+      "total_nodes": 33,
       "tier_counts": {
-        "1": 7,
-        "2": 7,
-        "3": 7,
-        "4": 7
+        "1": 9,
+        "2": 8,
+        "3": 8,
+        "4": 8
       }
     },
     {
       "topic_slug": "ml-math-intuition",
       "title": "ML Math Intuition",
       "subtitle": "Motivation-first linear algebra, matrix calculus, information theory, and optimization stability",
-      "total_nodes": 28,
+      "total_nodes": 32,
       "tier_counts": {
-        "1": 7,
-        "2": 7,
-        "3": 7,
-        "4": 7
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
       }
     },
     {
       "topic_slug": "autonomous-workflows",
       "title": "Autonomous Workflows",
       "subtitle": "Event-driven agents, FSM structured outputs, OS-style memory tiers, and prompt-injection guardrails",
-      "total_nodes": 28,
+      "total_nodes": 32,
       "tier_counts": {
-        "1": 7,
-        "2": 7,
-        "3": 7,
-        "4": 7
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
       }
     },
     {
       "topic_slug": "researcher-mindset",
       "title": "Researcher Mindset",
       "subtitle": "Empirical-first debugging, three-pass paper reading, toy ablations, and scaling hygiene",
-      "total_nodes": 28,
+      "total_nodes": 32,
       "tier_counts": {
-        "1": 7,
-        "2": 7,
-        "3": 7,
-        "4": 7
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
       }
     }
   ],
@@ -115,10 +115,12 @@
         "llm-t1-mla-and-moe-overview",
         "llm-t1-multi-head-subspaces-overview",
         "llm-t1-residual-highways-overview",
+        "llm-t1-rope-rotary-positions-overview",
         "llm-t2-byte-bpe-tokenization-idea",
         "llm-t2-mla-and-moe-idea",
         "llm-t2-multi-head-subspaces-idea",
         "llm-t2-residual-highways-idea",
+        "llm-t2-rope-rotary-positions-idea",
         "llm-t2-why-sqrt-dk"
       ],
       "cross_topic_links": [],
@@ -149,6 +151,7 @@
         "mcp-t1-capability-feature-flags-overview",
         "mcp-t1-jsonrpc-envelope-rules-overview",
         "mcp-t1-stdio-transport-framing-overview",
+        "mcp-t1-tool-error-self-repair-overview",
         "mcp-t1-tools-resources-aci-overview",
         "mcp-t2-capability-feature-flags-idea",
         "mcp-t2-host-client-server-bus-idea",
@@ -253,7 +256,9 @@
         "auto-t1-react-event-loops-overview"
       ],
       "leads_to": [
-        "auto-t2-prompt-injection-and-messaging-idea"
+        "auto-t1-schema-semantic-drift-overview",
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t2-schema-semantic-drift-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -338,7 +343,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 800.0
+        "y_dp": 950.0
       }
     },
     {
@@ -367,10 +372,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 240.0
       }
     },
@@ -387,7 +392,9 @@
         "llm-t1-scaled-attention-overview"
       ],
       "leads_to": [
-        "llm-t2-mla-and-moe-idea"
+        "llm-t1-rmsnorm-mechanics-overview",
+        "llm-t2-mla-and-moe-idea",
+        "llm-t2-rmsnorm-mechanics-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -396,10 +403,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 240.0
       }
     },
@@ -420,10 +427,12 @@
         "llm-t2-mla-and-moe-idea",
         "llm-t2-multi-head-subspaces-idea",
         "llm-t2-residual-highways-idea",
+        "llm-t2-rope-rotary-positions-idea",
         "llm-t3-byte-bpe-tokenization-details",
         "llm-t3-mla-and-moe-details",
         "llm-t3-multi-head-subspaces-details",
         "llm-t3-residual-highways-details",
+        "llm-t3-rope-rotary-positions-details",
         "llm-t3-scaled-attention-details"
       ],
       "cross_topic_links": [
@@ -440,7 +449,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 800.0
+        "y_dp": 1100.0
       }
     },
     {
@@ -469,10 +478,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 240.0
       }
     },
@@ -489,6 +498,8 @@
         "mcp-t1-host-client-server-bus-overview"
       ],
       "leads_to": [
+        "mcp-t1-tool-schema-contracts-overview",
+        "mcp-t2-tool-schema-contracts-idea",
         "mcp-t2-tools-resources-aci-idea"
       ],
       "cross_topic_links": [],
@@ -498,10 +509,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 240.0
       }
     },
@@ -541,7 +552,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 800.0
+        "y_dp": 1100.0
       }
     },
     {
@@ -570,10 +581,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 240.0
       }
     },
@@ -590,6 +601,8 @@
         "math-t1-dot-products-and-variance-overview"
       ],
       "leads_to": [
+        "math-t1-scalar-vs-numerator-jacobian-overview",
+        "math-t2-scalar-vs-numerator-jacobian-idea",
         "math-t2-softmax-and-saturation-idea"
       ],
       "cross_topic_links": [],
@@ -599,10 +612,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 240.0
       }
     },
@@ -642,7 +655,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 800.0
+        "y_dp": 950.0
       }
     },
     {
@@ -671,10 +684,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 240.0
       }
     },
@@ -691,6 +704,8 @@
         "res-t1-three-pass-paper-reading-overview"
       ],
       "leads_to": [
+        "res-t1-exploration-vs-exploitation-overview",
+        "res-t2-exploration-vs-exploitation-idea",
         "res-t2-toy-problems-and-ablations-idea"
       ],
       "cross_topic_links": [],
@@ -700,10 +715,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 240.0
       }
     },
@@ -741,7 +756,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 800.0
+        "y_dp": 950.0
       }
     },
     {
@@ -822,7 +837,9 @@
         "auto-t2-react-event-loops-idea"
       ],
       "leads_to": [
-        "auto-t3-prompt-injection-and-messaging-details"
+        "auto-t2-schema-semantic-drift-idea",
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t3-schema-semantic-drift-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -835,7 +852,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 950.0
+        "y_dp": 1100.0
       }
     },
     {
@@ -870,7 +887,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 950.0
+        "y_dp": 1100.0
       }
     },
     {
@@ -907,7 +924,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1510.0
+        "y_dp": 1810.0
       }
     },
     {
@@ -934,10 +951,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 390.0
       }
     },
@@ -966,10 +983,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 390.0
       }
     },
@@ -1001,11 +1018,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 950.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -1023,7 +1040,9 @@
         "llm-t2-why-sqrt-dk"
       ],
       "leads_to": [
-        "llm-t3-mla-and-moe-details"
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t3-mla-and-moe-details",
+        "llm-t3-rmsnorm-mechanics-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -1032,11 +1051,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 950.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -1056,10 +1075,12 @@
         "llm-t3-mla-and-moe-details",
         "llm-t3-multi-head-subspaces-details",
         "llm-t3-residual-highways-details",
+        "llm-t3-rope-rotary-positions-details",
         "llm-t4-byte-bpe-tokenization-eng",
         "llm-t4-mla-and-moe-eng",
         "llm-t4-multi-head-subspaces-eng",
         "llm-t4-residual-highways-eng",
+        "llm-t4-rope-rotary-positions-eng",
         "llm-t4-scaled-attention-eng"
       ],
       "cross_topic_links": [],
@@ -1073,7 +1094,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1510.0
+        "y_dp": 2110.0
       }
     },
     {
@@ -1100,10 +1121,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 390.0
       }
     },
@@ -1132,10 +1153,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 390.0
       }
     },
@@ -1167,11 +1188,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 950.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -1189,6 +1210,8 @@
         "mcp-t2-host-client-server-bus-idea"
       ],
       "leads_to": [
+        "mcp-t2-tool-schema-contracts-idea",
+        "mcp-t3-tool-schema-contracts-details",
         "mcp-t3-tools-resources-aci-details"
       ],
       "cross_topic_links": [],
@@ -1198,11 +1221,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 950.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -1239,7 +1262,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1510.0
+        "y_dp": 1960.0
       }
     },
     {
@@ -1266,10 +1289,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 390.0
       }
     },
@@ -1298,10 +1321,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 390.0
       }
     },
@@ -1333,11 +1356,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 950.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1100.0
       }
     },
     {
@@ -1355,6 +1378,8 @@
         "math-t2-dot-products-and-variance-idea"
       ],
       "leads_to": [
+        "math-t2-scalar-vs-numerator-jacobian-idea",
+        "math-t3-scalar-vs-numerator-jacobian-details",
         "math-t3-softmax-and-saturation-details"
       ],
       "cross_topic_links": [
@@ -1366,11 +1391,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 950.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1100.0
       }
     },
     {
@@ -1409,7 +1434,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1510.0
+        "y_dp": 1810.0
       }
     },
     {
@@ -1503,11 +1528,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 950.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1100.0
       }
     },
     {
@@ -1525,6 +1550,8 @@
         "res-t2-three-pass-paper-reading-idea"
       ],
       "leads_to": [
+        "res-t2-exploration-vs-exploitation-idea",
+        "res-t3-exploration-vs-exploitation-details",
         "res-t3-toy-problems-and-ablations-details"
       ],
       "cross_topic_links": [],
@@ -1534,11 +1561,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 950.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1100.0
       }
     },
     {
@@ -1575,7 +1602,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1510.0
+        "y_dp": 1810.0
       }
     },
     {
@@ -1621,7 +1648,9 @@
         "auto-t1-react-event-loops-overview"
       ],
       "leads_to": [
-        "auto-t2-cfg-pushdown-grammars-idea"
+        "auto-t1-schema-semantic-drift-overview",
+        "auto-t2-cfg-pushdown-grammars-idea",
+        "auto-t2-schema-semantic-drift-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -1669,7 +1698,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -1702,7 +1731,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -1720,7 +1749,9 @@
         "auto-t3-react-event-loops-details"
       ],
       "leads_to": [
-        "auto-t4-prompt-injection-and-messaging-eng"
+        "auto-t3-schema-semantic-drift-details",
+        "auto-t4-prompt-injection-and-messaging-eng",
+        "auto-t4-schema-semantic-drift-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -1733,7 +1764,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1660.0
+        "y_dp": 1960.0
       }
     },
     {
@@ -1768,7 +1799,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1660.0
+        "y_dp": 1960.0
       }
     },
     {
@@ -1800,7 +1831,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2220.0
+        "y_dp": 2670.0
       }
     },
     {
@@ -1817,7 +1848,9 @@
         "llm-t1-scaled-attention-overview"
       ],
       "leads_to": [
-        "llm-t2-residual-highways-idea"
+        "llm-t1-rmsnorm-mechanics-overview",
+        "llm-t2-residual-highways-idea",
+        "llm-t2-rmsnorm-mechanics-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -1826,10 +1859,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 540.0
       }
     },
@@ -1855,10 +1888,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 540.0
       }
     },
@@ -1890,11 +1923,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -1927,11 +1960,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -1962,11 +1995,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -1984,7 +2017,9 @@
         "llm-t3-scaled-attention-details"
       ],
       "leads_to": [
-        "llm-t4-mla-and-moe-eng"
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t4-mla-and-moe-eng",
+        "llm-t4-rmsnorm-mechanics-eng"
       ],
       "cross_topic_links": [
         "math-t3-dot-products-and-variance-details"
@@ -1995,11 +2030,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -2018,7 +2053,8 @@
         "llm-t4-byte-bpe-tokenization-eng",
         "llm-t4-mla-and-moe-eng",
         "llm-t4-multi-head-subspaces-eng",
-        "llm-t4-residual-highways-eng"
+        "llm-t4-residual-highways-eng",
+        "llm-t4-rope-rotary-positions-eng"
       ],
       "cross_topic_links": [
         "res-t3-toy-problems-and-ablations-details"
@@ -2033,7 +2069,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2220.0
+        "y_dp": 3120.0
       }
     },
     {
@@ -2050,7 +2086,9 @@
         "mcp-t1-lifecycle-handshake-overview"
       ],
       "leads_to": [
-        "mcp-t2-capability-feature-flags-idea"
+        "mcp-t1-tool-schema-contracts-overview",
+        "mcp-t2-capability-feature-flags-idea",
+        "mcp-t2-tool-schema-contracts-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -2059,10 +2097,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 540.0
       }
     },
@@ -2088,10 +2126,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 540.0
       }
     },
@@ -2123,11 +2161,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -2158,11 +2196,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -2193,11 +2231,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2110.0
       }
     },
     {
@@ -2215,6 +2253,8 @@
         "mcp-t3-host-client-server-bus-details"
       ],
       "leads_to": [
+        "mcp-t3-tool-schema-contracts-details",
+        "mcp-t4-tool-schema-contracts-eng",
         "mcp-t4-tools-resources-aci-eng"
       ],
       "cross_topic_links": [],
@@ -2224,11 +2264,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2110.0
       }
     },
     {
@@ -2260,7 +2300,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2220.0
+        "y_dp": 2820.0
       }
     },
     {
@@ -2277,7 +2317,9 @@
         "math-t1-norms-and-unit-spheres-overview"
       ],
       "leads_to": [
-        "math-t2-eigenvalues-conditioning-idea"
+        "math-t1-scalar-vs-numerator-jacobian-overview",
+        "math-t2-eigenvalues-conditioning-idea",
+        "math-t2-scalar-vs-numerator-jacobian-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -2286,10 +2328,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 540.0
       }
     },
@@ -2315,10 +2357,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 540.0
       }
     },
@@ -2348,11 +2390,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -2383,11 +2425,11 @@
       "layout": {
         "tier_band": 2,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1100.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1250.0
       }
     },
     {
@@ -2418,11 +2460,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1960.0
       }
     },
     {
@@ -2440,6 +2482,8 @@
         "math-t3-dot-products-and-variance-details"
       ],
       "leads_to": [
+        "math-t3-scalar-vs-numerator-jacobian-details",
+        "math-t4-scalar-vs-numerator-jacobian-eng",
         "math-t4-softmax-and-saturation-eng"
       ],
       "cross_topic_links": [
@@ -2451,11 +2495,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1960.0
       }
     },
     {
@@ -2487,7 +2531,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2220.0
+        "y_dp": 2670.0
       }
     },
     {
@@ -2533,6 +2577,8 @@
         "res-t1-three-pass-paper-reading-overview"
       ],
       "leads_to": [
+        "res-t1-exploration-vs-exploitation-overview",
+        "res-t2-exploration-vs-exploitation-idea",
         "res-t2-mathiness-vs-explanation-idea"
       ],
       "cross_topic_links": [],
@@ -2581,7 +2627,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -2614,7 +2660,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -2645,11 +2691,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1960.0
       }
     },
     {
@@ -2667,6 +2713,8 @@
         "res-t3-three-pass-paper-reading-details"
       ],
       "leads_to": [
+        "res-t3-exploration-vs-exploitation-details",
+        "res-t4-exploration-vs-exploitation-eng",
         "res-t4-toy-problems-and-ablations-eng"
       ],
       "cross_topic_links": [
@@ -2679,11 +2727,11 @@
       "layout": {
         "tier_band": 3,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1660.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1960.0
       }
     },
     {
@@ -2717,7 +2765,37 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2220.0
+        "y_dp": 2670.0
+      }
+    },
+    {
+      "id": "auto-t1-schema-semantic-drift-overview",
+      "title": "Syntactic Validity vs Semantic Hallucination in Structured Outputs: The 30,000-ft Map",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1126,
+      "prerequisites": [
+        "auto-t1-cfg-pushdown-grammars-overview",
+        "auto-t1-prompt-injection-and-messaging-overview"
+      ],
+      "leads_to": [
+        "auto-t2-schema-semantic-drift-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t1-schema-semantic-drift-overview.md",
+      "topo_order": 80,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 690.0
       }
     },
     {
@@ -2742,7 +2820,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-fsm-guided-decoding-idea.md",
-      "topo_order": 80,
+      "topo_order": 81,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
@@ -2750,7 +2828,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -2770,12 +2848,14 @@
         "auto-t2-react-event-loops-idea"
       ],
       "leads_to": [
-        "auto-t3-cfg-pushdown-grammars-details"
+        "auto-t2-schema-semantic-drift-idea",
+        "auto-t3-cfg-pushdown-grammars-details",
+        "auto-t3-schema-semantic-drift-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-cfg-pushdown-grammars-idea.md",
-      "topo_order": 81,
+      "topo_order": 82,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
@@ -2783,7 +2863,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -2810,7 +2890,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-generative-memory-scoring-details.md",
-      "topo_order": 82,
+      "topo_order": 83,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
@@ -2818,7 +2898,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1810.0
+        "y_dp": 2110.0
       }
     },
     {
@@ -2843,7 +2923,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-memgpt-tiered-context-details.md",
-      "topo_order": 83,
+      "topo_order": 84,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
@@ -2851,7 +2931,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1810.0
+        "y_dp": 2110.0
       }
     },
     {
@@ -2868,13 +2948,15 @@
         "auto-t3-react-event-loops-details",
         "auto-t4-react-event-loops-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "auto-t4-schema-semantic-drift-eng"
+      ],
       "cross_topic_links": [
         "mcp-t4-tools-resources-aci-eng"
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-prompt-injection-and-messaging-eng.md",
-      "topo_order": 84,
+      "topo_order": 85,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
@@ -2882,7 +2964,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2370.0
+        "y_dp": 2820.0
       }
     },
     {
@@ -2906,7 +2988,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-reflexion-episodic-critique-eng.md",
-      "topo_order": 85,
+      "topo_order": 86,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
@@ -2914,7 +2996,39 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2370.0
+        "y_dp": 2820.0
+      }
+    },
+    {
+      "id": "llm-t1-rmsnorm-mechanics-overview",
+      "title": "RMSNorm & Mean-Centering Invariance: The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1071,
+      "prerequisites": [
+        "llm-t1-mla-and-moe-overview",
+        "llm-t1-residual-highways-overview"
+      ],
+      "leads_to": [
+        "llm-t1-rope-rotary-positions-overview",
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t2-rope-rotary-positions-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-rmsnorm-mechanics-overview.md",
+      "topo_order": 87,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 690.0
       }
     },
     {
@@ -2934,20 +3048,22 @@
         "llm-t2-why-sqrt-dk"
       ],
       "leads_to": [
-        "llm-t3-residual-highways-details"
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t3-residual-highways-details",
+        "llm-t3-rmsnorm-mechanics-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-residual-highways-idea.md",
-      "topo_order": 86,
+      "topo_order": 88,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -2970,15 +3086,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-causal-masking-idea.md",
-      "topo_order": 87,
+      "topo_order": 89,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -3003,15 +3119,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-embedding-geometry-details.md",
-      "topo_order": 88,
+      "topo_order": 90,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -3038,15 +3154,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-multi-head-subspaces-details.md",
-      "topo_order": 89,
+      "topo_order": 91,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -3070,15 +3186,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-byte-bpe-tokenization-eng.md",
-      "topo_order": 90,
+      "topo_order": 92,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3270.0
       }
     },
     {
@@ -3095,21 +3211,54 @@
         "llm-t3-scaled-attention-details",
         "llm-t4-scaled-attention-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "llm-t4-rmsnorm-mechanics-eng"
+      ],
       "cross_topic_links": [
         "res-t4-three-pass-paper-reading-eng"
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-mla-and-moe-eng.md",
-      "topo_order": 91,
+      "topo_order": 93,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3270.0
+      }
+    },
+    {
+      "id": "mcp-t1-tool-schema-contracts-overview",
+      "title": "JSON Schema Input Contracts & Deterministic Validation: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1096,
+      "prerequisites": [
+        "mcp-t1-capability-feature-flags-overview",
+        "mcp-t1-tools-resources-aci-overview"
+      ],
+      "leads_to": [
+        "mcp-t1-tool-error-self-repair-overview",
+        "mcp-t2-tool-schema-contracts-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-tool-schema-contracts-overview.md",
+      "topo_order": 94,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 690.0
       }
     },
     {
@@ -3129,20 +3278,22 @@
         "mcp-t2-lifecycle-handshake-idea"
       ],
       "leads_to": [
-        "mcp-t3-capability-feature-flags-details"
+        "mcp-t2-tool-schema-contracts-idea",
+        "mcp-t3-capability-feature-flags-details",
+        "mcp-t3-tool-schema-contracts-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-capability-feature-flags-idea.md",
-      "topo_order": 92,
+      "topo_order": 95,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -3165,15 +3316,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-streamable-http-sse-idea.md",
-      "topo_order": 93,
+      "topo_order": 96,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -3198,15 +3349,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-lifecycle-handshake-details.md",
-      "topo_order": 94,
+      "topo_order": 97,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -3233,15 +3384,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-stdio-transport-framing-details.md",
-      "topo_order": 95,
+      "topo_order": 98,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -3265,15 +3416,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-jsonrpc-envelope-rules-eng.md",
-      "topo_order": 96,
+      "topo_order": 99,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2970.0
       }
     },
     {
@@ -3290,21 +3441,53 @@
         "mcp-t3-tools-resources-aci-details",
         "mcp-t4-host-client-server-bus-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "mcp-t4-tool-schema-contracts-eng"
+      ],
       "cross_topic_links": [
         "auto-t4-prompt-injection-and-messaging-eng"
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-tools-resources-aci-eng.md",
-      "topo_order": 97,
+      "topo_order": 100,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2970.0
+      }
+    },
+    {
+      "id": "math-t1-scalar-vs-numerator-jacobian-overview",
+      "title": "Jacobian Shapes & Shape-Driven Derivative Sanity Checks: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1119,
+      "prerequisites": [
+        "math-t1-eigenvalues-conditioning-overview",
+        "math-t1-softmax-and-saturation-overview"
+      ],
+      "leads_to": [
+        "math-t2-scalar-vs-numerator-jacobian-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-scalar-vs-numerator-jacobian-overview.md",
+      "topo_order": 101,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 690.0
       }
     },
     {
@@ -3324,20 +3507,22 @@
         "math-t2-norms-and-unit-spheres-idea"
       ],
       "leads_to": [
-        "math-t3-eigenvalues-conditioning-details"
+        "math-t2-scalar-vs-numerator-jacobian-idea",
+        "math-t3-eigenvalues-conditioning-details",
+        "math-t3-scalar-vs-numerator-jacobian-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-eigenvalues-conditioning-idea.md",
-      "topo_order": 98,
+      "topo_order": 102,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -3362,15 +3547,15 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-svd-low-rank-geometry-idea.md",
-      "topo_order": 99,
+      "topo_order": 103,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1250.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 1400.0
       }
     },
     {
@@ -3395,15 +3580,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-norms-and-unit-spheres-details.md",
-      "topo_order": 100,
+      "topo_order": 104,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2110.0
       }
     },
     {
@@ -3430,15 +3615,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-orthogonal-projections-details.md",
-      "topo_order": 101,
+      "topo_order": 105,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1810.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2110.0
       }
     },
     {
@@ -3462,15 +3647,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-matrix-multiply-views-eng.md",
-      "topo_order": 102,
+      "topo_order": 106,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2820.0
       }
     },
     {
@@ -3487,19 +3672,51 @@
         "math-t3-softmax-and-saturation-details",
         "math-t4-dot-products-and-variance-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "math-t4-scalar-vs-numerator-jacobian-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-softmax-and-saturation-eng.md",
-      "topo_order": 103,
+      "topo_order": 107,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2820.0
+      }
+    },
+    {
+      "id": "res-t1-exploration-vs-exploitation-overview",
+      "title": "Scientific vs Nuisance Hyperparameters in Experiments: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1089,
+      "prerequisites": [
+        "res-t1-mathiness-vs-explanation-overview",
+        "res-t1-toy-problems-and-ablations-overview"
+      ],
+      "leads_to": [
+        "res-t2-exploration-vs-exploitation-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-exploration-vs-exploitation-overview.md",
+      "topo_order": 108,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 690.0
       }
     },
     {
@@ -3522,7 +3739,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-degradation-paradox-resnet-idea.md",
-      "topo_order": 104,
+      "topo_order": 109,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
@@ -3530,7 +3747,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -3550,12 +3767,14 @@
         "res-t2-three-pass-paper-reading-idea"
       ],
       "leads_to": [
+        "res-t2-exploration-vs-exploitation-idea",
+        "res-t3-exploration-vs-exploitation-details",
         "res-t3-mathiness-vs-explanation-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-mathiness-vs-explanation-idea.md",
-      "topo_order": 105,
+      "topo_order": 110,
       "layout": {
         "tier_band": 2,
         "sub_rank": 3,
@@ -3563,7 +3782,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -3590,7 +3809,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-analytic-zero-step-loss-details.md",
-      "topo_order": 106,
+      "topo_order": 111,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
@@ -3598,7 +3817,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1810.0
+        "y_dp": 2110.0
       }
     },
     {
@@ -3623,7 +3842,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-inspect-data-with-eyes-details.md",
-      "topo_order": 107,
+      "topo_order": 112,
       "layout": {
         "tier_band": 3,
         "sub_rank": 2,
@@ -3631,7 +3850,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1810.0
+        "y_dp": 2110.0
       }
     },
     {
@@ -3655,15 +3874,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-silent-bugs-in-ml-eng.md",
-      "topo_order": 108,
+      "topo_order": 113,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2820.0
       }
     },
     {
@@ -3680,19 +3899,54 @@
         "res-t3-toy-problems-and-ablations-details",
         "res-t4-three-pass-paper-reading-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "res-t4-exploration-vs-exploitation-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-toy-problems-and-ablations-eng.md",
-      "topo_order": 109,
+      "topo_order": 114,
       "layout": {
         "tier_band": 4,
         "sub_rank": 1,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2370.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2820.0
+      }
+    },
+    {
+      "id": "auto-t2-schema-semantic-drift-idea",
+      "title": "Syntactic Validity vs Semantic Hallucination in Structured Outputs: Core Intuition & Why It Exists",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 960,
+      "prerequisites": [
+        "auto-t1-cfg-pushdown-grammars-overview",
+        "auto-t1-prompt-injection-and-messaging-overview",
+        "auto-t1-schema-semantic-drift-overview",
+        "auto-t2-cfg-pushdown-grammars-idea",
+        "auto-t2-prompt-injection-and-messaging-idea"
+      ],
+      "leads_to": [
+        "auto-t3-schema-semantic-drift-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t2-schema-semantic-drift-idea.md",
+      "topo_order": 115,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -3717,7 +3971,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-fsm-guided-decoding-details.md",
-      "topo_order": 110,
+      "topo_order": 116,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -3725,7 +3979,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1960.0
+        "y_dp": 2260.0
       }
     },
     {
@@ -3745,12 +3999,14 @@
         "auto-t3-react-event-loops-details"
       ],
       "leads_to": [
-        "auto-t4-cfg-pushdown-grammars-eng"
+        "auto-t3-schema-semantic-drift-details",
+        "auto-t4-cfg-pushdown-grammars-eng",
+        "auto-t4-schema-semantic-drift-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-cfg-pushdown-grammars-details.md",
-      "topo_order": 111,
+      "topo_order": 117,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -3758,7 +4014,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1960.0
+        "y_dp": 2260.0
       }
     },
     {
@@ -3783,7 +4039,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-generative-memory-scoring-eng.md",
-      "topo_order": 112,
+      "topo_order": 118,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -3791,7 +4047,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2520.0
+        "y_dp": 2970.0
       }
     },
     {
@@ -3814,7 +4070,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-memgpt-tiered-context-eng.md",
-      "topo_order": 113,
+      "topo_order": 119,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -3822,7 +4078,72 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2520.0
+        "y_dp": 2970.0
+      }
+    },
+    {
+      "id": "llm-t1-rope-rotary-positions-overview",
+      "title": "Rotary Position Embedding (RoPE): The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1074,
+      "prerequisites": [
+        "llm-t1-rmsnorm-mechanics-overview",
+        "llm-t1-scaled-attention-overview"
+      ],
+      "leads_to": [
+        "llm-t2-rope-rotary-positions-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-rope-rotary-positions-overview.md",
+      "topo_order": 120,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 840.0
+      }
+    },
+    {
+      "id": "llm-t2-rmsnorm-mechanics-idea",
+      "title": "RMSNorm & Mean-Centering Invariance: Core Intuition & Why It Exists",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 1074,
+      "prerequisites": [
+        "llm-t1-mla-and-moe-overview",
+        "llm-t1-residual-highways-overview",
+        "llm-t1-rmsnorm-mechanics-overview",
+        "llm-t2-mla-and-moe-idea",
+        "llm-t2-residual-highways-idea"
+      ],
+      "leads_to": [
+        "llm-t2-rope-rotary-positions-idea",
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t3-rope-rotary-positions-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-rmsnorm-mechanics-idea.md",
+      "topo_order": 121,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1700.0
       }
     },
     {
@@ -3842,20 +4163,22 @@
         "llm-t3-scaled-attention-details"
       ],
       "leads_to": [
-        "llm-t4-residual-highways-eng"
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t4-residual-highways-eng",
+        "llm-t4-rmsnorm-mechanics-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-residual-highways-details.md",
-      "topo_order": 114,
+      "topo_order": 122,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2560.0
       }
     },
     {
@@ -3880,15 +4203,15 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-causal-masking-details.md",
-      "topo_order": 115,
+      "topo_order": 123,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2560.0
       }
     },
     {
@@ -3911,15 +4234,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-embedding-geometry-eng.md",
-      "topo_order": 116,
+      "topo_order": 124,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3420.0
       }
     },
     {
@@ -3944,15 +4267,76 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-multi-head-subspaces-eng.md",
-      "topo_order": 117,
+      "topo_order": 125,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3420.0
+      }
+    },
+    {
+      "id": "mcp-t1-tool-error-self-repair-overview",
+      "title": "Protocol Errors vs `isError: true` Tool Execution Feedback: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1108,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview",
+        "mcp-t1-tool-schema-contracts-overview"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-tool-error-self-repair-overview.md",
+      "topo_order": 126,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 840.0
+      }
+    },
+    {
+      "id": "mcp-t2-tool-schema-contracts-idea",
+      "title": "JSON Schema Input Contracts & Deterministic Validation: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 923,
+      "prerequisites": [
+        "mcp-t1-capability-feature-flags-overview",
+        "mcp-t1-tool-schema-contracts-overview",
+        "mcp-t1-tools-resources-aci-overview",
+        "mcp-t2-capability-feature-flags-idea",
+        "mcp-t2-tools-resources-aci-idea"
+      ],
+      "leads_to": [
+        "mcp-t3-tool-schema-contracts-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-tool-schema-contracts-idea.md",
+      "topo_order": 127,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1700.0
       }
     },
     {
@@ -3972,20 +4356,22 @@
         "mcp-t3-lifecycle-handshake-details"
       ],
       "leads_to": [
-        "mcp-t4-capability-feature-flags-eng"
+        "mcp-t3-tool-schema-contracts-details",
+        "mcp-t4-capability-feature-flags-eng",
+        "mcp-t4-tool-schema-contracts-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-capability-feature-flags-details.md",
-      "topo_order": 118,
+      "topo_order": 128,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -4010,15 +4396,15 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-streamable-http-sse-details.md",
-      "topo_order": 119,
+      "topo_order": 129,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -4041,15 +4427,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-lifecycle-handshake-eng.md",
-      "topo_order": 120,
+      "topo_order": 130,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3120.0
       }
     },
     {
@@ -4074,15 +4460,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-stdio-transport-framing-eng.md",
-      "topo_order": 121,
+      "topo_order": 131,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3120.0
+      }
+    },
+    {
+      "id": "math-t2-scalar-vs-numerator-jacobian-idea",
+      "title": "Jacobian Shapes & Shape-Driven Derivative Sanity Checks: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 950,
+      "prerequisites": [
+        "math-t1-eigenvalues-conditioning-overview",
+        "math-t1-scalar-vs-numerator-jacobian-overview",
+        "math-t1-softmax-and-saturation-overview",
+        "math-t2-eigenvalues-conditioning-idea",
+        "math-t2-softmax-and-saturation-idea"
+      ],
+      "leads_to": [
+        "math-t3-scalar-vs-numerator-jacobian-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-scalar-vs-numerator-jacobian-idea.md",
+      "topo_order": 132,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -4102,20 +4521,22 @@
         "math-t3-norms-and-unit-spheres-details"
       ],
       "leads_to": [
-        "math-t4-eigenvalues-conditioning-eng"
+        "math-t3-scalar-vs-numerator-jacobian-details",
+        "math-t4-eigenvalues-conditioning-eng",
+        "math-t4-scalar-vs-numerator-jacobian-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-eigenvalues-conditioning-details.md",
-      "topo_order": 122,
+      "topo_order": 133,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -4140,15 +4561,15 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-svd-low-rank-geometry-details.md",
-      "topo_order": 123,
+      "topo_order": 134,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1960.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2260.0
       }
     },
     {
@@ -4171,15 +4592,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-norms-and-unit-spheres-eng.md",
-      "topo_order": 124,
+      "topo_order": 135,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2970.0
       }
     },
     {
@@ -4204,15 +4625,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-orthogonal-projections-eng.md",
-      "topo_order": 125,
+      "topo_order": 136,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2520.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2970.0
+      }
+    },
+    {
+      "id": "res-t2-exploration-vs-exploitation-idea",
+      "title": "Scientific vs Nuisance Hyperparameters in Experiments: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 932,
+      "prerequisites": [
+        "res-t1-exploration-vs-exploitation-overview",
+        "res-t1-mathiness-vs-explanation-overview",
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t2-mathiness-vs-explanation-idea",
+        "res-t2-toy-problems-and-ablations-idea"
+      ],
+      "leads_to": [
+        "res-t3-exploration-vs-exploitation-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-exploration-vs-exploitation-idea.md",
+      "topo_order": 137,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1550.0
       }
     },
     {
@@ -4237,7 +4691,7 @@
       ],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-degradation-paradox-resnet-details.md",
-      "topo_order": 126,
+      "topo_order": 138,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -4245,7 +4699,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1960.0
+        "y_dp": 2260.0
       }
     },
     {
@@ -4265,12 +4719,14 @@
         "res-t3-three-pass-paper-reading-details"
       ],
       "leads_to": [
+        "res-t3-exploration-vs-exploitation-details",
+        "res-t4-exploration-vs-exploitation-eng",
         "res-t4-mathiness-vs-explanation-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-mathiness-vs-explanation-details.md",
-      "topo_order": 127,
+      "topo_order": 139,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -4278,7 +4734,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1960.0
+        "y_dp": 2260.0
       }
     },
     {
@@ -4303,7 +4759,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-analytic-zero-step-loss-eng.md",
-      "topo_order": 128,
+      "topo_order": 140,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -4311,7 +4767,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2520.0
+        "y_dp": 2970.0
       }
     },
     {
@@ -4334,7 +4790,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-inspect-data-with-eyes-eng.md",
-      "topo_order": 129,
+      "topo_order": 141,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -4342,7 +4798,40 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2520.0
+        "y_dp": 2970.0
+      }
+    },
+    {
+      "id": "auto-t3-schema-semantic-drift-details",
+      "title": "Syntactic Validity vs Semantic Hallucination in Structured Outputs: Mechanics, Math & Worked Trace",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1056,
+      "prerequisites": [
+        "auto-t2-cfg-pushdown-grammars-idea",
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t2-schema-semantic-drift-idea",
+        "auto-t3-cfg-pushdown-grammars-details",
+        "auto-t3-prompt-injection-and-messaging-details"
+      ],
+      "leads_to": [
+        "auto-t4-schema-semantic-drift-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t3-schema-semantic-drift-details.md",
+      "topo_order": 142,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -4363,7 +4852,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-fsm-guided-decoding-eng.md",
-      "topo_order": 130,
+      "topo_order": 143,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -4371,7 +4860,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2670.0
+        "y_dp": 3120.0
       }
     },
     {
@@ -4390,11 +4879,13 @@
         "auto-t4-memgpt-tiered-context-eng",
         "auto-t4-react-event-loops-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "auto-t4-schema-semantic-drift-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-cfg-pushdown-grammars-eng.md",
-      "topo_order": 131,
+      "topo_order": 144,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -4402,7 +4893,75 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2670.0
+        "y_dp": 3120.0
+      }
+    },
+    {
+      "id": "llm-t2-rope-rotary-positions-idea",
+      "title": "Rotary Position Embedding (RoPE): Core Intuition & Why It Exists",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 1081,
+      "prerequisites": [
+        "llm-t1-rmsnorm-mechanics-overview",
+        "llm-t1-rope-rotary-positions-overview",
+        "llm-t1-scaled-attention-overview",
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t2-why-sqrt-dk"
+      ],
+      "leads_to": [
+        "llm-t3-rope-rotary-positions-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-rope-rotary-positions-idea.md",
+      "topo_order": 145,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1850.0
+      }
+    },
+    {
+      "id": "llm-t3-rmsnorm-mechanics-details",
+      "title": "RMSNorm & Mean-Centering Invariance: Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1023,
+      "prerequisites": [
+        "llm-t2-mla-and-moe-idea",
+        "llm-t2-residual-highways-idea",
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t3-mla-and-moe-details",
+        "llm-t3-residual-highways-details"
+      ],
+      "leads_to": [
+        "llm-t3-rope-rotary-positions-details",
+        "llm-t4-rmsnorm-mechanics-eng",
+        "llm-t4-rope-rotary-positions-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-rmsnorm-mechanics-details.md",
+      "topo_order": 146,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2710.0
       }
     },
     {
@@ -4421,19 +4980,21 @@
         "llm-t4-embedding-geometry-eng",
         "llm-t4-scaled-attention-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "llm-t4-rmsnorm-mechanics-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-residual-highways-eng.md",
-      "topo_order": 132,
+      "topo_order": 147,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3570.0
       }
     },
     {
@@ -4454,15 +5015,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-causal-masking-eng.md",
-      "topo_order": 133,
+      "topo_order": 148,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3570.0
+      }
+    },
+    {
+      "id": "mcp-t3-tool-schema-contracts-details",
+      "title": "JSON Schema Input Contracts & Deterministic Validation: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1036,
+      "prerequisites": [
+        "mcp-t2-capability-feature-flags-idea",
+        "mcp-t2-tool-schema-contracts-idea",
+        "mcp-t2-tools-resources-aci-idea",
+        "mcp-t3-capability-feature-flags-details",
+        "mcp-t3-tools-resources-aci-details"
+      ],
+      "leads_to": [
+        "mcp-t4-tool-schema-contracts-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-tool-schema-contracts-details.md",
+      "topo_order": 149,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2560.0
       }
     },
     {
@@ -4481,19 +5075,21 @@
         "mcp-t4-host-client-server-bus-eng",
         "mcp-t4-lifecycle-handshake-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "mcp-t4-tool-schema-contracts-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-capability-feature-flags-eng.md",
-      "topo_order": 134,
+      "topo_order": 150,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3270.0
       }
     },
     {
@@ -4514,15 +5110,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-streamable-http-sse-eng.md",
-      "topo_order": 135,
+      "topo_order": 151,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3270.0
+      }
+    },
+    {
+      "id": "math-t3-scalar-vs-numerator-jacobian-details",
+      "title": "Jacobian Shapes & Shape-Driven Derivative Sanity Checks: Mechanics, Math & Worked Trace",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1085,
+      "prerequisites": [
+        "math-t2-eigenvalues-conditioning-idea",
+        "math-t2-scalar-vs-numerator-jacobian-idea",
+        "math-t2-softmax-and-saturation-idea",
+        "math-t3-eigenvalues-conditioning-details",
+        "math-t3-softmax-and-saturation-details"
+      ],
+      "leads_to": [
+        "math-t4-scalar-vs-numerator-jacobian-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t3-scalar-vs-numerator-jacobian-details.md",
+      "topo_order": 152,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -4541,19 +5170,21 @@
         "math-t4-dot-products-and-variance-eng",
         "math-t4-norms-and-unit-spheres-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "math-t4-scalar-vs-numerator-jacobian-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-eigenvalues-conditioning-eng.md",
-      "topo_order": 136,
+      "topo_order": 153,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 0,
+        "col_index": 1,
         "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3120.0
       }
     },
     {
@@ -4574,15 +5205,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-svd-low-rank-geometry-eng.md",
-      "topo_order": 137,
+      "topo_order": 154,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
-        "col_index": 1,
+        "col_index": 0,
         "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2670.0
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3120.0
+      }
+    },
+    {
+      "id": "res-t3-exploration-vs-exploitation-details",
+      "title": "Scientific vs Nuisance Hyperparameters in Experiments: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1066,
+      "prerequisites": [
+        "res-t2-exploration-vs-exploitation-idea",
+        "res-t2-mathiness-vs-explanation-idea",
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t3-mathiness-vs-explanation-details",
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "leads_to": [
+        "res-t4-exploration-vs-exploitation-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-exploration-vs-exploitation-details.md",
+      "topo_order": 155,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2410.0
       }
     },
     {
@@ -4603,7 +5267,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-degradation-paradox-resnet-eng.md",
-      "topo_order": 138,
+      "topo_order": 156,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -4611,7 +5275,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2670.0
+        "y_dp": 3120.0
       }
     },
     {
@@ -4630,11 +5294,13 @@
         "res-t4-inspect-data-with-eyes-eng",
         "res-t4-three-pass-paper-reading-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "res-t4-exploration-vs-exploitation-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-mathiness-vs-explanation-eng.md",
-      "topo_order": 139,
+      "topo_order": 157,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -4642,7 +5308,228 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2670.0
+        "y_dp": 3120.0
+      }
+    },
+    {
+      "id": "auto-t4-schema-semantic-drift-eng",
+      "title": "Syntactic Validity vs Semantic Hallucination in Structured Outputs: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1005,
+      "prerequisites": [
+        "auto-t3-cfg-pushdown-grammars-details",
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t3-schema-semantic-drift-details",
+        "auto-t4-cfg-pushdown-grammars-eng",
+        "auto-t4-prompt-injection-and-messaging-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-schema-semantic-drift-eng.md",
+      "topo_order": 158,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3270.0
+      }
+    },
+    {
+      "id": "llm-t3-rope-rotary-positions-details",
+      "title": "Rotary Position Embedding (RoPE): Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1029,
+      "prerequisites": [
+        "llm-t2-rmsnorm-mechanics-idea",
+        "llm-t2-rope-rotary-positions-idea",
+        "llm-t2-why-sqrt-dk",
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t3-scaled-attention-details"
+      ],
+      "leads_to": [
+        "llm-t4-rope-rotary-positions-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-rope-rotary-positions-details.md",
+      "topo_order": 159,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2860.0
+      }
+    },
+    {
+      "id": "llm-t4-rmsnorm-mechanics-eng",
+      "title": "RMSNorm & Mean-Centering Invariance: Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 968,
+      "prerequisites": [
+        "llm-t3-mla-and-moe-details",
+        "llm-t3-residual-highways-details",
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t4-mla-and-moe-eng",
+        "llm-t4-residual-highways-eng"
+      ],
+      "leads_to": [
+        "llm-t4-rope-rotary-positions-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-rmsnorm-mechanics-eng.md",
+      "topo_order": 160,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3720.0
+      }
+    },
+    {
+      "id": "mcp-t4-tool-schema-contracts-eng",
+      "title": "JSON Schema Input Contracts & Deterministic Validation: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 977,
+      "prerequisites": [
+        "mcp-t3-capability-feature-flags-details",
+        "mcp-t3-tool-schema-contracts-details",
+        "mcp-t3-tools-resources-aci-details",
+        "mcp-t4-capability-feature-flags-eng",
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-tool-schema-contracts-eng.md",
+      "topo_order": 161,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3420.0
+      }
+    },
+    {
+      "id": "math-t4-scalar-vs-numerator-jacobian-eng",
+      "title": "Jacobian Shapes & Shape-Driven Derivative Sanity Checks: Production Systems & Edge Cases",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1004,
+      "prerequisites": [
+        "math-t3-eigenvalues-conditioning-details",
+        "math-t3-scalar-vs-numerator-jacobian-details",
+        "math-t3-softmax-and-saturation-details",
+        "math-t4-eigenvalues-conditioning-eng",
+        "math-t4-softmax-and-saturation-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t4-scalar-vs-numerator-jacobian-eng.md",
+      "topo_order": 162,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3270.0
+      }
+    },
+    {
+      "id": "res-t4-exploration-vs-exploitation-eng",
+      "title": "Scientific vs Nuisance Hyperparameters in Experiments: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1010,
+      "prerequisites": [
+        "res-t3-exploration-vs-exploitation-details",
+        "res-t3-mathiness-vs-explanation-details",
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t4-mathiness-vs-explanation-eng",
+        "res-t4-toy-problems-and-ablations-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-exploration-vs-exploitation-eng.md",
+      "topo_order": 163,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 4,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3270.0
+      }
+    },
+    {
+      "id": "llm-t4-rope-rotary-positions-eng",
+      "title": "Rotary Position Embedding (RoPE): Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 977,
+      "prerequisites": [
+        "llm-t3-rmsnorm-mechanics-details",
+        "llm-t3-rope-rotary-positions-details",
+        "llm-t3-scaled-attention-details",
+        "llm-t4-rmsnorm-mechanics-eng",
+        "llm-t4-scaled-attention-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-rope-rotary-positions-eng.md",
+      "topo_order": 164,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3870.0
       }
     }
   ]

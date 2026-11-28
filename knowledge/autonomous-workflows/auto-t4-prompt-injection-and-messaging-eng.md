@@ -10,7 +10,8 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-react-event-loops-details
 - auto-t4-react-event-loops-eng
-leads_to: []
+leads_to:
+- auto-t4-schema-semantic-drift-eng
 cross_topic_links:
 - mcp-t4-tools-resources-aci-eng
 sources:

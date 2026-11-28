@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-norms-and-unit-spheres-idea
 leads_to:
+- math-t2-scalar-vs-numerator-jacobian-idea
 - math-t3-eigenvalues-conditioning-details
+- math-t3-scalar-vs-numerator-jacobian-details
 cross_topic_links: []
 sources:
 - ref: 1

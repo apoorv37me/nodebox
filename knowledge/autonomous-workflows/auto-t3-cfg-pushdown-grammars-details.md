@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-memgpt-tiered-context-details
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-schema-semantic-drift-details
 - auto-t4-cfg-pushdown-grammars-eng
+- auto-t4-schema-semantic-drift-eng
 cross_topic_links: []
 sources:
 - ref: 1

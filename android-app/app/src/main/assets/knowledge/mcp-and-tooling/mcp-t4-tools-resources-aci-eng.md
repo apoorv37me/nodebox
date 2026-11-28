@@ -10,7 +10,8 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-host-client-server-bus-eng
-leads_to: []
+leads_to:
+- mcp-t4-tool-schema-contracts-eng
 cross_topic_links:
 - auto-t4-prompt-injection-and-messaging-eng
 sources:

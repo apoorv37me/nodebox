@@ -11,6 +11,8 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-exploration-vs-exploitation-details
+- res-t4-exploration-vs-exploitation-eng
 - res-t4-toy-problems-and-ablations-eng
 cross_topic_links:
 - llm-t4-scaled-attention-eng
