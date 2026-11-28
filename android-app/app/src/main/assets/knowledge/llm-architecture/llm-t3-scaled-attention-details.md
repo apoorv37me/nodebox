@@ -9,7 +9,9 @@ read_time_mins: 5
 prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t3-byte-bpe-tokenization-details
 - llm-t3-mla-and-moe-details
+- llm-t4-byte-bpe-tokenization-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-scaled-attention-eng
 cross_topic_links: []

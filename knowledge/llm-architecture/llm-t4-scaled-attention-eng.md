@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t4-byte-bpe-tokenization-eng
 - llm-t4-mla-and-moe-eng
 cross_topic_links:
 - res-t3-toy-problems-and-ablations-details

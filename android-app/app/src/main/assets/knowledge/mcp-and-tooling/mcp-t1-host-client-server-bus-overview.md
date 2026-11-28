@@ -8,8 +8,10 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- mcp-t1-jsonrpc-envelope-rules-overview
 - mcp-t1-tools-resources-aci-overview
 - mcp-t2-host-client-server-bus-idea
+- mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-tools-resources-aci-idea
 cross_topic_links: []
 sources:

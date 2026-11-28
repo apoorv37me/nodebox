@@ -9,6 +9,7 @@ read_time_mins: 5
 prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:

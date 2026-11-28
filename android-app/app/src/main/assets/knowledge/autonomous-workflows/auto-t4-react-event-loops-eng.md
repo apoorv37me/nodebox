@@ -10,6 +10,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t4-prompt-injection-and-messaging-eng
+- auto-t4-reflexion-episodic-critique-eng
 cross_topic_links: []
 sources:
 - ref: 1

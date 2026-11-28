@@ -9,7 +9,9 @@ read_time_mins: 6
 prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t3-silent-bugs-in-ml-details
 - res-t3-toy-problems-and-ablations-details
+- res-t4-silent-bugs-in-ml-eng
 - res-t4-three-pass-paper-reading-eng
 - res-t4-toy-problems-and-ablations-eng
 cross_topic_links: []

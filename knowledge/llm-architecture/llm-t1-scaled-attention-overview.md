@@ -8,7 +8,9 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- llm-t1-byte-bpe-tokenization-overview
 - llm-t1-mla-and-moe-overview
+- llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-why-sqrt-dk
 cross_topic_links: []

@@ -9,7 +9,9 @@ read_time_mins: 5
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
+- llm-t3-byte-bpe-tokenization-details
 - llm-t3-mla-and-moe-details
 - llm-t3-scaled-attention-details
 cross_topic_links:

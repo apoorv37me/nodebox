@@ -8,8 +8,10 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- math-t1-matrix-multiply-views-overview
 - math-t1-softmax-and-saturation-overview
 - math-t2-dot-products-and-variance-idea
+- math-t2-matrix-multiply-views-idea
 - math-t2-softmax-and-saturation-idea
 cross_topic_links: []
 sources:
