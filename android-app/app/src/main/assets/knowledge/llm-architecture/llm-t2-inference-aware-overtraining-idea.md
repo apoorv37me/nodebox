@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-flashattention-tiling-idea
+- llm-t3-flashattention-tiling-details
 - llm-t3-inference-aware-overtraining-details
-cross_topic_links: []
+cross_topic_links:
+- math-t3-adaptive-second-moments-details
 sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)

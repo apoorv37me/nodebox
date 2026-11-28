@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-chinchilla-compute-optimal-overview
 - llm-t1-mla-and-moe-overview
 leads_to:
+- llm-t1-flashattention-tiling-overview
+- llm-t2-flashattention-tiling-idea
 - llm-t2-inference-aware-overtraining-idea
 cross_topic_links: []
 sources:

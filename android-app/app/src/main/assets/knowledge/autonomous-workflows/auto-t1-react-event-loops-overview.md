@@ -18,6 +18,7 @@ leads_to:
 - auto-t1-reflexion-episodic-critique-overview
 - auto-t1-spotlighting-datamarking-overview
 - auto-t1-temporal-fact-invalidation-overview
+- auto-t1-tool-output-provenance-tags-overview
 - auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-email-triage-state-machine-idea
@@ -29,6 +30,7 @@ leads_to:
 - auto-t2-reflexion-episodic-critique-idea
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
+- auto-t2-tool-output-provenance-tags-idea
 cross_topic_links: []
 sources:
 - ref: 1

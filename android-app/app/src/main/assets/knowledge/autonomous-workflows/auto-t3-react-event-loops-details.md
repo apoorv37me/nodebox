@@ -19,6 +19,7 @@ leads_to:
 - auto-t3-reflexion-episodic-critique-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
+- auto-t3-tool-output-provenance-tags-details
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-email-triage-state-machine-eng

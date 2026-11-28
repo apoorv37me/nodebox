@@ -16,7 +16,8 @@ leads_to:
 - mcp-t2-progress-tokens-idea
 - mcp-t3-cancellation-notifications-details
 - mcp-t3-progress-tokens-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-tool-output-provenance-tags-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'

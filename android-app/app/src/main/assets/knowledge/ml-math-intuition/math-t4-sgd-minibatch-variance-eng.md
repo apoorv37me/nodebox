@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-upstream-local-gradients-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-upstream-local-gradients-eng
-leads_to: []
+leads_to:
+- math-t4-momentum-exponential-averaging-eng
 cross_topic_links: []
 sources:
 - ref: 1

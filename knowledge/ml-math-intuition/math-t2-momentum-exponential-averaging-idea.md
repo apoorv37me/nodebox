@@ -12,7 +12,10 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t2-sgd-minibatch-variance-idea
 - math-t2-softmax-and-saturation-idea
-leads_to: []
+leads_to:
+- math-t2-adaptive-second-moments-idea
+- math-t3-adaptive-second-moments-details
+- math-t3-momentum-exponential-averaging-details
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-structured-logging-idea
 - mcp-t3-progress-tokens-details
+- mcp-t3-structured-logging-details
 cross_topic_links: []
 sources:
 - ref: 1

@@ -12,6 +12,7 @@ leads_to:
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-fine-grained-experts-details
+- llm-t3-flashattention-tiling-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
 - llm-t3-multi-head-subspaces-details
@@ -22,6 +23,7 @@ leads_to:
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-fine-grained-experts-eng
+- llm-t4-flashattention-tiling-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng
 - llm-t4-multi-head-subspaces-eng

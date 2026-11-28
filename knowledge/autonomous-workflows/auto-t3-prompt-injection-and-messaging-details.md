@@ -15,12 +15,14 @@ leads_to:
 - auto-t3-loop-budget-breakers-details
 - auto-t3-outbound-recipient-allowlists-details
 - auto-t3-periodic-memory-consolidation-details
+- auto-t3-plan-act-verify-separation-details
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-schema-semantic-drift-details
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-outbound-recipient-allowlists-eng
 - auto-t4-periodic-memory-consolidation-eng
+- auto-t4-plan-act-verify-separation-eng
 - auto-t4-privilege-separation-dual-llm-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-schema-semantic-drift-eng

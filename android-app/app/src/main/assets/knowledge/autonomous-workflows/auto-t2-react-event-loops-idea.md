@@ -19,6 +19,7 @@ leads_to:
 - auto-t2-reflexion-episodic-critique-idea
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
+- auto-t2-tool-output-provenance-tags-idea
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-email-triage-state-machine-details
@@ -30,6 +31,7 @@ leads_to:
 - auto-t3-reflexion-episodic-critique-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
+- auto-t3-tool-output-provenance-tags-details
 cross_topic_links:
 - mcp-t2-host-client-server-bus-idea
 sources:

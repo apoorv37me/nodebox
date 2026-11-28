@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - math-t2-dot-products-and-variance-idea
 leads_to:
+- math-t3-adaptive-second-moments-details
 - math-t3-cross-entropy-coding-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-logsumexp-trick-details
@@ -19,6 +20,7 @@ leads_to:
 - math-t3-softmax-and-saturation-details
 - math-t3-vector-chain-rule-details
 - math-t3-weight-tying-transposes-details
+- math-t4-adaptive-second-moments-eng
 - math-t4-cross-entropy-coding-eng
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng

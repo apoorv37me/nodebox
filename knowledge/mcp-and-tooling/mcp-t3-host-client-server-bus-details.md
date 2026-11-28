@@ -17,6 +17,7 @@ leads_to:
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
 - mcp-t3-stdio-transport-framing-details
+- mcp-t3-structured-logging-details
 - mcp-t3-tool-error-self-repair-details
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-aci-linter-gated-edits-eng
@@ -28,6 +29,7 @@ leads_to:
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-sampling-nested-llm-eng
 - mcp-t4-stdio-transport-framing-eng
+- mcp-t4-structured-logging-eng
 - mcp-t4-tool-error-self-repair-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []

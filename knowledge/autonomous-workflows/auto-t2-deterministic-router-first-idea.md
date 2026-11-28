@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-plan-act-verify-separation-idea
 - auto-t3-deterministic-router-first-details
+- auto-t3-plan-act-verify-separation-details
 cross_topic_links: []
 sources:
 - ref: 1

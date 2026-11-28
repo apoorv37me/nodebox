@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
+- math-t4-momentum-exponential-averaging-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
 - math-t4-softmax-ce-fused-gradient-eng
