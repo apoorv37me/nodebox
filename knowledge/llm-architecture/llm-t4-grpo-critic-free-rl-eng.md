@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 4.2. Reinforcement Learning, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: 4.2. Reinforcement Learning)'
-  excerpt: '**Reinforcement Learning Algorithm.** In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead.'
-- ref: 2
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.1. Group Relative Policy Optimization, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 2.1. Group Relative Policy Optimization)'
-  excerpt: '._ , _𝑟𝐺_ } corresponding to the outputs within each group:'
-- ref: 3
+  location: A.3. A Comparison of GRPO and PPO, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: A.3. A Comparison of GRPO and PPO)'
+  excerpt: GRPO foregoes the value model, instead estimating the advantages from group scores.
+- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Contents)'
+  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: Contents)'
   excerpt: . .<br>29| |||5.2.2|Group Relative Policy Optimization .
+- ref: 3
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 4.2. Reinforcement Learning, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2. Reinforcement Learning)'
+  excerpt: '**Reinforcement Learning Algorithm.** In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Group Relative Policy Optimization (GRPO)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`4.2. Reinforcement Learning, Page 1`), moving `Group Relative Policy Optimization (GRPO)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`A.3. A Comparison of GRPO and PPO, Page 1`), moving `Group Relative Policy Optimization (GRPO)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Reasoning & RL` implementation of **Group Relative Policy Optimization (GRPO)** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Reinforcement`, `Learning`, `Algorithm`, `order`, `training` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `Reference`, `Reward`, `Policy` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Group Relative Policy Optimization (GRPO)** at sca
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Reasoning & RL` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -103,7 +103,7 @@ No technique in **LLM Architecture** is a free lunch. Synthesizing findings acro
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Group Relative Policy Optimization (GRPO)** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -113,4 +113,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Group Relative Policy Optimization (GRPO)` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1].

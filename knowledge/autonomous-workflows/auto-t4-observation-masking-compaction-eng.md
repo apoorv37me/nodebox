@@ -22,17 +22,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Sliding Observation Compaction Without Losing Facts. (Section: 1. Introduction)'
   excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 6.2 Conditions)'
-  excerpt: The _no observation, no reflection, no planning_ condition effectively represents the previous state of the art for agents created through large language models [12, 46, 80].
-- ref: 3
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Testing, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Testing)'
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: Testing)'
   excerpt: We further improve this strategy using the dense sliding window method in [24, 25]. We first apply the convolutional layers on the resized full image and obtain the last convolutional feature map.
+- ref: 3
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 6.2 Conditions, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.2 Conditions)'
+  excerpt: The _no observation, no reflection, no planning_ condition effectively represents the previous state of the art for agents created through large language models [12, 46, 80].
 ---
 
 ## From Clean Equations to Production Reality
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `support`, `dozen`, `back-and-forth`, `messages`, `reason` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `combined`, `memory-hierarchy`, `functions`, `event-based`, `control` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Sliding Observation Compaction Without Losing Fact
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2], and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2], and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Memory Architectures` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
   excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
 - ref: 2
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: Softmax classifier)'
-  excerpt: In the probabilistic interpretation, we are therefore minimizing the negative log likelihood of the correct class, which can be interpreted as performing *Maximum Likelihood Estimation* (MLE).
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 3.1. Model-based Rewards, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 3.1. Model-based Rewards)'
+  excerpt: In the first stage of RL, we set the learning rate to 3e-6, the KL coefficient to 0.001, the GRPO clip ratio _𝜀_ to 10, and the sampling temperature to 1 for rollout.
 - ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 3 Preliminaries, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3 Preliminaries)'
+  excerpt: To ensure a reward function with lower variance, prior works normalize the rewards, such that E _x,y∼D_ [ _rϕ_ ( _x, y_ )] = 0 for all _x_ .
 ---
 
 ## From Clean Equations to Production Reality
@@ -89,7 +89,7 @@ When deploying or modifying **Importance Sampling & Clipped Likelihood Ratios** 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2], and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Probability & Gradients` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

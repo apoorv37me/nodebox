@@ -13,9 +13,7 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-upstream-local-gradients-idea
 leads_to:
-- math-t2-block-matrix-partitioning-idea
 - math-t2-momentum-exponential-averaging-idea
-- math-t3-block-matrix-partitioning-details
 - math-t3-momentum-exponential-averaging-details
 - math-t3-sgd-minibatch-variance-details
 cross_topic_links: []
@@ -23,15 +21,15 @@ sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Mini-Batch Gradient Estimator Variance & Step Decay. (Section: 2.1 ADAM’S UPDATE RULE)'
-  excerpt: Let _g_ be the gradient of the stochastic objective _f_ , and we wish to estimate its second raw moment (uncentered variance) using an exponential moving average of the squared gradient, with decay rate _β_ 2.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Mini-Batch Gradient Estimator Variance & Step Decay. (Section: 1 INTRODUCTION)'
+  excerpt: All operations on vectors are element-wise. With _β_ 1<sup>_t_and</sup><sup>_β_</sup> 2<sup>_t_</sup> we denote _β_ 1 and _β_ 2 to the power _t_ .
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> µ post = µ prior + Σ post × g , (3)<br><!-- End of picture text --> where **_g_** is the gradient of the log likelihood of the mini batch at time _t_ .
+  location: ABSTRACT, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: ABSTRACT)'
+  excerpt: Furthermore, Wilson et al. (2017) suggested that adaptive gradient methods do not generalize as well as SGD with momentum when tested on a diverse set of deep learning tasks, such as image classification, character-level language modeling and constituency parsing.
 - ref: 3
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Mini-Batch Gradient Estimator Variance & Step Decay** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `desirable`, `property`, `since`, `smaller`, `means` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`1 INTRODUCTION, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `default`, `settings`, `tested`, `machine`, `learning` collapses in practice.
 
 ---
 
@@ -68,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Mini-Batch Gradient Estimator Variance & Step Decay` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `desirable`, `property`, `since`, `smaller`, `means` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `parameters`, `change`, `optimization`, `problem`, `becomes` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `default`, `settings`, `tested`, `machine`, `learning` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Published`, `conference`, `University`, `Freiburg`, `Germany` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

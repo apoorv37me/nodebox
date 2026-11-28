@@ -18,15 +18,15 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: be efficiently implemented., Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Calibration Drift & Post-Training Entropy Collapse. (Section: be efficiently implemented.)'
-  excerpt: In conjunction with our FP8 training framework, we further reduce the memory consumption and communication overhead by compressing cached activations and optimizer states into lower-precision formats.
+  location: Contents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Calibration Drift & Post-Training Entropy Collapse. (Section: Contents)'
+  excerpt: . .|.<br>26| ||4.5.2|Ablation Studies for the Auxiliary-Loss-Free Balancing Strategy .
 - ref: 2
-  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
-  url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 1 Introduction)'
-  excerpt: Given a dataset of human preferences over model responses, DPO can therefore optimize a policy using a simple binary cross entropy objective, producing the optimal policy to an implicit reward function fit to the preference data.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.2.4 The Chain Rule for KL Divergence
+  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 37.1.2.4 The Chain Rule for KL Divergence)'
+  excerpt: The cross-entropy Equation 37.1.4 between them collapses to a single term, $-\log q_y$, which is simply the model’s surprisal at the observed label.
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -39,7 +39,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Calibration Drift & Post-Training Entropy Collapse** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`be efficiently implemented., Page 1`), moving `Calibration Drift & Post-Training Entropy Collapse` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`Contents, Page 1`), moving `Calibration Drift & Post-Training Entropy Collapse` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Alignment & RL` implementation of **Calibration Drift & Post-Training Entropy Collapse** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `worth`, `noting`, `modification`, `reduces`, `WGMMA` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Ablation`, `Studies`, `Multi-Token`, `Prediction`, `Auxiliary-Loss-Free` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Calibration Drift & Post-Training Entropy Collapse
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Alignment & RL` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

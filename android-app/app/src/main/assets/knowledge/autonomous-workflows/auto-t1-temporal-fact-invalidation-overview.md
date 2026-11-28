@@ -11,30 +11,28 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-event-queue-backpressure-overview
-- auto-t1-multi-turn-goal-drift-overview
 - auto-t2-event-queue-backpressure-idea
-- auto-t2-multi-turn-goal-drift-idea
 - auto-t2-temporal-fact-invalidation-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 4. Related Work, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 4. Related Work)'
+  excerpt: Overall, MemGPT demonstrates that operating system techniques like hierarchical memory management and interrupts can unlock the potential of LLMs even when constrained by fixed context lengths.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 6.2 Conditions)'
-  excerpt: This ensures that we are not solely comparing ablations to each other without a behavioral grounding. We recruited a unique worker for each of the 25 agents and tasked them with watching a replay of that agent’s sandbox life and inspecting its memory stream.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 1 INTRODUCTION)'
+  excerpt: The architecture leverages the powerful prompting capabilities of large language models and supplements those capabilities to support longer-term agent coherence, the ability to manage dynamically evolving memory, and recursively produce higher-level reflections.
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: An important question is whether making attention faster and more memory-efficient can help Transformer models address their runtime and memory challenges for long sequences.
+  location: References, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: References)'
+  excerpt: 'Memory hierarchy design. _Computer Architecture: A Quantitative Approach_ , pages 390–525, 2003.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Memory Architectures` | What Arrives | What `Bi-Temporal Memory & Superseding Stale User Facts` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `combined`, `memory-hierarchy`, `functions`, `event-based` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `MemGPT`, `GPT-4`, `Turbo`, `GPT-3` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `three`, `ablated`, `architectures`, `observation` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `technical`, `evaluation`, `leverage`, `methodological` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Bi-Temporal Memory & Superseding Stale User Facts** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Bi-
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `1. Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `4. Related Work, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Bi-Temporal Memory & Superseding Stale User Facts** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 

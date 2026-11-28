@@ -16,23 +16,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 2 Related Work, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Depth-Aware Residual Scaling & Logit Softcapping. (Section: 2 Related Work)'
-  excerpt: However, the approach mainly aims at improving residual networks and can not be freely switched without modifying all initialization layers.
-- ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: 'Initialization is not the whole answer to depth, though. The variance argument describes the network at step $0$ only: once SGD has moved the weights, nothing keeps the per-layer factor of Equation 4.4.3 near $1$.'
-- ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
   location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Abstract)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Depth-Aware Residual Scaling & Logit Softcapping. (Section: Abstract)'
   excerpt: We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.
+- ref: 2
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 2 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 2 Related Work)'
+  excerpt: However, the approach mainly aims at improving residual networks and can not be freely switched without modifying all initialization layers.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.2.3 Activations, Gradients, and Training across Depth
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: Let us compare their training curves and final validation accuracies.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Normalization & Stability` | What Arrives | What `Depth-Aware Residual Scaling & Logit Softcapping` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Nevertheless`, `still`, `follow`, `original` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Kaiming`, `Xiangyu`, `Zhang`, `Shaoqing` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `mathcal`, `layer-10`, `activations`, `layer-1` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Nevertheless`, `still`, `follow`, `original` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Depth-Aware Residual Scaling & Logit Softcapping** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Dep
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, the primary problem framing around `2 Related Work, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Deep Residual Learning for Image Recognition (He et al., 2015)`, the primary problem framing around `Abstract, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Depth-Aware Residual Scaling & Logit Softcapping**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -81,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Deep Residual Learning for Image Recognition (He et al., 2015)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Numerical Stability and Initialization`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

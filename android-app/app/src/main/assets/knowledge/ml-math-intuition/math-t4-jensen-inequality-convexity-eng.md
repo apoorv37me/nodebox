@@ -20,7 +20,7 @@ sources:
   url: https://arxiv.org/abs/1412.6980
   location: 10 APPENDIX, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Convexity, Jensen''s Inequality & Lower-Bound Intuition. (Section: 10 APPENDIX)'
-  excerpt: We apply Lemma 10.4 to the above inequality and derive the regret bound by summing across all the dimensions for _i ∈_ 1 _, ..., d_ in the upper bound of _ft_ ( _θt_ ) _− ft_ ( _θ_<sup>_∗_</sup> ) and the sequence of
+  excerpt: <!-- Start of picture text --> 1 ) v t,i<br>gt,i ( θt,i − θ,i ∗ ) = (1 − βt ( θt,i − θ,t ∗ )2 − ( θt +1 ,i − θ ,i ∗ )2<br>2 αt (1 − β 1 ,t ) <br>1<br>β 1 ,t v t 4 − 1 ,i mt− 1 ,i 1 ) v t,i<br>+ ( θ,i ∗ − θt,i ) √ αt− 1
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -32,7 +32,7 @@ sources:
   url: https://arxiv.org/abs/1412.6980
   location: 10 APPENDIX, Page 1
   note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 10 APPENDIX)'
-  excerpt: <!-- Start of picture text --> 1 ) v t,i<br>gt,i ( θt,i − θ,i ∗ ) = (1 − βt ( θt,i − θ,t ∗ )2 − ( θt +1 ,i − θ ,i ∗ )2<br>2 αt (1 − β 1 ,t ) <br>1<br>β 1 ,t v t 4 − 1 ,i mt− 1 ,i 1 ) v t,i<br>+ ( θ,i ∗ − θt,i ) √ αt− 1
+  excerpt: The following two lemmas are used to support our main theorem. We also use some definitions simplify our notation, where _gt_ ≜ _∇ft_ ( _θt_ ) and _gt,i_ as the _i_<sup>th</sup> element.
 ---
 
 ## From Clean Equations to Production Reality
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `apply`, `Lemma`, `above`, `inequality`, `derive` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `apply`, `Lemma`, `above` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

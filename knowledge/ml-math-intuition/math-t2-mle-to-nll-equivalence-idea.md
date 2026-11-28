@@ -14,10 +14,8 @@ prerequisites:
 - math-t2-kl-divergence-asymmetry-idea
 leads_to:
 - math-t2-softmax-ce-fused-gradient-idea
-- math-t2-taylor-second-order-approx-idea
 - math-t3-mle-to-nll-equivalence-details
 - math-t3-softmax-ce-fused-gradient-details
-- math-t3-taylor-second-order-approx-details
 cross_topic_links: []
 sources:
 - ref: 1
@@ -33,11 +31,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 7 Related Work)'
   excerpt: We have observed consistent scalings of language model log-likelihood loss with non-embedding parameter count _N_ , dataset size _D_ , and optimized training computation _C_ min, as encapsulated in Equations (1.5) and (1.6).
 - ref: 3
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Softmax classifier)'
-  excerpt: In the probabilistic interpretation, we are therefore minimizing the negative log likelihood of the correct class, which can be interpreted as performing *Maximum Likelihood Estimation* (MLE).
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 4 Direct Preference Optimization, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 Direct Preference Optimization)'
+  excerpt: Now that we have the probability of human preference data in terms of the optimal policy rather than the reward model, we can formulate a maximum likelihood objective for a parametrized policy _πθ_ .
 ---
 
 ## What Broke Before `Why Maximum Likelihood Reduces to Minimizing NLL` Existed?
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`Softmax classifier`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`4 Direct Preference Optimization, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

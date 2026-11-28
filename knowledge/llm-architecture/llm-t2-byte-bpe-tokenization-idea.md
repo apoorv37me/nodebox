@@ -19,23 +19,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Byte-Level BPE & Vocabulary Trade-Offs. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: To this end, we add "positional encodings" to the input embeddings at the bottoms of the encoder and decoder stacks.
-- ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
   location: 2 Background and Methods, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 2 Background and Methods)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Byte-Level BPE & Vocabulary Trade-Offs. (Section: 2 Background and Methods)'
   excerpt: We train language models on WebText2, an extended version of the WebText [RWC<sup>+</sup> 19] dataset, tokenized using byte-pair encoding [SHB15] with a vocabulary size _n_ vocab = 50257.
+- ref: 2
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 3.4 Embeddings and Softmax, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.4 Embeddings and Softmax)'
+  excerpt: To this end, we add "positional encodings" to the input embeddings at the bottoms of the encoder and decoder stacks.
 - ref: 3
-  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
-  url: https://arxiv.org/abs/2106.09685
-  location: 5.1 BASELINES, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.1 BASELINES)'
-  excerpt: These special tokens have trainable word embeddings and are generally not in the model’s vocabulary. Where to place such tokens can have an impact on performance.
+  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
+  url: https://arxiv.org/abs/2104.09864
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: We kindly argue that previous relative position encoding-based approaches are not compatible with linear self-attention.
 ---
 
 ## What Broke Before `Byte-Level BPE & Vocabulary Trade-Offs` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Byte-Level BPE & Vocabulary Trade-Offs**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.4 Embeddings and Softmax, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`2 Background and Methods, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `power-law`, `exponents`, `scaling`, `train`, `language` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **By
 
 > ****Byte-Level BPE & Vocabulary Trade-Offs** isolates the structuralinvariant inside `Tokenization & Embeddings`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Attention Is All You Need (Vaswani et al., 2017)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Byte-Level BPE & Vocabulary Trade-Offs` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `power-law`, `exponents`, `scaling`, `train`, `language` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `power-law`, `exponents`, `scaling`, `train`, `language` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`5.1 BASELINES, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Byte-Level BPE & Vocabulary Trade-Offs` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Attention Is All You Need (Vaswani et al., 2017)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2].

@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FlashAttention SRAM Tiling & IO Complexity. (Section: 1 Introduction)'
-  excerpt: In each block, FlashAttention loops over blocks of **Q** matrix (blue arrows), loading them to SRAM, and writing the output of the attention computation back to HBM.
+  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FlashAttention SRAM Tiling & IO Complexity. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
+  excerpt: . , ℓ𝑇𝑟_ of size _𝐵𝑟_ each, divide _𝑚_ into _𝑇𝑟_ blocks _𝑚_ 1 _, .
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: . , ℓ𝑇𝑟_ of size _𝐵𝑟_ each, divide _𝑚_ into _𝑇𝑟_ blocks _𝑚_ 1 _, .
+  excerpt: We apply two established techniques (tiling, recomputation) to overcome the technical challenge of computing exact attention in sub-quadratic HBM accesses.
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: We apply two established techniques (tiling, recomputation) to overcome the technical challenge of computing exact attention in sub-quadratic HBM accesses.
+  excerpt: . , ℓ𝑇𝑟_ of size _𝐵𝑟_ each, divide _𝑚_ into _𝑇𝑟_ blocks _𝑚_ 1 _, .
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Hardware-Aware Kernels` breaks when **FlashAttention SRAM Tiling & IO Complexity** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`1 Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
+Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
 
 $$\mathcal{J}_{\text{flashatten}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -62,7 +62,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `FlashAttention SRAM Tiling & IO Complexity` processes concrete inputs involving `argue`, `missing`, `principle`, `making`, `attention`:
+Let's walk through what happens on a single forward/execution pass when `FlashAttention SRAM Tiling & IO Complexity` processes concrete inputs involving `Divide`, `blocks`, `on-chip`, `compute`, `rowmax`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Hardware-Aware Kernels` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

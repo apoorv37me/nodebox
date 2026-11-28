@@ -24,11 +24,11 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 3.4.3 Long-term decay of RoPE)'
   excerpt: We can group entries of vectors **_q_** = **_W_** _q_ **_x_** _m_ and **_k_** = **_W_** _k_ **_x_** _n_ in pairs, and the inner product of RoPE in Equation (16) can be written as a complex number multiplication.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.5 Positional Encoding, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.5 Positional Encoding)'
-  excerpt: That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2 _π_ to 10000 _·_ 2 _π_ .
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 3.1.4. Long Context Extension, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.1.4. Long Context Extension)'
+  excerpt: YaRN was specifically applied to the decoupled shared key **k** _𝑡_<sup>_𝑅_as it is responsible for carrying RoPE (Su et al., 2024).For YaRN, we set the scale</sup> _𝑠_ to 40, _𝛼_ to 1, _𝛽_ to 32, and the target maximum context length to 160K.
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -94,7 +94,7 @@ When deploying or modifying **RoPE Frequency Scaling & Long-Context Extension** 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1], `Attention Is All You Need (Vaswani et al., 2017)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Positional Geometry` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

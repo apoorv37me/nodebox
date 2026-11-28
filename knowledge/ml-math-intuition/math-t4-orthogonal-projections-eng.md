@@ -22,7 +22,7 @@ sources:
   url: https://arxiv.org/abs/2305.14314
   location: 2 Background, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 2 Background)'
-  excerpt: 'LoRA augments a linear projection through an additional factorized projection. Given a projection **XW** = **Y** with **X** _∈_ R<sup>_b×h_</sup> , **W** _∈_ R<sup>_h×o_</sup> LoRA computes:'
+  excerpt: LoRA augments a linear projection through an additional factorized projection.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Different`, `finetuning`, `methods`, `memory`, `requirements` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Low-rank`, `Adapters`, `Adapter`, `finetuning`, `method` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

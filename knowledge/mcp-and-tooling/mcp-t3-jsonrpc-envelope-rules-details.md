@@ -23,19 +23,19 @@ sources:
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
   note: 'Primary evidence grounding the core mechanism and problem bounds of JSON-RPC 2.0 Request, Result & Notification Framing. (Section: Introduction & Overview)'
-  excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
+  excerpt: 'The Request object has the following members: - jsonrpc A String specifying the version of the JSON-RPC protocol.'
 - ref: 2
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Security Warning
-  note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Security Warning)'
-  excerpt: These *requests* and *notifications* **MAY** be batched. - The server **SHOULD NOT** close the SSE stream before sending a JSON-RPC *response* per each received JSON-RPC *request*, unless the session expires.
+  location: Custom Transports
+  note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Custom Transports)'
+  excerpt: Implementers who choose to support custom transports **MUST**ensure they preserve the JSON-RPC message format and lifecycle requirements defined by MCP.
 - ref: 3
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Initialization)'
-  excerpt: This also permits backwards compatibility with prior protocol versions that do not explicitly support JSON-RPC batches.
+  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
+  location: User Interaction Model
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: User Interaction Model)'
+  excerpt: 'Example roots for different use cases: Clients **SHOULD**return standard JSON-RPC errors for common failure cases: - Client does not support roots: `-32601` (Method not found) - Internal errors: `-32603` Example error: 1.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `JSON-RPC 2.0 Request, Result & Notification Framing` processes concrete inputs involving `jsonrpc`, `method`, `subtract`, `params`, `result`:
+Let's walk through what happens on a single forward/execution pass when `JSON-RPC 2.0 Request, Result & Notification Framing` processes concrete inputs involving `JSON-RPC`, `Request`, `objects`, `Response`, `existing`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Wire Protocol` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **JSON-RPC 2.0 Request, Result & Notification Framing** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Lifecycle & Capability Negotiation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **JSON-RPC 2.0 Request, Result & Notification Framing** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Client Roots & Workspace Boundaries`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

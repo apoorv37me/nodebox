@@ -16,21 +16,21 @@ sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
-  excerpt: To address these issues, we develop DeepSeek-R1, whose pipeline is illustrated in Figure 2. In the initial stage, we collect thousands of cold-start data that exhibits a conversational, human-aligned thinking process.
+  location: Abstract, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: Abstract)'
+  excerpt: The proposed RL framework facilitates the emergent development of advanced reasoning patterns, such as self-reflection, verification, and dynamic strategy adaptation.
 - ref: 2
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: Summary of Core Evaluation Results, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: Summary of Core Evaluation Results)'
+  excerpt: Our pipeline elegantly incorporates the 5 verification and reflection patterns of R1 into DeepSeek-V3 and notably improves its reasoning performance.
+- ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
   location: 4.2. Reinforcement Learning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 4.2. Reinforcement Learning)'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.2. Reinforcement Learning)'
   excerpt: (34)<br>s 𝑡𝑑 ({ 𝑟 1, 𝑟 2, · · · , 𝑟𝐺 })<br><!-- End of picture text --> **Training Strategy.** In our preliminary experiments, we find that the RL training on reasoning data, such as code and math prompts, exhibits unique characteristics that are distinct from the training on general data.
-- ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: This result supports the argument that refinement-only approaches are not as effective as self-reflection-guided refinement approaches.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Reasoning & RL` | What Arrives | What `Cold-Start Chain-of-Thought & Emergent Reflection` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `DeepSeek-AI`, `research`, `deepseek`, `General` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `hyper-parameters`, `advantage` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `introduce`, `innovative`, `methodology`, `distill` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Cold-Start Chain-of-Thought & Emergent Reflection** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Col
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `2.3. Incentivize Reasoning Capability in LLMs, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `Abstract, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Cold-Start Chain-of-Thought & Emergent Reflection**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

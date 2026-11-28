@@ -20,21 +20,21 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 1 Introduction)'
-  excerpt: We introduce a novel method, namely Rotary Position Embedding(RoPE), to leverage the positional information into the learning process of PLMS.
+  location: 4.4 Performer with RoPE, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 4.4 Performer with RoPE)'
+  excerpt: In these experiments, we carried out some modifications on WoBERT Su [2020] by replacing the absolute position embedding with our proposed RoPE.
 - ref: 2
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
-  excerpt: However, RoPE is incompatible with low-rank KV compression. To be specific, RoPE is position-sensitive for both keys and queries.
-- ref: 3
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
   location: 3.5 Positional Encoding, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.5 Positional Encoding)'
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.5 Positional Encoding)'
   excerpt: That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2 _π_ to 10000 _·_ 2 _π_ .
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.2. Hyper-Parameters)'
+  excerpt: After the pre-training stage, we apply YaRN (Peng et al., 2023a) for context extension and perform two additional training phases, each comprising 1000 steps, to progressively expand the context window from 4K to 32K and then to 128K.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Positional Geometry` | What Arrives | What `RoPE Frequency Scaling & Long-Context Extension` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Radford`, `Narasimhan`, `previous`, `Parikh` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Comparing`, `RoFormer`, `tuning`, `downstream` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `compressed`, `latent` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `position`, `dimension` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **RoPE Frequency Scaling & Long-Context Extension** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **RoP
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, the primary problem framing around `1 Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, the primary problem framing around `4.4 Performer with RoPE, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **RoPE Frequency Scaling & Long-Context Extension**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Attention Is All You Need (Vaswani et al., 2017)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Attention Is All You Need (Vaswani et al., 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

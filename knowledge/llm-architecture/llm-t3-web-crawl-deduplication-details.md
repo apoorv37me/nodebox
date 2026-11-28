@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 2 Background, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of URL Filtering & MinHash Fuzzy Deduplication. (Section: 2 Background)'
-  excerpt: Finally, **Dolma** [38] has a Common Crawl-based subset that uses fastText for language classification, heuristic rules from MassiveText and C4 for quality filtering, rules- and classifier-based toxicity filtering, and URL, document and paragraph-level deduplication using a Bloom filter.
+  location: 3.5 Adding C4’s filters, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of URL Filtering & MinHash Fuzzy Deduplication. (Section: 3.5 Adding C4’s filters)'
+  excerpt: '<!-- Start of picture text --> 48<br>46<br>45<br>44<br>42<br>0 60 120 180 240 300 360<br>Training tokens (billions)<br>RefinedWeb Global minhash<br>Individual minhash Base filtering<br>Aggregate Acc (%)<br><!-- End of picture text --> Figure 5: **Individual minhash deduplication study** .'
 - ref: 2
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
   location: 2 Background, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 2 Background)'
-  excerpt: '**RedPajama v2** [34] has 84 Common Crawl snapshots released unfiltered and non-deduplicated but with labels from filtering techniques from `cc_net` , C4, MassiveText, RefinedWeb and others, as well as deduplication labels for exact (Bloom filter) and fuzzy (MinHash) deduplication.'
+  excerpt: The curation and relative performance of different web text-based pretraining datasets therefore heavily depends on a given dataset’s filtering and deduplication pipeline.
 - ref: 3
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 3.4 Deduplication, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.4 Deduplication)'
-  excerpt: '<!-- Start of picture text --> 48<br>46<br>44<br>42<br>0 60 120 180 240 300 360<br>Training tokens (billions)<br>RefinedWeb Base filtering<br>Global minhash<br>Aggregate Acc (%)<br><!-- End of picture text --> Figure 3: **Global minhash deduplication study** .'
+  location: 3.2 Text extraction, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2 Text extraction)'
+  excerpt: Concretely, we applied URL filtering using a blocklist [51] to remove adult content, applied a fastText language classifier [52, 26] to keep only English text with a score _>_ = 0 _._ 65, and applied quality and repetition filters from MassiveText [41], using the original thresholds.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Pretraining Data Cleaning` breaks when **URL Filtering & MinHash Fuzzy Deduplication** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`2 Background, Page 1`), the core mechanism governs how state and sensitivity transform across `Pretraining Data Cleaning` [1]:
+Grounded in `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`3.5 Adding C4’s filters, Page 1`), the core mechanism governs how state and sensitivity transform across `Pretraining Data Cleaning` [1]:
 
 $$\mathcal{J}_{\text{web-crawl-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `URL Filtering & MinHash Fuzzy Deduplication` processes concrete inputs involving `deduplication`, `RedPajama`, `composite`, `dataset`, `includes`:
+Let's walk through what happens on a single forward/execution pass when `URL Filtering & MinHash Fuzzy Deduplication` processes concrete inputs involving `Start`, `picture`, `Training`, `tokens`, `billions`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Pretraining Data Cleaning` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Token Prediction (MTP) Training Heads. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: Inspired by Gloeckle et al. (2024), we investigate and set a Multi-Token Prediction (MTP) objective for DeepSeek-V3, which extends the prediction scope to multiple future tokens at each position.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Token Prediction (MTP) Training Heads. (Section: 1. Introduction)'
+  excerpt: '- We investigate a Multi-Token Prediction (MTP) objective and prove it beneficial to model performance. It can also be used for speculative decoding for inference acceleration.'
 - ref: 2
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
@@ -30,18 +30,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Training Objectives. (Section: A.1. DeepSeek-V3)'
   excerpt: The pre-training dataset contains a substantial amount of mathematical and code-related content, indicating that DeepSeek-V3-Base has been exposed to a significant volume of reasoning trace data.
 - ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 2.2. Multi-Token Prediction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.2. Multi-Token Prediction)'
-  excerpt: Our principle of maintaining the causal chain of predictions is similar to that of EAGLE (Li et al., 2024b), but its primary objective is speculative decoding (Leviathan et al., 2023; Xia et al., 2023), whereas we utilize MTP to improve training.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 3.1.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1.2. Hyper-Parameters)'
+  excerpt: We set the maximum sequence length to 4K, and train DeepSeek-V2 on 8.1T tokens. We leverage pipeline parallelism to deploy different layers of a model on different devices, and for each layer, the routed experts will be uniformly deployed on 8 devices ( _𝐷_ = 8).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Multi-Token Prediction (MTP) Training Heads** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`), moving `Multi-Token Prediction (MTP) Training Heads` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`), moving `Multi-Token Prediction (MTP) Training Heads` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Training Objectives` implementation of **Multi-Token Prediction (MTP) Training Heads** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Illustration`, `Multi-Token`, `Prediction`, `implementation`, `complete` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `pre-training`, `stage`, `training`, `DeepSeek-V3`, `trillion` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -94,7 +94,7 @@ When deploying or modifying **Multi-Token Prediction (MTP) Training Heads** at s
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Training Objectives` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

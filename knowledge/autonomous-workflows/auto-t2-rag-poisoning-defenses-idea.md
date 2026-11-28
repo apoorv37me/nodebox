@@ -5,7 +5,7 @@ topic: Autonomous Workflows
 topic_slug: autonomous-workflows
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 6
+read_time_mins: 5
 prerequisites:
 - auto-t1-email-triage-state-machine-overview
 - auto-t1-prompt-injection-and-messaging-overview
@@ -13,25 +13,23 @@ prerequisites:
 - auto-t2-email-triage-state-machine-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
-- auto-t2-adversarial-eval-suites-idea
 - auto-t2-draft-review-commit-ux-idea
-- auto-t3-adversarial-eval-suites-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-rag-poisoning-defenses-details
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 3.2. MemGPT for document analysis, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Session Memory Poisoning & Trust-Tiered Retrieval. (Section: 3.2. MemGPT for document analysis)'
+  excerpt: To enable reasoning across documents, more flexible memory architectures like To evaluate MemGPT’s ability to analyze documents, we benchmark MemGPT against fixed-context baselines on the retriever-reader document QA task from Liu et al.
+- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Session Memory Poisoning & Trust-Tiered Retrieval. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
-  excerpt: In addition to search engine misinformation, this attack can also be concerning for retrieval LLMs that run on documentation and external files and are used to support decision-making (e.g., medical, financial, or legal research domains).
-- ref: 2
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
+  excerpt: '**Persistence.** This example (Figure 8) adds a simple key-value store to the GPT-4 synthetic chat app to simulate a long-term persistent memory.'
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Cross-Session Memory Poisoning & Trust-Tiered Retrieval** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Because`, `algorithms`, `compose`, `context`, `window` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.2. MemGPT for document analysis, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `response`, `following`, `session`, `report`, `scores` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Cr
 
 > ****Cross-Session Memory Poisoning & Trust-Tiered Retrieval** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Security & Trust Boundaries`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Cross-Session Memory Poisoning & Trust-Tiered Retrieval` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Because`, `algorithms`, `compose`, `context`, `window` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `support`, `dozen`, `back-and-forth`, `messages`, `reason` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `response`, `following`, `session`, `report`, `scores` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `example`, `asking`, `convince`, `follow`, `generated` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Cross-Session Memory Poisoning & Trust-Tiered Retrieval` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2].

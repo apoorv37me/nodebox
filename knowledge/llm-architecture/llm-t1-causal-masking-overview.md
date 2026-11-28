@@ -17,7 +17,7 @@ sources:
   url: https://arxiv.org/abs/2205.14135
   location: '3.3 Extension: Block-Sparse FlashAttention, Page 1'
   note: 'Primary evidence grounding the core mechanism and problem bounds of Autoregressive Causal Masking. (Section: 3.3 Extension: Block-Sparse FlashAttention)'
-  excerpt: Given a predefined block sparsity mask **M** ∈{0 _,_ 1}<sup>_𝑁_/</sup><sup>_𝐵𝑟_×</sup><sup>_𝑁_/</sup><sup>_𝐵𝑐_</sup> we can easily adapt Algorithm 1 to only compute the nonzero blocks of the attention matrix.
+  excerpt: 6 Given a predefined block sparsity mask **M** ∈{0 _,_ 1}<sup>_𝑁_/</sup><sup>_𝐵𝑟_×</sup><sup>_𝑁_/</sup><sup>_𝐵𝑐_</sup> we can easily adapt Algorithm 1 to only compute the nonzero blocks of the attention matrix.
 - ref: 2
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
@@ -56,7 +56,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Core Transformer` | What Arrives | What `Autoregressive Causal Masking` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `predefined`, `block`, `sparsity`, `easily` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `inputs`, `matrix`, `compute`, `Start` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `encoder-decoder`, `attention`, `layers`, `queries` [3] | Silent drift accumulates with no clear diagnostic trail |
 

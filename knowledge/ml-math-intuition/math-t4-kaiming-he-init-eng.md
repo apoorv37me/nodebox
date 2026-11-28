@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.1 Xavier Initialization
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$). (Section: 4.4.2.1 Xavier Initialization)'
-  excerpt: $$ Preserving forward variance across the layer requires $n_{\textrm{in}}\tau^2 = 1$. By Equation 4.4.3 with unit slope, preserving backward gradient variance requires $n_{\textrm{out}}\tau^2 = 1$.
+  location: 4.4.2.3 Activations, Gradients, and Training across Depth
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$). (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: 'To see how this variance propagation governs real training, we now define a 10-hidden-layer ReLU classifier `DeepMLP` parameterized by a per-layer standard-deviation rule `std(n_in, n_out)`:'
 - ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
@@ -39,7 +39,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.1 Xavier Initialization`), moving `Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`), moving `Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `choose`, `initial`, `weight`, `variance`, `layer` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `activations`, `layer`, `gradient`, `Xavier`, `Notice` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

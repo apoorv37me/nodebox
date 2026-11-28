@@ -30,11 +30,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: be efficiently implemented.)'
   excerpt: In order to ensure accurate scales and simplify the framework, we calculate the maximum absolute value online for each `1x128` activation tile or `128x128` weight block.
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 5. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 5. Conclusion, Limitation, and Future Work)'
+  excerpt: The conclusion about online or offline preference alignment can vary in different contexts, and we reserve a more thorough comparison and analysis between them for future work.
 ---
 
 ## From Clean Equations to Production Reality
@@ -94,7 +94,7 @@ When deploying or modifying **Online Softmax Running-Max Rescaling** at scale, r
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Attention Is All You Need (Vaswani et al., 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Hardware-Aware Kernels` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

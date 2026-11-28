@@ -22,15 +22,15 @@ sources:
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  location: 2.1. Basic Architecture, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.1. Basic Architecture)'
+  excerpt: Figure 2 | Illustration of the basic architecture of DeepSeek-V3. Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training.
 - ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
-  excerpt: MemGPT with GPT-4 on the other hand is unaffected with the number of nesting levels and is able to perform the nested lookup by accessing the key-value pairs stored in main context repeatedly via function queries.
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: A.3. A Comparison of GRPO and PPO, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: A.3. A Comparison of GRPO and PPO)'
+  excerpt: Multi-Token Prediction (MTP) component is also leveraged for self-speculative decoding, significantly accelerating the decoding speed and effectively minimizing the completion time for the longest samples.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `compressed`, `latent`, `vector`, `denotes` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `blue-boxed`, `vectors`, `cached`, `generation` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Illustration`, `basic`, `architecture`, `DeepSeek-V3` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Autoregressive KV-Cache Memory Arithmetic** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +71,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Deep
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Autoregressive KV-Cache Memory Arithmetic**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

@@ -18,23 +18,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 4.2 Gradient Analysis, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 4.2 Gradient Analysis)'
-  excerpt: On the other hand, the negative correlation acts as an implicit learning rate adaptor and dynamically controls the norm of gradients which avoids large-norm weight matrix and improves model convergence.
-- ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.5 Exercises
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.4.5 Exercises)'
-  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
-- ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
   location: 2. Related Work, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2. Related Work)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 2. Related Work)'
   excerpt: When a gated shortcut is “closed” (approaching zero), the layers in highway networks represent _non-residual_ functions.
+- ref: 2
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 3 Background, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 3 Background)'
+  excerpt: (3) at the cost of sacrificing the invariance that mean normalization affords. When the mean of summed inputs is zero, RMSNorm is exactly equal to LayerNorm.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.5 Exercises
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.5 Exercises)'
+  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Normalization & Stability` | What Arrives | What `Pre-Norm Residual Gradient Highways` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `denotes`, `diagonal` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Concurrent`, `highway`, `networks`, `present` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Because`, `hidden`, `units`, `within` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `vanilla`, `network`, `might`, `suffer` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Pre-Norm Residual Gradient Highways** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Pre
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, the primary problem framing around `4.2 Gradient Analysis, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Deep Residual Learning for Image Recognition (He et al., 2015)`, the primary problem framing around `2. Related Work, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Pre-Norm Residual Gradient Highways**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Deep Residual Learning for Image Recognition (He et al., 2015)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Numerical Stability and Initialization`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

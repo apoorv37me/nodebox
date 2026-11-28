@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.2. Device-Limited Routing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: 2.2.2. Device-Limited Routing)'
-  excerpt: Due to the fine-grained expert segmentation in DeepSeekMoE, the number of activated experts can be large, so the MoE-related communication will be more costly if we apply expert parallelism.
+  location: 3.1.3. Infrastructures, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: 3.1.3. Infrastructures)'
+  excerpt: Moreover, in order to further improve the training efficiency, we overlap the computation of shared experts with the expert parallel all-to-all communication.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: <!-- Start of picture text --> 𝑁𝑠 𝑁𝑟<br>h 𝑡 ′ = u 𝑡 + ∑︁ FFN 𝑖 ( 𝑠 ) ( u 𝑡 ) + ∑︁ 𝑔𝑖 , 𝑡 FFN 𝑖 ( 𝑟 ) ( u 𝑡 ), (12)<br>𝑖 =1 𝑖 =1<br><!-- End of picture text --> <!-- Start of picture text --> 𝑔𝑖 ′ , 𝑡<br>𝑔𝑖 , 𝑡 = ,
+  location: 3.4.1. Prefilling, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 3.4.1. Prefilling)'
+  excerpt: From this perspective, each token will select 9 experts during routing, where the shared expert is regarded as a heavy-load one that will always be selected.
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: We implement FlashAttention in CUDA to achieve fine-grained control over memory access and fuse all the attention operations into one GPU kernel.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Fine-Grained & Always-On Shared Experts** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.2. Device-Limited Routing, Page 1`), moving `Fine-Grained & Always-On Shared Experts` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.1.3. Infrastructures, Page 1`), moving `Fine-Grained & Always-On Shared Experts` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Mixture of Experts` implementation of **Fine-Grained & Always-On Shared Experts** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `denote`, `numbers`, `shared`, `experts`, `routed` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `employs`, `zero-bubble`, `pipeline`, `parallelism`, `expert` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Fine-Grained & Always-On Shared Experts** at scale
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Mixture of Experts` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

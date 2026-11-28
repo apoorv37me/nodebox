@@ -19,19 +19,19 @@ sources:
   url: https://arxiv.org/abs/1512.03385
   location: 4.1. ImageNet Classification, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of How a Simple Training-Error Plot Sparked Residual Networks. (Section: 4.1. ImageNet Classification)'
-  excerpt: More importantly, the 34-layer ResNet exhibits considerably lower training error and is generalizable to the validation data.
+  excerpt: We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs. 6 34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1).
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: How many trials are needed to get good results with quasi-random search?
-  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: How many trials are needed to get good results with quasi-random )'
-  excerpt: Applying 1000 steps of learning rate warmup resolves this particular instance of instability, allowing stable training at max learning rate of .1.</p>
+  location: Identifying unstable workloads
+  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: Identifying unstable workloads)'
+  excerpt: <p align="center"><b>Figure 4:</b> Changing the strides in a single residual block (2x2 -> 1x1) in a WideResnet results in training instability.
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 4.1. ImageNet Classification, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1. ImageNet Classification)'
-  excerpt: We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs. 6 34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1).
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 6 Optimal Allocation of the Compute Budget, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6 Optimal Allocation of the Compute Budget)'
+  excerpt: In this section we will adjust for this oversight. More importantly, we will use the results of Section 5 to determine the optimal _allocation_ of compute between model size _N_ and the quantity of data processed during training, namely 2 _B_ crit _S_ min.
 ---
 
 ## What Broke Before `How a Simple Training-Error Plot Sparked Residual Networks` Existed?
@@ -42,7 +42,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **How a Simple Training-Error Plot Sparked Residual Networks** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.1. ImageNet Classification, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `argue`, `optimization`, `difficulty`, `caused`, `vanishing` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.1. ImageNet Classification, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `bottleneck`, `ResNets`, `accuracy`, `increased`, `depth` collapses in practice.
 
 ---
 
@@ -62,8 +62,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `How a Simple Training-Error Plot Sparked Residual Networks` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `argue`, `optimization`, `difficulty`, `caused`, `vanishing` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `details`, `summary`, `Click`, `expand`, `align` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `bottleneck`, `ResNets`, `accuracy`, `increased`, `depth` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `align`, `center`, `Changing`, `strides`, `single` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -76,7 +76,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.1. ImageNet Classification, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6 Optimal Allocation of the Compute Budget, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

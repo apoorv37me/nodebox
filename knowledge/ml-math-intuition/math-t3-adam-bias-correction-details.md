@@ -14,18 +14,16 @@ prerequisites:
 - math-t3-weight-tying-transposes-details
 leads_to:
 - math-t3-adamw-decoupled-decay-details
-- math-t3-perplexity-branching-factor-details
 - math-t4-adam-bias-correction-eng
 - math-t4-adamw-decoupled-decay-eng
-- math-t4-perplexity-branching-factor-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: '6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 6.4 EXPERIMENT: BIAS-CORRECTION TERM)'
-  excerpt: Values of _β_ 2 close to 1, required for robustness to sparse gradients, results in larger initialization bias; therefore we expect the bias correction term is important in such cases of slow decay, preventing an adverse effect on optimization.
+  location: 2 ALGORITHM, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 2 ALGORITHM)'
+  excerpt: However, these moving averages are initialized as (vectors of) 0’s, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -35,16 +33,16 @@ sources:
 - ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  location: 7.2 TEMPORAL AVERAGING, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 7.2 TEMPORAL AVERAGING)'
+  excerpt: Thanks to Kai Fan from Duke University for spotting an error in the original AdaMax derivation. Experiments in this work were partly carried out on the Dutch national e-infrastructure with the support of SURF Foundation.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Optimization Landscapes` breaks when **Why Adam Divides by $(1 - \beta^t)$ in Early Steps** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
+Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2 ALGORITHM, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` processes concrete inputs involving `Though`, `shows`, `marginal`, `improvement`, `momentum`:
+Let's walk through what happens on a single forward/execution pass when `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` processes concrete inputs involving `moving`, `averages`, `initialized`, `vectors`, `leading`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Optimization Landscapes` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

@@ -18,19 +18,19 @@ sources:
   url: https://arxiv.org/abs/1711.05101
   location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Gaussian vs Laplace Priors as L2 vs L1 Penalties. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
+  excerpt: Cosine annealing yields clearly superior results. where **_Q_** is the covariance of Gaussian perturbations of the weights, and **_A_** is a regularizer to avoid values growing unboundedly over time.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.4.2 KL Divergence Between Gaussians
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: Notice that the direction sampling from the wide Gaussian is four times noisier than its reverse, meaning it requires sixteen times as many samples to reach the same accuracy.
+  excerpt: 'pairs = {''N(0,1) || N(1,1)'': (0.0, 1.0, 1.0, 1.0), ''N(0,1) || N(0,4)'': (0.0, 1.0, 0.0, 2.0), ''N(0,4) || N(0,1)'': (0.0, 2.0, 0.0, 1.0)} print(f''{"P || Q":18s} {"closed":>7s} {"sampled":>8s} {"std err":>8s}'') for name,'
 - ref: 3
-  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
-  url: https://arxiv.org/abs/2106.09685
-  location: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?)'
-  excerpt: '**Right:** the same heat-map between the column vectors of two random Gaussian matrices. See Section H.1 for other layers.'
+  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
+  url: https://cs231n.github.io/linear-classify/
+  location: Multiclass Support Vector Machine loss
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Multiclass Support Vector Machine loss)'
+  excerpt: The most appealing property is that penalizing large weights tends to improve generalization, because it means that no input dimension can have a very large influence on the scores all by itself.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Probability & Gradients` | What Arrives | What `Gaussian vs Laplace Priors as L2 vs L1 Penalties` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `denote`, `element-wise` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `parameters`, `change`, `optimization`, `problem` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `closed`, `sampled`, `standard`, `errors` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `pairs`, `print`, `closed`, `sampled` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Gaussian vs Laplace Priors as L2 vs L1 Penalties** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +71,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Deco
 
 > *Treating **Gaussian vs Laplace Priors as L2 vs L1 Penalties** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

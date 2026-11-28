@@ -19,15 +19,15 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.1 Xavier Initialization
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$). (Section: 4.4.2.1 Xavier Initialization)'
-  excerpt: $$ Preserving forward variance across the layer requires $n_{\textrm{in}}\tau^2 = 1$. By Equation 4.4.3 with unit slope, preserving backward gradient variance requires $n_{\textrm{out}}\tau^2 = 1$.
+  location: 4.4.5 Exercises
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$). (Section: 4.4.5 Exercises)'
+  excerpt: Show that the forward variance is preserved and that the backward variance changes by the total factor $n_K / n_0$ at any depth.
 - ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
-  location: Comparisons with “ Xavier ” Initialization 7, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Comparisons with “ Xavier ” Initialization 7)'
-  excerpt: In [7], the derived variance is adopted for uniform distributions, and the forward and backward cases are averaged.
+  location: Backward Propagation Case, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Backward Propagation Case)'
+  excerpt: For the ReLU case, _f_<sup>_′_</sup> ( _yl_ ) is zero or one, and their probabilities are equal. We assume that _f_<sup>_′_</sup> ( _yl_ ) and ∆ _xl_ +1 are independent of each other.
 - ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
@@ -40,7 +40,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Numerical Stability` breaks when **Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.1 Xavier Initialization`), the core mechanism governs how state and sensitivity transform across `Numerical Stability` [1]:
+Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.5 Exercises`), the core mechanism governs how state and sensitivity transform across `Numerical Stability` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)` processes concrete inputs involving `choose`, `initial`, `weight`, `variance`, `layer`:
+Let's walk through what happens on a single forward/execution pass when `Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)` processes concrete inputs involving `forward`, `variance`, `preserved`, `backward`, `changes`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Numerical Stability` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

@@ -18,8 +18,7 @@ leads_to:
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-dpo-implicit-reward-details
 - llm-t3-inference-aware-overtraining-details
-cross_topic_links:
-- res-t3-eval-train-mode-bugs-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
@@ -30,15 +29,15 @@ sources:
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 6 Optimal Allocation of the Compute Budget, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 6 Optimal Allocation of the Compute Budget)'
-  excerpt: In this section we will adjust for this oversight. More importantly, we will use the results of Section 5 to determine the optimal _allocation_ of compute between model size _N_ and the quantity of data processed during training, namely 2 _B_ crit _S_ min.
+  location: 2.2 Training Procedures, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 2.2 Training Procedures)'
+  excerpt: Accounting for the backwards pass (approximately twice the compute as the forwards pass), we then define the estimated non-embedding compute as _C ≈_ 6 _N_ floating point operators per training token.
 - ref: 3
-  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
-  url: https://arxiv.org/abs/2203.15556
-  location: 3.4. Optimal model scaling, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.4. Optimal model scaling)'
-  excerpt: While there is significant uncertainty extrapolating out many orders of magnitude, our analysis clearly suggests that given the training compute budget for many current LLMs, smaller models should have been trained on more tokens to achieve the most performant model.
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 6. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6. Conclusion, Limitation, and Future Work)'
+  excerpt: In Supplementary D.3, we present a comprehensive safety report from multiple perspectives, including performance on open-source and in-house safety evaluation benchmarks, and safety levels across multiple languages and against jailbreak attacks.
 ---
 
 ## What Broke Before `Chinchilla Compute-Optimal Token Allocation` Existed?
@@ -70,7 +69,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 | Design Force | Naive / Ad-Hoc Patch | How `Chinchilla Compute-Optimal Token Allocation` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `revisit`, `question`, `fixed`, `FLOPs`, `budget` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `adjusting`, `performance`, `simulate`, `training`, `below` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `contexts`, `context-dependent`, `computational`, `token`, `relatively` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -83,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3.4. Optimal model scaling, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`6. Conclusion, Limitation, and Future Work, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

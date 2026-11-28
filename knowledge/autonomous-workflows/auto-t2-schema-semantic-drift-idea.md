@@ -21,17 +21,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
-  url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 3.2 METHODS)'
-  excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
-- ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
   location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 4.3 Programming)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 4.3 Programming)'
   excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
+- ref: 2
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
+  url: https://arxiv.org/abs/2210.03629
+  location: 3.2 METHODS, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 3.2 METHODS)'
+  excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Syntactic Validity vs Semantic Hallucination in Structured Outputs** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`3.2 METHODS, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Ablation`, `study`, `composite`, `approach`, `Reflexion` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Sy
 
 > ****Syntactic Validity vs Semantic Hallucination in Structured Outputs** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Structured Outputs`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [1] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Syntactic Validity vs Semantic Hallucination in Structured Outputs` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Ablation`, `study`, `composite`, `approach`, `Reflexion` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Ablation`, `study`, `composite`, `approach`, `Reflexion` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Syntactic Validity vs Semantic Hallucination in Structured Outputs` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [1] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2].

@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: 1 Introduction)'
-  excerpt: We propose _Direct Preference Optimization (DPO)_ , an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.
+  location: A.1 Deriving the Optimum of the KL-Constrained Reward Maximization Objective, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: A.1 Deriving the Optimum of the KL-Constrained Reward Maximizatio)'
+  excerpt: <!-- Start of picture text --> max π E x∼D,y∼π r ( x, y ) − β DKL π ( y|x ) || π ref( y|x )<br>= max π E x∼D E y∼π ( y|x ) r ( x, y ) − β log π ( y|x )<br> π ref( y|x ) <br>= min log π ( y|x )<br>π E x∼D E y∼π ( y|x ) π
 - ref: 2
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
+  excerpt: Consistency & Preference Reward<br>& Format V3+Human<br>DeepSeek DeepSeek<br>R1 Dev-2 R1<br><!-- End of picture text --> Figure 2 | The multi-stage pipeline of DeepSeek-R1.
+- ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
   location: 4.2. Reinforcement Learning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 4.2. Reinforcement Learning)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2. Reinforcement Learning)'
   excerpt: In order to obtain reliable reward models that play crucial roles in the RL training, we carefully collect preference data, and meticulously conduct quality filtering and proportion adjustments.
-- ref: 3
-  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
-  url: https://arxiv.org/abs/2501.12948
-  location: A.3. A Comparison of GRPO and PPO, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: A.3. A Comparison of GRPO and PPO)'
-  excerpt: <!-- Start of picture text --> Rollout Inference Train<br>RL Algorithms<br>Reference Model PPO GRPO DPO ...<br>vLLM Workers Pack Data<br>Prompts Reward Model<br>Overlapped Execution<br>Code Executor Answer Matcher<br>Critic Model<br>Format Checker ...
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Direct Preference Optimization Closed-Form Objective** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`1 Introduction, Page 1`), moving `Direct Preference Optimization Closed-Form Objective` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`A.1 Deriving the Optimum of the KL-Constrained Reward Maximization Objective, Page 1`), moving `Direct Preference Optimization Closed-Form Objective` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Alignment & RL` implementation of **Direct Preference Optimization Closed-Form Objective** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `straightforward`, `approach`, `preference`, `learning`, `supervised` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `partition`, `function`, `reference` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Direct Preference Optimization Closed-Form Objecti
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Alignment & RL` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

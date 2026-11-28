@@ -25,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Cosine Similarity on Hyperspheres & Contrastive Temperature. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
   excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
 - ref: 2
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 1 Introduction)'
-  excerpt: We propose FlashAttention, a new attention algorithm that computes exact attention with far fewer memory accesses.
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: 3.4. Optimal model scaling, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.4. Optimal model scaling)'
+  excerpt: The third approach predicts even smaller models being optimal at larger compute budgets.
 - ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: D ADDITIONAL RESULTS, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: D ADDITIONAL RESULTS)'
-  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
+  location: 4.3 BETTER GENERALIZATION OF ADAMW, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.3 BETTER GENERALIZATION OF ADAMW)'
+  excerpt: V¨olker et al. (2018) employed AdamW with cosine annealing to train convolutional neural networks to classify and characterize error-related brain signals measured from intracranial electroencephalography (EEG) recordings.
 ---
 
 ## What Broke Before `Cosine Similarity on Hyperspheres & Contrastive Temperature` Existed?
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Co
 
 > **From a motivation-first lens, every term inside **Cosine Similarity on Hyperspheres & Contrastive Temperature** exists to fix a concrete physical pathology in `Linear Algebra & Scaling`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Cosine Similarity on Hyperspheres & Contrastive Temperature` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Subspace`, `similarity`, `column`, `vectors`, `third` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `compute`, `speed`, `out-paced`, `memory`, `operations` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `contours`, `fitted`, `function`, `closed-form`, `efficient` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`D ADDITIONAL RESULTS, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`4.3 BETTER GENERALIZATION OF ADAMW, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Cosine Similarity on Hyperspheres & Contrastive Temperature` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2].

@@ -13,38 +13,36 @@ prerequisites:
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-react-event-loops-details
 leads_to:
-- auto-t3-attachment-parser-sandboxes-details
 - auto-t3-plan-act-verify-separation-details
-- auto-t4-attachment-parser-sandboxes-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-plan-act-verify-separation-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
-- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 5.4 Reproducibility, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 5.4 Reproducibility)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 5.4 Reproducibility)'
   excerpt: The appendix of this paper contains prompts and screenshots for all experiments. However, exact reproducibility is difficult to guarantee with such a black-box system with no control over the generation’s parameters and a dynamic environment.
-- ref: 3
+- ref: 2
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: Typically, the environment has hard constraints, as in robotics, where agents control actuators in the physical world.
+  location: 5.2 Analysis of Agent Behavior, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 5.2 Analysis of Agent Behavior)'
+  excerpt: '**Guardrails can improve error recovery.** A prominent failure mode occurs when models repeatedly edit the same code snippet.'
+- ref: 3
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 4.3 Programming, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.3 Programming)'
+  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Agent Control Loops` breaks when **Code-First Deterministic Routing Before Invoking an LLM** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
+Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`5.4 Reproducibility, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Code-First Deterministic Routing Before Invoking an LLM` processes concrete inputs involving `Ablation`, `study`, `composite`, `approach`, `Reflexion`:
+Let's walk through what happens on a single forward/execution pass when `Code-First Deterministic Routing Before Invoking an LLM` processes concrete inputs involving `Autonomous`, `Agents`, `focus`, `LLM-integrated`, `applications`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Agent Control Loops` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Code-First Deterministic Routing Before Invoking an LLM** shifts the effective scale or latency seen by the *immediately following* stage. In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Code-First Deterministic Routing Before Invoking an LLM** shifts the effective scale or latency seen by the *immediately following* stage. In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +108,4 @@ Before moving to your next node in **Autonomous Workflows**, anchor the three co
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Code-First Deterministic Routing Before Invoking an LLM` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1].

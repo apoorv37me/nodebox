@@ -10,9 +10,7 @@ prerequisites:
 - auto-t1-prompt-injection-and-messaging-overview
 - auto-t1-schema-semantic-drift-overview
 leads_to:
-- auto-t1-calendar-conflict-invariants-overview
 - auto-t1-temporal-fact-invalidation-overview
-- auto-t2-calendar-conflict-invariants-idea
 - auto-t2-periodic-memory-consolidation-idea
 - auto-t2-temporal-fact-invalidation-idea
 cross_topic_links: []
@@ -28,13 +26,13 @@ sources:
   url: https://arxiv.org/abs/2303.11366
   location: 4.3 Programming, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 4.3 Programming)'
-  excerpt: Next, we test self-reflection contribution by omitting the natural language explanation step following failed unit test suite evaluations.
+  excerpt: This result supports the argument that refinement-only approaches are not as effective as self-reflection-guided refinement approaches.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4 GENERATIVE AGENT ARCHITECTURE, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4 GENERATIVE AGENT ARCHITECTURE)'
-  excerpt: We expect that the architectural basics of generative agents—memory, planning, and reflection—will likely remain the same as language models improve.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: To enable generative agents, we describe an agent architecture that stores, synthesizes, and applies relevant memories to generate believable behavior using a large language model.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Generative`, `agents`, `equipped`, `observational` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Ablation`, `study`, `composite`, `approach` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Analysis`, `perform`, `ablation`, `experiment` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Synthesizing Raw Event Logs into High-Level Reflections** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

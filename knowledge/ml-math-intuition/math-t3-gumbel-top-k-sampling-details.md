@@ -21,9 +21,9 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.6 Exercises
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling. (Section: 37.1.6 Exercises)'
-  excerpt: (2015) state in their Section 2.1 that, at high temperature, distillation reduces to matching zero-mean logits by squared error.
+  location: 37.1.3.2 Proper Scoring Rules
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling. (Section: 37.1.3.2 Proper Scoring Rules)'
+  excerpt: 'One-hot targets demand something a softmax layer cannot actually produce: assigning probability $1$ to the true class requires its logit to be infinitely larger than all the others.'
 - ref: 2
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
@@ -31,18 +31,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 6.2 Can DPO scale to real preference datasets?)'
   excerpt: We also evaluate an RLHF model trained with PPO on the Anthropic HH dataset<sup>5</sup> from a well-known source<sup>6</sup> , but are unable to find a prompt or sampling temperature that gives performance better than the base Pythia-2.8B model.
 - ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
+  url: https://arxiv.org/abs/1802.01528
+  location: 6.2 The derivative with respect to the bias, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 The derivative with respect to the bias)'
+  excerpt: <!-- Start of picture text --> =<br>u ( w , b, x ) max (0 , w · x + b )<br>v ( y, u ) = y − u<br>= 1<br>C ( v ) N Ni =1 v 2<br><!-- End of picture text --> 27 We computed the partial with respect to the bias for
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Probability & Gradients` breaks when **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.6 Exercises`), the core mechanism governs how state and sensitivity transform across `Probability & Gradients` [1]:
+Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.2 Proper Scoring Rules`), the core mechanism governs how state and sensitivity transform across `Probability & Gradients` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling` processes concrete inputs involving `Explain`, `observation`, `Distillation`, `temperature`, `Hinton`:
+Let's walk through what happens on a single forward/execution pass when `Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling` processes concrete inputs involving `Consequently`, `population`, `optimum`, `class`, `enough`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Probability & Gradients` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling** shifts the effective scale or latency seen by the *immediately following* stage. In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

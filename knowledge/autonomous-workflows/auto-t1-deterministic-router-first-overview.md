@@ -10,25 +10,23 @@ prerequisites:
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-react-event-loops-overview
 leads_to:
-- auto-t1-attachment-parser-sandboxes-overview
 - auto-t1-plan-act-verify-separation-overview
-- auto-t2-attachment-parser-sandboxes-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-plan-act-verify-separation-idea
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
-- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 5.4 Reproducibility, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 5.4 Reproducibility)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 5.4 Reproducibility)'
   excerpt: The appendix of this paper contains prompts and screenshots for all experiments. However, exact reproducibility is difficult to guarantee with such a black-box system with no control over the generation’s parameters and a dynamic environment.
+- ref: 2
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 3 Reflexion: reinforcement via verbal reflection)'
+  excerpt: 'To achieve fully autonomous behavior, we implement two self-evaluation techniques: natural language classification using an LLM and a hand-written heuristic.'
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Agent Control Loops` | What Arrives | What `Code-First Deterministic Routing Before Invoking an LLM` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Ablation`, `study`, `composite`, `approach` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Autonomous`, `Agents`, `focus`, `LLM-integrated` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Autonomous`, `Agents`, `focus`, `LLM-integrated` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `trial`, `amplify`, `feedback`, `improvement` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Code-First Deterministic Routing Before Invoking an LLM** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Cod
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, the primary problem framing around `4.3 Programming, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `5.4 Reproducibility, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Code-First Deterministic Routing Before Invoking an LLM** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

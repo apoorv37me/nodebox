@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3. FP8 Training, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 3.3. FP8 Training)'
-  excerpt: 'To address this challenge and effectively extend the dynamic range of the FP8 format, we introduce a fine-grained quantization strategy: tile-wise grouping with 1 × _𝑁𝑐_ elements or block-wise grouping with _𝑁𝑐_ × _𝑁𝑐_ elements.'
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 3.5.2. Compute Hardware)'
+  excerpt: Combined with the fusion of FP8 format conversion and TMA access, this enhancement will significantly streamline the quantization workflow.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -39,7 +39,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **FP8 Tile-Wise & Block-Wise Mixed Precision** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3. FP8 Training, Page 1`), moving `FP8 Tile-Wise & Block-Wise Mixed Precision` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.5.2. Compute Hardware, Page 1`), moving `FP8 Tile-Wise & Block-Wise Mixed Precision` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Low-Precision Training` implementation of **FP8 Tile-Wise & Block-Wise Mixed Precision** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `address`, `challenge`, `effectively`, `extend`, `dynamic` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `recommend`, `future`, `chips`, `support`, `fine-grained` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

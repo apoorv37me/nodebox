@@ -18,17 +18,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.5 Positional Encoding, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of SwiGLU & Gated Feed-Forward Networks. (Section: 3.5 Positional Encoding)'
-  excerpt: Hence we also compare the maximum path length between any two input and output positions in networks composed of the different layer types.
-- ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Backward Propagation Case, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Feed-Forward Layers. (Section: Backward Propagation Case)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of SwiGLU & Gated Feed-Forward Networks. (Section: Backward Propagation Case)'
   excerpt: This means that if the initialization properly scales the backward signal, then this is also the case for the forward signal; and vice versa.
+- ref: 2
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.5 Exercises
+  note: 'Complementary formulation detailing structural trade-offs within Feed-Forward Layers. (Section: 4.4.5 Exercises)'
+  excerpt: Find a transformation of the parameters of a single hidden unit that leaves the function of a $\tanh$ network unchanged.
 - ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Feed-Forward Layers` | What Arrives | What `SwiGLU & Gated Feed-Forward Networks` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `position`, `dimension` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `example`, `product`, `diminishing`, `number` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `example`, `product`, `diminishing`, `number` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `symmetries`, `Permuting`, `hidden`, `units` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **SwiGLU & Gated Feed-Forward Networks** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Swi
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Attention Is All You Need (Vaswani et al., 2017)`, the primary problem framing around `3.5 Positional Encoding, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, the primary problem framing around `Backward Propagation Case, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **SwiGLU & Gated Feed-Forward Networks**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

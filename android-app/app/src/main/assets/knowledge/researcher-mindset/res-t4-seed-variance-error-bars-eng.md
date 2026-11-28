@@ -13,7 +13,6 @@ prerequisites:
 - res-t4-toy-problems-and-ablations-eng
 - res-t4-update-to-weight-ratios-eng
 leads_to:
-- res-t4-autograd-in-place-pitfalls-eng
 - res-t4-compute-matched-fairness-eng
 cross_topic_links: []
 sources:
@@ -24,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Seed Variance vs Fake 0.2% Leaderboard Gains. (Section: Determining whether to adopt a training pipeline change or hyperp)'
   excerpt: '- For example, different random initializations, training data shuffles, dropout masks, patterns of data augmentation operations, and orderings of parallel arithmetic operations, are all potential sources of trial variance.'
 - ref: 2
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: The community may have benefited more by learning the details of the hyper-parameter tuning without the distractions.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 5.2 Evaluation, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 5.2 Evaluation)'
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 5.2 Evaluation)'
   excerpt: Similar to Chiang et al. [10], we repeat this procedure 10,000 times with different random seeds to control for ordering effects, e.g., the effect of which model pairs compete with each other first.
+- ref: 3
+  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
+  url: https://arxiv.org/abs/2406.17557
+  location: 3.1 Experimental setup, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Experimental setup)'
+  excerpt: Specifically, we chose benchmarks where models showed minimal score variance between runs trained on different random samples of the same dataset; monotonic (or nearly monotonic) score improvement over a given training; and scores above random baseline for models of this size.
 ---
 
 ## From Clean Equations to Production Reality
@@ -89,7 +88,7 @@ When deploying or modifying **Multi-Seed Variance vs Fake 0.2% Leaderboard Gains
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1], `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Experimental Rigor` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

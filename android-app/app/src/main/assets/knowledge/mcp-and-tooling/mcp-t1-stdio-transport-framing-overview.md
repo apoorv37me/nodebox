@@ -20,21 +20,21 @@ sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: stdio
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: stdio)'
-  excerpt: 'In the **stdio**transport: - The client launches the MCP server as a subprocess. - The server reads JSON-RPC messages from its standard input (`stdin`) and sends messages to its standard output (`stdout`).'
+  location: Sending Messages to the Server
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: Sending Messages to the Server)'
+  excerpt: The client **MAY** issue an HTTP GET to the MCP endpoint. This can be used to open an SSE stream, allowing the server to communicate to the client, without the client first sending data via HTTP POST.
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: stdio
-  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: stdio)'
-  excerpt: 'No specific shutdown messages are defined—instead, the underlying transport mechanism should be used to signal connection termination: For the stdio transport, the client **SHOULD**initiate shutdown by: 1.'
-- ref: 3
   title: Model Context Protocol Official Python SDK Documentation
   url: https://github.com/modelcontextprotocol/python-sdk
   location: A server in 15 lines
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: A server in 15 lines)'
+  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: A server in 15 lines)'
   excerpt: '`Client` can also launch a local server as a stdio subprocess or take any custom transport; [Clients](https://py.sdk.modelcontextprotocol.io/client/) has the rest.'
+- ref: 3
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over http, or in many various message passing environments.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Transports` | What Arrives | What `Local stdio Subprocess Transport & Newline Framing` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `JSON-RPC`, `encode`, `messages`, `UTF-8` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `requests`, `notifications`, `batched`, `server` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `operation`, `phase`, `client`, `server` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `numbers`, `return`, `resource`, `greeting` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Local stdio Subprocess Transport & Newline Framing** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Loc
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)`, the primary problem framing around `stdio` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)`, the primary problem framing around `Sending Messages to the Server` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Without explicit contracts around **Local stdio Subprocess Transport & Newline Framing**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2] and `Model Context Protocol Official Python SDK Documentation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Official Python SDK Documentation` [2] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Model Context Protocol Official Python SDK Documentation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `JSON-RPC 2.0 Specification (JSON-RPC Working Group)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

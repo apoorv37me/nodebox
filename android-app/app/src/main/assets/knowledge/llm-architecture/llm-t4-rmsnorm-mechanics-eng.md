@@ -26,15 +26,15 @@ sources:
 - ref: 2
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: Abstract, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: Abstract)'
-  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
+  location: 6.4 CIFAR-10 Classification, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 6.4 CIFAR-10 Classification)'
+  excerpt: 'We observe that on the validation set, RMSNorm slightly exceeds LayerNorm Table 8: Time in seconds per 0.1k training with respect to recall value.'
 - ref: 3
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4.1 Invariance Analysis, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.1 Invariance Analysis)'
-  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
+  location: Abstract, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Abstract)'
+  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
 ---
 
 ## From Clean Equations to Production Reality

@@ -27,17 +27,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: stdio)'
   excerpt: 'In the **stdio**transport: - The client launches the MCP server as a subprocess. - The server reads JSON-RPC messages from its standard input (`stdin`) and sends messages to its standard output (`stdout`).'
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: stdio
-  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: stdio)'
-  excerpt: 'No specific shutdown messages are defined—instead, the underlying transport mechanism should be used to signal connection termination: For the stdio transport, the client **SHOULD**initiate shutdown by: 1.'
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: Introduction & Overview)'
+  excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
 - ref: 3
-  title: Model Context Protocol Official Python SDK Documentation
-  url: https://github.com/modelcontextprotocol/python-sdk
-  location: A server in 15 lines
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: A server in 15 lines)'
-  excerpt: '`Client` can also launch a local server as a stdio subprocess or take any custom transport; [Clients](https://py.sdk.modelcontextprotocol.io/client/) has the rest.'
+  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
+  url: https://arxiv.org/abs/2403.14720
+  location: 5.1. Can Spotlighting Reduce ASR?, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.1. Can Spotlighting Reduce ASR?)'
+  excerpt: The impact of datamarking in a document summarization task. Across models, the datamarking technique can significantly reduce ASR.
 ---
 
 ## What Broke Before `Local stdio Subprocess Transport & Newline Framing` Existed?
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Lo
 
 > ****Local stdio Subprocess Transport & Newline Framing** codifies `Transports` as an explicit, deterministic boundary over JSON-RPC 2.0—ensuring capabilities are negotiated at startup, schemas validate inputs before side effects occur, and structured error/resource envelopes keep the model's context lean and auditable.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Local stdio Subprocess Transport & Newline Framing` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `JSON-RPC`, `encode`, `messages`, `UTF-8`, `encoded` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `operation`, `phase`, `client`, `server`, `exchange` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `jsonrpc`, `method`, `subtract`, `params`, `result` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Model Context Protocol Official Python SDK Documentation` (`A server in 15 lines`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`5.1. Can Spotlighting Reduce ASR?, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Local stdio Subprocess Transport & Newline Framing` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2].

@@ -22,17 +22,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Supervised Fine-Tuning & Prompt Loss Masking. (Section: 1. Introduction)'
   excerpt: Following this, we conduct post-training, including Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) on the base model of DeepSeek-V3, to align it with human preferences and further unlock its potential.
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 7 Related Work, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 7 Related Work)'
-  excerpt: '**Instruction Finetuning** To help a pretrained LLM follow the instructions provided in a prompt, instruction finetuning uses input-output pairs of various data sources to finetune a pretrained LLM to generate the output given the input as a prompt.'
-- ref: 3
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
   location: 2 Related Work, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Related Work)'
-  excerpt: However, their performance on downstream tasks and alignment with user intent can be significantly improved by fine-tuning on datasets of instructions and humanwritten completions [25, 38, 13, 41].
+  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 2 Related Work)'
+  excerpt: 'It usually includes three phases: 1) supervised fine-tuning (SFT); 2) preference sampling and reward learning and 3) RL optimization.'
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 6.2 Considerations, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.2 Considerations)'
+  excerpt: Furthermore, we note that our model is only trained with cross-entropy loss (supervised learning) without relying on reinforcement learning from human feedback (RLHF).
 ---
 
 ## From Clean Equations to Production Reality
@@ -92,7 +92,7 @@ When deploying or modifying **Supervised Fine-Tuning & Prompt Loss Masking** at 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Post-Training 32B Models` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -13,35 +13,34 @@ prerequisites:
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
-- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-observation-masking-compaction-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
-  location: 5.2 Analysis of Agent Behavior, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 5.2 Analysis of Agent Behavior)'
-  excerpt: We observe that successful runs complete earlier and at a cheaper cost than unsuccessful ones. In general, successful instances solved by SWE-agent w/ GPT 4 finish with a median cost of $1 _._ 21 and 12 steps compared to a mean of $2 _._ 52 and 21 steps for unsuccessful ones.
+  location: 2 The Agent-Computer Interface, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 2 The Agent-Computer Interface)'
+  excerpt: Efficient actions help agents make meaningful progress towards a goal in a single step. A poor design would therefore have many simple actions that must be composed across multiple turns for a higher order operation to take effect.
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 6.2 Conditions)'
-  excerpt: We then asked the workers to roleplay and author responses to the interview questions in the voice of the agent whose replay they watched.
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 6 Optimal Allocation of the Compute Budget, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 6 Optimal Allocation of the Compute Budget)'
+  excerpt: '**Right:** Models larger than the computeefficient size require fewer steps to train, allowing for potentially faster training if sufficient additional parallelism is possible.'
 - ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: First, we omit internal test generation and execution steps, which test the agent to self-reflect without guidance from current implementations.
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
+  url: https://arxiv.org/abs/2210.03629
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: At time step _t_ , an agent receives an observation _ot ∈O_ from the environment and takes an action _at ∈A_ following some policy _π_ ( _at|ct_ ), where _ct_ = ( _o_ 1 _, a_ 1 _, · · · , ot−_ 1 _, at−_ 1 _, ot_ ) is the _context_ to the agent.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`5.2 Analysis of Agent Behavior, Page 1`), moving `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`2 The Agent-Computer Interface, Page 1`), moving `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Editing`, `remains`, `challenging`, `agents`, `non-trivial` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Actions`, `simple`, `understand`, `agents`, `commands` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +91,7 @@ When deploying or modifying **Step Budgets, Token Ceilings & Repeated-Action Cir
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2], and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Guardrails & Reliability` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

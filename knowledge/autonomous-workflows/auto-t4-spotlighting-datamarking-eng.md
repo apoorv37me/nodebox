@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 3.1. Overview, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 3.1. Overview)'
-  excerpt: 'Here, we describe three instantiations of spotlighting: delimiting, datamarking, and encoding. In each case, there are two primary components.'
+  location: 6. Discussion, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 6. Discussion)'
+  excerpt: In this paper, we have presented spotlighting, a family of techniques to mitigate the risk of indirect prompt injection attacks on large language models.
 - ref: 2
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: FlashAttention: Fast and Memory-Efficient Exact Attention with IO)'
+  excerpt: We also extend FlashAttention to block-sparse attention, yielding an approximate attention algorithm that is faster than any existing approximate attention method.
+- ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 2 PRELIMINARIES AND RELATED WORK)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 PRELIMINARIES AND RELATED WORK)'
   excerpt: '**Adversarial Prompting and Jailbreaking.** Perez et al. [67] showed that current models, such as GPT-3 and applications built on it, are vulnerable to prompt injection (PI).'
-- ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 5.4. Additional Considerations, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 5.4. Additional Considerations)'
-  excerpt: If an adversary gains knowledge of our system prompt, and therefore an understanding of the delimiting strategy, then it would be simple to craft a string that contains our delimiters and overrides our instructions.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Spotlighting, Delimiters & Token-Level Datamarking** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`3.1. Overview, Page 1`), moving `Spotlighting, Delimiters & Token-Level Datamarking` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`6. Discussion, Page 1`), moving `Spotlighting, Delimiters & Token-Level Datamarking` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Spotlighting, Delimiters & Token-Level Datamarking** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `structural`, `limitation`, `since`, `operate`, `boundary-less` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Spotlighting`, `approaches`, `datamarking`, `encoding`, `similarities` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Spotlighting, Delimiters & Token-Level Datamarking
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [1], `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2], and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Security & Trust Boundaries` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

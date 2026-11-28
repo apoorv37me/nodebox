@@ -16,27 +16,26 @@ leads_to:
 - llm-t2-qlora-nf4-quantization-idea
 - llm-t3-lora-low-rank-adapters-details
 - llm-t3-qlora-nf4-quantization-details
-cross_topic_links:
-- res-t3-tokenizer-boundary-artifacts-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 1 INTRODUCTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: 1 INTRODUCTION)'
-  excerpt: (2020) which show that the learned over-parametrized models in fact reside on a low intrinsic dimension. We hypothesize that the change in weights during model adaptation also has a low “intrinsic rank”, leading to our proposed **Lo** w- **R** ank **A** daptation (LoRA) approach.
+  location: 6 RELATED WORKS, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: 6 RELATED WORKS)'
+  excerpt: A lot of machine learning problems have certain intrinsic low-rank structure (Li et al., 2016; Cai et al., 2010; Li et al., 2018b; Grasedyck et al., 2013).
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 2 Background)'
-  excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
+  location: 7 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 7 Related Work)'
+  excerpt: A lower score indicates lower likelihood of generating biased sequences. Guanaco follows the biased pattern of the LLaMA base model.
 - ref: 3
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 6 RELATED WORKS, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6 RELATED WORKS)'
-  excerpt: A lot of machine learning problems have certain intrinsic low-rank structure (Li et al., 2016; Cai et al., 2010; Li et al., 2018b; Grasedyck et al., 2013).
+  location: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES)'
+  excerpt: LoRA takes a step further and does not require the accumulated gradient update to weight matrices to have full-rank during adaptation.
 ---
 
 ## What Broke Before `LoRA Intrinsic Rank & Frozen Backbone Updates` Existed?
@@ -47,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **LoRA Intrinsic Rank & Frozen Backbone Updates**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`1 INTRODUCTION, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `draft`, `includes`, `better`, `baselines`, `experiments` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`6 RELATED WORKS, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Collobert`, `Weston`, `practitioners`, `often`, `retrain` collapses in practice.
 
 ---
 
@@ -67,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `LoRA Intrinsic Rank & Frozen Backbone Updates` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `draft`, `includes`, `better`, `baselines`, `experiments` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Low-rank`, `Adapters`, `Adapter`, `finetuning`, `method` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Collobert`, `Weston`, `practitioners`, `often`, `retrain` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Finetuning`, `Adapters`, `Low-rank`, `Parameter`, `Efficient` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -81,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`6 RELATED WORKS, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

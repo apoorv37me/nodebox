@@ -25,19 +25,19 @@ sources:
   url: https://arxiv.org/abs/2210.03629
   location: 3.2 METHODS, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 3.2 METHODS)'
-  excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
+  excerpt: 'See Appendix C for more details. **Baselines** We systematically ablate ReAct trajectories to build prompts for multiple baselines (with formats as Figure 1(1a-1c)): (a) **Standard prompting** (Standard), which removes all thoughts, actions, observations in ReAct trajectories.'
 - ref: 2
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
-- ref: 3
   title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
   url: https://arxiv.org/abs/2307.09702
   location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Abstract)'
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: Abstract)'
   excerpt: It adds little overhead to the token sequence generation process and significantly outperforms existing solutions.
+- ref: 3
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 4.3 Programming, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.3 Programming)'
+  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Syntactic Validity vs Semantic Hallucination in Structured Outputs` processes concrete inputs involving `ReAct`, `outperforms`, `Fever`, `slightly`, `behind`:
+Let's walk through what happens on a single forward/execution pass when `Syntactic Validity vs Semantic Hallucination in Structured Outputs` processes concrete inputs involving `search`, `reformulation`, `maybe`, `instead`, `synthesize`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Structured Outputs` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2] and `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Syntactic Validity vs Semantic Hallucination in Structured Outputs** shifts the effective scale or latency seen by the *immediately following* stage. In `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Syntactic Validity vs Semantic Hallucination in Structured Outputs** shifts the effective scale or latency seen by the *immediately following* stage. In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

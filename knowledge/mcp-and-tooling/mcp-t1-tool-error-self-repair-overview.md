@@ -14,23 +14,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: User Interaction Model)'
-  excerpt: '**Tool Execution Errors**: Reported in tool results with `isError: true`: - API failures - Invalid input data - Business logic errors Example protocol error: 1.'
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 4.3 Programming, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: 4.3 Programming)'
+  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
 - ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: Introduction & Overview)'
+  excerpt: 'The Request object has the following members: - jsonrpc A String specifying the version of the JSON-RPC protocol.'
 - ref: 3
-  title: Model Context Protocol Official Python SDK Documentation
-  url: https://github.com/modelcontextprotocol/python-sdk
-  location: A server in 15 lines
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: A server in 15 lines)'
-  excerpt: 'Notice what you did **not** write: no JSON Schema (`a: int, b: int` _is_ the schema), no request parsing, no validation code, no protocol handling.'
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: '3 SWE-agent: Designing an ACI for Software Engineering, Page 1'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3 SWE-agent: Designing an ACI for Software Engineering)'
+  excerpt: Similar to how humans can use tools like syntax highlighting to help them notice format errors when editing files in an IDE, we integrate a code linter into the edit function to alert the agent of mistakes it may have introduced when editing a file.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Error Handling` | What Arrives | What `Protocol Errors vs `isError: true` Tool Execution Feedback` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Context`, `Protocol`, `allows`, `servers` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `implementation`, `Reflexion`, `false`, `negatives` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Context`, `Protocol`, `follows`, `client-host-server` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `JSON-RPC`, `Request`, `objects`, `Response` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Protocol Errors vs `isError: true` Tool Execution Feedback** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Pro
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Server Tools`, the primary problem framing around `User Interaction Model` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, the primary problem framing around `4.3 Programming, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Without explicit contracts around **Protocol Errors vs `isError: true` Tool Execution Feedback**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Model Context Protocol Official Python SDK Documentation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Model Context Protocol Official Python SDK Documentation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

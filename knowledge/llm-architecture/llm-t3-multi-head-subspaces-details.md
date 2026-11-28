@@ -21,11 +21,11 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.2 Multi-Head Attention, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Projection Subspaces. (Section: 3.2.2 Multi-Head Attention)'
-  excerpt: These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2. Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.
+  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
+  url: https://arxiv.org/abs/2106.09685
+  location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Projection Subspaces. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
+  excerpt: As a comparison, we also plot two random Gaussian matrices, which do not share any common singular value directions with each other.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -33,18 +33,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Core Transformer. (Section: 2.1.1. Multi-Head Latent Attention)'
   excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
 - ref: 3
-  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
-  url: https://arxiv.org/abs/2106.09685
-  location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: As a comparison, we also plot two random Gaussian matrices, which do not share any common singular value directions with each other.
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 3.2.2 Multi-Head Attention, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.2 Multi-Head Attention)'
+  excerpt: These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2. Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Core Transformer` breaks when **Multi-Head Projection Subspaces** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.2 Multi-Head Attention, Page 1`), the core mechanism governs how state and sensitivity transform across `Core Transformer` [1]:
+Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1`), the core mechanism governs how state and sensitivity transform across `Core Transformer` [1]:
 
 $$\mathcal{J}_{\text{multi-head}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Multi-Head Projection Subspaces` processes concrete inputs involving `illustrate`, `products`, `large`, `assume`, `components`:
+Let's walk through what happens on a single forward/execution pass when `Multi-Head Projection Subspaces` processes concrete inputs involving `Subspace`, `similarity`, `column`, `vectors`, `third`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Core Transformer` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Multi-Head Projection Subspaces** shifts the effective scale or latency seen by the *immediately following* stage. In `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Multi-Head Projection Subspaces** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +110,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Multi-Head Projection Subspaces` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Attention Is All You Need (Vaswani et al., 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1].

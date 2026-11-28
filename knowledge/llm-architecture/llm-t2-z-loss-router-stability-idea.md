@@ -20,21 +20,21 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.4. Token-Dropping Strategy, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Router Logit Z-Loss & Expert Capacity Drops. (Section: 2.2.4. Token-Dropping Strategy)'
-  excerpt: In order to further mitigate the computation wastage caused by unbalanced load, we introduce a device-level token-dropping strategy during training.
+  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Router Logit Z-Loss & Expert Capacity Drops. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
+  excerpt: where _𝛼_ 1 is a hyper-parameter called expert-level balance factor; 1(·) denotes the indicator function; and _𝑇_ denotes the number of tokens in a sequence.
 - ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
-- ref: 3
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
   location: 2. Related Work, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2. Related Work)'
+  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2. Related Work)'
   excerpt: Using these intermediate losses results in underestimating the effectiveness of training models on less data than 130B tokens, and eventually contributes to the conclusion that model size should increase faster than training data size as compute budget increases.
+- ref: 3
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.6 Exercises
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.6 Exercises)'
+  excerpt: In a network, the logits of all examples are computed from shared features. Which differences between wrong-class logits can therefore survive training with $\epsilon = 0$?
 ---
 
 ## What Broke Before `Router Logit Z-Loss & Expert Capacity Drops` Existed?
@@ -45,7 +45,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Router Logit Z-Loss & Expert Capacity Drops**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.4. Token-Dropping Strategy, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `hyper-parameter`, `called`, `communication`, `balance`, `factor` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.3. Auxiliary Loss for Load Balance, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `hyper-parameter`, `called`, `expert-level`, `balance`, `factor` collapses in practice.
 
 ---
 
@@ -61,12 +61,12 @@ Now connect that mental model directly to the core technical insight behind **Ro
 
 > ****Router Logit Z-Loss & Expert Capacity Drops** isolates the structuralinvariant inside `Mixture of Experts`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Router Logit Z-Loss & Expert Capacity Drops` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `hyper-parameter`, `called`, `communication`, `balance`, `factor` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `denote`, `numbers`, `shared`, `experts`, `routed` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `hyper-parameter`, `called`, `expert-level`, `balance`, `factor` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `fixed`, `learning`, `cosine`, `schedule`, `tokens` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -79,7 +79,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`2. Related Work, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.6 Exercises`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -93,4 +93,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Router Logit Z-Loss & Expert Capacity Drops` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2].

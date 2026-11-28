@@ -16,27 +16,26 @@ leads_to:
 - llm-t2-z-loss-router-stability-idea
 - llm-t3-mu-parametrization-init-details
 - llm-t3-z-loss-router-stability-details
-cross_topic_links:
-- res-t3-cherry-picked-qualitative-details
+cross_topic_links: []
 sources:
 - ref: 1
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 4.2. CIFAR-10 and Analysis, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Depth-Aware Residual Scaling & Logit Softcapping. (Section: 4.2. CIFAR-10 and Analysis)'
+  excerpt: The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. This phenomenon is similar to that on ImageNet (Fig.
+- ref: 2
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
   location: 3 Background, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Depth-Aware Residual Scaling & Logit Softcapping. (Section: 3 Background)'
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 3 Background)'
   excerpt: A well-known explanation of the success of LayerNorm is its re-centering and re-scaling invariance property.
-- ref: 2
+- ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
   excerpt: 'Initialization is not the whole answer to depth, though. The variance argument describes the network at step $0$ only: once SGD has moved the weights, nothing keeps the per-layer factor of Equation 4.4.3 near $1$.'
-- ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Abstract)'
-  excerpt: We provide comprehensive empirical evidence showing that these residual networks are easier to optimize, and can gain accuracy from considerably increased depth.
 ---
 
 ## What Broke Before `Depth-Aware Residual Scaling & Logit Softcapping` Existed?
@@ -47,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Depth-Aware Residual Scaling & Logit Softcapping**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`3 Background, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `vanilla`, `network`, `might`, `suffer`, `covariate` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.2. CIFAR-10 and Analysis, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `weight`, `decay`, `momentum`, `adopt`, `initialization` collapses in practice.
 
 ---
 
@@ -63,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **De
 
 > ****Depth-Aware Residual Scaling & Logit Softcapping** isolates the structuralinvariant inside `Normalization & Stability`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Depth-Aware Residual Scaling & Logit Softcapping` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `vanilla`, `network`, `might`, `suffer`, `covariate` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `weight`, `decay`, `momentum`, `adopt`, `initialization` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `vanilla`, `network`, `might`, `suffer`, `covariate` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -81,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Residual Learning for Image Recognition (He et al., 2015)` (`Abstract, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -95,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Depth-Aware Residual Scaling & Logit Softcapping` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2].

@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 1 INTRODUCTION)'
-  excerpt: Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems.
+  location: 2 ALGORITHM, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 2 ALGORITHM)'
+  excerpt: The algorithm updates exponential moving averages of the gradient ( _mt_ ) and the squared gradient ( _vt_ ) where the hyper-parameters _β_ 1 _, β_ 2 _∈_ [0 _,_ 1) control the exponential decay rates of these moving averages.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 1 INTRODUCTION, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 1 INTRODUCTION)'
-  excerpt: We also demonstrate that our decoupled weight decay renders the optimal settings of the learning rate and the weight decay factor much more independent, thereby easing hyperparameter optimization (see Figure 2).
+  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  excerpt: 'This leads to an inequivalence of L2 and decoupled weight decay regularization for adaptive gradient algorithms:'
 - ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
   note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: 'runs = {''ReLU, N(0, 0.01²)'': moments(*relu, 0.01), ''ReLU, N(0, 1)'': moments(*relu, 1.0), ''sigmoid, N(0, 1/256)'': moments(*sigmoid, 1 / 16)} for name, (acts, grads) in runs.items(): print(f''{name}: gradient mean square'
+  excerpt: \end{aligned} \tag{4.4.2} $$ For a single example with upstream gradient row $\mathbf{g}'$ and downstream gradient row $\mathbf{g}$ across a layer of width $h$ whose weights $w_{ij}$ are drawn i.i.d.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **RMSProp & Per-Coordinate Second-Moment Preconditioning** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`1 INTRODUCTION, Page 1`), moving `RMSProp & Per-Coordinate Second-Moment Preconditioning` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2 ALGORITHM, Page 1`), moving `RMSProp & Per-Coordinate Second-Moment Preconditioning` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **RMSProp & Per-Coordinate Second-Moment Preconditioning** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `denote`, `power`, `Require`, `Stepsize`, `Exponential` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `describe`, `algorithm`, `properties`, `update`, `explains` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

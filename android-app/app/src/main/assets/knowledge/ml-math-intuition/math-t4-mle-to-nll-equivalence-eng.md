@@ -14,7 +14,6 @@ prerequisites:
 - math-t4-kl-divergence-asymmetry-eng
 leads_to:
 - math-t4-softmax-ce-fused-gradient-eng
-- math-t4-taylor-second-order-approx-eng
 cross_topic_links: []
 sources:
 - ref: 1
@@ -24,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Why Maximum Likelihood Reduces to Minimizing NLL. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
   excerpt: <!-- Start of picture text --> µ post = µ prior + Σ post × g , (3)<br><!-- End of picture text --> where **_g_** is the gradient of the log likelihood of the mini batch at time _t_ .
 - ref: 2
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 1 INTRODUCTION)'
+  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 2 Background)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Background)'
   excerpt: In such cases, input tensors have the same quantiles making exact quantile estimation computationally feasible.
-- ref: 3
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Softmax classifier)'
-  excerpt: In the probabilistic interpretation, we are therefore minimizing the negative log likelihood of the correct class, which can be interpreted as performing *Maximum Likelihood Estimation* (MLE).
 ---
 
 ## From Clean Equations to Production Reality
@@ -90,7 +89,7 @@ When deploying or modifying **Why Maximum Likelihood Reduces to Minimizing NLL**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Probability & Gradients` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

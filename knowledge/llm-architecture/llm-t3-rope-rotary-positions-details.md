@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: 3.2.1 A 2D case, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: 3.2.1 A 2D case)'
+  excerpt: 'Specifically, incorporating the relative position embedding is straightforward: simply rotate the affine-transformed word embedding vector by amount of angle multiples of its position index and thus interprets the intuition behind _Rotary Position Embedding_ .'
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
-  excerpt: <!-- Start of picture text --> [ q 𝑡 𝑅 ,1 ; q 𝑡 𝑅 ,2 ; ...; q 𝑡 𝑅 , 𝑛ℎ ] = q 𝑡 𝑅 = RoPE( 𝑊 𝑄𝑅 c 𝑡 𝑄 ), (14)<br>k 𝑡 𝑅 = RoPE( 𝑊 𝐾𝑅 h 𝑡 ), (15)<br><!-- End of picture text --> <!-- Start of picture text --> q 𝑡 , 𝑖 = [ q
+  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
+  excerpt: Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2.
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.1 Formulation, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1 Formulation)'
-  excerpt: RoFormer In this section, we discuss the proposed rotary position embedding (RoPE). We first formulate the relative position encoding problem in Section **(3.1)** , we then derive the RoPE in Section **(3.2)** and investigate its properties in Section **(3.3)** .
+  location: 3.2.2 General form, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.2 General form)'
+  excerpt: 'A graphic illustration of RoPE is shown in Figure **(1)** . Applying our RoPE to self-attention in Equation (2), we obtain: <!-- Start of picture text --> q ⊺ m k n = ( R d Θ ,m W q x m )⊺( R d Θ ,n W k x n ) = x ⊺ W qR Θ d ,n−m W k x n (16)<br><!-- End of picture text -->'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Positional Geometry` breaks when **Rotary Position Embedding (RoPE)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.3 Properties of RoPE, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
+Grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.2.1 A 2D case, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
 
 $$\mathcal{J}_{\text{rope-rotar}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Rotary Position Embedding (RoPE)` processes concrete inputs involving `authors`, `Katharopoulos`, `proposed`, `computed`, `multiplication`:
+Let's walk through what happens on a single forward/execution pass when `Rotary Position Embedding (RoPE)` processes concrete inputs involving `Start`, `picture`, `complex`, `number`, `represents`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Positional Geometry` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

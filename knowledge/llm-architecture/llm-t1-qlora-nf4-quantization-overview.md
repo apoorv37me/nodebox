@@ -20,19 +20,19 @@ sources:
   url: https://arxiv.org/abs/2305.14314
   location: 4 QLoRA vs. Standard Finetuning, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of QLoRA 4-Bit NormalFloat & Double Quantization. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: In Figure 3 and Table 2 we see that NF4 improves performance significantly over FP4 and Int4 and that double quantization reduces the memory footprint without degrading performance.
+  excerpt: While paged optimizers are critical to do 33B/65B QLORA tuning on a single 24/48GB GPU, we do not provide hard measurements for Paged Optimizers since the paging only occurs when processing mini-batches with long sequence lengths, which is rare.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 2 Background)'
-  excerpt: QLORA achieves high-fidelity 4-bit finetuning via two techniques we propose—4-bit NormalFloat (NF4) quantization and Double Quantization.
+  location: 9 Broader Impacts, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 9 Broader Impacts)'
+  excerpt: For example, 3-bit GPTQ quantization of the basemodel with LoRA might also yield 16-bit full finetuning performance after finetuning.
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: We have also shown that NF4 is more effective than FP4 and that double quantization does not degrade performance.
+  location: 5.1 Experimental setup, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5.1 Experimental setup)'
+  excerpt: In all of our experiments, we use NF4 QLORA with double quantization and paged optimizers to prevent memory spikes during gradient checkpointing.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Parameter-Efficient Tuning` | What Arrives | What `QLoRA 4-Bit NormalFloat & Double Quantization` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `LLaMA`, `Float` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `discussed`, `QLoRA`, `works`, `significantly` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `gradient`, `checkpointing`, `gradients`, `reduce` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `additional`, `limitation`, `evaluate`, `different` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **QLoRA 4-Bit NormalFloat & Double Quantization** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

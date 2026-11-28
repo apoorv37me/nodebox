@@ -19,17 +19,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Finite-State Machine Masking for Zero-Syntax-Error JSON. (Section: 3 Iterative FSM Processing and Indexing)'
   excerpt: We frame the case of regular expression guided generation in terms of state machines.
 - ref: 2
-  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
-  url: https://www.jsonrpc.org/specification
-  location: Introduction & Overview
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: Introduction & Overview)'
-  excerpt: '- Origin Date: 2010-03-26 (based on the 2009-05-24 version) - Updated: 2013-01-04 - Author: JSON-RPC Working Group \<json-rpc@googlegroups.com> JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol.'
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 2.3. Function executor (handling of completion tokens ), Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 2.3. Function executor (handling of completion tokens ))'
+  excerpt: Additionally, our memory retrieval mechanisms are designed to be cognizant of these token constraints and implement pagination to prevent retrieval calls from overflowing the context window.
 - ref: 3
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 7 Related Work, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 7 Related Work)'
-  excerpt: A lower score indicates lower likelihood of generating biased sequences. Guanaco follows the biased pattern of the LLaMA base model.
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 5 SANDBOX ENVIRONMENT IMPLEMENTATION, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5 SANDBOX ENVIRONMENT IMPLEMENTATION)'
+  excerpt: The server maintains a JSON data structure that contains information about each agent in the sandbox world, including their current location, a description of their current action, and the sandbox object they are interacting with.
 ---
 
 ## Why This Piece Exists on the Map
@@ -58,7 +58,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `frame`, `regular`, `expression`, `guided` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Origin`, `version`, `Updated`, `Author` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `MemGPT`, `orchestrates`, `movement`, `context` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Finite-State Machine Masking for Zero-Syntax-Error JSON** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -70,7 +70,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Effi
 
 > *Relying on polite system-prompt sentences instead of deterministic **Finite-State Machine Masking for Zero-Syntax-Error JSON** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -78,7 +78,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

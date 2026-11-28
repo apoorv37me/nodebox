@@ -23,21 +23,21 @@ sources:
 - ref: 1
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4 RMSNorm, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: 4 RMSNorm)'
-  excerpt: Intuitively, RMSNorm simplifies LayerNorm by totally removing the mean statistic in Eq. (3) at the cost of sacrificing the invariance that mean normalization affords.
+  location: 6.1 Machine Translation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: 6.1 Machine Translation)'
+  excerpt: Due to their normalization properties, both RMSNorm and LayerNorm stabilize standard deviation. Although the mean in RMSNorm is not normalized, in practice it is more stable than the mean of the baseline.
 - ref: 2
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: Abstract, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: Abstract)'
-  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 1 Introduction)'
+  excerpt: RMSNorm reduces the amount of computation and increases efficiency over LayerNorm. Despite the simpler formulation, the RMS normalizer helps stabilize the magnitude of layer activations, ensuring invariance to the re-scaling of both weights and datasets.
 - ref: 3
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4.1 Invariance Analysis, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Invariance Analysis)'
-  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: In this paper, we propose root mean square layer normalization (RMSNorm), which regularizes the summed inputs to a neuron in one layer with the root mean square (RMS) statistic alone.
 ---
 
 ## What Broke Before `RMSNorm & Mean-Centering Invariance` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **RMSNorm & Mean-Centering Invariance**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4 RMSNorm, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm`, `totally` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`6.1 Machine Translation, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `standard`, `deviation`, `statistics`, `estimated`, `hidden-to-hidden` collapses in practice.
 
 ---
 
@@ -68,8 +68,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `RMSNorm & Mean-Centering Invariance` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm`, `totally` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Zhang`, `Sennrich`, `Informatics`, `University`, `Edinburgh` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `standard`, `deviation`, `statistics`, `estimated`, `hidden-to-hidden` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `Baseline`, `LayerNorm`, `Training` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4.1 Invariance Analysis, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

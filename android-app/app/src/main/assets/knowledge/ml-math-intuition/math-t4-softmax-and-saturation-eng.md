@@ -12,7 +12,6 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-adam-bias-correction-eng
-- math-t4-conditioning-layernorm-eng
 - math-t4-cosine-warmup-geometry-eng
 - math-t4-floating-point-mantissa-eng
 - math-t4-gumbel-top-k-sampling-eng
@@ -21,32 +20,24 @@ leads_to:
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-momentum-exponential-averaging-eng
-- math-t4-mutual-information-bottleneck-eng
-- math-t4-rank-one-outer-updates-eng
-- math-t4-rotational-orthogonal-matrices-eng
-- math-t4-saddle-points-high-dim-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
-- math-t4-simplex-geometry-dirichlet-eng
-- math-t4-snr-gradient-steps-eng
 - math-t4-softmax-ce-fused-gradient-eng
-- math-t4-stop-gradient-detach-eng
-- math-t4-taylor-second-order-approx-eng
 - math-t4-upstream-local-gradients-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Softmax Temperature, Shift Invariance & Gradient Saturation. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: \end{aligned} \tag{4.4.2} $$ For a single example with upstream gradient row $\mathbf{g}'$ and downstream gradient row $\mathbf{g}$ across a layer of width $h$ whose weights $w_{ij}$ are drawn i.i.d.
+  location: 4.4.2.3 Activations, Gradients, and Training across Depth
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Softmax Temperature, Shift Invariance & Gradient Saturation. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: 'runs = {''N(0, 0.01²)'': moments(*relu, 0.01), ''Xavier'': moments(*relu, (1 / 256) ** 0.5), ''He'': moments(*relu, (2 / 256) ** 0.5)} for name, (acts, grads) in runs.items(): print(f''{name}: activations at layer 10:'
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].
+  excerpt: While gradient checkpointing has been suggested to reduce the maximum amount of memory required [66], all implementations (that we know off) have to trade speed for memory.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -59,7 +50,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Softmax Temperature, Shift Invariance & Gradient Saturation** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.1.1 A Product over Layers`), moving `Softmax Temperature, Shift Invariance & Gradient Saturation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`), moving `Softmax Temperature, Shift Invariance & Gradient Saturation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Computing `torch.log(torch.softmax(z, dim=-1))` in two separate passes still underflows $p_y \to 0.0$ when $z_y - m < -104$ in FP32, producing `-inf` loss! Always fuse into `log_softmax(z) = (z - m) - log(sum(exp(z - m)))`.
 
@@ -89,7 +80,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `begin`, `aligned`, `partial`, `mathbf`, `underbrace` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `moments`, `Xavier`, `grads`, `items`, `print` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

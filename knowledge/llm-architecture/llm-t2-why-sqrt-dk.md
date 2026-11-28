@@ -67,9 +67,9 @@ sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Scaled Dot-Product Attention. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding _dv_ -dimensional > 4To illustrate why the dot products get large, assume that the components of _q_ and _k_ are independent random variables with mean 0 and variance 1.
+  location: 3.2.2 Multi-Head Attention, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Scaled Dot-Product Attention. (Section: 3.2.2 Multi-Head Attention)'
+  excerpt: Then their dot product, _q · k_ =<sup></sup><sup>_d_</sup> _i_ =1<sup>_kqiki_, has mean 0 and variance</sup><sup>_dk_.</sup> 4 output values.
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -92,7 +92,7 @@ Here is the exact bottleneck that forced their hand:
 
 Without the $1/\sqrt{d_k}$ scaling factor, summing $d_k$ independent zero-mean unit-variance products pushes dot-product variance linearly to $d_k$. At $d_k = 64$ or $128$, raw scores routinely jump to $\pm 20$, driving softmax into flat 0/1 plateaus where gradients vanish to $\approx 10^{-9}$.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.1 Scaled Dot-Product Attention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `weight`, `assigned`, `computed`, `compatibility`, `function` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.2 Multi-Head Attention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `illustrate`, `products`, `large`, `assume`, `components` collapses in practice.
 
 ---
 
@@ -112,7 +112,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Scaled Dot-Product Attention` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `weight`, `assigned`, `computed`, `compatibility`, `function` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `illustrate`, `products`, `large`, `assume`, `components` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `apply`, `established`, `techniques`, `tiling`, `recomputation` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 

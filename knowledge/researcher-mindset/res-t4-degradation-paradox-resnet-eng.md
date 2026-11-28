@@ -18,19 +18,19 @@ sources:
   url: https://arxiv.org/abs/1512.03385
   location: 4.1. ImageNet Classification, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of How a Simple Training-Error Plot Sparked Residual Networks. (Section: 4.1. ImageNet Classification)'
-  excerpt: More importantly, the 34-layer ResNet exhibits considerably lower training error and is generalizable to the validation data.
+  excerpt: 4 shows the training procedures. 34-layer plain net has higher _training_ error throughout the whole training procedure, even though the solution space of the 18-layer plain network is a subspace of that of the 34-layer one.
 - ref: 2
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 4.1. ImageNet Classification, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: 4.1. ImageNet Classification)'
-  excerpt: We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs. 6 34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1).
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Automate generically useful plots
+  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: Automate generically useful plots)'
+  excerpt: '- Additionally, we automatically produce training curves for all trials and make it as easy as possible to find the best few trials of each study and examine their training curves.'
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: The deeper network has higher training error, and thus test error. Similar phenomena on ImageNet is presented in Fig.
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
+  excerpt: In addition, simpler neural networks and linear classifiers outperformed complicated neural architectures that had previously been evaluated on this task.
 ---
 
 ## From Clean Equations to Production Reality
@@ -67,7 +67,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `argue`, `optimization`, `difficulty`, `caused`, `vanishing` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Architectures`, `ImageNet`, `Building`, `blocks`, `shown` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -85,7 +85,7 @@ When deploying or modifying **How a Simple Training-Error Plot Sparked Residual 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Residual Learning for Image Recognition (He et al., 2015)` [1], `Deep Residual Learning for Image Recognition (He et al., 2015)` [2], and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Residual Learning for Image Recognition (He et al., 2015)` [1], `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2], and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Case Studies in Discovery` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

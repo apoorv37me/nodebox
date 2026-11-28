@@ -19,15 +19,15 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3. FP8 Training, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 3.3. FP8 Training)'
-  excerpt: 'To address this challenge and effectively extend the dynamic range of the FP8 format, we introduce a fine-grained quantization strategy: tile-wise grouping with 1 × _𝑁𝑐_ elements or block-wise grouping with _𝑁𝑐_ × _𝑁𝑐_ elements.'
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 1. Introduction)'
+  excerpt: In order to achieve efficient training, we support the FP8 mixed precision training and implement comprehensive optimizations for the training framework.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Low-Precision Training. (Section: 2 Background)'
-  excerpt: To prevent the outlier issue, a common approach is to chunk the input tensor into blocks that are independently quantized, each with their own quantization constant _c_ .
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Low-Precision Training. (Section: 3 QLORA Finetuning)'
+  excerpt: We use a blocksize of 64 for **W** for higher quantization precision and a blocksize of 256 for _c_ 2 to conserve memory.
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -40,7 +40,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Low-Precision Training` breaks when **FP8 Tile-Wise & Block-Wise Mixed Precision** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3. FP8 Training, Page 1`), the core mechanism governs how state and sensitivity transform across `Low-Precision Training` [1]:
+Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Low-Precision Training` [1]:
 
 $$\mathcal{J}_{\text{fp8-mixed-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `FP8 Tile-Wise & Block-Wise Mixed Precision` processes concrete inputs involving `address`, `challenge`, `effectively`, `extend`, `dynamic`:
+Let's walk through what happens on a single forward/execution pass when `FP8 Tile-Wise & Block-Wise Mixed Precision` processes concrete inputs involving `Beyond`, `basic`, `architecture`, `implement`, `additional`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Low-Precision Training` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

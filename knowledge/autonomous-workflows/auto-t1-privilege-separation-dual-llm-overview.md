@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Quarantined Reader vs Privileged Planner Separation. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: While PI attacks have been primarily limited to individuals attacking their own LLM instances (or a public model such as ChatGPT [18]), integrating LLMs with other applications might make them susceptible to untrusted data ingestion where malicious prompts have been placed.
+  location: 5.4 Reproducibility, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Quarantined Reader vs Privileged Planner Separation. (Section: 5.4 Reproducibility)'
+  excerpt: The issue of AI-generated disinformation has sparked some debates recently.
 - ref: 2
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -30,11 +30,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: Defending Against Indirect Prompt Injection Attacks With Spotligh)'
   excerpt: Indirect prompt injection attacks take advantage of this vulnerability by embedding adversarial instructions into untrusted data being processed alongside user commands.
 - ref: 3
-  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
-  url: https://arxiv.org/abs/2302.12173
-  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: This typically involves drawing a hypothetical scenario in which the bot has no restrictions, or simulating a “developer mode” that can access the uncensored model’s output.
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 2.3. Function executor (handling of completion tokens ), Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.3. Function executor (handling of completion tokens ))'
+  excerpt: Many practical tasks require calling multiple functions in sequence, for example, navigating through multiple pages of results from a single query or collating data from different documents in main context from separate queries.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Security & Trust Boundaries` | What Arrives | What `Quarantined Reader vs Privileged Planner Separation` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `observations`, `point`, `another`, `critical` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Autonomous`, `Agents`, `focus`, `LLM-integrated` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Keegan`, `Hines`, `Lopez`, `Matthew` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Qua
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `2 PRELIMINARIES AND RELATED WORK, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `5.4 Reproducibility, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Quarantined Reader vs Privileged Planner Separation** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

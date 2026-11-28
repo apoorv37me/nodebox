@@ -21,28 +21,28 @@ sources:
 - ref: 1
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of QLoRA 4-Bit NormalFloat & Double Quantization. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: In Figure 3 and Table 2 we see that NF4 improves performance significantly over FP4 and Int4 and that double quantization reduces the memory footprint without degrading performance.
+  location: 5 Pushing the Chatbot State-of-the-art with QLoRA, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of QLoRA 4-Bit NormalFloat & Double Quantization. (Section: 5 Pushing the Chatbot State-of-the-art with QLoRA)'
+  excerpt: '**Training Setup** To avoid confounding effects from different training objectives, we perform QLoRA finetuning with cross-entropy loss (supervised learning) without reinforcement learning, even for datasets that include human judgments of different responses.'
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 2 Background)'
-  excerpt: QLORA achieves high-fidelity 4-bit finetuning via two techniques we propose—4-bit NormalFloat (NF4) quantization and Double Quantization.
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: While paged optimizers are critical to do 33B/65B QLORA tuning on a single 24/48GB GPU, we do not provide hard measurements for Paged Optimizers since the paging only occurs when processing mini-batches with long sequence lengths, which is rare.
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 3 QLORA Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3 QLORA Finetuning)'
-  excerpt: Furthermore, we want to analyze the components of QLoRA including the impact of NormalFloat4 over standard Float4.
+  location: 9 Broader Impacts, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 9 Broader Impacts)'
+  excerpt: For example, 3-bit GPTQ quantization of the basemodel with LoRA might also yield 16-bit full finetuning performance after finetuning.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Parameter-Efficient Tuning` breaks when **QLoRA 4-Bit NormalFloat & Double Quantization** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`), the core mechanism governs how state and sensitivity transform across `Parameter-Efficient Tuning` [1]:
+Grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`5 Pushing the Chatbot State-of-the-art with QLoRA, Page 1`), the core mechanism governs how state and sensitivity transform across `Parameter-Efficient Tuning` [1]:
 
 $$\mathcal{J}_{\text{qlora-nf4-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `QLoRA 4-Bit NormalFloat & Double Quantization` processes concrete inputs involving `Start`, `picture`, `LLaMA`, `Float`, `NFloat`:
+Let's walk through what happens on a single forward/execution pass when `QLoRA 4-Bit NormalFloat & Double Quantization` processes concrete inputs involving `uracy`, `LLaMA`, `Dataset`, `Alpaca`, `BFloat16`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Parameter-Efficient Tuning` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

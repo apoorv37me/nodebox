@@ -12,24 +12,16 @@ leads_to:
 - math-t3-adamw-decoupled-decay-details
 - math-t3-adaptive-second-moments-details
 - math-t3-bayes-prior-regularization-details
-- math-t3-block-matrix-partitioning-details
-- math-t3-calibration-brier-ece-details
 - math-t3-catastrophic-cancellation-details
 - math-t3-cosine-similarity-temperature-details
 - math-t3-cross-entropy-coding-details
-- math-t3-diagonal-preconditioning-details
 - math-t3-eigenvalues-conditioning-details
-- math-t3-ema-polyak-weight-averaging-details
-- math-t3-finite-difference-gradcheck-details
 - math-t3-gradient-norm-clipping-details
-- math-t3-implicit-broadcasting-bugs-details
 - math-t3-importance-sampling-ratios-details
-- math-t3-lipschitz-smoothness-step-details
 - math-t3-logsumexp-trick-details
 - math-t3-matrix-multiply-views-details
 - math-t3-mle-to-nll-equivalence-details
 - math-t3-orthogonal-projections-details
-- math-t3-perplexity-branching-factor-details
 - math-t3-sgd-minibatch-variance-details
 - math-t3-softmax-and-saturation-details
 - math-t3-vector-chain-rule-details
@@ -37,25 +29,17 @@ leads_to:
 - math-t4-adamw-decoupled-decay-eng
 - math-t4-adaptive-second-moments-eng
 - math-t4-bayes-prior-regularization-eng
-- math-t4-block-matrix-partitioning-eng
-- math-t4-calibration-brier-ece-eng
 - math-t4-catastrophic-cancellation-eng
 - math-t4-cosine-similarity-temperature-eng
 - math-t4-cross-entropy-coding-eng
-- math-t4-diagonal-preconditioning-eng
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng
-- math-t4-ema-polyak-weight-averaging-eng
-- math-t4-finite-difference-gradcheck-eng
 - math-t4-gradient-norm-clipping-eng
-- math-t4-implicit-broadcasting-bugs-eng
 - math-t4-importance-sampling-ratios-eng
-- math-t4-lipschitz-smoothness-step-eng
 - math-t4-logsumexp-trick-eng
 - math-t4-matrix-multiply-views-eng
 - math-t4-mle-to-nll-equivalence-eng
 - math-t4-orthogonal-projections-eng
-- math-t4-perplexity-branching-factor-eng
 - math-t4-sgd-minibatch-variance-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-vector-chain-rule-eng
@@ -66,9 +50,9 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Dot-Product Geometry & Dimensional Variance Growth. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: In this section, we quantify per-layer variance propagation, derive *Xavier* and *He* initialization, verify them on a 10-layer MLP on Fashion-MNIST, and prove why initial weights must be *random* to break permutation symmetry among hidden units.
+  location: 4.4.5 Exercises
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Dot-Product Geometry & Dimensional Variance Growth. (Section: 4.4.5 Exercises)'
+  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
 - ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
@@ -78,16 +62,16 @@ sources:
 - ref: 3
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While for small values of _dk_ the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of _dk_ [3].
+  location: 3.2.2 Multi-Head Attention, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.2 Multi-Head Attention)'
+  excerpt: Then their dot product, _q · k_ =<sup></sup><sup>_d_</sup> _i_ =1<sup>_kqiki_, has mean 0 and variance</sup><sup>_dk_.</sup> 4 output values.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Linear Algebra & Scaling` breaks when **Dot-Product Geometry & Dimensional Variance Growth** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.1.1 A Product over Layers`), the core mechanism governs how state and sensitivity transform across `Linear Algebra & Scaling` [1]:
+Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.5 Exercises`), the core mechanism governs how state and sensitivity transform across `Linear Algebra & Scaling` [1]:
 
 $$z = \sum_{i=1}^{n} w_i x_i \implies \mathrm{Var}(z) = \sum_{i=1}^{n} \mathrm{Var}(w_i)\,\mathrm{Var}(x_i) = n \sigma_w^2 \sigma_x^2$$
 
@@ -108,7 +92,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **W
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Dot-Product Geometry & Dimensional Variance Growth` processes concrete inputs involving `forward`, `activations`, `backward`, `gradients`, `product`:
+Let's walk through what happens on a single forward/execution pass when `Dot-Product Geometry & Dimensional Variance Growth` processes concrete inputs involving `Because`, `hidden`, `units`, `within`, `layer`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Linear Algebra & Scaling` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

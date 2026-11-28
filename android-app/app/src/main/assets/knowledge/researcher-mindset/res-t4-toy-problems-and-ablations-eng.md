@@ -11,28 +11,12 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t4-three-pass-paper-reading-eng
 leads_to:
-- res-t4-ablation-additive-vs-subtractive-eng
-- res-t4-autograd-in-place-pitfalls-eng
-- res-t4-confounded-multi-trick-bundles-eng
-- res-t4-error-taxonomy-bucketing-eng
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-gradient-flow-histograms-eng
 - res-t4-input-independent-baselines-eng
-- res-t4-metric-loss-misalignment-eng
-- res-t4-nan-inf-anomaly-hunting-eng
-- res-t4-negative-results-lab-notebook-eng
-- res-t4-optimizer-epsilon-betas-eng
-- res-t4-pareto-frontiers-not-scalars-eng
-- res-t4-post-mortem-experiment-reviews-eng
 - res-t4-reading-tables-before-prose-eng
-- res-t4-reference-equivalence-tests-eng
-- res-t4-regularization-last-discipline-eng
-- res-t4-research-loop-velocity-eng
 - res-t4-seed-variance-error-bars-eng
-- res-t4-simplicity-bias-occams-razor-eng
 - res-t4-synthetic-probe-tasks-eng
-- res-t4-tokenizer-boundary-artifacts-eng
-- res-t4-writing-falsifiable-claims-eng
 cross_topic_links: []
 sources:
 - ref: 1
@@ -44,15 +28,15 @@ sources:
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: Batch normalization implementation details
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Batch normalization implementation details)'
-  excerpt: However, some common implementations of batch norm do not synchronize these EMAs and only save the EMA from the first device.
+  location: Why shouldn't the batch size be tuned to directly improve validation set performance?
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Why shouldn''t the batch size be tuned to directly improve validat)'
+  excerpt: Thus, larger batch sizes can be more prone to overfitting and may require stronger regularization and/or additional regularization techniques.
 - ref: 3
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2 Results)'
-  excerpt: More generally, this relation shows that dataset size may grow sub-linearly in model size while avoiding overfitting.
+  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
+  url: https://arxiv.org/abs/2406.17557
+  location: 3.1 Experimental setup, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Experimental setup)'
+  excerpt: All training was performed using the `nanotron` library. Data ablation models all had 1.71B parameters (including embeddings), used the Llama architecture [2] with a sequence length of 2048, a global batch size of ~2 million tokens, and the GPT2 tokenizer [20].
 ---
 
 ## From Clean Equations to Production Reality
@@ -114,7 +98,7 @@ When deploying or modifying **Overfitting One Batch, Toy Problems & Rigorous Abl
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1], `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2], and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1], `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2], and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

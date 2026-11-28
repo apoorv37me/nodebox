@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: 1 Introduction)'
-  excerpt: Throughout we will observe precise power-law scalings for performance as a function of training time, context length, dataset size, model size, and compute budget.
+  location: 6.3 Contradictions and a Conjecture, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: 6.3 Contradictions and a Conjecture)'
+  excerpt: Since the amount of data used by compute-efficient training grows slowly with the compute budget, the performance predicted by _L_ ( _C_ min) eventually hits a lower bound set by the _L_ ( _D_ ) power law (see Figure 15).
 - ref: 2
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: Optimal performance depends on total compute as a power law (see Equation (1.3)). We provide some basic theoretical motivation for Equation (1.5), an analysis of learning curve fits and their implications for training time, and a breakdown of our results per token.
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: 3. Estimating the optimal parameter/training tokens allocation, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 3. Estimating the optimal parameter/training tokens allocation)'
+  excerpt: We assume a power-law relationship between compute and model size as done in Clark et al. (2022); Kaplan et al.
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: 'The test loss of a Transformer trained to autoregressively model language can be predicted using a power-law when performance is limited by only either the number of non-embedding parameters _N_ , the dataset size _D_ , or the optimally allocated compute budget _C_ min (see Figure 1): 1.'
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: Throughout we will observe precise power-law scalings for performance as a function of training time, context length, dataset size, model size, and compute budget.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Power-Law Loss Scaling with Compute & Parameters** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1 Introduction, Page 1`), moving `Power-Law Loss Scaling with Compute & Parameters` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6.3 Contradictions and a Conjecture, Page 1`), moving `Power-Law Loss Scaling with Compute & Parameters` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Scaling Laws` implementation of **Power-Law Loss Scaling with Compute & Parameters** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `might`, `expect`, `language`, `modeling`, `performance` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Since`, `amount`, `compute-efficient`, `training`, `grows` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Power-Law Loss Scaling with Compute & Parameters**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2], and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Scaling Laws` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

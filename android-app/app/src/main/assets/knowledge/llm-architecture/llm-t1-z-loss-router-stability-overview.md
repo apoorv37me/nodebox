@@ -24,7 +24,7 @@ sources:
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
+  excerpt: '**No Token-Dropping.** Due to the effective load balancing strategy, DeepSeek-V3 keeps a good load balance during its full training.'
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `hyper-parameter`, `called`, `communication`, `balance` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `denote`, `numbers`, `shared`, `experts` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Illustration`, `Multi-Token`, `Prediction`, `implementation` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Router Logit Z-Loss & Expert Capacity Drops** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

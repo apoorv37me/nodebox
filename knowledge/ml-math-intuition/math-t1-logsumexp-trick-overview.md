@@ -20,15 +20,15 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Primary evidence grounding the core mechanism and problem bounds of The Log-Sum-Exp Shift Trick Against Overflow & Underflow. (Section: Introduction & Overview)'
-  excerpt: Conversely, if we initialize the weights with $\mathcal{N}(0, 1)$, activations and gradients come out astronomically large, and a single SGD update throws the weights so far that the next forward pass overflows to `inf` and `NaN`.
+  location: 4.4.2.1 Xavier Initialization
+  note: 'Primary evidence grounding the core mechanism and problem bounds of The Log-Sum-Exp Shift Trick Against Overflow & Underflow. (Section: 4.4.2.1 Xavier Initialization)'
+  excerpt: How do we choose the initial weight variance $\tau^2$ so that every layer’s multiplier equals $1$?
 - ref: 2
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Softmax classifier)'
-  excerpt: Dividing large numbers can be numerically unstable, so it is important to use a normalization trick.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.3.1. Mixed Precision Framework, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 3.3.1. Mixed Precision Framework)'
+  excerpt: '**Fine-Grained Quantization.** In low-precision training frameworks, overflows and underflows are common challenges due to the limited dynamic range of the FP8 format, which is constrained by its reduced exponent bits.'
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Numerical Stability` | What Arrives | What `The Log-Sum-Exp Shift Trick Against Overflow & Underflow` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `moments`, `scale`, `depth`, `width` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `moments`, `sigmoid`, `grads`, `items` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Practical`, `issues`, `Numeric`, `stability` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Despite`, `efficiency`, `advantage`, `format` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **The Log-Sum-Exp Shift Trick Against Overflow & Underflow** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **The
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Numerical Stability and Initialization`, the primary problem framing around `Introduction & Overview` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Numerical Stability and Initialization`, the primary problem framing around `4.4.2.1 Xavier Initialization` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **The Log-Sum-Exp Shift Trick Against Overflow & Underflow** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

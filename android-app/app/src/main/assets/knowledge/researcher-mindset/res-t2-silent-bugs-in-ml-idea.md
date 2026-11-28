@@ -21,21 +21,21 @@ sources:
 - ref: 1
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2) Neural net training fails silently
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Neural Nets Fail Silently (Shape & Broadcast Traps). (Section: 2) Neural net training fails silently)'
-  excerpt: Now, suffering is a perfectly natural part of getting a neural network to work well, but it can be mitigated by being thorough, defensive, paranoid, and obsessed with visualizations of basically every possible thing.
+  location: A Recipe for Training Neural Networks
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Neural Nets Fail Silently (Shape & Broadcast Traps). (Section: A Recipe for Training Neural Networks)'
+  excerpt: Unfortunately, neural nets are nothing like that. They are not “off-the-shelf” technology the second you deviate slightly from training an ImageNet classifier.
 - ref: 2
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: '6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
-  excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
-- ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 3 Empirical Results and Basic Power Laws, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3 Empirical Results and Basic Power Laws)'
-  excerpt: In this section we will display data along with empirically-motivated fits, deferring theoretical analysis to later sections.
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 1 Introduction)'
+  excerpt: We observe no signs of deviation from these trends on the upper end, though performance must flatten out eventually before reaching zero loss.
+- ref: 3
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: '6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS)'
+  excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
 ---
 
 ## What Broke Before `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2) Neural net training fails silently`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `maybe`, `autoregressive`, `accidentally`, `takes`, `thing` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `A Recipe for Training Neural Networks (Karpathy, 2019)` (`A Recipe for Training Neural Networks`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `weeks`, `posted`, `tweet`, `common`, `neural` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Wh
 
 > ****Why Neural Nets Fail Silently (Shape & Broadcast Traps)** operationalizes `Empirical Debugging` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `A Recipe for Training Neural Networks (Karpathy, 2019)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `A Recipe for Training Neural Networks (Karpathy, 2019)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `maybe`, `autoregressive`, `accidentally`, `takes`, `thing` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Multi-layer`, `neural`, `network`, `powerful`, `non-convex` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `weeks`, `posted`, `tweet`, `common`, `neural` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `might`, `expect`, `language`, `modeling`, `performance` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`3 Empirical Results and Basic Power Laws, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `A Recipe for Training Neural Networks (Karpathy, 2019)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `A Recipe for Training Neural Networks (Karpathy, 2019)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].

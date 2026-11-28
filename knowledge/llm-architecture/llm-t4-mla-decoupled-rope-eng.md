@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
-  excerpt: Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2.
+  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
+  excerpt: 'Equipped with the decoupled RoPE strategy, MLA performs the following computation: <!-- Start of picture text --> [ q 𝑡 𝑅 ,1 ; q 𝑡 𝑅 ,2 ; ...; q 𝑡 𝑅 , 𝑛ℎ ] = q 𝑡 𝑅 = RoPE( 𝑊 𝑄𝑅 c 𝑡 𝑄 ), (14)<br>k 𝑡 𝑅 = RoPE( 𝑊 𝐾𝑅 h 𝑡 ), (15)<br><!-- End of picture text -->'
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  location: 2.1. Basic Architecture, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1. Basic Architecture)'
+  excerpt: For attention, DeepSeek-V3 adopts the MLA architecture. Let _𝑑_ denote the embedding dimension, _𝑛ℎ_ denote the number of attention heads, _𝑑ℎ_ denote the dimension per head, and **h** _𝑡_ ∈ **R**<sup>_𝑑_</sup> denote the attention input for the _𝑡_ -th token at a given attention layer.
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: Introduction & Overview, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: Finally, we evaluate the enhanced transformer with rotary position embedding, also called RoFormer, on various long text classification benchmark datasets.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Decoupled RoPE Inside Latent KV Compression** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.2. Low-Rank Key-Value Joint Compression, Page 1`), moving `Decoupled RoPE Inside Latent KV Compression` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.3. Decoupled Rotary Position Embedding, Page 1`), moving `Decoupled RoPE Inside Latent KV Compression` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `DeepSeek Architecture` implementation of **Decoupled RoPE Inside Latent KV Compression** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `compressed`, `latent`, `vector` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `apply`, `Equation`, `coupled`, `position-sensitive`, `matrix` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

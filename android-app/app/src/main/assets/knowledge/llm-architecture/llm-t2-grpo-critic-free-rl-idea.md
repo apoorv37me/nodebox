@@ -19,17 +19,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 4.2. Reinforcement Learning, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: 4.2. Reinforcement Learning)'
-  excerpt: '**Reinforcement Learning Algorithm.** In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead.'
-- ref: 2
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
   location: 2.1. Group Relative Policy Optimization, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 2.1. Group Relative Policy Optimization)'
-  excerpt: '._ , _𝑟𝐺_ } corresponding to the outputs within each group:'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: 2.1. Group Relative Policy Optimization)'
+  excerpt: where _𝜋𝑟𝑒𝑓_ is a reference policy, _𝜀_ and _𝛽_ are hyper-parameters, and _𝐴𝑖_ is the advantage, computed using a group of rewards { _𝑟_ 1, _𝑟_ 2, _.
+- ref: 2
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 4.2. Reinforcement Learning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 4.2. Reinforcement Learning)'
+  excerpt: '**Reinforcement Learning Algorithm.** In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead.'
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Group Relative Policy Optimization (GRPO)**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`4.2. Reinforcement Learning, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Reinforcement`, `Learning`, `Algorithm`, `order`, `training` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`2.1. Group Relative Policy Optimization, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `reference`, `policy`, `hyper-parameters`, `advantage`, `computed` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Gr
 
 > ****Group Relative Policy Optimization (GRPO)** isolates the structuralinvariant inside `Reasoning & RL`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Group Relative Policy Optimization (GRPO)` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Reinforcement`, `Learning`, `Algorithm`, `order`, `training` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `question`, `samples`, `group`, `outputs`, `policy` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `reference`, `policy`, `hyper-parameters`, `advantage`, `computed` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Reinforcement`, `Learning`, `Algorithm`, `order`, `training` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Group Relative Policy Optimization (GRPO)` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2].

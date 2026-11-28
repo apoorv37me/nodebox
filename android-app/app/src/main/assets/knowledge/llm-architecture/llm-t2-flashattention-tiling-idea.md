@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FlashAttention SRAM Tiling & IO Complexity. (Section: 1 Introduction)'
-  excerpt: In each block, FlashAttention loops over blocks of **Q** matrix (blue arrows), loading them to SRAM, and writing the output of the attention computation back to HBM.
+  location: '3.2 Analysis: IO Complexity of FlashAttention, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FlashAttention SRAM Tiling & IO Complexity. (Section: 3.2 Analysis: IO Complexity of FlashAttention)'
+  excerpt: 'HBM access is the primary factor affecting runtime. **Middle** : Forward runtime of FlashAttention (seq.'
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: . , ℓ𝑇𝑟_ of size _𝐵𝑟_ each, divide _𝑚_ into _𝑇𝑟_ blocks _𝑚_ 1 _, .
+  excerpt: '- 10: On chip, compute _𝑚_ ˜ _𝑖𝑗_ = rowmax( **S** _𝑖𝑗_ ) ∈ R<sup>_𝐵𝑟_</sup> , **P**<sup>˜</sup> _𝑖𝑗_ = exp( **S** _𝑖𝑗_ − _𝑚_ ˜ _𝑖𝑗_ ) ∈ R<sup>_𝐵𝑟_×</sup><sup>_𝐵𝑐_</sup> (pointwise), _ℓ_<sup>˜</sup> _𝑖𝑗_ = rowsum('
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, Page 1'
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: FlashAttention: Fast and Memory-Efficient Exact Attention with IO)'
-  excerpt: We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM.
+  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
+  excerpt: We show FlashAttention’s correctness, runtime, and memory requirement (proof in Appendix C).
 ---
 
 ## What Broke Before `FlashAttention SRAM Tiling & IO Complexity` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **FlashAttention SRAM Tiling & IO Complexity**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`1 Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `argue`, `missing`, `principle`, `making`, `attention` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.2 Analysis: IO Complexity of FlashAttention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `Effect`, `Block`, `Sparsity` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `FlashAttention SRAM Tiling & IO Complexity` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `argue`, `missing`, `principle`, `making`, `attention` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Divide`, `blocks`, `on-chip`, `compute`, `rowmax` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `Effect`, `Block`, `Sparsity` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `compute`, `rowmax`, `pointwise`, `rowsum`, `Write` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

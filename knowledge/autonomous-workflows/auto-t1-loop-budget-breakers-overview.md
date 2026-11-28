@@ -10,25 +10,23 @@ prerequisites:
 - auto-t1-idempotent-message-dedup-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
-- auto-t1-json-repair-vs-constrained-overview
 - auto-t1-observation-masking-compaction-overview
-- auto-t2-json-repair-vs-constrained-idea
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-observation-masking-compaction-idea
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
-  url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 3.2 METHODS)'
-  excerpt: B) **While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps** , leading to more reasoning error rate than CoT.
-- ref: 2
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
   location: 5.2 Analysis of Agent Behavior, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 5.2 Analysis of Agent Behavior)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 5.2 Analysis of Agent Behavior)'
   excerpt: We observe that successful runs complete earlier and at a cheaper cost than unsuccessful ones. In general, successful instances solved by SWE-agent w/ GPT 4 finish with a median cost of $1 _._ 21 and 12 steps compared to a mean of $2 _._ 52 and 21 steps for unsuccessful ones.
+- ref: 2
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
+  url: https://arxiv.org/abs/2210.03629
+  location: A.2 REACT OBTAINS UP-TO-DATE KNOWLEDGE ON HOTPOTQA, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: A.2 REACT OBTAINS UP-TO-DATE KNOWLEDGE ON HOTPOTQA)'
+  excerpt: We also explore human-in-the-loop interaction with ReAct, to allow a human to inspect and edit ReAct’s reasoning traces.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Guardrails & Reliability` | What Arrives | What `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `ReAct`, `outperforms`, `Fever`, `slightly` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Editing`, `remains`, `challenging`, `agents` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Editing`, `remains`, `challenging`, `agents` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `Another`, `example` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Ste
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)`, the primary problem framing around `3.2 METHODS, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, the primary problem framing around `5.2 Analysis of Agent Behavior, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

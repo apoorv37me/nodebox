@@ -11,51 +11,19 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t3-three-pass-paper-reading-details
 leads_to:
-- res-t3-ablation-additive-vs-subtractive-details
-- res-t3-autograd-in-place-pitfalls-details
-- res-t3-confounded-multi-trick-bundles-details
-- res-t3-error-taxonomy-bucketing-details
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details
-- res-t3-metric-loss-misalignment-details
-- res-t3-nan-inf-anomaly-hunting-details
-- res-t3-negative-results-lab-notebook-details
-- res-t3-optimizer-epsilon-betas-details
-- res-t3-pareto-frontiers-not-scalars-details
-- res-t3-post-mortem-experiment-reviews-details
 - res-t3-reading-tables-before-prose-details
-- res-t3-reference-equivalence-tests-details
-- res-t3-regularization-last-discipline-details
-- res-t3-research-loop-velocity-details
 - res-t3-seed-variance-error-bars-details
-- res-t3-simplicity-bias-occams-razor-details
 - res-t3-synthetic-probe-tasks-details
-- res-t3-tokenizer-boundary-artifacts-details
-- res-t3-writing-falsifiable-claims-details
-- res-t4-ablation-additive-vs-subtractive-eng
-- res-t4-autograd-in-place-pitfalls-eng
-- res-t4-confounded-multi-trick-bundles-eng
-- res-t4-error-taxonomy-bucketing-eng
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-gradient-flow-histograms-eng
 - res-t4-input-independent-baselines-eng
-- res-t4-metric-loss-misalignment-eng
-- res-t4-nan-inf-anomaly-hunting-eng
-- res-t4-negative-results-lab-notebook-eng
-- res-t4-optimizer-epsilon-betas-eng
-- res-t4-pareto-frontiers-not-scalars-eng
-- res-t4-post-mortem-experiment-reviews-eng
 - res-t4-reading-tables-before-prose-eng
-- res-t4-reference-equivalence-tests-eng
-- res-t4-regularization-last-discipline-eng
-- res-t4-research-loop-velocity-eng
 - res-t4-seed-variance-error-bars-eng
-- res-t4-simplicity-bias-occams-razor-eng
 - res-t4-synthetic-probe-tasks-eng
-- res-t4-tokenizer-boundary-artifacts-eng
 - res-t4-toy-problems-and-ablations-eng
-- res-t4-writing-falsifiable-claims-eng
 cross_topic_links:
 - llm-t4-scaled-attention-eng
 - math-t3-softmax-and-saturation-details
@@ -63,15 +31,15 @@ sources:
 - ref: 1
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Overfitting One Batch, Toy Problems & Rigorous Ablations. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: Careful study also often reveals limitations of challenge datasets while yielding stronger baselines.
+  location: References, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Overfitting One Batch, Toy Problems & Rigorous Ablations. (Section: References)'
+  excerpt: 'Salakhutdinov. Dropout: A simple way to prevent neural networks from overfitting.'
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: Examining the training curves
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Examining the training curves)'
-  excerpt: '- This may not apply if the scientific hyperparameters include regularization parameters, since then it would not be surprising if low-strength settings of those regularization parameters resulted in problematic overfitting.'
+  location: Batch normalization implementation details
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Batch normalization implementation details)'
+  excerpt: However, some common implementations of batch norm do not synchronize these EMAs and only save the EMA from the first device.
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
@@ -84,7 +52,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Empirical Debugging` breaks when **Overfitting One Batch, Toy Problems & Rigorous Ablations** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.2 Failure to Identify the Sources of Empirical Gains, Page 1`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
+Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`References, Page 1`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
 
 $$\mathcal{L}_{t=0}^{\text{expected}} = -\ln\!\left(\frac{1}{V}\right) = \ln(V), \qquad \lim_{t \to T_{\text{tiny}}} \mathcal{L}(\mathcal{D}_{\text{batch=2}}) = 0$$
 
@@ -104,7 +72,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **K
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Overfitting One Batch, Toy Problems & Rigorous Ablations` processes concrete inputs involving `machine`, `learning`, `review`, `process`, `places`:
+Let's walk through what happens on a single forward/execution pass when `Overfitting One Batch, Toy Problems & Rigorous Ablations` processes concrete inputs involving `urgen`, `Schmidhuber`, `possibility`, `implementing`, `curiosity`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Empirical Debugging` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

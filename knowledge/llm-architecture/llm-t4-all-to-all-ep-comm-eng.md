@@ -21,19 +21,19 @@ sources:
   url: https://arxiv.org/abs/2412.19437
   location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Node Expert Parallelism & DualPipe Overlap. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
-  excerpt: To tackle this challenge, we design an innovative pipeline parallelism algorithm called DualPipe, which not only accelerates model training by effectively overlapping forward and backward computationcommunication phases, but also reduces the pipeline bubbles.
+  excerpt: Two cells enclosed by a shared black border have mutually overlapped computation and communication.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 3.1.3. Infrastructures, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: 3.1.3. Infrastructures)'
-  excerpt: Moreover, in order to further improve the training efficiency, we overlap the computation of shared experts with the expert parallel all-to-all communication.
+  location: 1. Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: 1. Introduction)'
+  excerpt: As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance.
 - ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.1. Compute Clusters, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1. Compute Clusters)'
-  excerpt: More importantly, it overlaps the computation and communication phases across forward and backward processes, thereby addressing the challenge of heavy communication overhead introduced by cross-node expert parallelism.
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: B.1. RL Infrastructure, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: B.1. RL Infrastructure)'
+  excerpt: Additionally, we have integrated the DualPipe algorithm, utilized in DeepSeek-V3 training, to achieve efficient pipeline parallelism.
 ---
 
 ## From Clean Equations to Production Reality
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `DeepSeek-V3`, `communication`, `overhead`, `introduced`, `cross-node` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `Device`, `Forward`, `Backward` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Cross-Node Expert Parallelism & DualPipe Overlap**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Distributed Systems` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

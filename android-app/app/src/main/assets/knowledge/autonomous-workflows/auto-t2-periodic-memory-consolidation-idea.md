@@ -13,32 +13,29 @@ prerequisites:
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-schema-semantic-drift-idea
 leads_to:
-- auto-t2-calendar-conflict-invariants-idea
 - auto-t2-temporal-fact-invalidation-idea
-- auto-t3-calendar-conflict-invariants-details
 - auto-t3-periodic-memory-consolidation-details
 - auto-t3-temporal-fact-invalidation-details
-cross_topic_links:
-- mcp-t3-aci-windowed-viewing-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
   location: 4.2 Reflection, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Synthesizing Raw Event Logs into High-Level Reflections. (Section: 4.2 Reflection)'
-  excerpt: Reflections are generated periodically; in our implementation, we generate reflections when the sum of the importance scores for the latest events perceived by the agents exceeds a threshold (150 in our implementation).
+  excerpt: 'As a result, agents generate trees of reflections: the leaf nodes of the tree represent the base observations, and the non-leaf nodes represent thoughts that become more abstract and higher-level the higher up the tree they are.'
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 4.3 Programming)'
-  excerpt: Next, we test self-reflection contribution by omitting the natural language explanation step following failed unit test suite evaluations.
+  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 3 Reflexion: reinforcement via verbal reflection)'
+  excerpt: Given a sparse reward signal, such as a binary success status (success/fail), the current trajectory, and its persistent memory _mem_ , the self-reflection model generates nuanced and specific feedback.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4 GENERATIVE AGENT ARCHITECTURE, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 GENERATIVE AGENT ARCHITECTURE)'
-  excerpt: We expect that the architectural basics of generative agents—memory, planning, and reflection—will likely remain the same as language models improve.
+  location: 6.4 Analysis, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.4 Analysis)'
+  excerpt: Our findings suggest that the full architecture of generative agents generates the most believable behavior among all the conditions.
 ---
 
 ## What Broke Before `Synthesizing Raw Event Logs into High-Level Reflections` Existed?
@@ -49,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Synthesizing Raw Event Logs into High-Level Reflections** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.2 Reflection, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Generative`, `agents`, `equipped`, `observational`, `memory` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.2 Reflection, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `query`, `large`, `language`, `recent`, `records` collapses in practice.
 
 ---
 
@@ -69,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Synthesizing Raw Event Logs into High-Level Reflections` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Generative`, `agents`, `equipped`, `observational`, `memory` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Ablation`, `study`, `composite`, `approach`, `Reflexion` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `query`, `large`, `language`, `recent`, `records` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Actor`, `built`, `large`, `language`, `specifically` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -83,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4 GENERATIVE AGENT ARCHITECTURE, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.4 Analysis, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

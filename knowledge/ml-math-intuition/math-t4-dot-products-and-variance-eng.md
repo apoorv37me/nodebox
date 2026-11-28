@@ -12,24 +12,16 @@ leads_to:
 - math-t4-adamw-decoupled-decay-eng
 - math-t4-adaptive-second-moments-eng
 - math-t4-bayes-prior-regularization-eng
-- math-t4-block-matrix-partitioning-eng
-- math-t4-calibration-brier-ece-eng
 - math-t4-catastrophic-cancellation-eng
 - math-t4-cosine-similarity-temperature-eng
 - math-t4-cross-entropy-coding-eng
-- math-t4-diagonal-preconditioning-eng
 - math-t4-eigenvalues-conditioning-eng
-- math-t4-ema-polyak-weight-averaging-eng
-- math-t4-finite-difference-gradcheck-eng
 - math-t4-gradient-norm-clipping-eng
-- math-t4-implicit-broadcasting-bugs-eng
 - math-t4-importance-sampling-ratios-eng
-- math-t4-lipschitz-smoothness-step-eng
 - math-t4-logsumexp-trick-eng
 - math-t4-matrix-multiply-views-eng
 - math-t4-mle-to-nll-equivalence-eng
 - math-t4-orthogonal-projections-eng
-- math-t4-perplexity-branching-factor-eng
 - math-t4-sgd-minibatch-variance-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-vector-chain-rule-eng
@@ -41,19 +33,19 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
   note: 'Primary evidence grounding the core mechanism and problem bounds of Dot-Product Geometry & Dimensional Variance Growth. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: In this section, we quantify per-layer variance propagation, derive *Xavier* and *He* initialization, verify them on a 10-layer MLP on Fashion-MNIST, and prove why initial weights must be *random* to break permutation symmetry among hidden units.
+  excerpt: For symmetric pre-activations and ReLU, $\phi'(z) \in \{0, 1\}$ is $1$ half the time, so $\mathbb{E}[\phi'(z)^2] = 1/2$ and the per-layer multiplier is $\frac{1}{2}h\tau^2$.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While for small values of _dk_ the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of _dk_ [3].
-- ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
   location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 1 Introduction)'
   excerpt: Well... maybe _need_ isn’t the right word; Jeremy’s courses show how to become a world-class deep learning practitioner with only a minimal level of scalar calculus, thanks to leveraging the automatic differentiation built in to modern deep learning libraries.
+- ref: 3
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 3.2.1 Scaled Dot-Product Attention, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
+  excerpt: While for small values of _dk_ the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of _dk_ [3].
 ---
 
 ## From Clean Equations to Production Reality
@@ -90,7 +82,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `forward`, `activations`, `backward`, `gradients`, `product` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `begin`, `aligned`, `partial`, `mathbf`, `underbrace` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -108,7 +100,7 @@ When deploying or modifying **Dot-Product Geometry & Dimensional Variance Growth
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Numerical Stability and Initialization` [1], `Attention Is All You Need (Vaswani et al., 2017)` [2], and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Numerical Stability and Initialization` [1], `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2], and `Attention Is All You Need (Vaswani et al., 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Linear Algebra & Scaling` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

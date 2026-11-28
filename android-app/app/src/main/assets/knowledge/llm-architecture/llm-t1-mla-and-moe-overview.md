@@ -9,7 +9,6 @@ read_time_mins: 6
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
-- llm-t1-32b-serving-throughput-overview
 - llm-t1-alignment-tax-calibration-overview
 - llm-t1-attention-sinks-streaming-overview
 - llm-t1-bias-load-balancing-overview
@@ -31,7 +30,6 @@ leads_to:
 - llm-t1-speculative-draft-verify-overview
 - llm-t1-z-loss-router-stability-overview
 - llm-t1-zero-fsdp-sharding-overview
-- llm-t2-32b-serving-throughput-idea
 - llm-t2-alignment-tax-calibration-idea
 - llm-t2-attention-sinks-streaming-idea
 - llm-t2-bias-load-balancing-idea
@@ -69,11 +67,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1. Basic Architecture)'
   excerpt: Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training.
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 2. Architecture, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2. Architecture)'
-  excerpt: For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 5 Limitations and Future Directions, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5 Limitations and Future Directions)'
+  excerpt: However, the attention computation may be parallelizable across multiple GPUs [72]. Using multiple GPUs adds an additional layer to IO analysis—accounting for data transfer between GPUs.
 ---
 
 ## Why This Piece Exists on the Map
@@ -114,7 +112,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Deep
 
 > *During long-context decoding, the per-token KV cache $2 \cdot n_h \cdot d_h \cdot L$ dwarfs compute cost and stalls GPUs behind HBM memory bandwidth, while traditional sparse MoE routers rely on heavy auxiliary balancing losses that actively fight language-modeling perplexity.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -122,7 +120,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

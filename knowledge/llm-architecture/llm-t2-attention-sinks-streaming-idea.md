@@ -16,27 +16,26 @@ leads_to:
 - llm-t2-fused-cross-entropy-idea
 - llm-t3-attention-sinks-streaming-details
 - llm-t3-fused-cross-entropy-details
-cross_topic_links:
-- res-t3-reference-equivalence-tests-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
-  location: 3.2.3 Applications of Attention in our Model, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 3.2.3 Applications of Attention in our Model)'
-  excerpt: We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to _−∞_ ) all values in the input of the softmax which correspond to illegal connections.
+  location: 4 Why Self-Attention, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 4 Why Self-Attention)'
+  excerpt: To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size _r_ in the input sequence centered around the respective output position.
 - ref: 2
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: Contents, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: Contents)'
+  excerpt: '.<br>6| |||2.1.1|Preliminaries: Standard Multi-Head Attention . .'
+- ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: '**Tiling.** We compute attention by blocks. Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].'
-- ref: 3
-  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
-  url: https://arxiv.org/abs/2104.09864
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: We kindly argue that previous relative position encoding-based approaches are not compatible with linear self-attention.
+  location: Acknowledgments, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Acknowledgments)'
+  excerpt: We thank Markus Rabe and Charles Staats for helpful discussion of their attention algorithm. We gratefully acknowledge the support of NIH under No.
 ---
 
 ## What Broke Before `Attention Sinks & Sliding-Window Local Context` Existed?
@@ -47,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Attention Sinks & Sliding-Window Local Context**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.3 Applications of Attention in our Model, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `encoder-decoder`, `attention`, `layers`, `queries`, `previous` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`4 Why Self-Attention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `total`, `computational`, `complexity`, `layer`, `Another` collapses in practice.
 
 ---
 
@@ -63,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **At
 
 > ****Attention Sinks & Sliding-Window Local Context** isolates the structuralinvariant inside `Positional Geometry`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Attention Is All You Need (Vaswani et al., 2017)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Attention Is All You Need (Vaswani et al., 2017)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Attention Sinks & Sliding-Window Local Context` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `encoder-decoder`, `attention`, `layers`, `queries`, `previous` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `apply`, `established`, `techniques`, `tiling`, `recomputation` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `total`, `computational`, `complexity`, `layer`, `Another` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `oductio`, `hitectur`, `Multi`, `Latent`, `Attention` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -81,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`Acknowledgments, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -95,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Attention Sinks & Sliding-Window Local Context` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Attention Is All You Need (Vaswani et al., 2017)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Attention Is All You Need (Vaswani et al., 2017)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2].

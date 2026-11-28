@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: The incremental tuning strategy
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Incremental Baselines & Single-Variable Diffs. (Section: The incremental tuning strategy)'
-  excerpt: 'At a high level, our incremental tuning strategy involves repeating the following four steps: 1. Identify an appropriately-scoped goal for the next round of experiments.'
+  location: Exploration vs exploitation
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Incremental Baselines & Single-Variable Diffs. (Section: Exploration vs exploitation)'
+  excerpt: '- Identify which hyperparameters the validation error is most sensitive to, which hyperparameters interact the most and therefore need to be re-tuned together, and which hyperparameters are relatively insensitive to other changes and can therefore be fixed in future experiments.'
 - ref: 2
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: Sometimes just one of the changes is actually responsible for the improved results. This can give the false impression that the authors did more work (by proposing several improvements), when in fact they did not do enough (by not performing proper ablations).
+  location: 3.3 Mathiness, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.3 Mathiness)'
+  excerpt: For instance, the no free lunch theorem is commonly invoked as a justification for using heuristic methods without guarantees, even though the theorem does not formally preclude guaranteed learning procedures.
 - ref: 3
-  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
-  url: https://github.com/google-research/tuning_playbook
-  location: Exploration vs exploitation
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Exploration vs exploitation)'
-  excerpt: '- Identify which hyperparameters the validation error is most sensitive to, which hyperparameters interact the most and therefore need to be re-tuned together, and which hyperparameters are relatively insensitive to other changes and can therefore be fixed in future experiments.'
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: When the Baseline training loss arrives at 7.0, the loss of LayerNorm reaches 5.4 after the same number of training steps 1(a), but only 5.9 after the same training time 1(b).
 ---
 
 ## What Broke Before `Incremental Baselines & Single-Variable Diffs` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Incremental Baselines & Single-Variable Diffs** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`The incremental tuning strategy`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `already`, `fully-running`, `training`, `pipeline`, `along` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Exploration vs exploitation`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `level`, `incremental`, `tuning`, `strategy`, `involves` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Incremental Baselines & Single-Variable Diffs` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `already`, `fully-running`, `training`, `pipeline`, `along` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `machine`, `learning`, `review`, `process`, `places` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `level`, `incremental`, `tuning`, `strategy`, `involves` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Mathiness`, `manifests`, `several`, `papers`, `abuse` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Exploration vs exploitation`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

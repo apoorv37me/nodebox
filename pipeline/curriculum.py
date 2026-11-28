@@ -761,3 +761,127 @@ def generate_ordered_curriculum(target_cells: int = 1000) -> list[NodeSpec]:
         n.cross_topic_links = sorted(n.cross_topic_links)
 
     return active
+
+
+def _build_dynamic_overflow_concept(
+    topic_slug: str,
+    idx: int,
+    section_heading: str,
+    source_title: str,
+) -> ConceptBlueprint:
+    clean_sec = "".join(ch if ch.isalnum() or ch in " -_" else "" for ch in section_heading).strip()
+    short_name = (clean_sec[:48].strip() or f"Empirical Module {idx + 1}")
+    slug_words = [w.lower() for w in clean_sec.replace("_", " ").split() if len(w) >= 2][:4]
+    slug = "-".join(slug_words) if slug_words else f"empirical-mod-{idx}"
+    slug = f"{slug}-{idx}"
+    return _enrich_concept(
+        topic_slug=topic_slug,
+        idx=idx,
+        slug=slug,
+        name=short_name,
+        sub_domain=source_title[:42],
+        rag_q=f"{section_heading} {source_title}",
+    )
+
+
+def generate_balanced_curriculum(
+    per_topic_concepts: dict[str, int],
+    overflow_sections_by_topic: dict[str, list[tuple[str, str]]] | None = None,
+    limit_cells: int | None = None,
+) -> list[NodeSpec]:
+    """
+    Generates an empirically balanced multi-topic DAG where each topic receives
+    `per_topic_concepts[topic_slug] * 4` progressive cells proportional to its
+    collected RAG datapoints (semantic clusters, distinct sections, and source tokens).
+    """
+    blueprints = build_all_concept_blueprints()
+    topic_order = list(TOPICS.keys())
+
+    selected_by_topic: dict[str, list[ConceptBlueprint]] = {}
+    max_concepts = 0
+    for t_slug in topic_order:
+        k = max(0, int(per_topic_concepts.get(t_slug, 2)))
+        base_list = list(blueprints[t_slug][: min(k, len(blueprints[t_slug]))])
+        if k > len(base_list):
+            extras = (overflow_sections_by_topic or {}).get(t_slug, [])
+            for extra_i in range(len(base_list), k):
+                sec_info = extras[extra_i - len(base_list)] if (extra_i - len(base_list)) < len(extras) else (
+                    f"Advanced Empirical Synthesis {extra_i + 1}",
+                    TOPICS[t_slug]["title"],
+                )
+                base_list.append(
+                    _build_dynamic_overflow_concept(t_slug, extra_i, sec_info[0], sec_info[1])
+                )
+        selected_by_topic[t_slug] = base_list
+        max_concepts = max(max_concepts, len(base_list))
+
+    # Interleave concept rounds across topics so incremental batches stay balanced and dependency-closed
+    ordered_specs: list[NodeSpec] = []
+    for c_idx in range(max_concepts):
+        for t_slug in topic_order:
+            t_list = selected_by_topic[t_slug]
+            if c_idx >= len(t_list):
+                continue
+            cb = t_list[c_idx]
+            for tier in (1, 2, 3, 4):
+                nid = make_node_id(t_slug, tier, cb.slug)
+                ordered_specs.append(
+                    NodeSpec(
+                        node_id=nid,
+                        title=make_node_title(cb, tier),
+                        topic=TOPICS[t_slug]["title"],
+                        topic_slug=t_slug,
+                        depth_tier=tier,
+                        depth_label=DEPTH_LABELS[tier],
+                        concept=cb,
+                    )
+                )
+
+    active = ordered_specs[:limit_cells] if limit_cells is not None else ordered_specs
+    by_id: dict[str, NodeSpec] = {n.node_id: n for n in active}
+    lookup: dict[tuple[str, int, int], str] = {
+        (n.topic_slug, n.concept.index, n.depth_tier): n.node_id for n in active
+    }
+
+    dag = nx.DiGraph()
+    for n in active:
+        dag.add_node(n.node_id)
+
+    for n in active:
+        t_slug = n.topic_slug
+        c_idx = n.concept.index
+        tier = n.depth_tier
+
+        if tier > 1:
+            prev_tier_id = lookup.get((t_slug, c_idx, tier - 1))
+            if prev_tier_id:
+                dag.add_edge(prev_tier_id, n.node_id)
+
+        for p_idx in n.concept.prereq_indices:
+            same_tier_parent = lookup.get((t_slug, p_idx, tier))
+            if same_tier_parent:
+                dag.add_edge(same_tier_parent, n.node_id)
+            if tier > 1:
+                diag_parent = lookup.get((t_slug, p_idx, tier - 1))
+                if diag_parent:
+                    dag.add_edge(diag_parent, n.node_id)
+
+        for from_tier, tgt_topic, tgt_c_idx, tgt_tier in n.concept.cross_links:
+            if from_tier == tier:
+                tgt_id = lookup.get((tgt_topic, tgt_c_idx, tgt_tier))
+                if tgt_id and tgt_id != n.node_id:
+                    if tgt_id not in n.cross_topic_links:
+                        n.cross_topic_links.append(tgt_id)
+                    tgt_node = by_id[tgt_id]
+                    if n.node_id not in tgt_node.cross_topic_links:
+                        tgt_node.cross_topic_links.append(n.node_id)
+
+    if not nx.is_directed_acyclic_graph(dag):
+        raise RuntimeError("Balanced curriculum graph contains a cycle!")
+
+    for n in active:
+        n.prerequisites = sorted(dag.predecessors(n.node_id))
+        n.leads_to = sorted(dag.successors(n.node_id))
+        n.cross_topic_links = sorted(n.cross_topic_links)
+
+    return active

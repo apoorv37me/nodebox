@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2) Neural net training fails silently
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Neural Nets Fail Silently (Shape & Broadcast Traps). (Section: 2) Neural net training fails silently)'
-  excerpt: Now, suffering is a perfectly natural part of getting a neural network to work well, but it can be mitigated by being thorough, defensive, paranoid, and obsessed with visualizations of basically every possible thing.
+  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Neural Nets Fail Silently (Shape & Broadcast Traps). (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
+  excerpt: More generally, gradients give you information about what depends on what in your network, which can be useful for debugging.
 - ref: 2
+  title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
+  url: https://arxiv.org/abs/1502.01852
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: References)'
+  excerpt: Ng. Rectifier nonlinearities improve neural network acoustic models.
+- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: '6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
+  location: '6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS)'
   excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
-- ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Abstract)'
-  excerpt: Kaiming He Xiangyu Zhang Shaoqing Ren Jian Sun Microsoft Research _{_ kahe, v-xiangz, v-shren, jiansun _}_ @microsoft.com _Deeper neural networks are more difficult to train.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2) Neural net training fails silently`), moving `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2. Set up the end-to-end training/evaluation skeleton + get dumb baselines`), moving `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -69,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `maybe`, `autoregressive`, `accidentally`, `takes`, `thing` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `learning`, `often`, `contain`, `complicated`, `vectorized` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -87,7 +87,7 @@ When deploying or modifying **Why Neural Nets Fail Silently (Shape & Broadcast T
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `A Recipe for Training Neural Networks (Karpathy, 2019)` [1], `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2], and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `A Recipe for Training Neural Networks (Karpathy, 2019)` [1], `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2], and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

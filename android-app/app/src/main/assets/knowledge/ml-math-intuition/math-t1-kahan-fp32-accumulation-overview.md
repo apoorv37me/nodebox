@@ -16,11 +16,11 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: Introduction & Overview)'
-  excerpt: Conversely, if we initialize the weights with $\mathcal{N}(0, 1)$, activations and gradients come out astronomically large, and a single SGD update throws the weights so far that the next forward pass overflows to `inf` and `NaN`.
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 7.1 ADAMAX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: 7.1 ADAMAX)'
+  excerpt: In Adam, the update rule for individual weights is to scale their gradients inversely proportional to a (scaled) _L_<sup>2</sup> norm of their individual current and past gradients.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -30,9 +30,9 @@ sources:
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.1. Mixed Precision Framework, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.3.1. Mixed Precision Framework)'
-  excerpt: These targeted retentions of high precision ensure stable training dynamics for DeepSeek-V3. To further guarantee numerical stability, we store the master weights, weight gradients, and optimizer states in higher precision.
+  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
+  excerpt: '**Increasing Accumulation Precision.** Low-precision GEMM operations often suffer from underflow issues, and their accuracy largely depends on high-precision accumulation, which is commonly performed in an FP32 precision (Kalamkar et al., 2019; Narang et al., 2017).'
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Numerical Stability` | What Arrives | What `Master Weights & FP32 Accumulators for Small Updates` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `moments`, `scale`, `depth`, `width` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `update`, `individual`, `weights`, `scale` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `performed`, `since`, `restart`, `updated` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -69,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Mas
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Numerical Stability and Initialization`, the primary problem framing around `Introduction & Overview` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `7.1 ADAMAX, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Master Weights & FP32 Accumulators for Small Updates** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

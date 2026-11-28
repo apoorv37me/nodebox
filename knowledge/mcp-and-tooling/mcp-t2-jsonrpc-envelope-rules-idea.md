@@ -23,13 +23,13 @@ sources:
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
   note: 'Primary evidence grounding the core mechanism and problem bounds of JSON-RPC 2.0 Request, Result & Notification Framing. (Section: Introduction & Overview)'
-  excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
+  excerpt: Each system extension is defined in a related specification. All system extensions are OPTIONAL.
 - ref: 2
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Security Warning
-  note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Security Warning)'
-  excerpt: These *requests* and *notifications* **MAY** be batched. - The server **SHOULD NOT** close the SSE stream before sending a JSON-RPC *response* per each received JSON-RPC *request*, unless the session expires.
+  location: Sending Messages to the Server
+  note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Sending Messages to the Server)'
+  excerpt: These *requests* and *notifications* **MAY** be batched. - These messages **SHOULD** be unrelated to any concurrently-running JSON-RPC *request* from the client.
 - ref: 3
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Without explicit contracts around **JSON-RPC 2.0 Request, Result & Notification Framing**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` (`Introduction & Overview`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `jsonrpc`, `method`, `subtract`, `params`, `result` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` (`Introduction & Overview`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `jsonrpc`, `method`, `subtract`, `params`, `myself` collapses in practice.
 
 ---
 
@@ -66,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `JSON-RPC 2.0 Request, Result & Notification Framing` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `jsonrpc`, `method`, `subtract`, `params`, `result` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `implementing`, `Streamable`, `transport`, `Servers`, `validate` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `jsonrpc`, `method`, `subtract`, `params`, `myself` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `requests`, `notifications`, `batched`, `server`, `close` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

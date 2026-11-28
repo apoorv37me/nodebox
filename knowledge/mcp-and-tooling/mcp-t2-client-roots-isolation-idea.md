@@ -14,30 +14,28 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
 - mcp-t2-human-in-the-loop-consent-idea
-- mcp-t2-secret-env-scoping-idea
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-human-in-the-loop-consent-details
-- mcp-t3-secret-env-scoping-details
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: Resumability and Redelivery
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Client Workspace Roots & Filesystem Jail Enforcement. (Section: Resumability and Redelivery)'
+  excerpt: If an `Mcp-Session-Id` is returned by the server during initialization, clients using the Streamable HTTP transport **MUST** include it in the `Mcp-Session-Id` header on all of their subsequent HTTP requests.
+- ref: 2
   title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
   url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
   location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Client Workspace Roots & Filesystem Jail Enforcement. (Section: User Interaction Model)'
+  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: User Interaction Model)'
   excerpt: 'Clients **MUST**: - Only expose roots with appropriate permissions - Validate all root URIs to prevent path traversal - Implement proper access controls - Monitor root accessibility 2.'
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: Host)'
-  excerpt: This architecture enables users to integrate AI capabilities across applications while maintaining clear security boundaries and isolating concerns.
 - ref: 3
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: https://
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: https://)'
-  excerpt: However, the resources do not need to map to an actual physical filesystem. MCP servers **MAY**identify file:// resources with an XDG MIME type, like `inode/directory`, to represent non-regular files (such as directories) that don’t otherwise have a standard MIME type.
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 5.1 Analysis of ACI Design, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.1 Analysis of ACI Design)'
+  excerpt: We also verify how varying the file viewer window size affects performance, and we ablate the effect of different context management approaches.
 ---
 
 ## What Broke Before `Client Workspace Roots & Filesystem Jail Enforcement` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Without explicit contracts around **Client Workspace Roots & Filesystem Jail Enforcement**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Model Context Protocol Specification: Client Roots & Workspace Boundaries` (`User Interaction Model`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Context`, `Protocol`, `provides`, `standardized`, `clients` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Resumability and Redelivery`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `client`, `remain`, `connected`, `multiple`, `streams` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Cl
 
 > ****Client Workspace Roots & Filesystem Jail Enforcement** codifies `Security & Sandboxing` as an explicit, deterministic boundary over JSON-RPC 2.0—ensuring capabilities are negotiated at startup, schemas validate inputs before side effects occur, and structured error/resource envelopes keep the model's context lean and auditable.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [1] and `Model Context Protocol Specification: Architecture & Design Principles` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Client Workspace Roots & Filesystem Jail Enforcement` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Context`, `Protocol`, `provides`, `standardized`, `clients` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Context`, `Protocol`, `follows`, `client-host-server`, `architecture` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `client`, `remain`, `connected`, `multiple`, `streams` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Context`, `Protocol`, `provides`, `standardized`, `clients` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Model Context Protocol Specification: Server Resources` (`https://`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`5.1 Analysis of ACI Design, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Client Workspace Roots & Filesystem Jail Enforcement` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [1] and `Model Context Protocol Specification: Architecture & Design Principles` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [2].

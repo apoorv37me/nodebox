@@ -69,17 +69,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Scaled Dot-Product Attention. (Section: 3.2.1 Scaled Dot-Product Attention)'
   excerpt: On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding _dv_ -dimensional > 4To illustrate why the dot products get large, assume that the components of _q_ and _k_ are independent random variables with mean 0 and variance 1.
 - ref: 2
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Core Transformer. (Section: References)'
+  excerpt: Online normalizer calculation for softmax. _arXiv preprint arXiv:1805.02867_ , 2018.
+- ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
   location: 3.3 Properties of RoPE, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Core Transformer. (Section: 3.3 Properties of RoPE)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.3 Properties of RoPE)'
   excerpt: A softmax function is used in Shen et al. [2021] to normalize queries and keys separately before the inner product, which is equivalent to _ϕ_ ( **_q_** _i_ ) = softmax( **_q_** _i_ ) and _ϕ_ ( **_k_** _j_ ) = exp( **_k_** _j_ ).
-- ref: 3
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: '**Tiling.** We compute attention by blocks. Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -132,10 +132,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2] and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Scaled Dot-Product Attention** shifts the effective scale or latency seen by the *immediately following* stage. In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Scaled Dot-Product Attention** shifts the effective scale or latency seen by the *immediately following* stage. In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

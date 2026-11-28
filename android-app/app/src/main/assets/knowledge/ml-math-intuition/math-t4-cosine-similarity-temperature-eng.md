@@ -25,15 +25,15 @@ sources:
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: D ADDITIONAL RESULTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: D ADDITIONAL RESULTS)'
-  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
+  location: 4.5 USE OF ADAMW ON OTHER DATASETS AND ARCHITECTURES, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 4.5 USE OF ADAMW ON OTHER DATASETS AND ARCHITECTURES)'
+  excerpt: V¨olker et al. (2018) employed AdamW with cosine annealing to train convolutional neural networks to classify and characterize error-related brain signals measured from intracranial electroencephalography (EEG) recordings.
 - ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 3.2. MemGPT for document analysis, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2. MemGPT for document analysis)'
-  excerpt: In MemGPT, the entire embedding document set is loaded into archival storage, and the retriever naturally emerges via the archival storage search functionality (which performs vector search based on cosine similarity).
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: 2. Related Work, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2. Related Work)'
+  excerpt: For a fixed learning rate cosine schedule to 130B tokens, the intermediate loss estimates (for _𝐷_<sup>′</sup> _<<_ 130B) are therefore overestimates of the loss of a model trained with a schedule length matching _𝐷_<sup>′</sup> .
 ---
 
 ## From Clean Equations to Production Reality
@@ -89,7 +89,7 @@ When deploying or modifying **Cosine Similarity on Hyperspheres & Contrastive Te
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Linear Algebra & Scaling` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -22,9 +22,9 @@ sources:
 - ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: We call this new threat _indirect prompt injections_ and demonstrate how such injections could be used to deliver targeted payloads.
+  location: 5 DISCUSSION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 5 DISCUSSION)'
+  excerpt: These risks are now significantly exacerbated given the huge user base of LLM-integrated applications. Thus, we responsibly disclosed the identified “indirect prompt injection” vulnerabilities to relevant parties (OpenAI and Microsoft).
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `structural`, `limitation`, `since`, `operate` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `observations`, `point`, `another`, `critical` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Encoded`, `Injections`, `Similar`, `obfuscation` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Spotlighting, Delimiters & Token-Level Datamarking** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

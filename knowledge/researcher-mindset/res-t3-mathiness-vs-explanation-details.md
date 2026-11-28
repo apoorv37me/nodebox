@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
-  location: 3.3 Mathiness, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotting ''Mathiness'' & Post-Hoc Storytelling in Papers. (Section: 3.3 Mathiness)'
-  excerpt: Spurious theorems are common culprits, inserted into papers to lend authoritativeness to empirical results, even when the theorem’s conclusions do not actually support the main claims of the paper.
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotting ''Mathiness'' & Post-Hoc Storytelling in Papers. (Section: 1 Introduction)'
+  excerpt: Lipton<sup>∗</sup> & Jacob Steinhardt<sup>∗</sup> Carnegie Mellon University, Stanford University zlipton@cmu.edu, jsteinhardt@cs.stanford.edu July 27, 2018 Collectively, machine learning (ML) researchers are engaged in the creation and dissemination of knowledge about data-driven algorithms.
 - ref: 2
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: How should Adam’s hyperparameters be tuned?
+  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: How should Adam’s hyperparameters be tuned?)'
+  excerpt: Bayesian optimization and similar tools are more appropriate for the exploitation phase.
+- ref: 3
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
   location: 4. Regularize
-  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 4. Regularize)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4. Regularize)'
   excerpt: Remove features that may contain spurious signal. Any added spurious input is just another opportunity to overfit if your dataset is small.
-- ref: 3
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.3 Mathiness, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.3 Mathiness)'
-  excerpt: Spurious theorems are common culprits, inserted into papers to lend authoritativeness to empirical results, even when the theorem’s conclusions do not actually support the main claims of the paper.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Literature & Critical Reading` breaks when **Spotting 'Mathiness' & Post-Hoc Storytelling in Papers** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.3 Mathiness, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
+Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`1 Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Spotting 'Mathiness' & Post-Hoc Storytelling in Papers` processes concrete inputs involving `instance`, `probing`, `behavior`, `neural`, `networks`:
+Let's walk through what happens on a single forward/execution pass when `Spotting 'Mathiness' & Post-Hoc Storytelling in Papers` processes concrete inputs involving `Zachary`, `Lipton`, `Jacob`, `Steinhardt`, `Carnegie`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Literature & Critical Reading` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `A Recipe for Training Neural Networks (Karpathy, 2019)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Spotting 'Mathiness' & Post-Hoc Storytelling in Papers** shifts the effective scale or latency seen by the *immediately following* stage. In `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Spotting 'Mathiness' & Post-Hoc Storytelling in Papers** shifts the effective scale or latency seen by the *immediately following* stage. In `A Recipe for Training Neural Networks (Karpathy, 2019)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

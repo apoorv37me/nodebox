@@ -24,17 +24,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 4.3 Programming)'
   excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 6.2 Conditions)'
-  excerpt: Bernstein identify whether the architecture meets a basic level of behavioral competency. This ensures that we are not solely comparing ablations to each other without a behavioral grounding.
-- ref: 3
   title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
   url: https://arxiv.org/abs/2210.03629
   location: 3.2 METHODS, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2 METHODS)'
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 3.2 METHODS)'
   excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
+- ref: 3
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 2.3. Function executor (handling of completion tokens ), Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.3. Function executor (handling of completion tokens ))'
+  excerpt: This output string is parsed by MemGPT to ensure correctness, and if the parser validates the function arguments the function is executed.
 ---
 
 ## From Clean Equations to Production Reality
@@ -92,7 +92,7 @@ When deploying or modifying **Syntactic Validity vs Semantic Hallucination in St
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1], `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2], and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1], `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Structured Outputs` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Query & Grouped-Query Head Sharing. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
-  excerpt: During inference, the decoupled key should also be cached.
+  location: '2.1.1. Preliminaries: Standard Multi-Head Attention, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Query & Grouped-Query Head Sharing. (Section: 2.1.1. Preliminaries: Standard Multi-Head Attention)'
+  excerpt: Through jointly compressing the keys and values into a latent vector, MLA significantly reduces the KV cache during inference.
 - ref: 2
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING., Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING.)'
+  excerpt: The MemGPT agent returns the final answer when a query for the final value (f37...617) only returns one result, indicating that it is not also a key.
+- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.1.1. Multi-Head Latent Attention)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.1.1. Multi-Head Latent Attention)'
   excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
-- ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Inference Systems` breaks when **Multi-Query & Grouped-Query Head Sharing** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.3. Decoupled Rotary Position Embedding, Page 1`), the core mechanism governs how state and sensitivity transform across `Inference Systems` [1]:
+Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.1. Preliminaries: Standard Multi-Head Attention, Page 1`), the core mechanism governs how state and sensitivity transform across `Inference Systems` [1]:
 
 $$\mathcal{J}_{\text{mqa-gqa-sh}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Multi-Query & Grouped-Query Head Sharing` processes concrete inputs involving `matrices`, `produce`, `decouples`, `queries`, `respectively`:
+Let's walk through what happens on a single forward/execution pass when `Multi-Query & Grouped-Query Head Sharing` processes concrete inputs involving `embedding`, `dimension`, `number`, `attention`, `heads`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Inference Systems` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Multi-Query & Grouped-Query Head Sharing** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Multi-Query & Grouped-Query Head Sharing** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

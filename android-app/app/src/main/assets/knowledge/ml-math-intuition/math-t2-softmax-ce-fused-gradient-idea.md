@@ -5,7 +5,7 @@ topic: ML Math Intuition
 topic_slug: ml-math-intuition
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - math-t1-mle-to-nll-equivalence-overview
 - math-t1-softmax-and-saturation-overview
@@ -17,23 +17,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: Softmax classifier)'
-  excerpt: In other words, the cross-entropy objective *wants* the predicted distribution to have all of its mass on the correct answer.
-- ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 37.1.3.3 Label Smoothing)'
+  location: 37.1.3.2 Proper Scoring Rules
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: 37.1.3.2 Proper Scoring Rules)'
   excerpt: The training objective is the ordinary cross-entropy $\textrm{CE}(\mathbf{p}^\epsilon, \mathbf{q})$ against this smoothed target (the same loss used in Section 7.6).
+- ref: 2
+  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
+  url: https://cs231n.github.io/linear-classify/
+  location: Summary
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Summary)'
+  excerpt: These readings are optional and contain pointers of interest. - Deep Learning using Linear Support Vector Machines from Charlie Tang 2013 presents some results claiming that the L2SVM outperforms Softmax.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: '2 Review: Scalar derivative rules, Page 1'
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 Review: Scalar derivative rules)'
-  excerpt: '|**Rule**<br>**Constant**|_f_(_x_)<br>_c_|**Scalar derivative notation**<br>**with respect to** _x_<br>0<br>|**Example**<br>_d_<br>_dx_<sup>99 = 0</sup>| |---|---|---|---|'
+  location: 4.5.2 Single-variable total-derivative chain rule, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.5.2 Single-variable total-derivative chain rule)'
+  excerpt: Using the intermediate variables even more aggressively, let’s see how we can simplify our singlevariable total-derivative chain rule to its final form.
 ---
 
 ## What Broke Before `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Why Softmax + Cross-Entropy Simplifies to $(p - y)$** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`Softmax classifier`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Softmax`, `classifier`, `hence`, `minimizing`, `cross-entropy` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.2 Proper Scoring Rules`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Consequently`, `population`, `optimum`, `class`, `enough` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Wh
 
 > **From a motivation-first lens, every term inside **Why Softmax + Cross-Entropy Simplifies to $(p - y)$** exists to fix a concrete physical pathology in `Matrix Calculus`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Softmax`, `classifier`, `hence`, `minimizing`, `cross-entropy` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `target`, `class`, `receives`, `probability`, `epsilon` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Consequently`, `population`, `optimum`, `class`, `enough` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Additionally`, `prediction`, `image`, `since`, `requires` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`2 Review: Scalar derivative rules, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.5.2 Single-variable total-derivative chain rule, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2].

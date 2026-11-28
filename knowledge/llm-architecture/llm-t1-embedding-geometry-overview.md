@@ -15,23 +15,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension _d_ model.
-- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 3.3. FP8 Training, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.3. FP8 Training)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 3.3. FP8 Training)'
   excerpt: This arrangement enables the physical sharing of parameters and gradients, of the shared embedding and output head, between the MTP module and the main model.
-- ref: 3
+- ref: 2
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: The self-attention first incorporates position information to the word embeddings and transforms them into queries, keys, and value representations.
+  location: 3.1 Formulation, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.1 Formulation)'
+  excerpt: In order to incorporate relative position information, we require the inner product of query **_q_** _m_ and key **_k_** _n_ to be formulated by a function _g_ , which takes only the word embeddings **_x_** _m_ , **_x_** _n_ , and their relative position _m − n_ as input variables.
+- ref: 3
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 3.2 Performance with Non-Embedding Parameter Count N, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.2 Performance with Non-Embedding Parameter Count N)'
+  excerpt: We present power-law relationships between performance and context position Appendix D.5, where increasingly large powers for larger models suggest improved ability to quickly recognize patterns.
 ---
 
 ## Why This Piece Exists on the Map
@@ -58,9 +58,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Tokenization & Embeddings` | What Arrives | What `Token Embedding Subspaces & Weight Tying` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Similarly`, `sequence`, `transduction`, `learned` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Shared`, `Embedding`, `Multi-Token`, `Prediction` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Shared`, `Embedding`, `Multi-Token`, `Prediction` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `RoFormer`, `discuss`, `proposed`, `rotary` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Token Embedding Subspaces & Weight Tying** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -68,11 +68,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Tok
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Attention Is All You Need (Vaswani et al., 2017)`, the primary problem framing around `3.4 Embeddings and Softmax, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, the primary problem framing around `3.3. FP8 Training, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Token Embedding Subspaces & Weight Tying**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -80,7 +80,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

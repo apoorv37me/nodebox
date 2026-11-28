@@ -23,15 +23,15 @@ sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Inference-Amortized Overtraining Beyond Chinchilla. (Section: 1. Introduction)'
-  excerpt: The energy cost of a large language model is amortized through its usage for inference an fine-tuning. The benefits of a more optimally trained smaller model, therefore, extend beyond the immediate benefits of its improved performance.
+  location: 4.1. Model and training details, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Inference-Amortized Overtraining Beyond Chinchilla. (Section: 4.1. Model and training details)'
+  excerpt: As the focus of this work is on optimal model scaling, we included a large representative subset, and introduce a few new evaluations to allow for better comparison to other existing large models.
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 5 Scaling Laws with Model Size and Training Time, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 5 Scaling Laws with Model Size and Training Time)'
-  excerpt: With this relation, models smaller than 10<sup>9</sup> parameters can be trained with minimal overfitting on the 22B token WebText2 dataset, but our largest models will encounter some mild overfitting.
+  location: 5.1 Adjustment for Training at B crit( L ), Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 5.1 Adjustment for Training at B crit( L ))'
+  excerpt: So the predictions of [MKAT18] continue to hold for Transformer language models.
 - ref: 3
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
@@ -44,7 +44,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Scaling Laws` breaks when **Inference-Amortized Overtraining Beyond Chinchilla** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
+Grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`4.1. Model and training details, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
 
 $$\mathcal{J}_{\text{inference-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Inference-Amortized Overtraining Beyond Chinchilla` processes concrete inputs involving `estimated`, `compute-optimal`, `frontier`, `predict`, `compute`:
+Let's walk through what happens on a single forward/execution pass when `Inference-Amortized Overtraining Beyond Chinchilla` processes concrete inputs involving `Layers`, `Number`, `Heads`, `dmodel`, `Batch`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Scaling Laws` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

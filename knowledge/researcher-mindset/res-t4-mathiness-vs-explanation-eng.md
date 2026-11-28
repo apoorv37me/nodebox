@@ -30,11 +30,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 1 Introduction)'
   excerpt: However, common Python interfaces to deep learning such as PyTorch and Tensorflow do not allow fine-grained control of memory access.
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 4. Regularize
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4. Regularize)'
-  excerpt: Remove features that may contain spurious signal. Any added spurious input is just another opportunity to overfit if your dataset is small.
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Why use quasi-random search instead of more sophisticated black box optimization algorithms during the exploration phase
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Why use quasi-random search instead of more sophisticated black b)'
+  excerpt: More sophisticated search algorithms may not always handle infeasible points correctly, especially if they aren't designed with neural network hyperparameter tuning in mind.
 ---
 
 ## From Clean Equations to Production Reality
@@ -89,7 +89,7 @@ When deploying or modifying **Spotting 'Mathiness' & Post-Hoc Storytelling in Pa
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Literature & Critical Reading` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

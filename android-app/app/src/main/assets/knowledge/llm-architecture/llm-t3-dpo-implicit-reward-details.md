@@ -21,28 +21,28 @@ sources:
 - ref: 1
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: 1 Introduction)'
-  excerpt: We propose _Direct Preference Optimization (DPO)_ , an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.
+  location: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: Direct Preference Optimization: Your Language Model is Secretly a)'
+  excerpt: The resulting algorithm, which we call _Direct Preference Optimization_ (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning.
 - ref: 2
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 4 Direct Preference Optimization, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 4 Direct Preference Optimization)'
-  excerpt: Motivated by the challenges of applying reinforcement learning algorithms on large-scale problems such as fine-tuning language models, our goal is to derive a simple approach for policy optimization using preferences directly.
+  location: 6 Experiments, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 6 Experiments)'
+  excerpt: In this section, we empirically evaluate DPO’s ability to train policies directly from preferences.
 - ref: 3
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 6.1 How well can DPO optimize the RLHF objective?, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.1 How well can DPO optimize the RLHF objective?)'
-  excerpt: We find that DPO produces by far the most efficient frontier, achieving the highest reward while still achieving low KL.
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: We propose _Direct Preference Optimization (DPO)_ , an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Alignment & RL` breaks when **Direct Preference Optimization Closed-Form Objective** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`1 Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Alignment & RL` [1]:
+Grounded in `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`Direct Preference Optimization: Your Language Model is Secretly a Reward Model, Page 1`), the core mechanism governs how state and sensitivity transform across `Alignment & RL` [1]:
 
 $$\mathcal{J}_{\text{dpo-implic}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Direct Preference Optimization Closed-Form Objective` processes concrete inputs involving `straightforward`, `approach`, `preference`, `learning`, `supervised`:
+Let's walk through what happens on a single forward/execution pass when `Direct Preference Optimization Closed-Form Objective` processes concrete inputs involving `Rafael`, `Rafailov`, `Archit`, `Sharma`, `Mitchell`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Alignment & RL` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

@@ -11,30 +11,28 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-cosine-warmup-geometry-overview
-- math-t1-snr-gradient-steps-overview
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-cosine-warmup-geometry-idea
-- math-t2-snr-gradient-steps-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why L2 Regularization Fails Inside Adam (Decoupled AdamW). (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
+  location: 4.5 USE OF ADAMW ON OTHER DATASETS AND ARCHITECTURES, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why L2 Regularization Fails Inside Adam (Decoupled AdamW). (Section: 4.5 USE OF ADAMW ON OTHER DATASETS AND ARCHITECTURES)'
+  excerpt: We empirically showed that our version of Adam with decoupled weight decay yields substantially better generalization performance than the common implementation of Adam with L2 regularization.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMETERS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMET)'
-  excerpt: In contrast, the results for our new variant of Adam with decoupled weight decay (AdamW) in Figure 2 (bottom right) show that AdamW largely decouples weight decay and learning rate.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 1 INTRODUCTION)'
+  excerpt: In particular, when combined with adaptive gradients, L2 regularization leads to weights with large historic parameter and/or gradient amplitudes being regularized less than they would be when using weight decay.
 - ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
+  location: 4 EXPERIMENTAL VALIDATION, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4 EXPERIMENTAL VALIDATION)'
+  excerpt: '- 4.1 EVALUATING DECOUPLED WEIGHT DECAY WITH DIFFERENT LEARNING RATE SCHEDULES In our first experiment, we compare Adam with _L_ 2 regularization to Adam with decoupled weight decay (AdamW), using three different learning rate schedules: a fixed learning rate, a drop-step'
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Optimization Landscapes` | What Arrives | What `Why L2 Regularization Fails Inside Adam (Decoupled AdamW)` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `decouple`, `weight`, `decay`, `loss-based` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `AdamW`, `train`, `novel`, `architecture` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `regularization`, `bottom`, `hyperparameter`, `settings` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Furthermore`, `Wilson`, `Different`, `hypotheses` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Why L2 Regularization Fails Inside Adam (Decoupled AdamW)** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Why
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, the primary problem framing around `Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, the primary problem framing around `4.5 USE OF ADAMW ON OTHER DATASETS AND ARCHITECTURES, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Why L2 Regularization Fails Inside Adam (Decoupled AdamW)** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

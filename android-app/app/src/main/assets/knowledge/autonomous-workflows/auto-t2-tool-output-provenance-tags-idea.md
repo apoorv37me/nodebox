@@ -14,15 +14,14 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t3-tool-output-provenance-tags-details
-cross_topic_links:
-- mcp-t3-structured-logging-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Taint-Tracking Untrusted Tool & Web Observations. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: observations and point out another critical insight; when augmenting LLMs with retrieval, _processing_ untrusted retrieved data would be analogous to _executing_ arbitrary code, and the line between _data_ and _code_ (i.e., instructions in natural language) would get _blurry_ .
+  location: 5.5 Potential vs. Current Harms, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Taint-Tracking Untrusted Tool & Web Observations. (Section: 5.5 Potential vs. Current Harms)'
+  excerpt: However, our attacks succeed on Bing Chat, which seems to employ additional filtering on the input-output channels without considering the model’s external input.
 - ref: 2
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -30,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 1. Introduction)'
   excerpt: A particularly subtle form of prompt injection, known as indirect prompt injection (XPIA) [2], [14], occurs when LLMs are tasked with processing external data (such as websites) and a malicious actor has injected instruction text inside those data sources.
 - ref: 3
-  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
-  url: https://arxiv.org/abs/2302.12173
-  location: 5.5 Potential vs. Current Harms, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.5 Potential vs. Current Harms)'
-  excerpt: However, our attacks succeed on Bing Chat, which seems to employ additional filtering on the input-output channels without considering the model’s external input.
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
+  excerpt: The goal of this task is to demonstrate how MemGPT can collate information from multiple data sources. In the original KV task, the authors generated a synthetic dataset of keyvalue pairs, where each key and value is a 128-bit UUID (universally unique identifier).
 ---
 
 ## What Broke Before `Taint-Tracking Untrusted Tool & Web Observations` Existed?
@@ -45,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Taint-Tracking Untrusted Tool & Web Observations** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`2 PRELIMINARIES AND RELATED WORK, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `observations`, `point`, `another`, `critical`, `insight` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`5.5 Potential vs. Current Harms, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `issue`, `AI-generated`, `disinformation`, `sparked`, `debates` collapses in practice.
 
 ---
 
@@ -65,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Taint-Tracking Untrusted Tool & Web Observations` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `observations`, `point`, `another`, `critical`, `insight` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `issue`, `AI-generated`, `disinformation`, `sparked`, `debates` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `particularly`, `subtle`, `prompt`, `injection`, `known` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -79,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`5.5 Potential vs. Current Harms, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

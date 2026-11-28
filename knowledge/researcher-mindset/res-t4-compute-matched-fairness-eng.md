@@ -16,30 +16,30 @@ leads_to: []
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: We proceed to investigate instruction tuning at scales that would be impossible to explore with full 16-bit finetuning on academic research hardware.
-- ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: How many trials are needed to get good results with quasi-random search?
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: How many trials are needed to get good results with quasi-random )'
-  excerpt: Via bootstrapping, different amounts of tuning budget were simulated. Box plots of the best performances for each trial budget are plotted above.
-- ref: 3
+  location: How should Adam’s hyperparameters be tuned?
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons. (Section: How should Adam’s hyperparameters be tuned?)'
+  excerpt: Sampling the search space non-adaptively makes it possible to change the tuning objective in post hoc analysis without rerunning experiments.
+- ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 4 QLoRA vs. Standard Finetuning)'
   excerpt: This suggests that the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization.
+- ref: 3
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: '3.1. Approach 1: Fix model sizes and vary number of training tokens, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1. Approach 1: Fix model sizes and vary number of training toke)'
+  excerpt: 'This allows us to directly answer the question: For a given FLOP budget, what is the optimal parameter count? > 4Note that all selected points are within the last 15% of training.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`), moving `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`How should Adam’s hyperparameters be tuned?`), moving `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -69,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Summary`, `consistently`, `QLORA`, `matches`, `finetuning` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `training`, `running`, `until`, `performance`, `seems` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -87,7 +87,7 @@ When deploying or modifying **FLOP-Matched & Tuning-Budget-Matched Baseline Comp
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Experimental Rigor` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -97,7 +97,7 @@ No technique in **Researcher Mindset** is a free lunch. Synthesizing findings ac
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -107,4 +107,4 @@ Before moving to your next node in **Researcher Mindset**, anchor the three core
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1].

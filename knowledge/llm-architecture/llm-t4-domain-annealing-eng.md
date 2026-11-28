@@ -18,15 +18,15 @@ sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: References, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Data Mixing Ratios & Mid-Training Context Annealing. (Section: References)'
-  excerpt: Yoon. In-datacenter performance analysis of a tensor processing unit.
+  location: 3.4. Optimal model scaling, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Data Mixing Ratios & Mid-Training Context Annealing. (Section: 3.4. Optimal model scaling)'
+  excerpt: Our analysis suggests a near equal scaling in parameters and data with increasing compute which is in clear contrast to previous work on the scaling of large models.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.4. Token-Dropping Strategy, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 2.2.4. Token-Dropping Strategy)'
-  excerpt: We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm.
+  location: 1. Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 1. Introduction)'
+  excerpt: We first pretrain DeepSeek-V2 on the full pre-training corpus. Then, we collect 1.5M conversational sessions, which encompass various domains such as math, code, writing, reasoning, safety, and more, to perform Supervised Fine-Tuning (SFT) for DeepSeek-V2 Chat (SFT).
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -39,7 +39,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Data Mixing Ratios & Mid-Training Context Annealing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`References, Page 1`), moving `Data Mixing Ratios & Mid-Training Context Annealing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3.4. Optimal model scaling, Page 1`), moving `Data Mixing Ratios & Mid-Training Context Annealing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Pretraining Data Cleaning` implementation of **Data Mixing Ratios & Mid-Training Context Annealing** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Norrie`, `Omernick`, `Penukonda`, `Phelps`, `Salek` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Estimated`, `parameter`, `scaling`, `increased`, `training` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

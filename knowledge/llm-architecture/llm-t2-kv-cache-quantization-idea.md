@@ -19,23 +19,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
+  excerpt: Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.
+- ref: 2
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 1 Introduction)'
+  excerpt: 'QLORA introduces multiple innovations designed to reduce memory use without sacrificing performance: (1) **4-bit NormalFloat** , an information theoretically optimal quantization data type for normally distributed data that yields better empirical results than 4-bit Integers and 4-bit Floats.'
+- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
   excerpt: This method makes lowprecision training highly sensitive to activation outliers, which can heavily degrade quantization accuracy.
-- ref: 2
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 3.2.3. Training and Inference Efficiency, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.2.3. Training and Inference Efficiency)'
-  excerpt: In addition, we also perform KV cache quantization (Hooper et al., 2024; Zhao et al., 2023) for DeepSeek-V2 to further compress each element in its KV cache into 6 bits on average.
-- ref: 3
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 3 QLORA Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3 QLORA Finetuning)'
-  excerpt: Double Quantization helps reduce the memory footprint of quantization constants. More specifically, Double Quantization treats quantization constants _c_<sup>FP32</sup> 2 of the first quantization as inputs to a second quantization.
 ---
 
 ## What Broke Before `Per-Channel Key & Per-Token Value Quantization` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Per-Channel Key & Per-Token Value Quantization**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.2. Improved Precision from Quantization and Multiplication, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `standard`, `practice`, `distribution`, `aligned`, `representable` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.2. Low-Rank Key-Value Joint Compression, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `compressed`, `latent`, `vector`, `denotes`, `compression` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Pe
 
 > ****Per-Channel Key & Per-Token Value Quantization** isolates the structuralinvariant inside `Inference Systems`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Per-Channel Key & Per-Token Value Quantization` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `standard`, `practice`, `distribution`, `aligned`, `representable` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Training`, `Costs`, `Since`, `DeepSeek-V2`, `activates` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `compressed`, `latent`, `vector`, `denotes`, `compression` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `tuned`, `backpropagating`, `gradients`, `quantized`, `weights` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.2. Improved Precision from Quantization and Multiplication, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Per-Channel Key & Per-Token Value Quantization` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].

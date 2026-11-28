@@ -24,21 +24,21 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.2.1 The Kullback–Leibler Divergence
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Forward vs Reverse KL Divergence (Mode-Covering vs Mode-Seeking). (Section: 37.1.2.1 The Kullback–Leibler Divergence)'
-  excerpt: 'The model $Q''$ assigns zero probability to an outcome that occurs one time in ten, and its KL divergence is infinite: a model that declares an event impossible is infinitely surprised when that event happens.'
+  location: 37.1.2.4 The Chain Rule for KL Divergence
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Forward vs Reverse KL Divergence (Mode-Covering vs Mode-Seeking). (Section: 37.1.2.4 The Chain Rule for KL Divergence)'
+  excerpt: The identity is one line of algebra, yet the rest of the book leans on three of its consequences. First, KL divergence adds over independent coordinates.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.4.2 KL Divergence Between Gaussians
-  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: In general, KL divergence penalizes a model severely whenever outcomes occur that it had nearly ruled out, but stays mild when the model merely spreads extra probability over regions where no data appear.
+  location: 37.1.2.1 The Kullback–Leibler Divergence
+  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 37.1.2.1 The Kullback–Leibler Divergence)'
+  excerpt: It is positive where $Q$ underestimates an outcome ($q(x) < p(x)$) and negative where $Q$ overestimates it. The KL divergence averages this difference under the true distribution $P$.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.4.2 KL Divergence Between Gaussians
   note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: 'Panel (b) of Figure 37.1.4 explains why: most of this divergence comes from the tails, where the log-ratio is large and samples are sparse.'
+  excerpt: 'pairs = {''N(0,1) || N(1,1)'': (0.0, 1.0, 1.0, 1.0), ''N(0,1) || N(0,4)'': (0.0, 1.0, 0.0, 2.0), ''N(0,4) || N(0,1)'': (0.0, 2.0, 0.0, 1.0)} print(f''{"P || Q":18s} {"closed":>7s} {"sampled":>8s} {"std err":>8s}'') for name,'
 ---
 
 ## What Broke Before `Forward vs Reverse KL Divergence (Mode-Covering vs Mode-Seeking)` Existed?
@@ -49,7 +49,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Forward vs Reverse KL Divergence (Mode-Covering vs Mode-Seeking)** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.2.1 The Kullback–Leibler Divergence`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `whereas`, `reverse`, `direction`, `gives`, `textrm` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.2.4 The Chain Rule for KL Divergence`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Since`, `questioning`, `strategy`, `binary`, `numbers` collapses in practice.
 
 ---
 
@@ -69,8 +69,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Forward vs Reverse KL Divergence (Mode-Covering vs Mode-Seeking)` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `whereas`, `reverse`, `direction`, `gives`, `textrm` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Plugging`, `gives`, `textrm`, `tfrac18`, `tfrac12` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Since`, `questioning`, `strategy`, `binary`, `numbers` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `quantity`, `inside`, `expectation`, `surprisal`, `believer` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

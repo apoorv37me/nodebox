@@ -19,15 +19,15 @@ sources:
 - ref: 1
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Gaussian vs Laplace Priors as L2 vs L1 Penalties. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
+  location: 4 EXPERIMENTAL VALIDATION, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Gaussian vs Laplace Priors as L2 vs L1 Penalties. (Section: 4 EXPERIMENTAL VALIDATION)'
+  excerpt: We also note that decoupled weight decay leads to a more separable hyperparameter search space, especially when a learning rate schedule, such as step-drop and cosine annealing is applied.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.4.2 KL Divergence Between Gaussians
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: Notice that the direction sampling from the wide Gaussian is four times noisier than its reverse, meaning it requires sixteen times as many samples to reach the same accuracy.
+  location: 37.1.4.3 Maximum Entropy and the Gaussian
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.4.3 Maximum Entropy and the Gaussian)'
+  excerpt: A generative model that maps a few random numbers into an image places all of its probability mass on a thin surface inside pixel space.
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Gaussian vs Laplace Priors as L2 vs L1 Penalties** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `denote`, `element-wise`, `multiplication` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`4 EXPERIMENTAL VALIDATION, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `EVALUATING`, `DECOUPLED`, `WEIGHT`, `DECAY`, `DIFFERENT` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Gaussian vs Laplace Priors as L2 vs L1 Penalties` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `denote`, `element-wise`, `multiplication` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `closed`, `sampled`, `standard`, `errors`, `estimate` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `EVALUATING`, `DECOUPLED`, `WEIGHT`, `DECAY`, `DIFFERENT` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Earlier`, `discrete`, `assigned`, `probability`, `outcome` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

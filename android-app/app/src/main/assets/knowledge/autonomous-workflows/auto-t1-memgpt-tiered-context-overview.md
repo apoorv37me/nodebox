@@ -19,13 +19,13 @@ sources:
   url: https://arxiv.org/abs/2310.08560
   location: 1. Introduction, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of OS-Inspired Virtual Context Paging (Main vs Archival Memory). (Section: 1. Introduction)'
-  excerpt: Our approach borrows from the idea of virtual memory paging that was developed to enable applications to work on datasets that far exceed the available memory by paging data between main memory and disk.
-- ref: 2
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 1. Introduction)'
   excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+- ref: 2
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 1 Introduction)'
+  excerpt: Transformers have grown larger [5] and deeper [83], but equipping them with longer context remains difficult [80], since the self-attention module at their heart has time and memory complexity quadratic in sequence length.
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -58,9 +58,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Memory Architectures` | What Arrives | What `OS-Inspired Virtual Context Paging (Main vs Archival Memory)` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `California`, `Berkeley`, `Correspondence`, `Charles` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `support`, `dozen`, `back-and-forth`, `messages` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `support`, `dozen`, `back-and-forth`, `messages` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `FlashAttention`, `block-sparse`, `enable`, `longer` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **OS-Inspired Virtual Context Paging (Main vs Archival Memory)** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -72,7 +72,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `MemG
 
 > *Relying on polite system-prompt sentences instead of deterministic **OS-Inspired Virtual Context Paging (Main vs Archival Memory)** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

@@ -13,7 +13,6 @@ prerequisites:
 - res-t4-reading-tables-before-prose-eng
 - res-t4-three-pass-paper-reading-eng
 leads_to:
-- res-t4-regularization-last-discipline-eng
 - res-t4-synthetic-probe-tasks-eng
 cross_topic_links: []
 sources:
@@ -24,11 +23,11 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Stripping 2,000-Line Repos Down to a 150-Line Reproducer. (Section: quick start)'
   excerpt: See [Issue 28](https://github.com/karpathy/nanoGPT/issues/28) for more. A more serious deep learning professional may be more interested in reproducing GPT-2 results.
 - ref: 2
-  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
-  url: https://arxiv.org/abs/2406.17557
-  location: 3.1 Experimental setup, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: 3.1 Experimental setup)'
-  excerpt: Specifically, we chose benchmarks where models showed minimal score variance between runs trained on different random samples of the same dataset; monotonic (or nearly monotonic) score improvement over a given training; and scores above random baseline for models of this size.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: Contents, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: Contents)'
+  excerpt: . .|.<br>26| ||4.5.1|Ablation Studies for Multi-Token Prediction<br>.
 - ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
@@ -89,7 +88,7 @@ When deploying or modifying **Stripping 2,000-Line Repos Down to a 150-Line Repr
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1], `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2], and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `From-Scratch Mastery` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

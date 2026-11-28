@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: Softmax classifier)'
-  excerpt: In other words, the cross-entropy objective *wants* the predicted distribution to have all of its mass on the correct answer.
+  location: SVM vs. Softmax
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: SVM vs. Softmax)'
+  excerpt: Hence, the probabilities computed by the Softmax classifier are better thought of as confidences where, similar to the SVM, the ordering of the scores is interpretable, but the absolute numbers (or their differences) technically are not.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -33,14 +33,14 @@ sources:
   url: https://arxiv.org/abs/1802.01528
   location: 4.5.2 Single-variable total-derivative chain rule, Page 1
   note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.5.2 Single-variable total-derivative chain rule)'
-  excerpt: When taking the partial derivative with respect to _x_ , the other variables must not vary as _x_ varies. Otherwise, we could not act as if the other variables were constants.
+  excerpt: Using the intermediate variables even more aggressively, let’s see how we can simplify our singlevariable total-derivative chain rule to its final form.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Calculus` breaks when **Why Softmax + Cross-Entropy Simplifies to $(p - y)$** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`Softmax classifier`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
+Grounded in `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`SVM vs. Softmax`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` processes concrete inputs involving `Softmax`, `classifier`, `hence`, `minimizing`, `cross-entropy`:
+Let's walk through what happens on a single forward/execution pass when `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` processes concrete inputs involving `Softmax`, `classifier`, `provides`, `probabilities`, `class`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Calculus` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

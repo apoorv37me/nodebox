@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Query & Grouped-Query Head Sharing. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
-  excerpt: During inference, the decoupled key should also be cached.
+  location: 2.1.4. Comparison of Key-Value Cache, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Query & Grouped-Query Head Sharing. (Section: 2.1.4. Comparison of Key-Value Cache)'
+  excerpt: 'DeepSeekMoE has two key ideas: segmenting experts into finer granularity for higher expert specialization and more accurate knowledge acquisition, and isolating some shared experts for mitigating knowledge redundancy among routed experts.'
 - ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
-- ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
   location: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
   excerpt: MemGPT with GPT-4 on the other hand is unaffected with the number of nesting levels and is able to perform the nested lookup by accessing the key-value pairs stored in main context repeatedly via function queries.
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 2.1.1. Multi-Head Latent Attention, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.1.1. Multi-Head Latent Attention)'
+  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Multi-Query & Grouped-Query Head Sharing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.3. Decoupled Rotary Position Embedding, Page 1`), moving `Multi-Query & Grouped-Query Head Sharing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.4. Comparison of Key-Value Cache, Page 1`), moving `Multi-Query & Grouped-Query Head Sharing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Inference Systems` implementation of **Multi-Query & Grouped-Query Head Sharing** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `matrices`, `produce`, `decouples`, `queries`, `respectively` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Comparison`, `cache`, `token`, `among`, `different` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -94,7 +94,7 @@ When deploying or modifying **Multi-Query & Grouped-Query Head Sharing** at scal
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Inference Systems` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

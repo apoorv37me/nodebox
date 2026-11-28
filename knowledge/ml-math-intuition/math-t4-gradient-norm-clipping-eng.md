@@ -13,7 +13,6 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 - math-t4-logsumexp-trick-eng
 leads_to:
-- math-t4-finite-difference-gradcheck-eng
 - math-t4-floating-point-mantissa-eng
 cross_topic_links: []
 sources:
@@ -22,7 +21,7 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
   note: 'Primary evidence grounding the core mechanism and problem bounds of Global L2 Gradient Clipping Near Steep Loss Cliffs. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: Normalization layers (Section 7.3) rescale the activations at every step, residual connections (Section 7.4) give signals and gradients a path around each layer, and gradient clipping (Section 8.4) caps the occasional exploding gradient.
+  excerpt: 'runs = {''N(0, 0.01²)'': moments(*relu, 0.01), ''Xavier'': moments(*relu, (1 / 256) ** 0.5), ''He'': moments(*relu, (2 / 256) ** 0.5)} for name, (acts, grads) in runs.items(): print(f''{name}: activations at layer 10:'
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -72,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `moments`, `Xavier`, `grads`, `items`, `print` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

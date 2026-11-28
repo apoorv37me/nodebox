@@ -21,19 +21,19 @@ sources:
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.3.4 Knowledge Distillation
   note: 'Primary evidence grounding the core mechanism and problem bounds of Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling. (Section: 37.1.3.4 Knowledge Distillation)'
-  excerpt: At high temperatures, that probability difference shrinks too. Subtracting the mean logit $\bar z$ leaves the softmax unchanged, and for large $\tau$ we can expand $e^{(z_j - \bar z)/\tau} \approx 1 + (z_j - \bar z)/\tau$ to first order.
+  excerpt: 'z_tea = torch.tensor([5.0, 2.0, -1.0]) z_stu = torch.tensor([3.0, 3.0, 0.0], requires_grad=True) print('' tau |grad| |tau^2 grad| tau^2 grad'') for tau in (1.0, 2.0, 5.0, 10.0, 20.0): p_tau = torch.softmax(z_tea / tau, 0)'
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: We note that normalized weight decay allowed us to use a constant parameter setting across short and long runs performed within AdamWR and SGDWR (SGDW with warm restarts).
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 6.2 Can DPO scale to real preference datasets?, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 6.2 Can DPO scale to real preference datasets?)'
+  excerpt: Moreover, we find DPO to be much more robust to the sampling temperature than PPO, the performance of which can degrade to that of the base GPT-J model at high temperatures.
 - ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 4.5.1. Ablation Studies for Multi-Token Prediction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
-  excerpt: From the table, we can observe that the MTP strategy consistently enhances the model performance on most of the evaluation benchmarks.
+  title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
+  url: https://arxiv.org/abs/2307.09702
+  location: 3.1 Examples, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Examples)'
+  excerpt: As of this writing, the Guidance library uses partial regular expression matching–applied from the start of the sampled sequence each time–and must iterate over the LLM’s vocabulary ( _N_ = 50 _,_ 257) on each step.
 ---
 
 ## From Clean Equations to Production Reality
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `fixed`, `target`, `distribution`, `minimized`, `student` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `z_tea`, `torch`, `tensor`, `z_stu`, `requires_grad` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1], `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2], and `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Probability & Gradients` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.2. Device-Limited Routing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: 2.2.2. Device-Limited Routing)'
-  excerpt: Due to the fine-grained expert segmentation in DeepSeekMoE, the number of activated experts can be large, so the MoE-related communication will be more costly if we apply expert parallelism.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: 1. Introduction)'
+  excerpt: As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -32,9 +32,9 @@ sources:
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization.
+  location: 3.1.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1.2. Hyper-Parameters)'
+  excerpt: In addition, the low-rank compression and fine-grained expert segmentation will impact the output scale of a layer.
 ---
 
 ## What Broke Before `Fine-Grained & Always-On Shared Experts` Existed?
@@ -45,7 +45,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Fine-Grained & Always-On Shared Experts**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.2. Device-Limited Routing, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `denote`, `numbers`, `shared`, `experts`, `routed` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `employ`, `expert`, `parallelism`, `training`, `devise` collapses in practice.
 
 ---
 
@@ -65,7 +65,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Fine-Grained & Always-On Shared Experts` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `denote`, `numbers`, `shared`, `experts`, `routed` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `employ`, `expert`, `parallelism`, `training`, `devise` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `otherwise`, `Sigmoid`, `denote` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -79,7 +79,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.1.2. Hyper-Parameters, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

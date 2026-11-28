@@ -12,36 +12,34 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 - res-t4-input-independent-baselines-eng
 - res-t4-three-pass-paper-reading-eng
-leads_to:
-- res-t4-checkpoint-divergence-restarts-eng
-- res-t4-nan-inf-anomaly-hunting-eng
+leads_to: []
 cross_topic_links: []
 sources:
 - ref: 1
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: Examining the training curves
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Training & Validation Loss Shapes Like an ECG. (Section: Examining the training curves)'
-  excerpt: '- When examining the training curves, we are interested in the following questions. - Are any of the trials exhibiting **problematic overfitting?** - Problematic overfitting occurs when the validation error starts *increasing* at some point during training.'
+  location: Learning rate warmup
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Training & Validation Loss Shapes Like an ECG. (Section: Learning rate warmup)'
+  excerpt: '- Figure 7b shows how this can be double-checked by examining the training loss of a model trained with a learning rate either 5x or 10x larger than this peak.'
 - ref: 2
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 4. Regularize
-  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 4. Regularize)'
-  excerpt: For simultaneously tuning multiple hyperparameters it may sound tempting to use grid search to ensure coverage of all settings, but keep in mind that it is best to use random search instead.
+  location: 3. Overfit
+  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 3. Overfit)'
+  excerpt: 'A few tips & tricks for this stage: - **picking the model**. To reach a good training loss you’ll want to choose an appropriate architecture for the data.'
 - ref: 3
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: '- Under He initialization, both activations and gradients stay near order $1$ across all 10 layers and training drops smoothly from the very first epoch.'
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: '3.1. Approach 1: Fix model sizes and vary number of training tokens, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1. Approach 1: Fix model sizes and vary number of training toke)'
+  excerpt: Then, for each run, we smooth and then interpolate the training loss curve. From this, we obtain a continuous mapping from FLOP count to training loss for each run.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Reading Training & Validation Loss Shapes Like an ECG** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Examining the training curves`), moving `Reading Training & Validation Loss Shapes Like an ECG` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Learning rate warmup`), moving `Reading Training & Validation Loss Shapes Like an ECG` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **Reading Training & Validation Loss Shapes Like an ECG** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -71,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `details`, `summary`, `Click`, `expand`, `Examining` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `align`, `center`, `https`, `githubusercontent`, `google-research` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +87,7 @@ When deploying or modifying **Reading Training & Validation Loss Shapes Like an 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1], `A Recipe for Training Neural Networks (Karpathy, 2019)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1], `A Recipe for Training Neural Networks (Karpathy, 2019)` [2], and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Diagnostics & Telemetry` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

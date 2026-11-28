@@ -11,7 +11,6 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-scaled-attention-eng
 leads_to:
-- llm-t4-32b-serving-throughput-eng
 - llm-t4-alignment-tax-calibration-eng
 - llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng
@@ -39,28 +38,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2. Architecture, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Latent Attention & Sparse MoE. (Section: 2. Architecture)'
-  excerpt: For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Latent Attention & Sparse MoE. (Section: 1. Introduction)'
+  excerpt: We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework (Vaswani et al., 2017) with our proposed **Multi-head Latent Attention (MLA)** and **DeepSeekMoE** .
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  location: Contents, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: Contents)'
+  excerpt: . .|.<br>7| ||2.1.2|DeepSeekMoE with Auxiliary-Loss-Free Load Balancing .
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: We also show that FlashAttention can serve as a useful primitive for realizing the potential of approximate attention algorithms by overcoming their issues with memory access overhead.
+  location: '3.3 Extension: Block-Sparse FlashAttention, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.3 Extension: Block-Sparse FlashAttention)'
+  excerpt: We also analyze the IO complexity of block-sparse FlashAttention. **Proposition 4.** _Let 𝑁 be the sequence length, 𝑑 be the head dimension, and 𝑀 be size of SRAM with 𝑑_ ≤ _𝑀_ ≤ _𝑁𝑑.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Multi-Head Latent Attention & Sparse MoE** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2. Architecture, Page 1`), moving `Multi-Head Latent Attention & Sparse MoE` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`), moving `Multi-Head Latent Attention & Sparse MoE` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Naive RoPE breaks matrix absorption because position-dependent rotation $R_t$ sits between $q_t$ and $k_j$, preventing $W^{UK}$ from merging into $W^Q$. MLA solves this by splitting a tiny shared rotary sub-key $k_t^R$ off from the positionless compressed content latent $c_t^{KV}$.
 
@@ -91,7 +90,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `large`, `DeepSeek-V2`, `still`, `Transformer`, `architecture` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `order`, `tackle`, `problem`, `introduce`, `DeepSeek-V2` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

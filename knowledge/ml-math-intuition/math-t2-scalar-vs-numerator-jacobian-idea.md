@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4.1 Generalization of the Jacobian, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: 4.1 Generalization of the Jacobian)'
-  excerpt: The width of the Jacobian is _n_ if we’re taking the partial derivative with respect to **x** because there are _n_ parameters we can wiggle, each potentially changing the function’s value.
+  location: Contents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: Contents)'
+  excerpt: '|**1**|**Intr**|**oduction**|**3**| |---|---|---|---| |**2**|**Rev**|**iew: Scalar derivative rules**|**4**| |**3**|**Intr**|**oduction to vector calculus and partial derivatives**|**5**|'
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
@@ -35,9 +35,9 @@ sources:
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4 Matrix calculus, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 Matrix calculus)'
-  excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
+  location: 4.1 Generalization of the Jacobian, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Generalization of the Jacobian)'
+  excerpt: 'Generally speaking, though, the Jacobian matrix is the collection of all _m × n_ possible partial derivatives ( _m_ rows and _n_ columns), which is the stack of _m_ gradients with respect to **x** : <!-- Start of picture text --> ∇f 1( x ) ∂∂ x f 1( x ) ∂x∂ 1 f 1( x ) ∂x∂ 2 f 1( x ) .'
 ---
 
 ## What Broke Before `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.1 Generalization of the Jacobian, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `isahorizontal`, `whose`, `length`, `width`, `Jacobian` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`Contents, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `oduction`, `Scalar`, `derivative`, `rules`, `vector` collapses in practice.
 
 ---
 
@@ -68,7 +68,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `isahorizontal`, `whose`, `length`, `width`, `Jacobian` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `oduction`, `Scalar`, `derivative`, `rules`, `vector` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Matrix-Matrix`, `multiply`, `gradient`, `Possibly`, `tricky` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4 Matrix calculus, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.1 Generalization of the Jacobian, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

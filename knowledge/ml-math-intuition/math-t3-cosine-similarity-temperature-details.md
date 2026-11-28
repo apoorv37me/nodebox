@@ -25,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Cosine Similarity on Hyperspheres & Contrastive Temperature. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
   excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: D ADDITIONAL RESULTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: D ADDITIONAL RESULTS)'
-  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
-- ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
   location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Contents)'
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: Contents)'
   excerpt: 4|Vector reductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . . . .<br>31| ||8.5|Chain rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .
+- ref: 3
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: D ADDITIONAL RESULTS, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: D ADDITIONAL RESULTS)'
+  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Cosine Similarity on Hyperspheres & Contrastive Temperature** shifts the effective scale or latency seen by the *immediately following* stage. In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Cosine Similarity on Hyperspheres & Contrastive Temperature** shifts the effective scale or latency seen by the *immediately following* stage. In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

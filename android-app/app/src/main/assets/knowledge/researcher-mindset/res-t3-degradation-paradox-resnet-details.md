@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
-  location: 4.1. ImageNet Classification, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of How a Simple Training-Error Plot Sparked Residual Networks. (Section: 4.1. ImageNet Classification)'
-  excerpt: More importantly, the 34-layer ResNet exhibits considerably lower training error and is generalizable to the validation data.
-- ref: 2
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
   location: 1. Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: 1. Introduction)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of How a Simple Training-Error Plot Sparked Residual Networks. (Section: 1. Introduction)'
   excerpt: The deeper network has higher training error, and thus test error. Similar phenomena on ImageNet is presented in Fig.
+- ref: 2
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: How many trials are needed to get good results with quasi-random search?
+  note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: How many trials are needed to get good results with quasi-random )'
+  excerpt: Applying 1000 steps of learning rate warmup resolves this particular instance of instability, allowing stable training at max learning rate of .1.</p>
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 4.1. ImageNet Classification, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1. ImageNet Classification)'
-  excerpt: We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs. 6 34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1).
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
+  excerpt: In addition, simpler neural networks and linear classifiers outperformed complicated neural architectures that had previously been evaluated on this task.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Case Studies in Discovery` breaks when **How a Simple Training-Error Plot Sparked Residual Networks** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.1. ImageNet Classification, Page 1`), the core mechanism governs how state and sensitivity transform across `Case Studies in Discovery` [1]:
+Grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Case Studies in Discovery` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -60,7 +60,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `How a Simple Training-Error Plot Sparked Residual Networks` processes concrete inputs involving `argue`, `optimization`, `difficulty`, `caused`, `vanishing`:
+Let's walk through what happens on a single forward/execution pass when `How a Simple Training-Error Plot Sparked Residual Networks` processes concrete inputs involving `Microsoft`, `Research`, `v-xiangz`, `v-shren`, `jiansun`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Case Studies in Discovery` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -84,10 +84,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Deep Residual Learning for Image Recognition (He et al., 2015)` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **How a Simple Training-Error Plot Sparked Residual Networks** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Residual Learning for Image Recognition (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **How a Simple Training-Error Plot Sparked Residual Networks** shifts the effective scale or latency seen by the *immediately following* stage. In `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

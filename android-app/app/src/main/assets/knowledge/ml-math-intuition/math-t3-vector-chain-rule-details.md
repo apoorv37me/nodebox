@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4.5.2 Single-variable total-derivative chain rule, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multivariate Chain Rule & Reverse-Mode Accumulation. (Section: 4.5.2 Single-variable total-derivative chain rule)'
-  excerpt: Surprisingly, this more general chain rule is just as simple looking as the single-variable chain rule for scalars.
+  location: 4.5.3 Vector chain rule, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multivariate Chain Rule & Reverse-Mode Accumulation. (Section: 4.5.3 Vector chain rule)'
+  excerpt: Let’s try to abstract from that result what it looks like in vector form. The goal is to convert the following vector of scalar operations to a vector operation.
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
@@ -31,16 +31,16 @@ sources:
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Contents)'
-  excerpt: . .<br>14| |||4.5.2<br>Single-variable total-derivative chain rule<br>.
+  location: 4.5.1 Single-variable chain rule, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.5.1 Single-variable chain rule)'
+  excerpt: The third step puts the “chain” in “chain rule” because it chains together intermediate results. Multiplying the intermediate derivatives together is the common theme among all variations of the chain rule.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Calculus` breaks when **Multivariate Chain Rule & Reverse-Mode Accumulation** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.5.2 Single-variable total-derivative chain rule, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
+Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.5.3 Vector chain rule, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Multivariate Chain Rule & Reverse-Mode Accumulation` processes concrete inputs involving `dramatic`, `foreshadowing`, `notice`, `summation`, `looks`:
+Let's walk through what happens on a single forward/execution pass when `Multivariate Chain Rule & Reverse-Mode Accumulation` processes concrete inputs involving `caution`, `terminology`, `Unfortunately`, `chain`, `total`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Calculus` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

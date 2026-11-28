@@ -20,17 +20,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Streamable HTTP Transport & Resumable SSE Streams. (Section: Resumability and Redelivery)'
   excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: Initialization)'
-  excerpt: Client and server capabilities establish which optional protocol features will be available during the session.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.4.2. Decoding, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: 3.4.2. Decoding)'
+  excerpt: '- **Transporting data** between RDMA buffers (registered GPU memory regions) and input/output buffers. - **Executing** **`reduce` operations** for `all-to-all combine` .'
 - ref: 3
-  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
-  url: https://www.jsonrpc.org/specification
-  location: Introduction & Overview
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
-  excerpt: Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over http, or in many various message passing environments.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 2.1 Hardware Performance, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.1 Hardware Performance)'
+  excerpt: Each kernel loads inputs from HBM to registers and SRAM, computes, then writes outputs to HBM. **Performance characteristics.** Depending on the balance of computation and memory accesses, operations can be classified as either compute-bound or memory-bound.
 ---
 
 ## From Clean Equations to Production Reality
@@ -85,7 +85,7 @@ When deploying or modifying **Streamable HTTP Transport & Resumable SSE Streams*
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2], and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Transports` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

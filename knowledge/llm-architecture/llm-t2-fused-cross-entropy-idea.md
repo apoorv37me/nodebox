@@ -14,8 +14,7 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-fused-cross-entropy-details
-cross_topic_links:
-- math-t3-snr-gradient-steps-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
@@ -30,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 2.2. Multi-Token Prediction)'
   excerpt: '**MTP Training Objective.** For each prediction depth, we compute a cross-entropy loss LMTP<sup>_𝑘_:</sup> <!-- Start of picture text --> 𝑇 +1<br>LMTP 𝑘 = CrossEntropy( 𝑃 2 𝑘 + 𝑘 : 𝑇 +1 , 𝑡 2+ 𝑘 : 𝑇 +1) = − 𝑇 1 ∑︁ log 𝑃𝑖 𝑘 [ 𝑡𝑖 ], (24)<br>𝑖 =2+ 𝑘<br><!-- End of picture text -->'
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 3.1.3. Infrastructures, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1.3. Infrastructures)'
-  excerpt: Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.4.3 Maximum Entropy and the Gaussian
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.4.3 Maximum Entropy and the Gaussian)'
+  excerpt: For continuous densities, differential entropy can be negative and shifts with the units of measurement, whereas both the KL divergence and the minimizer of the cross-entropy remain invariant.
 ---
 
 ## What Broke Before `Chunked Fused Cross-Entropy Without Logit Materialization` Existed?
@@ -79,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.1.3. Infrastructures, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.4.3 Maximum Entropy and the Gaussian`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

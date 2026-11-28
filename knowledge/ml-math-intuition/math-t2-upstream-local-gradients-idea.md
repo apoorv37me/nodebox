@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: Patterns in backward flow
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Patterns in backward flow)'
-  excerpt: Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs (the input that had the highest value during the forward pass).
+  location: 'Modularity: Sigmoid example'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Modularity: Sigmoid example)'
+  excerpt: These are technically special cases of addition and multiplication, but we introduce them as (new) unary gates here since we do not need the gradients for the constants $c,a$.
 - ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Add, Multiply & Max Gates as Gradient Routers** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`Patterns in backward flow`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `routes`, `gradient`, `Unlike`, `distributed`, `unchanged` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`Modularity: Sigmoid example`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `functions`, `translate`, `constant`, `scale`, `respectively` collapses in practice.
 
 ---
 
@@ -68,8 +68,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Add, Multiply & Max Gates as Gradient Routers` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `routes`, `gradient`, `Unlike`, `distributed`, `unchanged` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `tackle`, `partials`, `neuron`, `activation`, `function` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `functions`, `translate`, `constant`, `scale`, `respectively` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `vector`, `chain`, `multiply` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

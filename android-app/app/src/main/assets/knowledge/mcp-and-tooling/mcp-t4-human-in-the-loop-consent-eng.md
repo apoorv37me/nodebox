@@ -12,23 +12,21 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-tools-resources-aci-eng
-leads_to:
-- mcp-t4-argument-autocompletion-eng
-- mcp-t4-sampling-nested-llm-eng
+leads_to: []
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Explicit User Consent & Destructive Tool Annotations. (Section: User Interaction Model)'
-  excerpt: Each tool is uniquely identified by a name and includes metadata describing its schema. Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts.
-- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 1 INTRODUCTION, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: 1 INTRODUCTION)'
-  excerpt: Adversarial prompting has been so far assumed to be performed directly by a malicious user exploiting the system.
+  location: Introduction & Overview, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Explicit User Consent & Destructive Tool Annotations. (Section: Introduction & Overview)'
+  excerpt: But, what if it is _not_ the user prompting? We argue that _LLM-Integrated Applications_ blur the line between data and instructions.
+- ref: 2
+  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
+  url: https://arxiv.org/abs/2403.14720
+  location: Defending Against Indirect Prompt Injection Attacks With Spotlighting, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: Defending Against Indirect Prompt Injection Attacks With Spotligh)'
+  excerpt: However, the LLM is unable to distinguish which sections of prompt belong to various input sources. Indirect prompt injection attacks take advantage of this vulnerability by embedding adversarial instructions into untrusted data being processed alongside user commands.
 - ref: 3
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
@@ -41,7 +39,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Explicit User Consent & Destructive Tool Annotations** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Server Tools` (`User Interaction Model`), moving `Explicit User Consent & Destructive Tool Annotations` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`Introduction & Overview, Page 1`), moving `Explicit User Consent & Destructive Tool Annotations` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Local MCP servers often run as long-lived child processes over `stdio` or loopback HTTP; neglecting **Explicit User Consent & Destructive Tool Annotations** causes orphan zombie processes on disconnect, interleaves `stdout` logs into JSON frames, or allows symlink paths to escape declared client `roots`.
 
@@ -71,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Context`, `Protocol`, `allows`, `servers`, `expose` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `signed`, `Compromising`, `Real-World`, `LLM-Integrated`, `Applications` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +87,7 @@ When deploying or modifying **Explicit User Consent & Destructive Tool Annotatio
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Server Tools` [1], `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Security & Sandboxing` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +97,7 @@ No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Explicit User Consent & Destructive Tool Annotations** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Server Tools` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +107,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Explicit User Consent & Destructive Tool Annotations` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Tools` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1].

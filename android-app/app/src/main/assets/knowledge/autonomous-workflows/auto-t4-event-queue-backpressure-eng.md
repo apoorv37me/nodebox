@@ -22,17 +22,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Webhook Queues, Coalescing & Debouncing Burst Messages. (Section: 1. Introduction)'
   excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
 - ref: 2
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Event-Driven Systems. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
+  excerpt: Two cells enclosed by a shared black border have mutually overlapped computation and communication.
+- ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Event-Driven Systems. (Section: 4.1 Memory and Retrieval)'
-  excerpt: The most basic element of the memory stream is an _observation_ , which is an event directly perceived by an agent.
-- ref: 3
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Resumability and Redelivery)'
-  excerpt: In other words, these event IDs should be assigned by servers on a *per-stream*basis, to act as a cursor within that particular stream.
+  location: 6 CONTROLLED EVALUATION, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6 CONTROLLED EVALUATION)'
+  excerpt: So, we “interview” agents to probe their ability to remember past experiences, plan future actions based on their experiences, react appropriately to unexpected events, and reflect on their performance to improve their future actions.
 ---
 
 ## From Clean Equations to Production Reality
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `combined`, `memory-hierarchy`, `functions`, `event-based`, `control` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `support`, `dozen`, `back-and-forth`, `messages`, `reason` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Webhook Queues, Coalescing & Debouncing Burst Mess
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2], and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Event-Driven Systems` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -21,9 +21,9 @@ sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 4.2 Results)'
-  excerpt: We find that the critical batch size approximately doubles for every 13% decrease in loss. _B_ crit is measured empirically from the data shown in Figure 18, but it is also roughly predicted by the gradient noise scale, as in [MKAT18].
+  location: 5.1 Adjustment for Training at B crit( L ), Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 5.1 Adjustment for Training at B crit( L ))'
+  excerpt: We demonstrate the relation (5.1) for Transformers in Figure 18 in the appendix. This relation defines the critical batch size <!-- Start of picture text --> B crit( L ) ≡ E min (5.2)<br>S min<br><!-- End of picture text --> which is a function of the target value of the loss.
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -35,7 +35,7 @@ sources:
   url: https://arxiv.org/abs/2203.15556
   location: 2. Related Work, Page 1
   note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2. Related Work)'
-  excerpt: Other important factors include learning rate, learning rate schedule, batch size, optimiser, and width-to-depth ratio.
+  excerpt: (2021) investigates how to choose a variety of these parameters for training an autoregressive transformer, including the learning rate and batch size.
 ---
 
 ## What Broke Before `Gradient Noise Scale & Critical Batch Size` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Gradient Noise Scale & Critical Batch Size**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`4.2 Results, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `Critical`, `Batch`, `Performance` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`5.1 Adjustment for Training at B crit( L ), Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `specifically`, `demonstrated`, `variety`, `neural`, `network` collapses in practice.
 
 ---
 
@@ -66,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Gradient Noise Scale & Critical Batch Size` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `Critical`, `Batch`, `Performance` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `called`, `perfect`, `scaling`, `holds`, `batch` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `specifically`, `demonstrated`, `variety`, `neural`, `network` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `generally`, `avoided`, `applied`, `steps`, `repeated` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

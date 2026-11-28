@@ -21,30 +21,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 4.2 Gradient Analysis, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 4.2 Gradient Analysis)'
-  excerpt: On the other hand, the negative correlation acts as an implicit learning rate adaptor and dynamically controls the norm of gradients which avoids large-norm weight matrix and improves model convergence.
-- ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.5 Exercises
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.4.5 Exercises)'
-  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
-- ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
   location: 2. Related Work, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2. Related Work)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 2. Related Work)'
   excerpt: When a gated shortcut is “closed” (approaching zero), the layers in highway networks represent _non-residual_ functions.
+- ref: 2
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 2 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 2 Related Work)'
+  excerpt: Recent studies have proposed alternative explanations for the success of normalization, such as the uncontrollable growth of layer activations in unnormalized deep networks [5].
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: For symmetric pre-activations and ReLU, $\phi'(z) \in \{0, 1\}$ is $1$ half the time, so $\mathbb{E}[\phi'(z)^2] = 1/2$ and the per-layer multiplier is $\frac{1}{2}h\tau^2$.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Normalization & Stability` breaks when **Pre-Norm Residual Gradient Highways** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4.2 Gradient Analysis, Page 1`), the core mechanism governs how state and sensitivity transform across `Normalization & Stability` [1]:
+Grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`2. Related Work, Page 1`), the core mechanism governs how state and sensitivity transform across `Normalization & Stability` [1]:
 
 $$\mathcal{J}_{\text{residual-h}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Pre-Norm Residual Gradient Highways` processes concrete inputs involving `Start`, `picture`, `denotes`, `diagonal`, `matrix`:
+Let's walk through what happens on a single forward/execution pass when `Pre-Norm Residual Gradient Highways` processes concrete inputs involving `Residual`, `Representations`, `image`, `recognition`, `representation`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Normalization & Stability` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Pre-Norm Residual Gradient Highways** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Residual Learning for Image Recognition (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Pre-Norm Residual Gradient Highways** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +110,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Pre-Norm Residual Gradient Highways` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1].

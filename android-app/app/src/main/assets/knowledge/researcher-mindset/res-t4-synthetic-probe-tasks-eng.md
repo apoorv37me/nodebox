@@ -22,17 +22,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Designing Synthetic Toy Tasks That Isolate One Hypothesis. (Section: 5.2 Analysis of Agent Behavior)'
   excerpt: Tests are either handwritten or generated synthetically via fuzz testing. In recent months, the rapid development of LMs has begun to saturate many of these benchmarks.
 - ref: 2
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 4.3 Programming)'
-  excerpt: Intuitively, this challenges the agent to combine the tasks of error identification and implementation improvement across all failed unit tests.
-- ref: 3
   title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
   url: https://arxiv.org/abs/2210.03629
   location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 1 INTRODUCTION)'
   excerpt: Scaling up ReAct to train and operate on more tasks and combining it with complementary paradigms like reinforcement learning could further unlock the potential of large language models.
+- ref: 3
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: B.3.1. RL Data, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: B.3.1. RL Data)'
+  excerpt: 'These questions are presented in a multiple-choice format to ensure objective and consistent assessment. The synthetic portion consists primarily of two categories: code-IO problems and puzzle tasks.'
 ---
 
 ## From Clean Equations to Production Reality
@@ -87,7 +87,7 @@ When deploying or modifying **Designing Synthetic Toy Tasks That Isolate One Hyp
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2], and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

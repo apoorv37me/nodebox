@@ -10,9 +10,7 @@ prerequisites:
 - res-t1-toy-problems-and-ablations-overview
 - res-t1-update-to-weight-ratios-overview
 leads_to:
-- res-t1-autograd-in-place-pitfalls-overview
 - res-t1-compute-matched-fairness-overview
-- res-t2-autograd-in-place-pitfalls-idea
 - res-t2-compute-matched-fairness-idea
 - res-t2-seed-variance-error-bars-idea
 cross_topic_links: []
@@ -24,17 +22,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Seed Variance vs Fake 0.2% Leaderboard Gains. (Section: After exploration concludes)'
   excerpt: '- For example, different random initializations, training data shuffles, dropout masks, patterns of data augmentation operations, and orderings of parallel arithmetic operations, are all potential sources of trial variance.'
 - ref: 2
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: The community may have benefited more by learning the details of the hyper-parameter tuning without the distractions.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 5.2 Evaluation, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5.2 Evaluation)'
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 5.2 Evaluation)'
   excerpt: Similar to Chiang et al. [10], we repeat this procedure 10,000 times with different random seeds to control for ordering effects, e.g., the effect of which model pairs compete with each other first.
+- ref: 3
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 3.1 Explanation vs. Speculation, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1 Explanation vs. Speculation)'
+  excerpt: While this paper, which introduced dropout regularization, speculates at length on connections between dropout and sexual reproduction, a designated “Motivation” section clearly quarantines this discussion.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Informally`, `group`, `important`, `sources` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `machine`, `learning`, `review`, `process` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Human`, `Evaluation`, `recent`, `indicates` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Multi-Seed Variance vs Fake 0.2% Leaderboard Gains** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +73,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Deep
 
 > *Skipping **Multi-Seed Variance vs Fake 0.2% Leaderboard Gains** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

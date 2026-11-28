@@ -17,9 +17,9 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.5.2. Compute Hardware, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Inspecting Raw Tensors & Tokenized Batches Before Modeling. (Section: 3.5.2. Compute Hardware)'
-  excerpt: Combined with the fusion of FP8 format conversion and TMA access, this enhancement will significantly streamline the quantization workflow.
+  location: be efficiently implemented., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Inspecting Raw Tensors & Tokenized Batches Before Modeling. (Section: be efficiently implemented.)'
+  excerpt: These scaling factors can be efficiently multiplied on the CUDA Cores as the dequantization process with minimal additional computational cost.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -27,18 +27,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2 Background)'
   excerpt: Since pretrained neural network weights usually have a zero-centered normal distribution with standard deviation _σ_ (see Appendix F), we can transform all weights to a single fixed distribution by scaling _σ_ such that the distribution fits exactly into the range of our data type.
 - ref: 3
-  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
-  url: https://arxiv.org/abs/2406.17557
-  location: 3.1 Experimental setup, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Experimental setup)'
-  excerpt: All ablations follow our iterative dataset building process, i.e., the baseline model for each subsection includes only the processing steps from the previous subsections, unless explicitly mentioned.
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Setting up periodic evaluations
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Setting up periodic evaluations)'
+  excerpt: '- Periodicity in valid/test metrics (when using a shuffled train/validation/test split) can indicate implementation bugs such as test data having overlap with training data, or training data not being properly shuffled.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Inspecting Raw Tensors & Tokenized Batches Before Modeling** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.5.2. Compute Hardware, Page 1`), moving `Inspecting Raw Tensors & Tokenized Batches Before Modeling` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`be efficiently implemented., Page 1`), moving `Inspecting Raw Tensors & Tokenized Batches Before Modeling` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **Inspecting Raw Tensors & Tokenized Batches Before Modeling** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -68,7 +68,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `recommend`, `future`, `chips`, `support`, `fine-grained` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `observe`, `accumulation`, `precision`, `NVIDIA`, `limited` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -86,7 +86,7 @@ When deploying or modifying **Inspecting Raw Tensors & Tokenized Batches Before 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

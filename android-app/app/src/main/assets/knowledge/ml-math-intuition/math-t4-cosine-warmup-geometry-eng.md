@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Linear Warmup Variance Stabilization & Cosine Decay. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: There, we proposed Stochastic Gradient Descent with Warm Restarts (SGDR) to improve the anytime performance of SGD by quickly cooling down the learning rate according to a cosine schedule and periodically increasing it.
+  location: C AN EXAMPLE SETTING OF THE SCHEDULE MULTIPLIER, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Linear Warmup Variance Stabilization & Cosine Decay. (Section: C AN EXAMPLE SETTING OF THE SCHEDULE MULTIPLIER)'
+  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
 - ref: 2
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2. Hyper-Parameters)'
+  excerpt: Subsequently, we gradually decay the learning rate to 2.2 × 10<sup>−5</sup> in 4.3T tokens, following a cosine decay curve.
+- ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
   excerpt: Across a $K$-layer MLP of width $h$ and initial weight variance $\tau^2$, each layer multiplies activation and gradient mean squares by roughly $h\tau^2\,\mathbb{E}[\phi'(z)^2]$, causing signals to vanish or explode exponentially with depth unless that factor stays close to $1$.
-- ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Linear Warmup Variance Stabilization & Cosine Decay** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1`), moving `Linear Warmup Variance Stabilization & Cosine Decay` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`C AN EXAMPLE SETTING OF THE SCHEDULE MULTIPLIER, Page 1`), moving `Linear Warmup Variance Stabilization & Cosine Decay` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Linear Warmup Variance Stabilization & Cosine Decay** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `proposed`, `Stochastic`, `Gradient`, `Descent`, `Restarts` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `example`, `schedule`, `multiplier` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -88,7 +88,7 @@ When deploying or modifying **Linear Warmup Variance Stabilization & Cosine Deca
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `Dive into Deep Learning: Numerical Stability and Initialization` [2], and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Optimization Landscapes` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

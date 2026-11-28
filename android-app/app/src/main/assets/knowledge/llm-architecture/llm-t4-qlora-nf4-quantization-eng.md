@@ -21,19 +21,19 @@ sources:
   url: https://arxiv.org/abs/2305.14314
   location: 4 QLoRA vs. Standard Finetuning, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of QLoRA 4-Bit NormalFloat & Double Quantization. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: In Figure 3 and Table 2 we see that NF4 improves performance significantly over FP4 and Int4 and that double quantization reduces the memory footprint without degrading performance.
+  excerpt: '**Table 3:** Experiments comparing 16-bit BrainFloat (BF16), 8-bit Integer (Int8), 4-bit Float (FP4), and 4- bit NormalFloat (NF4) on GLUE and Super-NaturalInstructions.'
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 2 Background)'
-  excerpt: QLORA achieves high-fidelity 4-bit finetuning via two techniques we propose—4-bit NormalFloat (NF4) quantization and Double Quantization.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: be efficiently implemented., Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: be efficiently implemented.)'
+  excerpt: By operating on smaller element groups, our methodology effectively shares exponent bits among these grouped elements, mitigating the impact of the limited dynamic range.
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: We have also shown that NF4 is more effective than FP4 and that double quantization does not degrade performance.
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3 QLORA Finetuning)'
+  excerpt: We use 8-bit Floats with a blocksize of 256 for the second quantization as no performance degradation is observed for 8-bit quantization, in line with results from Dettmers and Zettlemoyer [13].
 ---
 
 ## From Clean Equations to Production Reality
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `LLaMA`, `Float`, `NFloat` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Experiments`, `comparing`, `BrainFloat`, `Integer`, `Float` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **QLoRA 4-Bit NormalFloat & Double Quantization** at
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Parameter-Efficient Tuning` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

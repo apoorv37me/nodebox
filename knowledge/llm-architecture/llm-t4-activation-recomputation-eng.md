@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Selective Activation Recomputation in Backward Pass. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: In contrast, even with more FLOPs, our recomputation speeds up the backward pass due to reduced HBM accesses (Fig.
+  location: '3.2 Analysis: IO Complexity of FlashAttention, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Selective Activation Recomputation in Backward Pass. (Section: 3.2 Analysis: IO Complexity of FlashAttention)'
+  excerpt: We similarly prove that the backward pass of standard attention requires Θ( _𝑁𝑑_ + _𝑁_<sup>2</sup> ) HBM accesses while the backward pass of FlashAttention requires Θ( _𝑁_<sup>2</sup> _𝑑_<sup>2</sup> _𝑀_<sup>−1</sup> ) HBM accesses (Appendix B).
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: To reduce the memory consumption, it is a natural choice to cache activations in FP8 format for the backward pass of the `Linear` operator.
+  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
+  excerpt: In Table 2, we summarize the pipeline bubbles and memory usage across different PP methods.
 - ref: 3
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: We propose FlashAttention, a new attention algorithm that computes exact attention with far fewer memory accesses.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 3.1.3. Infrastructures, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1.3. Infrastructures)'
+  excerpt: Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Selective Activation Recomputation in Backward Pass** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), moving `Selective Activation Recomputation in Backward Pass` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.2 Analysis: IO Complexity of FlashAttention, Page 1`), moving `Selective Activation Recomputation in Backward Pass` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Hardware-Aware Kernels` implementation of **Selective Activation Recomputation in Backward Pass** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `track`, `extra`, `statistics`, `compute`, `softmax` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `typical`, `around`, `times`, `smaller`, `FlashAttention` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -94,7 +94,7 @@ When deploying or modifying **Selective Activation Recomputation in Backward Pas
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Hardware-Aware Kernels` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

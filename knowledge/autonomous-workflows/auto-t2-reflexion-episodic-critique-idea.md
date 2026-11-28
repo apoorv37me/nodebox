@@ -21,21 +21,21 @@ sources:
 - ref: 1
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Verbal Self-Critique & Episodic Trial Memory (Reflexion). (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: After the first trial, to amplify _r_ 0 to a feedback form that can be used for improvement by an LLM, the Self-Reflection model analyzes the set of _{τ_ 0 _, r_ 0 _}_ to produce a summary _sr_ 0 which is stored in the memory _mem_ .
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Verbal Self-Critique & Episodic Trial Memory (Reflexion). (Section: 1 Introduction)'
+  excerpt: '- We propose Reflexion, a new paradigm for ‘verbal‘ reinforcement that parameterizes a policy as an agent’s memory encoding paired with a choice of LLM parameters.'
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.
+  location: Introduction & Overview, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: Introduction & Overview)'
+  excerpt: Concretely, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials.
 - ref: 3
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: 'To summarize, our contributions are the following: - We propose Reflexion, a new paradigm for ‘verbal‘ reinforcement that parameterizes a policy as an agent’s memory encoding paired with a choice of LLM parameters.'
+  location: '4.1 Sequential decision making: ALFWorld, Page 1'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Sequential decision making: ALFWorld)'
+  excerpt: In the Reflexion runs, the agent uses self-reflection to find its mistake, update its memory, reset the environment, and start a new trial.
 ---
 
 ## What Broke Before `Verbal Self-Critique & Episodic Trial Memory (Reflexion)` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Verbal Self-Critique & Episodic Trial Memory (Reflexion)** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`3 Reflexion: reinforcement via verbal reflection, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `trial`, `amplify`, `feedback`, `improvement`, `Self-Reflection` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`1 Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `propose`, `Reflexion`, `paradigm`, `verbal`, `reinforcement` collapses in practice.
 
 ---
 
@@ -66,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Verbal Self-Critique & Episodic Trial Memory (Reflexion)` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `trial`, `amplify`, `feedback`, `improvement`, `Self-Reflection` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `feedback`, `informative`, `scalar`, `rewards`, `stored` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `propose`, `Reflexion`, `paradigm`, `verbal`, `reinforcement` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Reflexion`, `Language`, `Agents`, `Verbal`, `Reinforcement` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.1 Sequential decision making: ALFWorld, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

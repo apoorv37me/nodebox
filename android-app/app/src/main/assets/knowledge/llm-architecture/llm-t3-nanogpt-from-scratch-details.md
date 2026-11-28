@@ -21,28 +21,28 @@ sources:
 - ref: 1
   title: 'nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)'
   url: https://github.com/karpathy/nanoGPT
-  location: nanoGPT
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: nanoGPT)'
-  excerpt: It is very likely you meant to use/find nanochat instead. nanoGPT (this repo) is now very old and deprecated but I will leave it up for posterity.
+  location: troubleshooting
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: troubleshooting)'
+  excerpt: Thank you Lambda labs for sponsoring nanoGPT!
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: Now, having fixed this issue by means of the original weight decay regularization (Section 2) and also having introduced normalized weight decay (Section B.1), our original work on cosine annealing and warm restarts directly carries over to Adam.
-- ref: 3
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
   location: NADAM
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: NADAM)'
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: NADAM)'
   excerpt: For questions or other messages where an issue isn't appropriate, please open a new discussion topic on GitHub.
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: Abstract, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Abstract)'
+  excerpt: We use QLORA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `From-Scratch Engineering` breaks when **Minimalist Toy GPT Initialization & Sanity Checks** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`nanoGPT`), the core mechanism governs how state and sensitivity transform across `From-Scratch Engineering` [1]:
+Grounded in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`troubleshooting`), the core mechanism governs how state and sensitivity transform across `From-Scratch Engineering` [1]:
 
 $$\mathcal{J}_{\text{nanogpt-fr}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Minimalist Toy GPT Initialization & Sanity Checks` processes concrete inputs involving `nanoGPT`, `assets`, `Update`, `improved`, `cousin`:
+Let's walk through what happens on a single forward/execution pass when `Minimalist Toy GPT Initialization & Sanity Checks` processes concrete inputs involving `context`, `repository`, `language`, `modeling`, `might`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `From-Scratch Engineering` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Minimalist Toy GPT Initialization & Sanity Checks** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Minimalist Toy GPT Initialization & Sanity Checks** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

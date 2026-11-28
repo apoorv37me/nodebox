@@ -13,31 +13,29 @@ prerequisites:
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-toy-problems-and-ablations-idea
 leads_to:
-- res-t2-cherry-picked-qualitative-idea
 - res-t2-reproducing-minimal-core-idea
-- res-t3-cherry-picked-qualitative-details
 - res-t3-reading-tables-before-prose-details
 - res-t3-reproducing-minimal-core-details
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 5.1 Suggestions for Authors, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Auditing Ablation Tables, Captions & Missing Baselines First. (Section: 5.1 Suggestions for Authors)'
-  excerpt: Additionally, we believe (noting our conflict of interest) that critical writing ought to have a voice at machine learning conferences.
-- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 4.5.1. Ablation Studies for Multi-Token Prediction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Auditing Ablation Tables, Captions & Missing Baselines First. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
   excerpt: From the table, we can observe that the MTP strategy consistently enhances the model performance on most of the evaluation benchmarks.
-- ref: 3
+- ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 4.2 Better Models with Longer Sequences, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2 Better Models with Longer Sequences)'
+  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 4.2 Better Models with Longer Sequences)'
   excerpt: 'Table 3: The performance of standard attention, FlashAttention, block-sparse FlashAttention, and approximate attention baselines on the Long-Range-Arena benchmarks.'
+- ref: 3
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 6.2 Model Variations, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.2 Model Variations)'
+  excerpt: Table 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature.
 ---
 
 ## What Broke Before `Auditing Ablation Tables, Captions & Missing Baselines First` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Auditing Ablation Tables, Captions & Missing Baselines First** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`5.1 Suggestions for Authors, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Sound`, `empirical`, `inquiry`, `confined`, `tracing` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.5.1. Ablation Studies for Multi-Token Prediction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Ablation`, `strategy`, `consistently`, `enhances`, `performance` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Au
 
 > ****Auditing Ablation Tables, Captions & Missing Baselines First** operationalizes `Literature & Critical Reading` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Auditing Ablation Tables, Captions & Missing Baselines First` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Sound`, `empirical`, `inquiry`, `confined`, `tracing` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Ablation`, `strategy`, `consistently`, `enhances`, `performance` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Ablation`, `strategy`, `consistently`, `enhances`, `performance` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `performance`, `standard`, `attention`, `FlashAttention`, `block-sparse` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`4.2 Better Models with Longer Sequences, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Attention Is All You Need (Vaswani et al., 2017)` (`6.2 Model Variations, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Auditing Ablation Tables, Captions & Missing Baselines First` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2].

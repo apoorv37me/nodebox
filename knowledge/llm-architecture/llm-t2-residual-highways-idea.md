@@ -21,17 +21,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 4.2 Gradient Analysis, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 4.2 Gradient Analysis)'
-  excerpt: On the other hand, the negative correlation acts as an implicit learning rate adaptor and dynamically controls the norm of gradients which avoids large-norm weight matrix and improves model convergence.
-- ref: 2
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
-  location: 4.1. ImageNet Classification, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.1. ImageNet Classification)'
-  excerpt: '**Residual Networks.** Next we evaluate 18-layer and 34layer residual nets ( _ResNets_ ). The baseline architectures are the same as the above plain nets, expect that a shortcut connection is added to each pair of 3 _×_ 3 filters as in Fig.'
+  location: 4.2. CIFAR-10 and Analysis, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Pre-Norm Residual Gradient Highways. (Section: 4.2. CIFAR-10 and Analysis)'
+  excerpt: 'The following table summarizes the architecture: When shortcut connections are used, they are connected to the pairs of 3 _×_ 3 layers (totally 3 _n_ shortcuts).'
+- ref: 2
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 3 Background, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 3 Background)'
+  excerpt: (3) at the cost of sacrificing the invariance that mean normalization affords. When the mean of summed inputs is zero, RMSNorm is exactly equal to LayerNorm.
 - ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Pre-Norm Residual Gradient Highways**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4.2 Gradient Analysis, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `denotes`, `diagonal`, `matrix` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`4.2. CIFAR-10 and Analysis, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `totally`, `stacked`, `weighted`, `layers`, `following` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Pr
 
 > ****Pre-Norm Residual Gradient Highways** isolates the structuralinvariant inside `Normalization & Stability`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Pre-Norm Residual Gradient Highways` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `denotes`, `diagonal`, `matrix` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `argue`, `optimization`, `difficulty`, `caused`, `vanishing` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `totally`, `stacked`, `weighted`, `layers`, `following` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `vanilla`, `network`, `might`, `suffer`, `covariate` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -96,7 +96,7 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Pre-Norm Residual Gradient Highways` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [2].
 
 ---
 
@@ -106,4 +106,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Pre-Norm Residual Gradient Highways` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1].

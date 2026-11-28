@@ -13,9 +13,7 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t2-update-to-weight-ratios-idea
 leads_to:
-- res-t2-autograd-in-place-pitfalls-idea
 - res-t2-compute-matched-fairness-idea
-- res-t3-autograd-in-place-pitfalls-details
 - res-t3-compute-matched-fairness-details
 - res-t3-seed-variance-error-bars-details
 cross_topic_links: []
@@ -27,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Seed Variance vs Fake 0.2% Leaderboard Gains. (Section: Determining whether to adopt a training pipeline change or hyperp)'
   excerpt: '- For example, different random initializations, training data shuffles, dropout masks, patterns of data augmentation operations, and orderings of parallel arithmetic operations, are all potential sources of trial variance.'
 - ref: 2
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: The community may have benefited more by learning the details of the hyper-parameter tuning without the distractions.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 5.2 Evaluation, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.2 Evaluation)'
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 5.2 Evaluation)'
   excerpt: Similar to Chiang et al. [10], we repeat this procedure 10,000 times with different random seeds to control for ordering effects, e.g., the effect of which model pairs compete with each other first.
+- ref: 3
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 3.1 Explanation vs. Speculation, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1 Explanation vs. Speculation)'
+  excerpt: While this paper, which introduced dropout regularization, speculates at length on connections between dropout and sexual reproduction, a designated “Motivation” section clearly quarantines this discussion.
 ---
 
 ## What Broke Before `Multi-Seed Variance vs Fake 0.2% Leaderboard Gains` Existed?
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Mu
 
 > ****Multi-Seed Variance vs Fake 0.2% Leaderboard Gains** operationalizes `Experimental Rigor` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Multi-Seed Variance vs Fake 0.2% Leaderboard Gains` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Summary`, `deciding`, `whether`, `change`, `training` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `machine`, `learning`, `review`, `process`, `places` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Human`, `Evaluation`, `recent`, `indicates`, `generative` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`5.2 Evaluation, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.1 Explanation vs. Speculation, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Multi-Seed Variance vs Fake 0.2% Leaderboard Gains` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].

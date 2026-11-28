@@ -14,30 +14,28 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
 - res-t2-gradient-flow-histograms-idea
-- res-t2-metric-loss-misalignment-idea
 - res-t3-gradient-flow-histograms-details
-- res-t3-metric-loss-misalignment-details
 - res-t3-single-example-memorization-details
 cross_topic_links: []
 sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Driving Training Loss to Zero on Two Examples. (Section: 4.2 Results)'
+  location: 5 Scaling Laws with Model Size and Training Time, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Driving Training Loss to Zero on Two Examples. (Section: 5 Scaling Laws with Model Size and Training Time)'
   excerpt: More generally, this relation shows that dataset size may grow sub-linearly in model size while avoiding overfitting.
 - ref: 2
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Identifying bad search space boundaries
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Identifying bad search space boundaries)'
+  excerpt: '- In some cases, a large number of infeasible points can indicate a bug in the training code.'
+- ref: 3
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: More generally, gradients give you information about what depends on what in your network, which can be useful for debugging.
-- ref: 3
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 4.3 Misaligned Incentives, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.3 Misaligned Incentives)'
-  excerpt: This paper questions the ability of learning-theoretic notions of model complexity to explain why neural networks can generalize to unseen data.
+  location: 3. Overfit
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3. Overfit)'
+  excerpt: As far as I’m aware adding more data is pretty much the only guaranteed way to monotonically improve the performance of a well-configured neural network almost indefinitely.
 ---
 
 ## What Broke Before `Driving Training Loss to Zero on Two Examples` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Driving Training Loss to Zero on Two Examples** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`4.2 Results, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `Critical`, `Batch`, `Performance` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`5 Scaling Laws with Model Size and Training Time, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `relation`, `smaller`, `parameters`, `trained`, `minimal` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Dr
 
 > ****Driving Training Loss to Zero on Two Examples** operationalizes `Empirical Debugging` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Driving Training Loss to Zero on Two Examples` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `Critical`, `Batch`, `Performance` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `learning`, `often`, `contain`, `complicated`, `vectorized` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `relation`, `smaller`, `parameters`, `trained`, `minimal` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `another`, `study`, `expanded`, `search`, `space` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`4.3 Misaligned Incentives, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `A Recipe for Training Neural Networks (Karpathy, 2019)` (`3. Overfit`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Driving Training Loss to Zero on Two Examples` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2].

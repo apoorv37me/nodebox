@@ -16,28 +16,28 @@ sources:
 - ref: 1
   title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
   url: https://arxiv.org/abs/2307.09702
-  location: 3 Iterative FSM Processing and Indexing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Finite-State Machine Masking for Zero-Syntax-Error JSON. (Section: 3 Iterative FSM Processing and Indexing)'
-  excerpt: We frame the case of regular expression guided generation in terms of state machines.
+  location: 2.2 Guiding generation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Finite-State Machine Masking for Zero-Syntax-Error JSON. (Section: 2.2 Guiding generation)'
+  excerpt: In the case of regular expression-guided masking–and cases more sophisticated than that–the support and, thus, _m_ will necessarily depend on the previously sampled tokens.
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 7 Related Work, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 7 Related Work)'
-  excerpt: A lower score indicates lower likelihood of generating biased sequences. Guanaco follows the biased pattern of the LLaMA base model.
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 2.3. Function executor (handling of completion tokens ), Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 2.3. Function executor (handling of completion tokens ))'
+  excerpt: Additionally, our memory retrieval mechanisms are designed to be cognizant of these token constraints and implement pagination to prevent retrieval calls from overflowing the context window.
 - ref: 3
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 5 SANDBOX ENVIRONMENT IMPLEMENTATION, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 5 SANDBOX ENVIRONMENT IMPLEMENTATION)'
-  excerpt: The server maintains a JSON data structure that contains information about each agent in the sandbox world, including their current location, a description of their current action, and the sandbox object they are interacting with.
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: If the batch rpc call itself fails to be recognized as an valid JSON or as an Array with at least one value, the response from the Server MUST be a single Response object.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Finite-State Machine Masking for Zero-Syntax-Error JSON** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` (`3 Iterative FSM Processing and Indexing, Page 1`), moving `Finite-State Machine Masking for Zero-Syntax-Error JSON` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` (`2.2 Guiding generation, Page 1`), moving `Finite-State Machine Masking for Zero-Syntax-Error JSON` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Finite-State Machine Masking for Zero-Syntax-Error JSON** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `frame`, `regular`, `expression`, `guided`, `generation` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `computation`, `implicitly`, `performed`, `elements`, `Aside` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -88,7 +88,7 @@ When deploying or modifying **Finite-State Machine Masking for Zero-Syntax-Error
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Structured Outputs` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

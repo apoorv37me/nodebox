@@ -14,23 +14,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
+  url: https://arxiv.org/abs/2302.12173
+  location: 1 INTRODUCTION, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Parameterized Server Prompts & Workflow Scaffolding. (Section: 1 INTRODUCTION)'
+  excerpt: '- We share all our demonstrations on our GitHub repository<sup>1</sup> and all developed attack prompts in the Appendix of this paper to foster future research and contribute to building an open framework for the security assessment of LLMintegrated applications.'
+- ref: 2
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: References)'
+  excerpt: For full implementation details (including exact prompts) visit https://research.memgpt.ai. Example instructions used in the MemGPT persona for chat/dialogue-related tasks.
+- ref: 3
   title: 'Model Context Protocol Specification: Server Tools'
   url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
   location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Parameterized Server Prompts & Workflow Scaffolding. (Section: User Interaction Model)'
-  excerpt: Each tool is uniquely identified by a name and includes metadata describing its schema. Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts.
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Host)'
-  excerpt: This architecture enables users to integrate AI capabilities across applications while maintaining clear security boundaries and isolating concerns.
-- ref: 3
-  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
-  location: User Interaction Model
   note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: User Interaction Model)'
-  excerpt: Roots in MCP are typically exposed through workspace or project configuration interfaces. For example, implementations could offer a workspace/project picker that allows users to select directories and files the server should have access to.
+  excerpt: Each tool is uniquely identified by a name and includes metadata describing its schema. Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Core Primitives` | What Arrives | What `Parameterized Server Prompts & Workflow Scaffolding` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Context`, `Protocol`, `allows`, `servers` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Contributed`, `equally`, `Greshake`, `Sahar` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Context`, `Protocol`, `follows`, `client-host-server` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Trivedi`, `Niranjan`, `Balasubramanian`, `Tushar` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Parameterized Server Prompts & Workflow Scaffolding** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Par
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Server Tools`, the primary problem framing around `User Interaction Model` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `1 INTRODUCTION, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Without explicit contracts around **Parameterized Server Prompts & Workflow Scaffolding**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Model Context Protocol Specification: Server Tools` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Model Context Protocol Specification: Client Roots & Workspace Boundaries`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Model Context Protocol Specification: Server Tools`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

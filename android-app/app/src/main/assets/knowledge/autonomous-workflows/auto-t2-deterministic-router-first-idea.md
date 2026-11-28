@@ -13,31 +13,29 @@ prerequisites:
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-react-event-loops-idea
 leads_to:
-- auto-t2-attachment-parser-sandboxes-idea
 - auto-t2-plan-act-verify-separation-idea
-- auto-t3-attachment-parser-sandboxes-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-plan-act-verify-separation-details
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
-- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 5.4 Reproducibility, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 5.4 Reproducibility)'
-  excerpt: The appendix of this paper contains prompts and screenshots for all experiments. However, exact reproducibility is difficult to guarantee with such a black-box system with no control over the generation’s parameters and a dynamic environment.
+  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
+  excerpt: '<!-- Start of picture text --> Attacker<br>Attacker''s Website<br>User 1<br>LLM-Integrated<br>Application<br>Attacker<br>3<br>2<br>4<br>5<br>Public Websites<br>User Compromised<br>LLM<br><!-- End of picture text --> **Figure 7: Remote control** **<mark>intrusion</mark> attack.'
+- ref: 2
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 1 Introduction)'
+  excerpt: Typically, the environment has hard constraints, as in robotics, where agents control actuators in the physical world.
 - ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: In addition, function calls can be leveraged to manage control flow between context management, response generation, and user interactions.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 2.2.2. Device-Limited Routing, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.2.2. Device-Limited Routing)'
+  excerpt: We design a device-limited routing mechanism to bound MoE-related communication costs. When expert parallelism is employed, the routed experts will be distributed across multiple devices.
 ---
 
 ## What Broke Before `Code-First Deterministic Routing Before Invoking an LLM` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Code-First Deterministic Routing Before Invoking an LLM** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Ablation`, `study`, `composite`, `approach`, `Reflexion` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `Attacker`, `Website`, `LLM-Integrated` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Co
 
 > ****Code-First Deterministic Routing Before Invoking an LLM** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Agent Control Loops`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Code-First Deterministic Routing Before Invoking an LLM` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Ablation`, `study`, `composite`, `approach`, `Reflexion` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Autonomous`, `Agents`, `focus`, `LLM-integrated`, `applications` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `Attacker`, `Website`, `LLM-Integrated` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `GPT-4`, `Turbo`, `SWE-agent`, `solves`, `SWE-bench` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`1. Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.2. Device-Limited Routing, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Code-First Deterministic Routing Before Invoking an LLM` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2].

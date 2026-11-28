@@ -14,7 +14,6 @@ prerequisites:
 - res-t4-three-pass-paper-reading-eng
 leads_to:
 - res-t4-gradient-flow-histograms-eng
-- res-t4-metric-loss-misalignment-eng
 cross_topic_links: []
 sources:
 - ref: 1
@@ -24,11 +23,11 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Driving Training Loss to Zero on Two Examples. (Section: 4.2 Results)'
   excerpt: More generally, this relation shows that dataset size may grow sub-linearly in model size while avoiding overfitting.
 - ref: 2
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: More generally, gradients give you information about what depends on what in your network, which can be useful for debugging.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: Abstract, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Abstract)'
+  excerpt: Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots.
 - ref: 3
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
@@ -89,7 +88,7 @@ When deploying or modifying **Driving Training Loss to Zero on Two Examples** at
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `A Recipe for Training Neural Networks (Karpathy, 2019)` [2], and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

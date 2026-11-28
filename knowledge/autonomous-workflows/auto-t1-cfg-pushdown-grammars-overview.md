@@ -26,15 +26,15 @@ sources:
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: References)'
+  excerpt: In-context policy iteration. _arXiv preprint arXiv:2210.03821_ .
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2. MemGPT (MemoryGPT), Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2. MemGPT (MemoryGPT))'
-  excerpt: 'When the prompt tokens exceed the ‘flush token count’ (e.g. 100% of the context window), the queue manager flushes the queue to free up space in the context window: the queue manager evicts a specific count of messages (e.g.'
+  location: 2.1. Main context ( prompt tokens ), Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.1. Main context ( prompt tokens ))'
+  excerpt: Main context consists of the LLM _prompt tokens_ — anything in main context is considered _in-context_ and can be accessed by the LLM processor during inference.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +63,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Algorithm`, `obtain`, `state`, `sequences` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Ablation`, `study`, `composite`, `approach` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `highly`, `advise`, `others`, `isolated` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Context-Free Grammar Decoding & Vocabulary Indexing** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

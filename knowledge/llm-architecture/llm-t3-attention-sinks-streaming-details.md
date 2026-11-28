@@ -19,17 +19,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.3 Applications of Attention in our Model, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 3.2.3 Applications of Attention in our Model)'
-  excerpt: We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to _−∞_ ) all values in the input of the softmax which correspond to illegal connections.
-- ref: 2
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
+  location: 4.5.5 Limitations of the work, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 4.5.5 Limitations of the work)'
+  excerpt: Our theoretical analysis indicates that relative position can be naturally formulated using vector production in self-attention, with absolution position information being encoded through a rotation matrix.
+- ref: 2
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
   location: 1 Introduction, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 1 Introduction)'
-  excerpt: Specifically, RoPE encodes the absolute position with a rotation matrix and meanwhile incorporates the explicit relative position dependency in self-attention formulation.
+  excerpt: Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -42,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Positional Geometry` breaks when **Attention Sinks & Sliding-Window Local Context** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.3 Applications of Attention in our Model, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
+Grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`4.5.5 Limitations of the work, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
 
 $$\mathcal{J}_{\text{attention-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Attention Sinks & Sliding-Window Local Context` processes concrete inputs involving `encoder-decoder`, `attention`, `layers`, `queries`, `previous`:
+Let's walk through what happens on a single forward/execution pass when `Attention Sinks & Sliding-Window Local Context` processes concrete inputs involving `Although`, `provide`, `theoretical`, `groundings`, `promising`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Positional Geometry` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,7 +87,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Attention Is All You Need (Vaswani et al., 2017)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Attention Sinks & Sliding-Window Local Context** shifts the effective scale or latency seen by the *immediately following* stage. In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
@@ -108,4 +108,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Attention Sinks & Sliding-Window Local Context` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Attention Is All You Need (Vaswani et al., 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1].

@@ -14,10 +14,8 @@ prerequisites:
 - mcp-t3-resource-uri-templates-details
 leads_to:
 - mcp-t3-prompt-templates-slash-details
-- mcp-t3-toolformer-self-supervision-details
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-subscriptions-eng
-- mcp-t4-toolformer-self-supervision-eng
 cross_topic_links:
 - auto-t2-email-triage-state-machine-idea
 sources:
@@ -28,17 +26,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Live Resource Subscriptions & Cache Invalidation. (Section: User Interaction Model)'
   excerpt: '- `listChanged`: whether the server will emit notifications when the list of available resources changes. Both `subscribe` and `listChanged` are optional—servers can support neither, either, or both: To discover available resources, clients send a`resources/list` request.'
 - ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Capability Negotiation
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Capability Negotiation)'
-  excerpt: 'MCP is built on several key design principles that inform its architecture and implementation: 1.'
+  title: 'Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)'
+  url: https://arxiv.org/abs/2302.04761
+  location: 8 Conclusion, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: 8 Conclusion)'
+  excerpt: European Language Resources Association. - Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.
 - ref: 3
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Initialization)'
-  excerpt: The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
+  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -90,10 +88,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Live Resource Subscriptions & Cache Invalidation** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Lifecycle & Capability Negotiation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Live Resource Subscriptions & Cache Invalidation** shifts the effective scale or latency seen by the *immediately following* stage. In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

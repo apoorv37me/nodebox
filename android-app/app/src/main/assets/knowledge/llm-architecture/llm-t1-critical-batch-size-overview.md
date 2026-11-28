@@ -20,7 +20,7 @@ sources:
   url: https://arxiv.org/abs/2001.08361
   location: 5.1 Adjustment for Training at B crit( L ), Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 5.1 Adjustment for Training at B crit( L ))'
-  excerpt: We demonstrate the relation (5.1) for Transformers in Figure 18 in the appendix. This relation defines the critical batch size <!-- Start of picture text --> B crit( L ) ≡ E min (5.2)<br>S min<br><!-- End of picture text --> which is a function of the target value of the loss.
+  excerpt: We will use _B_ crit( _L_ ) to estimate the relation between the number of training steps _S_ while training at batch size _B_ = 2<sup>19</sup> tokens and the number of training steps while training at _B ≫ B_ crit.
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Scaling Laws` | What Arrives | What `Gradient Noise Scale & Critical Batch Size` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `specifically`, `demonstrated`, `variety`, `neural` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `chosen`, `parameterization`, `because`, `approaches` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `called`, `perfect`, `scaling`, `holds` [3] | Silent drift accumulates with no clear diagnostic trail |
 

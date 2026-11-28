@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Data Mixing Ratios & Mid-Training Context Annealing. (Section: 2. Related Work)'
   excerpt: Using these intermediate losses results in underestimating the effectiveness of training models on less data than 130B tokens, and eventually contributes to the conclusion that model size should increase faster than training data size as compute budget increases.
 - ref: 2
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: B.3.2. DeepSeek-R1 Cold Start, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: B.3.2. DeepSeek-R1 Cold Start)'
+  excerpt: The modified data pairs are then used as examples to prompt an LLM to rewrite additional data in a similar style.
+- ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 6 Optimal Allocation of the Compute Budget, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 6 Optimal Allocation of the Compute Budget)'
-  excerpt: In this section we will adjust for this oversight. More importantly, we will use the results of Section 5 to determine the optimal _allocation_ of compute between model size _N_ and the quantity of data processed during training, namely 2 _B_ crit _S_ min.
-- ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 2.2.4. Token-Dropping Strategy, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.2.4. Token-Dropping Strategy)'
-  excerpt: We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm.
+  location: 6.1 Optimal Performance and Allocations, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.1 Optimal Performance and Allocations)'
+  excerpt: The number of data examples processed makes up the remainder of the increase, growing relatively modestly by only 2x.
 ---
 
 ## What Broke Before `Data Mixing Ratios & Mid-Training Context Annealing` Existed?
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Da
 
 > ****Data Mixing Ratios & Mid-Training Context Annealing** isolates the structuralinvariant inside `Pretraining Data Cleaning`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Data Mixing Ratios & Mid-Training Context Annealing` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `fixed`, `learning`, `cosine`, `schedule`, `tokens` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `adjusting`, `performance`, `simulate`, `training`, `below` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `limitations`, `current`, `human`, `priors`, `Specifically` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.4. Token-Dropping Strategy, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6.1 Optimal Performance and Allocations, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Data Mixing Ratios & Mid-Training Context Annealing` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2].

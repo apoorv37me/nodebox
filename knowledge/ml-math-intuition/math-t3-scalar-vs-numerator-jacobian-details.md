@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4 Matrix calculus, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: 4 Matrix calculus)'
-  excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
+  location: 4.3 Derivatives involving scalar expansion, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: 4.3 Derivatives involving scalar expansion)'
+  excerpt: This follows because functions **f** ( **x** ) = **x** and **g** ( _z_ ) = _⃗_ 1 _z_ clearly satisfy our element-wise diagonal condition for the Jacobian (that _fi_ ( **x** ) refer at most to _xi_ and _gi_ ( _z_ ) refers to the _i_<sup>_th_</sup> value of the _⃗_ 1 _z_ vector).
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
@@ -35,16 +35,16 @@ sources:
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4.1 Generalization of the Jacobian, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1 Generalization of the Jacobian)'
-  excerpt: The width of the Jacobian is _n_ if we’re taking the partial derivative with respect to **x** because there are _n_ parameters we can wiggle, each potentially changing the function’s value.
+  location: 4.5.3 Vector chain rule, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.5.3 Vector chain rule)'
+  excerpt: The effect is that _∂_<sup>_∂_</sup> **x**<sup>**<u>g</u>**andtheresultingJacobian,</sup> _∂_<sup>_<u>∂</u>_</sup> **x**<sup>**<u>f</u>**,arenowmatricesinstead</sup> of vertical vectors.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Calculus` breaks when **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4 Matrix calculus, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
+Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.3 Derivatives involving scalar expansion, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` processes concrete inputs involving `derivatives`, `function`, `functions`, `world`, `vector`:
+Let's walk through what happens on a single forward/execution pass when `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` processes concrete inputs involving `follows`, `because`, `functions`, `clearly`, `satisfy`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Calculus` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

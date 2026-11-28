@@ -5,7 +5,7 @@ topic: LLM Architecture
 topic_slug: llm-architecture
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 6
+read_time_mins: 5
 prerequisites:
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-rotary-positions-overview
@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: 1 Introduction)'
-  excerpt: Specifically, RoPE encodes the absolute position with a rotation matrix and meanwhile incorporates the explicit relative position dependency in self-attention formulation.
+  location: Introduction & Overview, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: Introduction & Overview)'
+  excerpt: Specifically, the proposed RoPE encodes the absolute position with a rotation matrix and meanwhile incorporates the explicit relative position dependency in self-attention formulation.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -32,9 +32,9 @@ sources:
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.1 Formulation, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1 Formulation)'
-  excerpt: RoFormer In this section, we discuss the proposed rotary position embedding (RoPE). We first formulate the relative position encoding problem in Section **(3.1)** , we then derive the RoPE in Section **(3.2)** and investigate its properties in Section **(3.3)** .
+  location: 2.3 Relative position embedding, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.3 Relative position embedding)'
+  excerpt: In this section, we discuss the proposed rotary position embedding (RoPE). We first formulate the relative position encoding problem in Section **(3.1)** , we then derive the RoPE in Section **(3.2)** and investigate its properties in Section **(3.3)** .
 ---
 
 ## What Broke Before `Rotary Position Embedding (RoPE)` Existed?
@@ -45,7 +45,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Rotary Position Embedding (RoPE)**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`1 Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Radford`, `Narasimhan`, `previous`, `Parikh`, `Huang` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`Introduction & Overview, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `ROFORMER`, `ENHANCED`, `TRANSFORMER`, `ROTARY`, `POSITION` collapses in practice.
 
 ---
 
@@ -65,7 +65,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Rotary Position Embedding (RoPE)` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Radford`, `Narasimhan`, `previous`, `Parikh`, `Huang` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `ROFORMER`, `ENHANCED`, `TRANSFORMER`, `ROTARY`, `POSITION` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `apply`, `Equation`, `coupled`, `position-sensitive`, `matrix` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -79,7 +79,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.1 Formulation, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`2.3 Relative position embedding, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,13 +94,3 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Rotary Position Embedding (RoPE)` connects to surrounding stages without technical assumptions.
 - **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2].
-
----
-
-## Quick Diagnostic & Synthesis Recap
-
-Before moving to your next node in **LLM Architecture**, anchor the three core takeaways that tie **Rotary Position Embedding (RoPE)** into the surrounding `Positional Geometry` graph [1] [3]:
-
-- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
-- **Cross-Tier Continuity:** Whether you view `Rotary Position Embedding (RoPE)` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1].

@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: Contents)'
-  excerpt: '|**1**|**Intr**|**oduction**|**3**| |---|---|---|---| |**2**|**Rev**|**iew: Scalar derivative rules**|**4**| |**3**|**Intr**|**oduction to vector calculus and partial derivatives**|**5**|'
+  location: 4.2 Derivatives of vector element-wise binary operators, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: 4.2 Derivatives of vector element-wise binary operators)'
+  excerpt: <!-- Start of picture text --> ∂ ∂ ∂<br>. . .<br> ∂w∂ 1 ( f 1( w ) ⃝ g 1( x )) ∂w∂ 2 ( f 1( w ) ⃝ g 1( x )) ∂w∂ n ( f 1( w ) ⃝ g 1( x )) <br>. . .<br>J w = ∂ y ∂w 1 ( f 2( w ) ⃝ g 2( x )) ∂w 2 ( f 2( w ) ⃝ g 2( x ))
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
@@ -32,16 +32,16 @@ sources:
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4 Matrix calculus, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 Matrix calculus)'
-  excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
+  location: 4.2 Derivatives of vector element-wise binary operators, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2 Derivatives of vector element-wise binary operators)'
+  excerpt: 'Using the ideas from the last section, we can see that the general case for the Jacobian with respect to **w** is the square matrix: <!-- Start of picture text --> ∂ ∂ ∂<br>.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`Contents, Page 1`), moving `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.2 Derivatives of vector element-wise binary operators, Page 1`), moving `Jacobian Shapes & Shape-Driven Derivative Sanity Checks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `oduction`, `Scalar`, `derivative`, `rules`, `vector` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `Jacobian`, `respect` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

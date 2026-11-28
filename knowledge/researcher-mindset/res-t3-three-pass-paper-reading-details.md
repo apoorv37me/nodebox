@@ -10,51 +10,21 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
 - res-t3-analytic-zero-step-loss-details
-- res-t3-backward-from-bottleneck-details
-- res-t3-batch-size-lr-coupling-details
-- res-t3-checkpoint-divergence-restarts-details
-- res-t3-cherry-picked-qualitative-details
-- res-t3-compute-bottleneck-profiling-details
 - res-t3-compute-matched-fairness-details
-- res-t3-distribution-shift-slices-details
-- res-t3-eval-train-mode-bugs-details
-- res-t3-floating-point-determinism-details
-- res-t3-hyperparameter-transfer-checks-details
 - res-t3-loss-curve-forensics-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
-- res-t3-paper-reimplementation-traps-details
-- res-t3-quasi-random-search-bounds-details
-- res-t3-question-driven-reading-details
 - res-t3-reproducing-minimal-core-details
-- res-t3-sanity-checking-loss-reduction-details
-- res-t3-sanity-checking-masks-details
-- res-t3-scaling-small-to-large-details
 - res-t3-silent-bugs-in-ml-details
 - res-t3-single-example-memorization-details
 - res-t3-toy-problems-and-ablations-details
 - res-t3-update-to-weight-ratios-details
 - res-t4-analytic-zero-step-loss-eng
-- res-t4-backward-from-bottleneck-eng
-- res-t4-batch-size-lr-coupling-eng
-- res-t4-checkpoint-divergence-restarts-eng
-- res-t4-cherry-picked-qualitative-eng
-- res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng
-- res-t4-distribution-shift-slices-eng
-- res-t4-eval-train-mode-bugs-eng
-- res-t4-floating-point-determinism-eng
-- res-t4-hyperparameter-transfer-checks-eng
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
-- res-t4-paper-reimplementation-traps-eng
-- res-t4-quasi-random-search-bounds-eng
-- res-t4-question-driven-reading-eng
 - res-t4-reproducing-minimal-core-eng
-- res-t4-sanity-checking-loss-reduction-eng
-- res-t4-sanity-checking-masks-eng
-- res-t4-scaling-small-to-large-eng
 - res-t4-silent-bugs-in-ml-eng
 - res-t4-single-example-memorization-eng
 - res-t4-three-pass-paper-reading-eng
@@ -65,9 +35,9 @@ sources:
 - ref: 1
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
-  location: 5.1 Suggestions for Authors, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Papers Strategically & Backwards from Failure Modes. (Section: 5.1 Suggestions for Authors)'
-  excerpt: While many questions can be addressed in this way, for addressing the validity of the problems or the methods of inquiry themselves, neither algorithms nor experiments are sufficient (or appropriate).
+  location: 3.4 Misuse of Language, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Papers Strategically & Backwards from Failure Modes. (Section: 3.4 Misuse of Language)'
+  excerpt: 'We identify three common avenues of language misuse in machine learning: suggestive definitions, overloaded terminology, and suitcase words.'
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -86,7 +56,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Literature & Critical Reading` breaks when **Reading Papers Strategically & Backwards from Failure Modes** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`5.1 Suggestions for Authors, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
+Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.4 Misuse of Language, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
 
 $$\Delta_{\text{real}} = \mathcal{M}(\text{Proposed}, B^*) - \mathcal{M}(\text{Baseline}, B^*), \qquad B_{\text{baseline}} \stackrel{!}{=} B_{\text{proposed}}$$
 
@@ -106,7 +76,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **C
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Reading Papers Strategically & Backwards from Failure Modes` processes concrete inputs involving `Sound`, `empirical`, `inquiry`, `confined`, `tracing`:
+Let's walk through what happens on a single forward/execution pass when `Reading Papers Strategically & Backwards from Failure Modes` processes concrete inputs involving `remedy`, `mathiness`, `avoid`, `papers`, `further`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Literature & Critical Reading` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

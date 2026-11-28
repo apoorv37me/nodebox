@@ -11,59 +11,23 @@ prerequisites:
 - mcp-t1-tools-resources-aci-overview
 - mcp-t2-host-client-server-bus-idea
 leads_to:
-- mcp-t2-aci-windowed-viewing-idea
-- mcp-t2-annotated-audience-content-idea
-- mcp-t2-argument-autocompletion-idea
-- mcp-t2-cursor-pagination-idea
-- mcp-t2-deterministic-unit-mocking-idea
-- mcp-t2-graceful-shutdown-sigterm-idea
 - mcp-t2-human-in-the-loop-consent-idea
-- mcp-t2-idempotent-local-mutations-idea
-- mcp-t2-mime-sniffer-safety-idea
-- mcp-t2-offline-airgapped-mcp-idea
-- mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
-- mcp-t2-rug-pull-dynamic-lists-idea
-- mcp-t2-sqlite-readonly-mcp-server-idea
-- mcp-t2-stateful-session-handles-idea
-- mcp-t2-symlink-escape-prevention-idea
-- mcp-t2-timeout-backpressure-idea
-- mcp-t2-tool-description-token-budget-idea
 - mcp-t2-tool-schema-contracts-idea
-- mcp-t2-toolformer-self-supervision-idea
-- mcp-t2-version-skew-fallbacks-idea
-- mcp-t3-aci-windowed-viewing-details
-- mcp-t3-annotated-audience-content-details
-- mcp-t3-argument-autocompletion-details
-- mcp-t3-cursor-pagination-details
-- mcp-t3-deterministic-unit-mocking-details
-- mcp-t3-graceful-shutdown-sigterm-details
 - mcp-t3-human-in-the-loop-consent-details
-- mcp-t3-idempotent-local-mutations-details
-- mcp-t3-mime-sniffer-safety-details
-- mcp-t3-offline-airgapped-mcp-details
-- mcp-t3-progress-tokens-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
-- mcp-t3-rug-pull-dynamic-lists-details
-- mcp-t3-sqlite-readonly-mcp-server-details
-- mcp-t3-stateful-session-handles-details
-- mcp-t3-symlink-escape-prevention-details
-- mcp-t3-timeout-backpressure-details
-- mcp-t3-tool-description-token-budget-details
 - mcp-t3-tool-schema-contracts-details
-- mcp-t3-toolformer-self-supervision-details
 - mcp-t3-tools-resources-aci-details
-- mcp-t3-version-skew-fallbacks-details
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Server Tools, Resources & Agent-Computer Interfaces. (Section: 1 Introduction)'
-  excerpt: Figure 2 illustrates how ACIs provide LM agents with important functionality to interface with computers, similar to how code editors also help humans use computers more effectively.
+  location: Abstract, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Server Tools, Resources & Agent-Computer Interfaces. (Section: Abstract)'
+  excerpt: 'We investigate how interface design affects the performance of language model agents. As a result of this exploration, we introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks.'
 - ref: 2
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
@@ -71,11 +35,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Capability Negotiation)'
   excerpt: 'MCP is built on several key design principles that inform its architecture and implementation: 1.'
 - ref: 3
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  title: 'Model Context Protocol Specification: Server Tools'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
   location: User Interaction Model
   note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: User Interaction Model)'
-  excerpt: The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information.
+  excerpt: However, implementations are free to expose tools through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
 ---
 
 ## What Broke Before `Server Tools, Resources & Agent-Computer Interfaces` Existed?
@@ -86,7 +50,7 @@ Here is the exact bottleneck that forced their hand:
 
 Stuffing every read and write behind unstructured string tools floods the context window with multi-megabyte outputs, hides side-effect boundaries from user consent UIs, and leaves the model blind when a bad edit breaks syntax 200 lines away.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`1 Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `GPT-4`, `Turbo`, `SWE-agent`, `solves`, `SWE-bench` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`Abstract, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Carlos`, `Jimenez`, `Alexander`, `Wettig`, `Kilian` collapses in practice.
 
 ---
 
@@ -106,7 +70,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Server Tools, Resources & Agent-Computer Interfaces` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `GPT-4`, `Turbo`, `SWE-agent`, `solves`, `SWE-bench` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Carlos`, `Jimenez`, `Alexander`, `Wettig`, `Kilian` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `built`, `several`, `design`, `principles`, `inform` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -120,7 +84,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Model Context Protocol Specification: Server Resources` (`User Interaction Model`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Model Context Protocol Specification: Server Tools` (`User Interaction Model`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

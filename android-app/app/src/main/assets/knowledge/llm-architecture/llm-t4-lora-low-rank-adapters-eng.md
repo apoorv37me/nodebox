@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 1 INTRODUCTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: 1 INTRODUCTION)'
-  excerpt: (2020) which show that the learned over-parametrized models in fact reside on a low intrinsic dimension. We hypothesize that the change in weights during model adaptation also has a low “intrinsic rank”, leading to our proposed **Lo** w- **R** ank **A** daptation (LoRA) approach.
+  location: 'LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS)'
+  excerpt: We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 2 Background)'
-  excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
+  location: 7 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Parameter-Efficient Tuning. (Section: 7 Related Work)'
+  excerpt: A lower score indicates lower likelihood of generating biased sequences. Guanaco follows the biased pattern of the LLaMA base model.
 - ref: 3
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 4 OUR METHOD, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 OUR METHOD)'
-  excerpt: Inspired by this, we hypothesize the updates to the weights also have a low “intrinsic rank” during adaptation.
+  location: 4.2 APPLYING LORA TO TRANSFORMER, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2 APPLYING LORA TO TRANSFORMER)'
+  excerpt: Another benefit is that we can switch between tasks while deployed at a much lower cost by only swapping the LoRA weights as opposed to all the parameters.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **LoRA Intrinsic Rank & Frozen Backbone Updates** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`1 INTRODUCTION, Page 1`), moving `LoRA Intrinsic Rank & Frozen Backbone Updates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`LORA: LOW-RANK ADAPTATION OF LARGE LANGUAGE MODELS, Page 1`), moving `LoRA Intrinsic Rank & Frozen Backbone Updates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Parameter-Efficient Tuning` implementation of **LoRA Intrinsic Rank & Frozen Backbone Updates** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `draft`, `includes`, `better`, `baselines`, `experiments` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Edward`, `Yelong`, `Phillip`, `Wallis`, `Zeyuan` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

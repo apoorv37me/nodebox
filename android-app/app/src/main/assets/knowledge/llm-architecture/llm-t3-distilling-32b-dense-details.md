@@ -21,28 +21,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Reasoning Distillation into 32B Open Dense Models. (Section: 1. Introduction)'
-  excerpt: This training pipeline enables DeepSeek-R1 to inherit the reasoning capabilities of its predecessor, DeepSeek-R1-Zero, while aligning model behavior with human preferences through additional non-reasoning data.
+  location: A.2. Conventional Post-Training Paradigm, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Reasoning Distillation into 32B Open Dense Models. (Section: A.2. Conventional Post-Training Paradigm)'
+  excerpt: To address this, DeepSeek-R1-Zero enables direct exploration of reasoning patterns by the model itself, independent of human priors.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: Summary of Core Evaluation Results, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: Summary of Core Evaluation Results)'
-  excerpt: '- We introduce an innovative methodology to distill reasoning capabilities from the longChain-of-Thought (CoT) model, specifically from one of the DeepSeek R1 series models, into standard LLMs, particularly DeepSeek-V3.'
+  excerpt: '- **Code, Math, and Reasoning** : (1) DeepSeek-V3 achieves state-of-the-art performance on math-related benchmarks among all non-long-CoT open-source and closed-source models.'
 - ref: 3
-  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
-  url: https://arxiv.org/abs/2501.12948
-  location: A.2. Conventional Post-Training Paradigm, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: A.2. Conventional Post-Training Paradigm)'
-  excerpt: To address this, DeepSeek-R1-Zero enables direct exploration of reasoning patterns by the model itself, independent of human priors.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 5.1 Experimental setup, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.1 Experimental setup)'
+  excerpt: Vicuna does full fine-tuning of LLaMA 13B on proprietary user-shared conversations from ShareGPT and is thus the result of distillation from OpenAI GPT models.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Post-Training 32B Models` breaks when **Reasoning Distillation into 32B Open Dense Models** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
+Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`A.2. Conventional Post-Training Paradigm, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
 
 $$\mathcal{J}_{\text{distilling}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Reasoning Distillation into 32B Open Dense Models` processes concrete inputs involving `Although`, `DeepSeek-R1-Zero`, `demonstrates`, `excellent`, `reasoning`:
+Let's walk through what happens on a single forward/execution pass when `Reasoning Distillation into 32B Open Dense Models` processes concrete inputs involving `sequential`, `application`, `combines`, `complementary`, `strengths`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Post-Training 32B Models` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Reasoning Distillation into 32B Open Dense Models** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Reasoning Distillation into 32B Open Dense Models** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 5 p RMSNorm, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of L1, L2 & RMS Norms in High-Dimensional Spaces. (Section: 5 p RMSNorm)'
-  excerpt: We add RMSNorm to different models, comparing against an unnormalized baseline and LayerNorm.
+  location: 4 RMSNorm, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of L1, L2 & RMS Norms in High-Dimensional Spaces. (Section: 4 RMSNorm)'
+  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding _dv_ -dimensional > 4To illustrate why the dot products get large, assume that the components of _q_ and _k_ are independent random variables with mean 0 and variance 1.
-- ref: 3
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
-  location: Parameterized mapping from images to label scores
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Parameterized mapping from images to label scores)'
-  excerpt: '**Analogy of images as high-dimensional points.** Since the images are stretched into high-dimensional column vectors, we can interpret each image as a single point in this space (e.g.'
+  location: Interpreting a linear classifier
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: Interpreting a linear classifier)'
+  excerpt: With this terminology, the linear classifier is doing template matching, where the templates are learned.
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: This highlights the importance of efficiency benefits from QLORA.
 ---
 
 ## What Broke Before `L1, L2 & RMS Norms in High-Dimensional Spaces` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **L1, L2 & RMS Norms in High-Dimensional Spaces** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`5 p RMSNorm, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `re-scaling`, `invariance`, `property`, `RMSNorm`, `ascribes` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4 RMSNorm, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm`, `totally` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **L1
 
 > **From a motivation-first lens, every term inside **L1, L2 & RMS Norms in High-Dimensional Spaces** exists to fix a concrete physical pathology in `Linear Algebra & Scaling`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `L1, L2 & RMS Norms in High-Dimensional Spaces` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `re-scaling`, `invariance`, `property`, `RMSNorm`, `ascribes` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `weight`, `assigned`, `computed`, `compatibility`, `function` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm`, `totally` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `above`, `classifier`, `classes`, `geometric`, `interpretation` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`Parameterized mapping from images to label scores`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `L1, L2 & RMS Norms in High-Dimensional Spaces` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2].

@@ -13,9 +13,7 @@ prerequisites:
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
-- res-t2-scaling-small-to-large-idea
 - res-t2-seed-variance-error-bars-idea
-- res-t3-scaling-small-to-large-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-update-to-weight-ratios-details
 cross_topic_links: []
@@ -25,7 +23,7 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
   note: 'Primary evidence grounding the core mechanism and problem bounds of Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: Because hidden units within a layer are permutation-symmetric, weights must also be drawn independently at random rather than set to a constant; otherwise every unit receives identical gradients and updates throughout training.
+  excerpt: 'To see how this variance propagation governs real training, we now define a 10-hidden-layer ReLU classifier `DeepMLP` parameterized by a per-layer standard-deviation rule `std(n_in, n_out)`:'
 - ref: 2
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
@@ -33,11 +31,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 4.1. ImageNet Classification)'
   excerpt: So the usage of bottleneck designs is mainly due to practical considerations. We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs.
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: Setting these correctly will speed up convergence and eliminate “hockey stick” loss curves where in the first few iteration your network is basically just learning the bias.
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Round 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Round 1)'
+  excerpt: '- [Understanding Short-Horizon Bias in Stochastic Meta-Optimization](https://arxiv.org/abs/1803.02021) describes the dangers of trying to pick learning rates myopically.'
 ---
 
 ## What Broke Before `Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `activations`, `layer`, `gradient`, `Xavier`, `Notice` collapses in practice.
 
 ---
 
@@ -68,7 +66,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `activations`, `layer`, `gradient`, `Xavier`, `Notice` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `bottleneck`, `ResNets`, `accuracy`, `increased`, `depth` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2. Set up the end-to-end training/evaluation skeleton + get dumb baselines`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Round 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

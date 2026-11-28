@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Optimizer, Gradient & Parameter State Sharding. (Section: 3.3.3. Low-Precision Storage and Communication)'
   excerpt: However, the master weights (stored by the optimizer) and gradients (used for batch size accumulation) are still retained in FP32 to ensure numerical stability throughout training.
 - ref: 2
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: References, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: References)'
-  excerpt: Efficiently modeling long sequences with structured state spaces. In _The International Conference on Learning Representations (ICLR)_ , 2022.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Abstract)'
+  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: Abstract)'
   excerpt: Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA.
+- ref: 3
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: '6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
+  excerpt: Figure 2 shows that Adam makes faster progress in terms of both the number of iterations and wall-clock time. Due to the cost of updating curvature information, SFO is 5-10x slower per iteration compared to Adam, and has a memory requirement that is linear in the number minibatches.
 ---
 
 ## From Clean Equations to Production Reality
@@ -93,7 +93,7 @@ When deploying or modifying **Optimizer, Gradient & Parameter State Sharding** a
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Distributed Systems` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

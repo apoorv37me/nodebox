@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
   url: https://arxiv.org/abs/2307.09702
-  location: 3 Iterative FSM Processing and Indexing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Finite-State Machine Masking for Zero-Syntax-Error JSON. (Section: 3 Iterative FSM Processing and Indexing)'
-  excerpt: We frame the case of regular expression guided generation in terms of state machines.
+  location: 2.2 Guiding generation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Finite-State Machine Masking for Zero-Syntax-Error JSON. (Section: 2.2 Guiding generation)'
+  excerpt: In the case of regular expression-guided masking–and cases more sophisticated than that–the support and, thus, _m_ will necessarily depend on the previously sampled tokens.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -39,7 +39,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Structured Outputs` breaks when **Finite-State Machine Masking for Zero-Syntax-Error JSON** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` (`3 Iterative FSM Processing and Indexing, Page 1`), the core mechanism governs how state and sensitivity transform across `Structured Outputs` [1]:
+Grounded in `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` (`2.2 Guiding generation, Page 1`), the core mechanism governs how state and sensitivity transform across `Structured Outputs` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -60,7 +60,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Finite-State Machine Masking for Zero-Syntax-Error JSON` processes concrete inputs involving `frame`, `regular`, `expression`, `guided`, `generation`:
+Let's walk through what happens on a single forward/execution pass when `Finite-State Machine Masking for Zero-Syntax-Error JSON` processes concrete inputs involving `return`, `function`, `sampling`, `procedure`, `described`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Structured Outputs` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

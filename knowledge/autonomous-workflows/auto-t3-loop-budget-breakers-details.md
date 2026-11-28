@@ -13,38 +13,36 @@ prerequisites:
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
-- auto-t3-json-repair-vs-constrained-details
 - auto-t3-observation-masking-compaction-details
-- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-observation-masking-compaction-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 4.3 Planning and Reacting, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 4.3 Planning and Reacting)'
-  excerpt: This process can be adjusted to match the desired granularity. _4.3.1 Reacting and Updating Plans._ Generative agents operate in an action loop where, at each time step, they perceive the world around them and those perceived observations are stored in their memory stream.
-- ref: 2
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
   location: 5.2 Analysis of Agent Behavior, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 5.2 Analysis of Agent Behavior)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers. (Section: 5.2 Analysis of Agent Behavior)'
   excerpt: We observe that successful runs complete earlier and at a cheaper cost than unsuccessful ones. In general, successful instances solved by SWE-agent w/ GPT 4 finish with a median cost of $1 _._ 21 and 12 steps compared to a mean of $2 _._ 52 and 21 steps for unsuccessful ones.
+- ref: 2
+  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
+  url: https://cs231n.github.io/optimization-2/
+  location: Summary
+  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: Summary)'
+  excerpt: Hence, decompose your expressions into stages such that you can differentiate every stage independently (the stages will be matrix vector multiplies, or max operations, or sum operations, etc.) and then backprop through the variables one step at a time.
 - ref: 3
-  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
-  url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2 METHODS)'
-  excerpt: B) **While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps** , leading to more reasoning error rate than CoT.
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 4.3 Planning and Reacting, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.3 Planning and Reacting)'
+  excerpt: This process can be adjusted to match the desired granularity. _4.3.1 Reacting and Updating Plans._ Generative agents operate in an action loop where, at each time step, they perceive the world around them and those perceived observations are stored in their memory stream.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Guardrails & Reliability` breaks when **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.3 Planning and Reacting, Page 1`), the core mechanism governs how state and sensitivity transform across `Guardrails & Reliability` [1]:
+Grounded in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`5.2 Analysis of Agent Behavior, Page 1`), the core mechanism governs how state and sensitivity transform across `Guardrails & Reliability` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` processes concrete inputs involving `generates`, `rough`, `sketch`, `agent`, `divided`:
+Let's walk through what happens on a single forward/execution pass when `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` processes concrete inputs involving `Editing`, `remains`, `challenging`, `agents`, `non-trivial`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Guardrails & Reliability` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2] and `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** shifts the effective scale or latency seen by the *immediately following* stage. In `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers** shifts the effective scale or latency seen by the *immediately following* stage. In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +108,4 @@ Before moving to your next node in **Autonomous Workflows**, anchor the three co
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1].

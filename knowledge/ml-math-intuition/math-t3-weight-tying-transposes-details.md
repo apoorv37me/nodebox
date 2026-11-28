@@ -22,30 +22,30 @@ cross_topic_links:
 - llm-t2-rope-context-extension-idea
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
   location: 4 Matrix calculus, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 4 Matrix calculus)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: 4 Matrix calculus)'
   excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
-- ref: 3
+- ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Backward Propagation Case, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Backward Propagation Case)'
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Backward Propagation Case)'
   excerpt: But we can still adopt Eqn.(14) in the first layer, for the same reason as in the forward propagation case - the factor of a single layer does not make the overall product exponentially large/small.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Calculus` breaks when **Why Linear Layer Backward Uses $W^T$ and Outer Products** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.1.1 A Product over Layers`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
+Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4 Matrix calculus, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -66,7 +66,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Why Linear Layer Backward Uses $W^T$ and Outer Products` processes concrete inputs involving `forward`, `activations`, `backward`, `gradients`, `product`:
+Let's walk through what happens on a single forward/execution pass when `Why Linear Layer Backward Uses $W^T$ and Outer Products` processes concrete inputs involving `derivatives`, `function`, `functions`, `world`, `vector`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Calculus` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -90,10 +90,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Why Linear Layer Backward Uses $W^T$ and Outer Products** shifts the effective scale or latency seen by the *immediately following* stage. In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Why Linear Layer Backward Uses $W^T$ and Outer Products** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

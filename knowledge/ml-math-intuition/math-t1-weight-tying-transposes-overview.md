@@ -18,23 +18,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Backward Propagation Case, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Backward Propagation Case)'
-  excerpt: This means that if the initialization properly scales the backward signal, then this is also the case for the forward signal; and vice versa.
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: Backward Propagation Case)'
+  excerpt: But we can still adopt Eqn.(14) in the first layer, for the same reason as in the forward propagation case - the factor of a single layer does not make the overall product exponentially large/small.
+- ref: 2
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: 4 Matrix calculus, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4 Matrix calculus)'
-  excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
+  location: 4.5.1 Single-variable chain rule, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.5.1 Single-variable chain rule)'
+  excerpt: Because backward differentiation can determine changes in all function parameters at once, it turns out to be much more efficient for computing the derivative of functions with lots of parameters.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Matrix Calculus` | What Arrives | What `Why Linear Layer Backward Uses $W^T$ and Outer Products` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `forward`, `activations`, `backward`, `gradients` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `assume`, `independent`, `Start`, `picture` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `example`, `product`, `diminishing`, `number` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `forward`, `activations`, `backward`, `gradients` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Why Linear Layer Backward Uses $W^T$ and Outer Products** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Why
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Numerical Stability and Initialization`, the primary problem framing around `4.4.1.1 A Product over Layers` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, the primary problem framing around `Backward Propagation Case, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Why Linear Layer Backward Uses $W^T$ and Outer Products** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

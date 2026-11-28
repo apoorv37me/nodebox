@@ -19,15 +19,15 @@ sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 4.2 Results)'
-  excerpt: We find that the critical batch size approximately doubles for every 13% decrease in loss. _B_ crit is measured empirically from the data shown in Figure 18, but it is also roughly predicted by the gradient noise scale, as in [MKAT18].
+  location: 5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 5.2 Results for L ( N, S min) and Performance with Model Size and)'
+  excerpt: Each value of compute budget has an associated optimal model size that maximizes performance. Mediocre fits at small _S_ are unsurprising, as the power-law equation for the learning curves breaks down very early in training.
 - ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: A similar strategy is applied to the activation gradient before MoE down-projections. For both the forward and backward `combine` components, we retain them in BF16 to preserve training precision in critical parts of the training pipeline.
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: 2. Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 2. Related Work)'
+  excerpt: (2021) investigates how to choose a variety of these parameters for training an autoregressive transformer, including the learning rate and batch size.
 - ref: 3
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -40,7 +40,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Gradient Noise Scale & Critical Batch Size** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`4.2 Results, Page 1`), moving `Gradient Noise Scale & Critical Batch Size` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1`), moving `Gradient Noise Scale & Critical Batch Size` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Scaling Laws` implementation of **Gradient Noise Scale & Critical Batch Size** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `Critical`, `Batch`, `Performance` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `estimates`, `non-embedding`, `compute`, `batch`, `Start` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Gradient Noise Scale & Critical Batch Size** at sc
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1], `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Scaling Laws` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

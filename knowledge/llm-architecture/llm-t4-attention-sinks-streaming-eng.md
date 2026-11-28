@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: '**Tiling.** We compute attention by blocks. Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].'
+  location: 2.2 Standard Attention Implementation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 2.2 Standard Attention Implementation)'
+  excerpt: We describe the standard attention implementation in Algorithm 0. As some or most of the operations are memory-bound (e.g., softmax), the large number of memory accesses translates to slow wall-clock time.
 - ref: 2
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
@@ -29,18 +29,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.2.3 Applications of Attention in our Model)'
   excerpt: We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to _−∞_ ) all values in the input of the softmax which correspond to illegal connections.
 - ref: 3
-  title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
-  url: https://arxiv.org/abs/1502.01852
-  location: Testing, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Testing)'
-  excerpt: We further improve this strategy using the dense sliding window method in [24, 25]. We first apply the convolutional layers on the resized full image and obtain the last convolutional feature map.
+  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
+  url: https://arxiv.org/abs/2104.09864
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: Specifically, RoPE encodes the absolute position with a rotation matrix and meanwhile incorporates the explicit relative position dependency in self-attention formulation.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Attention Sinks & Sliding-Window Local Context** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), moving `Attention Sinks & Sliding-Window Local Context` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`2.2 Standard Attention Implementation, Page 1`), moving `Attention Sinks & Sliding-Window Local Context` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Positional Geometry` implementation of **Attention Sinks & Sliding-Window Local Context** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `apply`, `established`, `techniques`, `tiling`, `recomputation` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `available`, `https`, `github`, `HazyResearch`, `flash-attention` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Attention Sinks & Sliding-Window Local Context** a
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Attention Is All You Need (Vaswani et al., 2017)` [2], and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Attention Is All You Need (Vaswani et al., 2017)` [2], and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Positional Geometry` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -27,17 +27,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
   excerpt: Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2.
 - ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
-- ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: 3.4.1 Derivation of RoPE under 2D, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 3.4.1 Derivation of RoPE under 2D)'
+  excerpt: 'RoFormer with the corresponding initial condition as: Next, we set _m_ = _n_ in Equation (24) and take into account initial conditions in Equation (25): On one hand, from, a straightforward solution of _Rf_ could be'
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 2.1. Basic Architecture, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.1. Basic Architecture)'
+  excerpt: Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Decoupled RoPE Inside Latent KV Compression** shifts the effective scale or latency seen by the *immediately following* stage. In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Decoupled RoPE Inside Latent KV Compression** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

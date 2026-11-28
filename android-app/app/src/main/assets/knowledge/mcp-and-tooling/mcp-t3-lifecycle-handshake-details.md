@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Initialize Handshake & Protocol Version Negotiation. (Section: Initialization)'
-  excerpt: 'The server **MUST**respond with its own capabilities and information: **MUST**send an `initialized` notification to indicate it is ready to begin normal operations: - The client **SHOULD NOT** send requests other than pings before the server has responded to the `initialize` request.'
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: Resumability and Redelivery
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Initialize Handshake & Protocol Version Negotiation. (Section: Resumability and Redelivery)'
+  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
 - ref: 2
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Introduction & Overview)'
+  excerpt: Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over http, or in many various message passing environments.
+- ref: 3
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
   location: Capability Negotiation
-  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Capability Negotiation)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Capability Negotiation)'
   excerpt: Capabilities determine which protocol features and primitives are available during a session.
-- ref: 3
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Session Management
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Session Management)'
-  excerpt: When a client receives HTTP 404 in response to a request containing an `Mcp-Session-Id`, it **MUST** start a new session by sending a new `InitializeRequest` without a session ID attached.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Protocol Architecture` breaks when **Initialize Handshake & Protocol Version Negotiation** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Lifecycle & Capability Negotiation` (`Initialization`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
+Grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Resumability and Redelivery`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Initialize Handshake & Protocol Version Negotiation` processes concrete inputs involving `Context`, `Protocol`, `defines`, `rigorous`, `lifecycle`:
+Let's walk through what happens on a single forward/execution pass when `Initialize Handshake & Protocol Version Negotiation` processes concrete inputs involving `client`, `remain`, `connected`, `multiple`, `streams`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Protocol Architecture` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `Model Context Protocol Specification: Architecture & Design Principles` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Initialize Handshake & Protocol Version Negotiation** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Initialize Handshake & Protocol Version Negotiation** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Architecture & Design Principles`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -106,4 +106,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Initialize Handshake & Protocol Version Negotiation` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1].

@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Linear Warmup Variance Stabilization & Cosine Decay. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  location: B.1 NORMALIZED WEIGHT DECAY, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Linear Warmup Variance Stabilization & Cosine Decay. (Section: B.1 NORMALIZED WEIGHT DECAY)'
   excerpt: There, we proposed Stochastic Gradient Descent with Warm Restarts (SGDR) to improve the anytime performance of SGD by quickly cooling down the learning rate according to a cosine schedule and periodically increasing it.
 - ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: Across a $K$-layer MLP of width $h$ and initial weight variance $\tau^2$, each layer multiplies activation and gradient mean squares by roughly $h\tau^2\,\mathbb{E}[\phi'(z)^2]$, causing signals to vanish or explode exponentially with depth unless that factor stays close to $1$.
-- ref: 3
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
   location: Identifying unstable workloads
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Identifying unstable workloads)'
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: Identifying unstable workloads)'
   excerpt: Useful if there’s a suspicion that the model suffers from early training instability.</p> - Apply learning rate warmup - Best for early training instability.
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2. Hyper-Parameters)'
+  excerpt: Subsequently, we gradually decay the learning rate to 2.2 × 10<sup>−5</sup> in 4.3T tokens, following a cosine decay curve.
 ---
 
 ## What Broke Before `Linear Warmup Variance Stabilization & Cosine Decay` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Linear Warmup Variance Stabilization & Cosine Decay** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `proposed`, `Stochastic`, `Gradient`, `Descent`, `Restarts` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.1 NORMALIZED WEIGHT DECAY, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `iterates`, `identical`, `since`, `Having`, `discussed` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Li
 
 > **From a motivation-first lens, every term inside **Linear Warmup Variance Stabilization & Cosine Decay** exists to fix a concrete physical pathology in `Optimization Landscapes`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Linear Warmup Variance Stabilization & Cosine Decay` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `proposed`, `Stochastic`, `Gradient`, `Descent`, `Restarts` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `iterates`, `identical`, `since`, `Having`, `discussed` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `align`, `center`, `Changing`, `strides`, `single` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Identifying unstable workloads`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.2. Hyper-Parameters, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Linear Warmup Variance Stabilization & Cosine Decay` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2].

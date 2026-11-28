@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Autoregressive KV-Cache Memory Arithmetic. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
-  excerpt: Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.
+  location: 3.2.3. Training and Inference Efficiency, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Autoregressive KV-Cache Memory Arithmetic. (Section: 3.2.3. Training and Inference Efficiency)'
+  excerpt: Benefiting from MLA and these optimizations, actually deployed DeepSeek-V2 requires significantly less KV cache than DeepSeek 67B, and thus can serve a much larger batch size.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: To reduce the memory consumption, it is a natural choice to cache activations in FP8 format for the backward pass of the `Linear` operator.
+  location: 2.1.1. Multi-Head Latent Attention, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.1.1. Multi-Head Latent Attention)'
+  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: In line with previous work on quantization [13], our MMLU and Elo results indicate that with a given finetuning and inference resource budget it is beneficial to increase the number of parameters in the base model while decreasing their precision.
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: QLORA’s efficiency enables us to perform an in-depth study of instruction finetuning and chatbot performance on model scales that would be impossible using regular finetuning due to memory overhead.
 ---
 
 ## What Broke Before `Autoregressive KV-Cache Memory Arithmetic` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Autoregressive KV-Cache Memory Arithmetic**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.2. Low-Rank Key-Value Joint Compression, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `compressed`, `latent`, `vector`, `denotes`, `compression` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.2.3. Training and Inference Efficiency, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Training`, `Costs`, `Since`, `DeepSeek-V2`, `activates` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Autoregressive KV-Cache Memory Arithmetic` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `compressed`, `latent`, `vector`, `denotes`, `compression` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Low-Precision`, `Optimizer`, `States`, `adopt`, `format` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Training`, `Costs`, `Since`, `DeepSeek-V2`, `activates` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `blue-boxed`, `vectors`, `cached`, `generation`, `significantly` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

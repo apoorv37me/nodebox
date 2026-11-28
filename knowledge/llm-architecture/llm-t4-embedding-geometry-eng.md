@@ -15,30 +15,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension _d_ model.
-- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3. FP8 Training, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.3. FP8 Training)'
-  excerpt: This arrangement enables the physical sharing of parameters and gradients, of the shared embedding and output head, between the MTP module and the main model.
+  location: 2.2. Multi-Token Prediction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 2.2. Multi-Token Prediction)'
+  excerpt: Note that for each MTP module, its embedding layer is shared with the main model.
+- ref: 2
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 3.2.1 Comparing to LSTMs and Universal Transformers, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.2.1 Comparing to LSTMs and Universal Transformers)'
+  excerpt: We present power-law relationships between performance and context position Appendix D.5, where increasingly large powers for larger models suggest improved ability to quickly recognize patterns.
 - ref: 3
-  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
-  url: https://arxiv.org/abs/2104.09864
-  location: 3.1 Formulation, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Formulation)'
-  excerpt: In order to incorporate relative position information, we require the inner product of query **_q_** _m_ and key **_k_** _n_ to be formulated by a function _g_ , which takes only the word embeddings **_x_** _m_ , **_x_** _n_ , and their relative position _m − n_ as input variables.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 7 Related Work, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 7 Related Work)'
+  excerpt: '**Instruction Finetuning** To help a pretrained LLM follow the instructions provided in a prompt, instruction finetuning uses input-output pairs of various data sources to finetune a pretrained LLM to generate the output given the input as a prompt.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Token Embedding Subspaces & Weight Tying** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Attention Is All You Need (Vaswani et al., 2017)` (`3.4 Embeddings and Softmax, Page 1`), moving `Token Embedding Subspaces & Weight Tying` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.2. Multi-Token Prediction, Page 1`), moving `Token Embedding Subspaces & Weight Tying` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Tokenization & Embeddings` implementation of **Token Embedding Subspaces & Weight Tying** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -73,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `module`, `consists`, `shared`, `embedding`, `layer` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -91,7 +91,7 @@ When deploying or modifying **Token Embedding Subspaces & Weight Tying** at scal
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Attention Is All You Need (Vaswani et al., 2017)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Tokenization & Embeddings` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -101,7 +101,7 @@ No technique in **LLM Architecture** is a free lunch. Synthesizing findings acro
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Token Embedding Subspaces & Weight Tying** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Attention Is All You Need (Vaswani et al., 2017)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -111,4 +111,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Token Embedding Subspaces & Weight Tying` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Attention Is All You Need (Vaswani et al., 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].

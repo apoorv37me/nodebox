@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Spotting 'Mathiness' & Post-Hoc Storytelling in Papers** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.3 Mathiness, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `instance`, `probing`, `behavior`, `neural`, `networks` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.3 Mathiness, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Mathiness`, `manifests`, `several`, `papers`, `abuse` collapses in practice.
 
 ---
 
@@ -68,7 +68,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Spotting 'Mathiness' & Post-Hoc Storytelling in Papers` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `instance`, `probing`, `behavior`, `neural`, `networks` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Mathiness`, `manifests`, `several`, `papers`, `abuse` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `might`, `conjecture`, `intersection`, `point`, `deeper` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 

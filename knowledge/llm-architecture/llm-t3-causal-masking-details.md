@@ -28,11 +28,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Core Transformer. (Section: References)'
   excerpt: 'Transformers are rnns: Fast autoregressive transformers with linear attention. In _International Conference on Machine Learning_ , pages 5156–5165.'
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.3 Applications of Attention in our Model, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.3 Applications of Attention in our Model)'
-  excerpt: Each position in the encoder can attend to all positions in the previous layer of the encoder. - Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
+  excerpt: Different from Gloeckle et al. (2024), which parallelly predicts _𝐷_ additional tokens using independent output heads, we sequentially predict additional tokens and keep the complete causal chain at each prediction depth.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -84,10 +84,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Autoregressive Causal Masking** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Autoregressive Causal Masking** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

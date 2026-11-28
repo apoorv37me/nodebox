@@ -22,7 +22,7 @@ sources:
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Online Softmax Running-Max Rescaling. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: While gradient checkpointing has been suggested to reduce the maximum amount of memory required [66], all implementations (that we know off) have to trade speed for memory.
+  excerpt: Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -30,11 +30,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: be efficiently implemented.)'
   excerpt: In order to ensure accurate scales and simplify the framework, we calculate the maximum absolute value online for each `1x128` activation tile or `128x128` weight block.
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities.
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: ABSTRACT, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: ABSTRACT)'
+  excerpt: We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Hardware-Aware Kernels` | What Arrives | What `Online Softmax Running-Max Rescaling` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `track`, `extra`, `statistics`, `compute` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Tiling`, `compute`, `attention`, `blocks` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `worth`, `noting`, `modification`, `reduces` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -75,7 +75,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Flas
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Online Softmax Running-Max Rescaling**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Attention Is All You Need (Vaswani et al., 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

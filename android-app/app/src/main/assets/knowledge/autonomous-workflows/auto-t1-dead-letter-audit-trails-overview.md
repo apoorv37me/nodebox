@@ -20,17 +20,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Append-Only Structured Trace Logs & Dead-Letter Replay. (Section: 3.2 METHODS)'
   excerpt: To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2.
 - ref: 2
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: Resumability and Redelivery)'
-  excerpt: An MCP “session” consists of logically related interactions between a client and a server, beginning with the initialization phase.
-- ref: 3
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
   location: 2 The Agent-Computer Interface, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2 The Agent-Computer Interface)'
+  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 2 The Agent-Computer Interface)'
   excerpt: Analysis and ablation studies in Section 5 demonstrate how alternative ACIs affect LM performance. Our studies shows how these principles appear recurrently across actions, feedback, and workflows.
+- ref: 3
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: B Decision-making, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: B Decision-making)'
+  excerpt: '[Bottom] The agent is able to correct its reasoning trace and execute a sequence of actions in a concise manner.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Finetuning`, `challenge`, `manually`, `annotating` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `client`, `remain`, `connected`, `multiple` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Actions`, `simple`, `understand`, `agents` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Append-Only Structured Trace Logs & Dead-Letter Replay** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +71,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `ReAc
 
 > *Relying on polite system-prompt sentences instead of deterministic **Append-Only Structured Trace Logs & Dead-Letter Replay** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

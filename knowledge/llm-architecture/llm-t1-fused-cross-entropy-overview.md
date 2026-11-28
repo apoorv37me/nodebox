@@ -16,21 +16,21 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 2.1 Hardware Performance, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Chunked Fused Cross-Entropy Without Logit Materialization. (Section: 2.1 Hardware Performance)'
-  excerpt: Each kernel loads inputs from HBM to registers and SRAM, computes, then writes outputs to HBM. **Performance characteristics.** Depending on the balance of computation and memory accesses, operations can be classified as either compute-bound or memory-bound.
+  location: 2.2 Standard Attention Implementation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Chunked Fused Cross-Entropy Without Logit Materialization. (Section: 2.2 Standard Attention Implementation)'
+  excerpt: Standard attention implementations materialize the matrices **S** and **P** to HBM, which takes _𝑂_ ( _𝑁_<sup>2</sup> ) memory.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.2. Multi-Token Prediction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 2.2. Multi-Token Prediction)'
-  excerpt: '**MTP Training Objective.** For each prediction depth, we compute a cross-entropy loss LMTP<sup>_𝑘_:</sup> <!-- Start of picture text --> 𝑇 +1<br>LMTP 𝑘 = CrossEntropy( 𝑃 2 𝑘 + 𝑘 : 𝑇 +1 , 𝑡 2+ 𝑘 : 𝑇 +1) = − 𝑇 1 ∑︁ log 𝑃𝑖 𝑘 [ 𝑡𝑖 ], (24)<br>𝑖 =2+ 𝑘<br><!-- End of picture text -->'
+  location: 3.1. Compute Clusters, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.1. Compute Clusters)'
+  excerpt: Secondly, we develop efficient cross-node all-to-all communication kernels to fully utilize IB and NVLink bandwidths and conserve Streaming Multiprocessors (SMs) dedicated to communication.
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 3.1.3. Infrastructures, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1.3. Infrastructures)'
-  excerpt: Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.3.3 Label Smoothing
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 37.1.3.3 Label Smoothing)'
+  excerpt: Consider a single example whose logits start at zero, updated by gradient descent with step size $1$. The gradient of the cross-entropy with respect to the logits is $\mathbf{q} - \mathbf{p}^\epsilon$.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Hardware-Aware Kernels` | What Arrives | What `Chunked Fused Cross-Entropy Without Logit Materialization` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Memory`, `Hierarchy`, `comprises`, `multiple` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `available`, `https`, `github`, `HazyResearch` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `linear`, `projection`, `Start`, `picture` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Computation`, `Communication`, `DISPATCH`, `COMBINE` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Chunked Fused Cross-Entropy Without Logit Materialization** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Chu
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, the primary problem framing around `2.1 Hardware Performance, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, the primary problem framing around `2.2 Standard Attention Implementation, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Chunked Fused Cross-Entropy Without Logit Materialization**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

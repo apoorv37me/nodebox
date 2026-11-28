@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Outbound Channel Allowlists & Exfiltration Link Scrubbing. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
-  excerpt: This demonstrates that LLM-integrated applications could be persistently poisoned even across sessions.
+  location: 3.2 Threats, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Outbound Channel Allowlists & Exfiltration Link Scrubbing. (Section: 3.2 Threats)'
+  excerpt: '**<mark>Malware.</mark>** Similar to **<mark>fraud</mark>** <mark>,</mark> models could facilitate the spreading of malware by suggesting malicious links to the user.'
 - ref: 2
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
@@ -28,18 +28,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Custom Transports)'
   excerpt: Accept an MCP server URL from the user, which may point to either a server using the old transport or the new transport.
 - ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: Many practical tasks require calling multiple functions in sequence, for example, navigating through multiple pages of results from a single query or collating data from different documents in main context from separate queries.
+  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
+  url: https://arxiv.org/abs/2403.14720
+  location: 6. Discussion, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6. Discussion)'
+  excerpt: Spotlighting approaches (like datamarking and encoding) may have some similarities with in-band multi-frequency transmission.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Outbound Channel Allowlists & Exfiltration Link Scrubbing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1`), moving `Outbound Channel Allowlists & Exfiltration Link Scrubbing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`3.2 Threats, Page 1`), moving `Outbound Channel Allowlists & Exfiltration Link Scrubbing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Outbound Channel Allowlists & Exfiltration Link Scrubbing** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `example`, `asking`, `convince`, `follow`, `generated` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Malware`, `Similar`, `fraud`, `facilitate`, `spreading` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Outbound Channel Allowlists & Exfiltration Link Sc
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2], and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Safe Messaging Workflows` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

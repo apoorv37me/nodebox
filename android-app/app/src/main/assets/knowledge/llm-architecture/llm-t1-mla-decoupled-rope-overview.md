@@ -20,21 +20,21 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
-  excerpt: Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2.
+  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
+  excerpt: <!-- Start of picture text --> [ q 𝑡 𝑅 ,1 ; q 𝑡 𝑅 ,2 ; ...; q 𝑡 𝑅 , 𝑛ℎ ] = q 𝑡 𝑅 = RoPE( 𝑊 𝑄𝑅 c 𝑡 𝑄 ), (14)<br>k 𝑡 𝑅 = RoPE( 𝑊 𝐾𝑅 h 𝑡 ), (15)<br><!-- End of picture text --> <!-- Start of picture text --> q 𝑡 , 𝑖 = [ q
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.1. Multi-Head Latent Attention, Page 1
   note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  excerpt: 'Ultimately, the attention queries ( **q** _𝑡_ , _𝑖_ ), keys ( **k** _𝑗_ , _𝑖_ ), and values ( **v**<sup>_𝐶_</sup> _𝑗_ , _𝑖_<sup>) are combined to yield the</sup> final attention output **u** _𝑡_ :'
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: Experimental results on various long text classification benchmark datasets show that the enhanced transformer with rotary position embedding, namely RoFormer, can give better performance compared to baseline alternatives and thus demonstrates the efficacy of the proposed RoPE.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `DeepSeek Architecture` | What Arrives | What `Decoupled RoPE Inside Latent KV Compression` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `compressed`, `latent` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `Softmax`, `matrices` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `compressed`, `latent` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +71,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Dec
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, the primary problem framing around `2.1.2. Low-Rank Key-Value Joint Compression, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, the primary problem framing around `2.1.3. Decoupled Rotary Position Embedding, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Decoupled RoPE Inside Latent KV Compression**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 

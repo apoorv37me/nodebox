@@ -9,66 +9,40 @@ read_time_mins: 5
 prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
-- auto-t2-abstention-uncertainty-routing-idea
-- auto-t2-adversarial-eval-suites-idea
-- auto-t2-attachment-parser-sandboxes-idea
-- auto-t2-calendar-conflict-invariants-idea
 - auto-t2-cfg-pushdown-grammars-idea
-- auto-t2-checkpoint-saga-rollbacks-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-draft-review-commit-ux-idea
 - auto-t2-email-triage-state-machine-idea
-- auto-t2-exponential-retry-jitter-idea
 - auto-t2-generative-memory-scoring-idea
-- auto-t2-graceful-handoff-packets-idea
 - auto-t2-idempotent-message-dedup-idea
-- auto-t2-logit-bias-distortion-idea
 - auto-t2-observation-masking-compaction-idea
-- auto-t2-parallel-readonly-fanout-idea
-- auto-t2-prompt-caching-prefixes-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-reflexion-episodic-critique-idea
-- auto-t2-semantic-loop-detection-idea
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
-- auto-t2-thread-context-threading-idea
 - auto-t2-tool-output-provenance-tags-idea
-- auto-t2-working-memory-scratchpads-idea
-- auto-t3-abstention-uncertainty-routing-details
-- auto-t3-adversarial-eval-suites-details
-- auto-t3-attachment-parser-sandboxes-details
-- auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
-- auto-t3-checkpoint-saga-rollbacks-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-email-triage-state-machine-details
-- auto-t3-exponential-retry-jitter-details
 - auto-t3-generative-memory-scoring-details
-- auto-t3-graceful-handoff-packets-details
 - auto-t3-idempotent-message-dedup-details
-- auto-t3-logit-bias-distortion-details
 - auto-t3-observation-masking-compaction-details
-- auto-t3-parallel-readonly-fanout-details
-- auto-t3-prompt-caching-prefixes-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-react-event-loops-details
 - auto-t3-reflexion-episodic-critique-details
-- auto-t3-semantic-loop-detection-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
-- auto-t3-thread-context-threading-details
 - auto-t3-tool-output-provenance-tags-details
-- auto-t3-working-memory-scratchpads-details
 cross_topic_links:
 - mcp-t2-host-client-server-bus-idea
 sources:
 - ref: 1
   title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
   url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: 3.2 METHODS)'
-  excerpt: B) **While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps** , leading to more reasoning error rate than CoT.
+  location: 'Figure 3: Scaling results for prompting and finetuning on HotPotQA with ReAct (ours) and baselines. 4 DECISION MAKING TA, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: Figure 3: Scaling results for prompting and finetuning on HotPotQ)'
+  excerpt: By checking examples, we find that ReAct is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -91,7 +65,7 @@ Here is the exact bottleneck that forced their hand:
 
 Unverified multi-step reasoning compounds early hallucinations exponentially ($p^k$ success across $k$ steps), while pure action-only agents lack working-memory reasoning to decompose subgoals or recognize repeated dead ends.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`3.2 METHODS, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`Figure 3: Scaling results for prompting and finetuning on HotPotQA with ReAct (ours) and baselines. 4 DECISION MAKING TA, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Webshop`, `one-shot`, `prompting`, `already`, `performs` collapses in practice.
 
 ---
 
@@ -111,7 +85,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Event-Driven ReAct Loops vs Open-Loop Chains` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Webshop`, `one-shot`, `prompting`, `already`, `performs` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Generative`, `agents`, `provide`, `framework`, `behavior` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 

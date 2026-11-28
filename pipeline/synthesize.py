@@ -37,10 +37,12 @@ def select_rag_evidence_for_node(
     conn: sqlite3.Connection,
     spec: NodeSpec,
     desired_sources: int = 3,
+    chunk_usage: dict[int, int] | None = None,
 ) -> list[dict]:
     """
     Retrieves hybrid RRF chunks from data/rag.sqlite and builds 2..3 verified YAML source
     records with guaranteed verbatim 1-2 sentence excerpts from chunks.text.
+    Applies an optional usage-diversity discount so cells cover maximum unique RAG datapoints.
     """
     query = (
         f"{spec.concept.concept_name} {spec.concept.sub_domain} "
@@ -50,8 +52,8 @@ def select_rag_evidence_for_node(
         conn,
         query,
         topic_slug=spec.topic_slug,
-        top_k=18,
-        candidate_pool=36,
+        top_k=24,
+        candidate_pool=42,
     )
     if len(candidates) < 2:
         # Broad topic fallback if a highly specific term has sparse lexical overlap
@@ -59,8 +61,15 @@ def select_rag_evidence_for_node(
             conn,
             f"{spec.topic} {spec.concept.sub_domain}",
             topic_slug=spec.topic_slug,
-            top_k=18,
-            candidate_pool=36,
+            top_k=24,
+            candidate_pool=42,
+        )
+
+    if chunk_usage is not None:
+        candidates = sorted(
+            candidates,
+            key=lambda c: c.rrf_score / (1.0 + 0.22 * chunk_usage.get(c.chunk_id, 0)),
+            reverse=True,
         )
 
     chosen: list[RetrievedChunk] = []
@@ -89,6 +98,8 @@ def select_rag_evidence_for_node(
     sources_yaml: list[dict] = []
 
     for ref_idx, ch in enumerate(chosen, start=1):
+        if chunk_usage is not None:
+            chunk_usage[ch.chunk_id] = chunk_usage.get(ch.chunk_id, 0) + 1
         excerpt = extract_verbatim_excerpt(ch.text, q_terms)
         # Hard guarantee: excerpt must be a whitespace-normalized substring of ch.text
         if _norm_ws(excerpt) not in _norm_ws(ch.text) or len(excerpt.strip()) < 30:
@@ -482,12 +493,18 @@ def synthesize_node_to_disk(
     conn: sqlite3.Connection,
     spec: NodeSpec,
     knowledge_dir: Path = KNOWLEDGE_DIR,
+    chunk_usage: dict[int, int] | None = None,
 ) -> Path:
     out_dir = knowledge_dir / spec.topic_slug
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{spec.node_id}.md"
 
-    sources = select_rag_evidence_for_node(conn, spec, desired_sources=3)
+    sources = select_rag_evidence_for_node(
+        conn,
+        spec,
+        desired_sources=3,
+        chunk_usage=chunk_usage,
+    )
     if len(sources) < 2:
         raise RuntimeError(f"Insufficient verified RAG sources (<2) for node {spec.node_id}")
 

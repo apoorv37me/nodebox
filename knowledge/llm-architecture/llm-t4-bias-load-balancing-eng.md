@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Auxiliary-Loss-Free Dynamic Bias Routing. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
+  location: 4.5.1. Ablation Studies for Multi-Token Prediction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Auxiliary-Loss-Free Dynamic Bias Routing. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
+  excerpt: In Table 5, we show the ablation results for the auxiliary-loss-free balancing strategy. We validate this strategy on top of two baseline models across different scales.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
-  excerpt: During the training of DeepSeek-V2, we design three kinds of auxiliary losses, for controlling expert-level load balance (LExpBal), device-level load balance (LDevBal), and communication balance (LCommBal), respectively.
+  location: 2.2.4. Token-Dropping Strategy, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.2.4. Token-Dropping Strategy)'
+  excerpt: While balance losses aim to encourage a balanced load, it is important to acknowledge that they cannot guarantee a strict load balance.
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: Through the dynamic adjustment, DeepSeek-V3 keeps balanced expert load during training, and achieves better performance than models that encourage load balance through pure auxiliary losses.
+  location: 2.1. Basic Architecture, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.1. Basic Architecture)'
+  excerpt: For efficient inference and economical training, DeepSeek-V3 also adopts MLA and DeepSeekMoE, which have been thoroughly validated by DeepSeek-V2.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Auxiliary-Loss-Free Dynamic Bias Routing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`), moving `Auxiliary-Loss-Free Dynamic Bias Routing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.5.1. Ablation Studies for Multi-Token Prediction, Page 1`), moving `Auxiliary-Loss-Free Dynamic Bias Routing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Mixture of Experts` implementation of **Auxiliary-Loss-Free Dynamic Bias Routing** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `denote`, `numbers`, `shared`, `experts`, `routed` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Ablation`, `strategy`, `consistently`, `enhances`, `performance` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

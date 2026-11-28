@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of L1, L2 & RMS Norms in High-Dimensional Spaces. (Section: 5 p RMSNorm)'
   excerpt: We add RMSNorm to different models, comparing against an unnormalized baseline and LayerNorm.
 - ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.5 Exercises
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 4.4.5 Exercises)'
-  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
-- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 10 APPENDIX, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 10 APPENDIX)'
-  excerpt: <!-- Start of picture text --> 1 ) v t,i<br>gt,i ( θt,i − θ,i ∗ ) = (1 − βt ( θt,i − θ,t ∗ )2 − ( θt +1 ,i − θ ,i ∗ )2<br>2 αt (1 − β 1 ,t ) <br>1<br>β 1 ,t v t 4 − 1 ,i mt− 1 ,i 1 ) v t,i<br>+ ( θ,i ∗ − θt,i ) √ αt− 1
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 1 INTRODUCTION)'
+  excerpt: Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems.
+- ref: 3
+  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
+  url: https://arxiv.org/abs/1802.01528
+  location: '2 Review: Scalar derivative rules, Page 1'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2 Review: Scalar derivative rules)'
+  excerpt: '|**Rule**<br>**Constant**|_f_(_x_)<br>_c_|**Scalar derivative notation**<br>**with respect to** _x_<br>0<br>|**Example**<br>_d_<br>_dx_<sup>99 = 0</sup>| |---|---|---|---|'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **L1, L2 & RMS Norms in High-Dimensional Spaces** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **L1, L2 & RMS Norms in High-Dimensional Spaces** shifts the effective scale or latency seen by the *immediately following* stage. In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

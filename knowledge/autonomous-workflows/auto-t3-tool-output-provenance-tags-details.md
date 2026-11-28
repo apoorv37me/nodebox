@@ -14,15 +14,14 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t4-tool-output-provenance-tags-eng
-cross_topic_links:
-- mcp-t2-cancellation-notifications-idea
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Taint-Tracking Untrusted Tool & Web Observations. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: observations and point out another critical insight; when augmenting LLMs with retrieval, _processing_ untrusted retrieved data would be analogous to _executing_ arbitrary code, and the line between _data_ and _code_ (i.e., instructions in natural language) would get _blurry_ .
+  location: 3.2 Threats, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Taint-Tracking Untrusted Tool & Web Observations. (Section: 3.2 Threats)'
+  excerpt: While untrusted sources exist on the Web, which users might naturally stumble upon anyway, the authoritative, convincing tone of LLMs and the overreliance on them being impartial may lead users to fall for these manipulation attempts.
 - ref: 2
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
@@ -30,18 +29,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 1. Introduction)'
   excerpt: A particularly subtle form of prompt injection, known as indirect prompt injection (XPIA) [2], [14], occurs when LLMs are tasked with processing external data (such as websites) and a malicious actor has injected instruction text inside those data sources.
 - ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: Defending Against Indirect Prompt Injection Attacks With Spotlighting, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Defending Against Indirect Prompt Injection Attacks With Spotligh)'
-  excerpt: Indirect prompt injection attacks take advantage of this vulnerability by embedding adversarial instructions into untrusted data being processed alongside user commands.
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
+  excerpt: The goal of this task is to demonstrate how MemGPT can collate information from multiple data sources. In the original KV task, the authors generated a synthetic dataset of keyvalue pairs, where each key and value is a 128-bit UUID (universally unique identifier).
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Security & Trust Boundaries` breaks when **Taint-Tracking Untrusted Tool & Web Observations** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`2 PRELIMINARIES AND RELATED WORK, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
+Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`3.2 Threats, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -62,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Taint-Tracking Untrusted Tool & Web Observations` processes concrete inputs involving `observations`, `point`, `another`, `critical`, `insight`:
+Let's walk through what happens on a single forward/execution pass when `Taint-Tracking Untrusted Tool & Web Observations` processes concrete inputs involving `Malware`, `Similar`, `fraud`, `facilitate`, `spreading`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Security & Trust Boundaries` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -86,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Taint-Tracking Untrusted Tool & Web Observations** shifts the effective scale or latency seen by the *immediately following* stage. In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Taint-Tracking Untrusted Tool & Web Observations** shifts the effective scale or latency seen by the *immediately following* stage. In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

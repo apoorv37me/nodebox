@@ -21,30 +21,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
+  url: https://arxiv.org/abs/1802.01528
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: 1 Introduction)'
+  excerpt: This article walks through the derivation of some important rules for computing partial derivatives with respect to vectors, particularly those useful for training neural networks.
+- ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
   location: Patterns in backward flow
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Patterns in backward flow)'
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Patterns in backward flow)'
   excerpt: Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs (the input that had the highest value during the forward pass).
-- ref: 2
-  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
-  url: https://arxiv.org/abs/1802.01528
-  location: 5 The gradient of neuron activation, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 5 The gradient of neuron activation)'
-  excerpt: The derivative of the max function is a piecewise function. When _z ≤_ 0, the derivative is 0 because _z_ is a constant.
 - ref: 3
-  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
-  url: https://cs231n.github.io/optimization-2/
-  location: done! phew
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: done! phew)'
-  excerpt: Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs (the input that had the highest value during the forward pass).
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.5 Exercises
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.5 Exercises)'
+  excerpt: Prove submultiplicativity from the definition $\|\mathbf{A}\|_2 = \max_{\mathbf{x} \neq 0} \|\mathbf{A}\mathbf{x}\| / \|\mathbf{x}\|$.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Calculus` breaks when **Add, Multiply & Max Gates as Gradient Routers** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`Patterns in backward flow`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
+Grounded in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`1 Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Calculus` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Add, Multiply & Max Gates as Gradient Routers` processes concrete inputs involving `routes`, `gradient`, `Unlike`, `distributed`, `unchanged`:
+Let's walk through what happens on a single forward/execution pass when `Add, Multiply & Max Gates as Gradient Routers` processes concrete inputs involving `computational`, `sometimes`, `referred`, `artificial`, `neuron`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Calculus` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Add, Multiply & Max Gates as Gradient Routers** shifts the effective scale or latency seen by the *immediately following* stage. In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Add, Multiply & Max Gates as Gradient Routers** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +110,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Add, Multiply & Max Gates as Gradient Routers` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [1].

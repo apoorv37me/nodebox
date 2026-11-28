@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 4 CONVERGENCE ANALYSIS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines. (Section: 4 CONVERGENCE ANALYSIS)'
-  excerpt: 'We define _g_ 1: _t,i ∈_ R<sup>_t_</sup> as a vector that contains the _i_<sup>th</sup> dimension of the gradients over all iterations till _t_ , _g_ 1: _t,i_ = [ _g_ 1 _,i, g_ 2 _,i, · · · , gt,i_ ].'
+  location: 10 APPENDIX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines. (Section: 10 APPENDIX)'
+  excerpt: <!-- Start of picture text --> 1 ) v t,i<br>gt,i ( θt,i − θ,i ∗ ) = (1 − βt ( θt,i − θ,t ∗ )2 − ( θt +1 ,i − θ ,i ∗ )2<br>2 αt (1 − β 1 ,t ) <br>1<br>β 1 ,t v t 4 − 1 ,i mt− 1 ,i 1 ) v t,i<br>+ ( θ,i ∗ − θt,i ) √ αt− 1
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: REFERENCES, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: REFERENCES)'
-  excerpt: Optimizing neural networks with kronecker-factored approximate curvature. In _International conference on machine learning_ , pp.
-- ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: '2 Review: Scalar derivative rules, Page 1'
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Review: Scalar derivative rules)'
-  excerpt: '|**Rule**<br>**Constant**|_f_(_x_)<br>_c_|**Scalar derivative notation**<br>**with respect to** _x_<br>0<br>|**Example**<br>_d_<br>_dx_<sup>99 = 0</sup>| |---|---|---|---|'
+  location: 4.5.2 Single-variable total-derivative chain rule, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.5.2 Single-variable total-derivative chain rule)'
+  excerpt: When taking the partial derivative with respect to _x_ , the other variables must not vary as _x_ varies. Otherwise, we could not act as if the other variables were constants.
+- ref: 3
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE)'
+  excerpt: This simple modification explicitly decouples _λ_ and _α_ (although some problem-dependent implicit coupling may of course remain as for any two hyperparameters).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`4 CONVERGENCE ANALYSIS, Page 1`), moving `Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`10 APPENDIX, Page 1`), moving `Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `define`, `vector`, `contains`, `dimension`, `gradients` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `apply`, `Lemma`, `above` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Hessian Curvature, Eigenvalues & Ill-Conditioned R
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1], `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2], and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Optimization Landscapes` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

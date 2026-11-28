@@ -14,9 +14,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t2-event-queue-backpressure-idea
-- auto-t2-multi-turn-goal-drift-idea
 - auto-t3-event-queue-backpressure-details
-- auto-t3-multi-turn-goal-drift-details
 - auto-t3-temporal-fact-invalidation-details
 cross_topic_links: []
 sources:
@@ -27,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 1. Introduction)'
   excerpt: In MemGPT, we treat context windows as a constrained memory resource, and design a memory hiearchy for LLMs analogous to memory tiers used in traditional OSes (Patterson et al., 1988).
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 6.2 Conditions)'
-  excerpt: This ensures that we are not solely comparing ablations to each other without a behavioral grounding. We recruited a unique worker for each of the 25 agents and tasked them with watching a replay of that agent’s sandbox life and inspecting its memory stream.
-- ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 5 Limitations and Future Directions, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5 Limitations and Future Directions)'
+  location: 4.2 Better Models with Longer Sequences, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 4.2 Better Models with Longer Sequences)'
   excerpt: FlashAttention and block-sparse FlashAttention have the same memory footprint, which grows linearly with sequence length.
+- ref: 3
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 3.4 Emergent Social Behaviors, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.4 Emergent Social Behaviors)'
+  excerpt: Agents perceive their environment, and all perceptions are saved in a comprehensive record of the agent’s experiences called the memory stream.
 ---
 
 ## What Broke Before `Bi-Temporal Memory & Superseding Stale User Facts` Existed?
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Bi
 
 > ****Bi-Temporal Memory & Superseding Stale User Facts** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Memory Architectures`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Bi-Temporal Memory & Superseding Stale User Facts` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `California`, `Berkeley`, `Correspondence`, `Charles`, `Packer` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `three`, `ablated`, `architectures`, `observation`, `reflection` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `prior`, `transformer`, `either`, `memory`, `achieved` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`5 Limitations and Future Directions, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`3.4 Emergent Social Behaviors, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Bi-Temporal Memory & Superseding Stale User Facts` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2].

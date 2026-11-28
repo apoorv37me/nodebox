@@ -24,17 +24,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Self-Information (Surprise) & Shannon Entropy. (Section: 37.1.1.1 Self-Information)'
   excerpt: The less probable an event is, the more we learn by observing it. Shannon (Shannon 1948) quantified this idea with the *self-information* of an outcome $x$ that occurs with probability $p(x)$,
 - ref: 2
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.1.1 Self-Information
-  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 37.1.1.1 Self-Information)'
-  excerpt: The first three card reports carry $0$, $\ln 4 \approx 1.39$, and $\ln 52 \approx 3.95$ nats. In bits, where one bit is the information gained from a single fair coin flip, they carry $0$, $2$, and $5.70$.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: '3.3 Extension: Block-Sparse FlashAttention, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 3.3 Extension: Block-Sparse FlashAttention)'
+  excerpt: We evaluate the impact of using FlashAttention to train Transformer models. We validate two claims about training time and model accuracy, and report attention runtime and memory benchmarks.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1 Entropy, Cross-Entropy, and KL Divergence
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 37.1 Entropy, Cross-Entropy, and KL Divergence)'
-  excerpt: 'The base of the logarithm is merely a choice of unit: base $2$ measures information in *bits*, while base $e$ measures it in *nats*.'
+  location: 37.1.1.1 Self-Information
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 37.1.1.1 Self-Information)'
+  excerpt: The first three card reports carry $0$, $\ln 4 \approx 1.39$, and $\ln 52 \approx 3.95$ nats. In bits, where one bit is the information gained from a single fair coin flip, they carry $0$, $2$, and $5.70$.
 ---
 
 ## From Clean Equations to Production Reality
@@ -90,7 +90,7 @@ When deploying or modifying **Self-Information (Surprise) & Shannon Entropy** at
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1], `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2], and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Information Theory` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

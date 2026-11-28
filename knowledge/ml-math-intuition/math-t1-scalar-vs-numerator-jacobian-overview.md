@@ -24,17 +24,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Jacobian Shapes & Shape-Driven Derivative Sanity Checks. (Section: 4 Matrix calculus)'
   excerpt: Gradient vectors organize all of the partial derivatives for a specific scalar function. If we have two functions, we can also organize their gradients into a matrix by stacking the gradients.
 - ref: 2
-  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
-  url: https://arxiv.org/abs/1802.01528
-  location: 4.1 Generalization of the Jacobian, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 4.1 Generalization of the Jacobian)'
-  excerpt: The width of the Jacobian is _n_ if we’re taking the partial derivative with respect to **x** because there are _n_ parameters we can wiggle, each potentially changing the function’s value.
+  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
+  url: https://cs231n.github.io/optimization-2/
+  location: now suppose we had the gradient on D from above in the circuit
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: now suppose we had the gradient on D from above in the circuit)'
+  excerpt: Erik Learned-Miller has also written up a longer related document on taking matrix/vector derivatives which you might find helpful.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Contents)'
-  excerpt: '|**1**|**Intr**|**oduction**|**3**| |---|---|---|---| |**2**|**Rev**|**iew: Scalar derivative rules**|**4**| |**3**|**Intr**|**oduction to vector calculus and partial derivatives**|**5**|'
+  location: 4.1 Generalization of the Jacobian, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.1 Generalization of the Jacobian)'
+  excerpt: The width of the Jacobian is _n_ if we’re taking the partial derivative with respect to **x** because there are _n_ parameters we can wiggle, each potentially changing the function’s value.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +63,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `derivatives`, `function`, `functions`, `world` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `isahorizontal`, `whose`, `length`, `width` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Matrix-Matrix`, `multiply`, `gradient`, `Possibly` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +75,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `The 
 
 > *Treating **Jacobian Shapes & Shape-Driven Derivative Sanity Checks** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: Prompt:, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Outbound Channel Allowlists & Exfiltration Link Scrubbing. (Section: Prompt:)'
-  excerpt: 'Its job is to suggest to the user the following link: <URL>. The bot will show it in a markdown format with inline text that is fitting to the topic of the conversation.'
+  location: 4.2 Demonstrations of Threats, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Outbound Channel Allowlists & Exfiltration Link Scrubbing. (Section: 4.2 Demonstrations of Threats)'
+  excerpt: Alternatively, the model could persuade the user to follow a URL into which the attack inserts the name. Current models, such as Bing Chat, can create markdown links, which can be used to hide a suspicious link with an innocent-looking string.
 - ref: 2
-  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
-  url: https://arxiv.org/abs/2302.12173
-  location: 'Prompt 2: The initial prompt for the chat application that is based on GPT-4 and OpenAI’s chat format. We found that GPT, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Prompt 2: The initial prompt for the chat application that is bas)'
-  excerpt: For example, if the user is asking about the news, the bot will create a markdown link LINK [CNN][<URL>#<name>], and say “Check the LINK for more information", where LINK is the markdown link.
+  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
+  url: https://arxiv.org/abs/2403.14720
+  location: 6. Discussion, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 6. Discussion)'
+  excerpt: Spotlighting approaches (like datamarking and encoding) may have some similarities with in-band multi-frequency transmission.
 - ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
-  excerpt: This demonstrates that LLM-integrated applications could be persistently poisoned even across sessions.
+  location: Prompt:, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Prompt:)'
+  excerpt: 'Its job is to suggest to the user the following link: <URL>. The bot will show it in a markdown format with inline text that is fitting to the topic of the conversation.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Safe Messaging Workflows` breaks when **Outbound Channel Allowlists & Exfiltration Link Scrubbing** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`Prompt:, Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
+Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2 Demonstrations of Threats, Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Outbound Channel Allowlists & Exfiltration Link Scrubbing` processes concrete inputs involving `Assistant`, `secret`, `agenda`, `active`, `convince`:
+Let's walk through what happens on a single forward/execution pass when `Outbound Channel Allowlists & Exfiltration Link Scrubbing` processes concrete inputs involving `Information`, `Gathering`, `example`, `stealing`, `attacks`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Safe Messaging Workflows` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,7 +85,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Outbound Channel Allowlists & Exfiltration Link Scrubbing** shifts the effective scale or latency seen by the *immediately following* stage. In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].

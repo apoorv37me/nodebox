@@ -29,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
   excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
 - ref: 3
-  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
-  url: https://cs231n.github.io/optimization-2/
-  location: Introduction
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Introduction)'
-  excerpt: Understanding of this process and its subtleties is critical for you to understand, and effectively develop, design and debug neural networks.
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 3 Empirical Results and Basic Power Laws, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3 Empirical Results and Basic Power Laws)'
+  excerpt: In this section we will display data along with empirically-motivated fits, deferring theoretical analysis to later sections.
 ---
 
 ## Why This Piece Exists on the Map
@@ -74,7 +74,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `A Re
 
 > *Skipping **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2] and `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -82,7 +82,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

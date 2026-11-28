@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Token Prediction (MTP) Training Heads. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: Inspired by Gloeckle et al. (2024), we investigate and set a Multi-Token Prediction (MTP) objective for DeepSeek-V3, which extends the prediction scope to multiple future tokens at each position.
+  location: Summary of Core Evaluation Results, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Token Prediction (MTP) Training Heads. (Section: Summary of Core Evaluation Results)'
+  excerpt: Then, we present a Multi-Token Prediction (MTP) training objective, which we have observed to enhance the overall performance on evaluation benchmarks.
 - ref: 2
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
@@ -33,18 +33,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Training Objectives. (Section: A.1. DeepSeek-V3)'
   excerpt: The pre-training dataset contains a substantial amount of mathematical and code-related content, indicating that DeepSeek-V3-Base has been exposed to a significant volume of reasoning trace data.
 - ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 2.2. Multi-Token Prediction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.2. Multi-Token Prediction)'
-  excerpt: Additionally, we can also repurpose these MTP modules for speculative decoding to further improve the generation latency.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: Abstract, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Abstract)'
+  excerpt: We pretrain DeepSeek-V2 on a high-quality and multi-source corpus consisting of 8.1T tokens, and further perform Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) to fully unlock its potential.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Training Objectives` breaks when **Multi-Token Prediction (MTP) Training Heads** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`), the core mechanism governs how state and sensitivity transform across `Training Objectives` [1]:
+Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`Summary of Core Evaluation Results, Page 1`), the core mechanism governs how state and sensitivity transform across `Training Objectives` [1]:
 
 $$\mathcal{J}_{\text{multi-toke}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Multi-Token Prediction (MTP) Training Heads` processes concrete inputs involving `Illustration`, `Multi-Token`, `Prediction`, `implementation`, `complete`:
+Let's walk through what happens on a single forward/execution pass when `Multi-Token Prediction (MTP) Training Heads` processes concrete inputs involving `Reasoning`, `DeepSeek-V3`, `achieves`, `state-of-the-art`, `performance`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Training Objectives` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Multi-Token Prediction (MTP) Training Heads** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Multi-Token Prediction (MTP) Training Heads** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

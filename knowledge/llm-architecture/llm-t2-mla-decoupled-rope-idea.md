@@ -24,21 +24,21 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
-  excerpt: Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embedding (RoPE) (Su et al., 2024) for DeepSeek-V2.
+  location: 2. Architecture, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Decoupled RoPE Inside Latent KV Compression. (Section: 2. Architecture)'
+  excerpt: For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.1. Multi-Head Latent Attention, Page 1
   note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  excerpt: 'Ultimately, the attention queries ( **q** _𝑡_ , _𝑖_ ), keys ( **k** _𝑗_ , _𝑖_ ), and values ( **v**<sup>_𝐶_</sup> _𝑗_ , _𝑖_<sup>) are combined to yield the</sup> final attention output **u** _𝑡_ :'
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: 3.2.2 General form, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.2.2 General form)'
+  excerpt: 'A graphic illustration of RoPE is shown in Figure **(1)** . Applying our RoPE to self-attention in Equation (2), we obtain: <!-- Start of picture text --> q ⊺ m k n = ( R d Θ ,m W q x m )⊺( R d Θ ,n W k x n ) = x ⊺ W qR Θ d ,n−m W k x n (16)<br><!-- End of picture text -->'
 ---
 
 ## What Broke Before `Decoupled RoPE Inside Latent KV Compression` Existed?
@@ -49,7 +49,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Decoupled RoPE Inside Latent KV Compression**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.2. Low-Rank Key-Value Joint Compression, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `compressed`, `latent`, `vector` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2. Architecture, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `large`, `DeepSeek-V2`, `still`, `Transformer`, `architecture` collapses in practice.
 
 ---
 
@@ -69,7 +69,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Decoupled RoPE Inside Latent KV Compression` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `compressed`, `latent`, `vector` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `large`, `DeepSeek-V2`, `still`, `Transformer`, `architecture` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `compressed`, `latent`, `vector` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -83,7 +83,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.3 Properties of RoPE, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.2.2 General form, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

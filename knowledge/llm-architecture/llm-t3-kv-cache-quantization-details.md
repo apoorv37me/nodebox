@@ -19,30 +19,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
-  excerpt: This method makes lowprecision training highly sensitive to activation outliers, which can heavily degrade quantization accuracy.
-- ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 3 QLORA Finetuning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3 QLORA Finetuning)'
-  excerpt: Double Quantization helps reduce the memory footprint of quantization constants. More specifically, Double Quantization treats quantization constants _c_<sup>FP32</sup> 2 of the first quantization as inputs to a second quantization.
-- ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
   location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
   excerpt: Figure 3 intuitively illustrates how the KV joint compression in MLA reduces the KV cache.
+- ref: 2
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 1 Introduction)'
+  excerpt: While recent quantization methods can reduce the memory footprint of LLMs [14, 13, 18, 66], such techniques only work for inference and break down during training [65].
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.5.2. Compute Hardware)'
+  excerpt: In the existing process, we need to read 128 BF16 activation values (the output of the previous computation) from HBM (High Bandwidth Memory) for quantization, and the quantized FP8 values are then written back to HBM, only to be read again for MMA.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Inference Systems` breaks when **Per-Channel Key & Per-Token Value Quantization** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.2. Improved Precision from Quantization and Multiplication, Page 1`), the core mechanism governs how state and sensitivity transform across `Inference Systems` [1]:
+Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.1.2. Low-Rank Key-Value Joint Compression, Page 1`), the core mechanism governs how state and sensitivity transform across `Inference Systems` [1]:
 
 $$\mathcal{J}_{\text{kv-cache-q}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Per-Channel Key & Per-Token Value Quantization` processes concrete inputs involving `standard`, `practice`, `distribution`, `aligned`, `representable`:
+Let's walk through what happens on a single forward/execution pass when `Per-Channel Key & Per-Token Value Quantization` processes concrete inputs involving `compressed`, `latent`, `vector`, `denotes`, `compression`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Inference Systems` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Per-Channel Key & Per-Token Value Quantization** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Per-Channel Key & Per-Token Value Quantization** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -108,4 +108,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Per-Channel Key & Per-Token Value Quantization` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1].

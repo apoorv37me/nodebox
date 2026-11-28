@@ -24,9 +24,9 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 2.3 Relative position embedding, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 2.3 Relative position embedding)'
-  excerpt: However, instead of directly adding the position to the context representation, RoPE proposes to incorporate the relative position information by multiplying with the sinusoidal functions.
+  location: 3.4.3 Long-term decay of RoPE, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 3.4.3 Long-term decay of RoPE)'
+  excerpt: In Addition, we conduct experiments using the proposed RoPE with the linear attention of PerFormer Choromanski et al.
 - ref: 2
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
@@ -34,11 +34,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 3.5 Positional Encoding)'
   excerpt: That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2 _π_ to 10000 _·_ 2 _π_ .
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 3.1.4. Long Context Extension, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1.4. Long Context Extension)'
-  excerpt: YaRN was specifically applied to the decoupled shared key **k** _𝑡_<sup>_𝑅_as it is responsible for carrying RoPE (Su et al., 2024).For YaRN, we set the scale</sup> _𝑠_ to 40, _𝛼_ to 1, _𝛽_ to 32, and the target maximum context length to 160K.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2. Hyper-Parameters)'
+  excerpt: After the pre-training stage, we apply YaRN (Peng et al., 2023a) for context extension and perform two additional training phases, each comprising 1000 steps, to progressively expand the context window from 4K to 32K and then to 128K.
 ---
 
 ## What Broke Before `RoPE Frequency Scaling & Long-Context Extension` Existed?
@@ -49,7 +49,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **RoPE Frequency Scaling & Long-Context Extension**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`2.3 Relative position embedding, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `element`, `d-dimensional`, `vector`, `proposed`, `related` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.4.3 Long-term decay of RoPE, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `relative`, `distance`, `n_increases` collapses in practice.
 
 ---
 
@@ -69,7 +69,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `RoPE Frequency Scaling & Long-Context Extension` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `element`, `d-dimensional`, `vector`, `proposed`, `related` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `relative`, `distance`, `n_increases` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `position`, `dimension`, `positional` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -83,7 +83,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.1.4. Long Context Extension, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.2. Hyper-Parameters, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

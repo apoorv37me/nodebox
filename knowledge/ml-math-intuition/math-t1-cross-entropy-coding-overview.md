@@ -16,21 +16,21 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1 Entropy, Cross-Entropy, and KL Divergence
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Entropy as Wrong-Codebook Bit Penalty. (Section: 37.1 Entropy, Cross-Entropy, and KL Divergence)'
-  excerpt: 'We already encountered two of these ideas in the previous chapter: maximum likelihood minimizes a cross-entropy (Section 36.6.2.1), and the KL divergence is never negative (Section 36.4.2), a result known as Gibbs’ inequality.'
+  location: 37.1.2.3 Cross-Entropy
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Entropy as Wrong-Codebook Bit Penalty. (Section: 37.1.2.3 Cross-Entropy)'
+  excerpt: 'Maximum likelihood on discrete data does precisely this: its average negative log-likelihood is the cross-entropy from the empirical data distribution to the model (Section 36.6.2.1).'
 - ref: 2
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
   location: Softmax classifier
   note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: Softmax classifier)'
-  excerpt: In the probabilistic interpretation, we are therefore minimizing the negative log likelihood of the correct class, which can be interpreted as performing *Maximum Likelihood Estimation* (MLE).
+  excerpt: The full cross-entropy loss that involves the softmax function might look scary if you’re seeing it for the first time but it is relatively easy to motivate.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.2.3 Cross-Entropy
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 37.1.2.3 Cross-Entropy)'
-  excerpt: 'Maximum likelihood on discrete data does precisely this: its average negative log-likelihood is the cross-entropy from the empirical data distribution to the model (Section 36.6.2.1).'
+  location: 37.1 Entropy, Cross-Entropy, and KL Divergence
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 37.1 Entropy, Cross-Entropy, and KL Divergence)'
+  excerpt: 'We already encountered two of these ideas in the previous chapter: maximum likelihood minimizes a cross-entropy (Section 36.6.2.1), and the KL divergence is never negative (Section 36.4.2), a result known as Gibbs’ inequality.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Information Theory` | What Arrives | What `Cross-Entropy as Wrong-Codebook Bit Penalty` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `already`, `encountered`, `ideas`, `previous` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Adding`, `subtracting`, `inside`, `expectation` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Softmax`, `classifier`, `hence`, `minimizing` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Understanding`, `differences`, `formulations`, `outside` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Cross-Entropy as Wrong-Codebook Bit Penalty** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,7 +67,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Cro
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, the primary problem framing around `37.1 Entropy, Cross-Entropy, and KL Divergence` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, the primary problem framing around `37.1.2.3 Cross-Entropy` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Cross-Entropy as Wrong-Codebook Bit Penalty** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

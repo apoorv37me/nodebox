@@ -25,7 +25,7 @@ sources:
   url: https://arxiv.org/abs/2304.03442
   location: 4.1 Memory and Retrieval, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Recency, Importance & Relevance Memory Retrieval. (Section: 4.1 Memory and Retrieval)'
-  excerpt: 'UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA Generative Agents **Figure 6: The memory stream comprises a large number of observations that are relevant and irrelevant to the agent’s current situation.'
+  excerpt: The top-ranked memories that fit within the language model’s context window are included in the prompt. _Challenge:_ Generative agents, when equipped with only raw observational memory, struggle to generalize or make inferences.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -33,11 +33,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 3.1.1. DEEP MEMORY RETRIEVAL TASK (CONSISTENCY).)'
   excerpt: We introduce a new ‘deep memory retrieval’ (DMR) task based on the MSC dataset designed to test the consistency of a conversational agent.
 - ref: 3
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Memory and Retrieval)'
-  excerpt: The top-ranked memories that fit within the language model’s context window are included in the prompt. _Challenge:_ Generative agents, when equipped with only raw observational memory, struggle to generalize or make inferences.
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 1 Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
+  excerpt: In all implementations, the evaluation signal is amplified to natural language experience summaries which can be stored in long-term memory.
 ---
 
 ## What Broke Before `Recency, Importance & Relevance Memory Retrieval` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Recency, Importance & Relevance Memory Retrieval** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.1 Memory and Retrieval, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `October`, `November`, `Francisco`, `Generative`, `Agents` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.1 Memory and Retrieval, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `memory`, `query`, `example`, `student`, `discussing` collapses in practice.
 
 ---
 
@@ -68,7 +68,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Recency, Importance & Relevance Memory Retrieval` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `October`, `November`, `Francisco`, `Generative`, `Agents` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `memory`, `query`, `example`, `student`, `discussing` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Dataset`, `evaluate`, `MemGPT`, `fixed-context`, `baselines` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.1 Memory and Retrieval, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

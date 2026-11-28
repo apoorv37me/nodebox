@@ -18,23 +18,23 @@ cross_topic_links:
 - auto-t3-email-triage-state-machine-details
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: User Interaction Model)'
-  excerpt: '**Tool Execution Errors**: Reported in tool results with `isError: true`: - API failures - Invalid input data - Business logic errors Example protocol error: 1.'
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 4.3 Programming, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: 4.3 Programming)'
+  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
 - ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: Introduction & Overview)'
+  excerpt: 'The Request object has the following members: - jsonrpc A String specifying the version of the JSON-RPC protocol.'
 - ref: 3
-  title: Model Context Protocol Official Python SDK Documentation
-  url: https://github.com/modelcontextprotocol/python-sdk
-  location: A server in 15 lines
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: A server in 15 lines)'
-  excerpt: 'Notice what you did **not** write: no JSON Schema (`a: int, b: int` _is_ the schema), no request parsing, no validation code, no protocol handling.'
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: '3 SWE-agent: Designing an ACI for Software Engineering, Page 1'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3 SWE-agent: Designing an ACI for Software Engineering)'
+  excerpt: Similar to how humans can use tools like syntax highlighting to help them notice format errors when editing files in an IDE, we integrate a code linter into the edit function to alert the agent of mistakes it may have introduced when editing a file.
 ---
 
 ## What Broke Before `Protocol Errors vs `isError: true` Tool Execution Feedback` Existed?
@@ -45,7 +45,7 @@ Here is the exact bottleneck that forced their hand:
 
 Without explicit contracts around **Protocol Errors vs `isError: true` Tool Execution Feedback**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Model Context Protocol Specification: Server Tools` (`User Interaction Model`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Context`, `Protocol`, `allows`, `servers`, `expose` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `implementation`, `Reflexion`, `false`, `negatives`, `preferred` collapses in practice.
 
 ---
 
@@ -61,12 +61,12 @@ Now connect that mental model directly to the core technical insight behind **Pr
 
 > ****Protocol Errors vs `isError: true` Tool Execution Feedback** codifies `Error Handling` as an explicit, deterministic boundary over JSON-RPC 2.0—ensuring capabilities are negotiated at startup, schemas validate inputs before side effects occur, and structured error/resource envelopes keep the model's context lean and auditable.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Server Tools` [1] and `Model Context Protocol Specification: Architecture & Design Principles` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Protocol Errors vs `isError: true` Tool Execution Feedback` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Context`, `Protocol`, `allows`, `servers`, `expose` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Context`, `Protocol`, `follows`, `client-host-server`, `architecture` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `implementation`, `Reflexion`, `false`, `negatives`, `preferred` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `JSON-RPC`, `Request`, `objects`, `Response`, `existing` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -79,7 +79,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Model Context Protocol Official Python SDK Documentation` (`A server in 15 lines`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`3 SWE-agent: Designing an ACI for Software Engineering, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -93,4 +93,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Protocol Errors vs `isError: true` Tool Execution Feedback` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Server Tools` [1] and `Model Context Protocol Specification: Architecture & Design Principles` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2].

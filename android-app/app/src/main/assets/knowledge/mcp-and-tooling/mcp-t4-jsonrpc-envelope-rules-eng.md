@@ -20,7 +20,7 @@ sources:
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
   note: 'Primary evidence grounding the core mechanism and problem bounds of JSON-RPC 2.0 Request, Result & Notification Framing. (Section: Introduction & Overview)'
-  excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
+  excerpt: '``` --> {"jsonrpc": "2.0", "method": 1, "params": "bar"} <-- {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}, "id": null} ``` rpc call Batch, invalid JSON: ``` --> ['
 - ref: 2
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
@@ -28,11 +28,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Security Warning)'
   excerpt: These *requests* and *notifications* **MAY** be batched. - The server **SHOULD NOT** close the SSE stream before sending a JSON-RPC *response* per each received JSON-RPC *request*, unless the session expires.
 - ref: 3
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Initialization)'
-  excerpt: This also permits backwards compatibility with prior protocol versions that do not explicitly support JSON-RPC batches.
+  title: Model Context Protocol Official Python SDK Documentation
+  url: https://github.com/modelcontextprotocol/python-sdk
+  location: License
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: License)'
+  excerpt: We are passionate about supporting contributors of all levels of experience and would love to see you get involved in the project.
 ---
 
 ## From Clean Equations to Production Reality
@@ -69,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `jsonrpc`, `method`, `subtract`, `params`, `result` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `jsonrpc`, `method`, `params`, `error`, `message` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -87,7 +87,7 @@ When deploying or modifying **JSON-RPC 2.0 Request, Result & Notification Framin
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [1], `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2], and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [1], `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2], and `Model Context Protocol Official Python SDK Documentation` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Wire Protocol` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

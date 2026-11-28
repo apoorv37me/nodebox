@@ -20,19 +20,19 @@ sources:
   url: https://arxiv.org/abs/2205.14135
   location: 1 Introduction, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of FlashAttention SRAM Tiling & IO Complexity. (Section: 1 Introduction)'
-  excerpt: In each block, FlashAttention loops over blocks of **Q** matrix (blue arrows), loading them to SRAM, and writing the output of the attention computation back to HBM.
+  excerpt: The on-chip SRAM is an order of magnitude faster than HBM but many orders of magnitude smaller in size. As compute has gotten faster relative to memory speed [61, 62, 63], operations are increasingly bottlenecked by memory (HBM) accesses.
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: . , ℓ𝑇𝑟_ of size _𝐵𝑟_ each, divide _𝑚_ into _𝑇𝑟_ blocks _𝑚_ 1 _, .
+  excerpt: 'For vectors _𝑥_<sup>(1)</sup> _, 𝑥_<sup>(2)</sup> ∈ R<sup>_𝐵_</sup> , we can decompose the softmax of the concatenated _𝑥_ = _𝑥_<sup>(1)</sup> _𝑥_<sup>(2)</sup> ∈ R<sup>2</sup><sup>_𝐵_</sup> as: _𝑚_ ( _𝑥_ ) = _𝑚_ ('
 - ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, Page 1'
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: FlashAttention: Fast and Memory-Efficient Exact Attention with IO)'
-  excerpt: We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM.
+  location: '3.2 Analysis: IO Complexity of FlashAttention, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2 Analysis: IO Complexity of FlashAttention)'
+  excerpt: 'Moreover, larger block size will not fit into the small SRAM size. We extend FlashAttention to approximate attention: we propose block-sparse FlashAttention, whose IO complexity is smaller than FlashAttention by a factor proportional to the sparsity.'
 ---
 
 ## From Clean Equations to Production Reality
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `argue`, `missing`, `principle`, `making`, `attention` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Faster`, `Training`, `FlashAttention`, `trains`, `Transformer` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

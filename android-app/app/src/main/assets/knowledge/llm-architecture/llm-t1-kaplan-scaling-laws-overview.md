@@ -28,9 +28,9 @@ sources:
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: Throughout we will observe precise power-law scalings for performance as a function of training time, context length, dataset size, model size, and compute budget.
+  location: 1.2 Summary of Scaling Laws, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1.2 Summary of Scaling Laws)'
+  excerpt: 'For large models trained with a limited dataset with early stopping: - 3We also observe an empirical power-law trend with the training compute _C_ (Figure 1) while training at fixed batch - size, but it is the trend with _C_ min that should be used to make predictions.'
 ---
 
 ## Why This Piece Exists on the Map

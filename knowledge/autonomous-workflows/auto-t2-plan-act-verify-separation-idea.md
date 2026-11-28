@@ -13,9 +13,7 @@ prerequisites:
 - auto-t2-deterministic-router-first-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
-- auto-t2-hybrid-episodic-recall-idea
 - auto-t2-tool-output-provenance-tags-idea
-- auto-t3-hybrid-episodic-recall-details
 - auto-t3-plan-act-verify-separation-details
 - auto-t3-tool-output-provenance-tags-details
 cross_topic_links: []
@@ -23,9 +21,9 @@ sources:
 - ref: 1
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 2 Related work, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: 2 Related work)'
-  excerpt: AlphaCode, Self-Debugging and CodeRL are effective in fixing less-complex program bugs, but they rely upon ground truth test cases that invalidate pass@1 eligibility, and do not use self-reflection to bridge the gap between error identification and implementation improvement.
+  location: 4.3 Programming, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: 4.3 Programming)'
+  excerpt: Aside from the unit test suite component, the setup for the learning loop for a Reflexion programming agent is identical to the reasoning and decision-making agents with a max memory limit of 1 experience.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Separating Generation from Independent Verification** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`2 Related work, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `decider`, `reason`, `several`, `generations`, `retry` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `filter`, `syntactically`, `valid`, `statements`, `attempting` collapses in practice.
 
 ---
 
@@ -68,7 +66,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Separating Generation from Independent Verification` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `decider`, `reason`, `several`, `generations`, `retry` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `filter`, `syntactically`, `valid`, `statements`, `attempting` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Self-knowledge`, `questions`, `introduction`, `yourself`, `Describe` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 

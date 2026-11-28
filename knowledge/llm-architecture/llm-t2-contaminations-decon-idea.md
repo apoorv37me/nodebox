@@ -13,23 +13,21 @@ prerequisites:
 - llm-t2-web-crawl-deduplication-idea
 - llm-t2-why-sqrt-dk
 leads_to:
-- llm-t2-32b-serving-throughput-idea
-- llm-t3-32b-serving-throughput-details
 - llm-t3-contaminations-decon-details
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 3.4 Deduplication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of N-Gram Decontamination & Benchmark Integrity. (Section: 3.4 Deduplication)'
-  excerpt: We chose to collect each document’s 5-grams, obtained using an English word tokenizer [57], and computed MinHashes using 112 hash functions in total, split into 14 buckets of 8 hashes each — targeting documents that are at least 75% similar.
+  location: 3.1 Experimental setup, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of N-Gram Decontamination & Benchmark Integrity. (Section: 3.1 Experimental setup)'
+  excerpt: Evaluation was performed using the `lighteval` library. We aimed to select a set of benchmarks that would provide good signal at the relatively small scale of our data ablations.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: Abstract, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: Abstract)'
-  excerpt: Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots.
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 1 Introduction)'
+  excerpt: As such, we highlight that model-based evaluation while providing a cheap alternative to human-annotation also has its uncertainties.
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -46,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **N-Gram Decontamination & Benchmark Integrity**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`3.4 Deduplication, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `aggregators`, `mirrors`, `templated`, `pages`, `otherwise` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`3.1 Experimental setup, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Evaluation`, `performed`, `lighteval`, `library`, `aimed` collapses in practice.
 
 ---
 
@@ -66,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `N-Gram Decontamination & Benchmark Integrity` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `aggregators`, `mirrors`, `templated`, `pages`, `otherwise` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `QLORA`, `Efficient`, `Finetuning`, `Quantized`, `Dettmers` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Evaluation`, `performed`, `lighteval`, `library`, `aimed` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `QLORA`, `introduces`, `multiple`, `innovations`, `designed` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

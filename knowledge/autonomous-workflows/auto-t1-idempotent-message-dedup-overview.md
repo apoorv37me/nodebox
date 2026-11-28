@@ -10,9 +10,7 @@ prerequisites:
 - auto-t1-cfg-pushdown-grammars-overview
 - auto-t1-react-event-loops-overview
 leads_to:
-- auto-t1-exponential-retry-jitter-overview
 - auto-t1-loop-budget-breakers-overview
-- auto-t2-exponential-retry-jitter-idea
 - auto-t2-idempotent-message-dedup-idea
 - auto-t2-loop-budget-breakers-idea
 cross_topic_links: []
@@ -20,21 +18,21 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.
+  location: 3.1. MemGPT for conversational agents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 3.1. MemGPT for conversational agents)'
+  excerpt: Can it remember relevant facts, preferences, and events from past interactions to maintain coherence? (2) Does MemGPT produce more engaging dialogue by taking advantage of memory?
 - ref: 2
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Resumability and Redelivery)'
-  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
-- ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 3.1 Injection Methods, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1 Injection Methods)'
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 3.1 Injection Methods)'
   excerpt: '**User-Driven Injections.** There could be even simpler techniques for injection by tricking the users themselves into entering the malicious prompt.'
+- ref: 3
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: '``` --> {"jsonrpc": "2.0", "method": 1, "params": "bar"} <-- {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}, "id": null} ``` rpc call Batch, invalid JSON: ``` --> ['
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Safe Messaging Workflows` | What Arrives | What `Message-ID Ledgers & Exactly-Once Event Processing` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Comparing`, `context`, `lengths`, `commonly` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Accuracy`, `ROUGE-L`, `GPT-3`, `Turbo` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `client`, `remain`, `connected`, `multiple` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `User-Driven`, `Injections`, `simpler`, `techniques` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Message-ID Ledgers & Exactly-Once Event Processing** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Mes
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `2.3. Function executor (handling of completion tokens ), Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `3.1. MemGPT for conversational agents, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Message-ID Ledgers & Exactly-Once Event Processing** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `JSON-RPC 2.0 Specification (JSON-RPC Working Group)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

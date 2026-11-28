@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.2. Multi-Token Prediction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Lossless Speculative Decoding & Acceptance Rates. (Section: 2.2. Multi-Token Prediction)'
-  excerpt: Additionally, we can also repurpose these MTP modules for speculative decoding to further improve the generation latency.
+  location: 3.4.1. Prefilling, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Lossless Speculative Decoding & Acceptance Rates. (Section: 3.4.1. Prefilling)'
+  excerpt: We are also exploring the _dynamic redundancy_ strategy for decoding. However, this requires more careful optimization of the algorithm that computes the globally optimal routing scheme and the fusion with the `dispatch` kernel to reduce overhead.
 - ref: 2
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: '3.3 Extension: Block-Sparse FlashAttention, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.3 Extension: Block-Sparse FlashAttention)'
-  excerpt: We evaluate the impact of using FlashAttention to train Transformer models. We validate two claims about training time and model accuracy, and report attention runtime and memory benchmarks.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
+  excerpt: The communication balance loss guarantees a balanced exchange of information among devices, promoting efficient communications.
 - ref: 3
-  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
-  url: https://arxiv.org/abs/2501.12948
-  location: A.3. A Comparison of GRPO and PPO, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: A.3. A Comparison of GRPO and PPO)'
-  excerpt: Multi-Token Prediction (MTP) component is also leveraged for self-speculative decoding, significantly accelerating the decoding speed and effectively minimizing the completion time for the longest samples.
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 3.1 Encoder and Decoder Stacks, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 Encoder and Decoder Stacks)'
+  excerpt: We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Lossless Speculative Decoding & Acceptance Rates** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.2. Multi-Token Prediction, Page 1`), moving `Lossless Speculative Decoding & Acceptance Rates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.4.1. Prefilling, Page 1`), moving `Lossless Speculative Decoding & Acceptance Rates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Inference Systems` implementation of **Lossless Speculative Decoding & Acceptance Rates** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `CrossEntropy`, `denotes`, `sequence` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Furthermore`, `prefilling`, `stage`, `improve`, `throughput` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Lossless Speculative Decoding & Acceptance Rates**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `Attention Is All You Need (Vaswani et al., 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Inference Systems` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

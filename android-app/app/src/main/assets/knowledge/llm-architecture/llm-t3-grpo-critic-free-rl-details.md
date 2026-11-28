@@ -19,17 +19,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: A.2. Conventional Post-Training Paradigm, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: A.2. Conventional Post-Training Paradigm)'
+  excerpt: Group Relative Policy Optimization (GRPO) (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeek-R1-Zero and DeepSeek-R1.
+- ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
   location: 4.2. Reinforcement Learning, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Group Relative Policy Optimization (GRPO). (Section: 4.2. Reinforcement Learning)'
+  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 4.2. Reinforcement Learning)'
   excerpt: '**Reinforcement Learning Algorithm.** In order to save the training costs of RL, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model that is typically with the same size as the policy model, and estimates the baseline from group scores instead.'
-- ref: 2
-  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
-  url: https://arxiv.org/abs/2501.12948
-  location: 2.1. Group Relative Policy Optimization, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: 2.1. Group Relative Policy Optimization)'
-  excerpt: '._ , _𝑟𝐺_ } corresponding to the outputs within each group:'
 - ref: 3
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
@@ -42,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Reasoning & RL` breaks when **Group Relative Policy Optimization (GRPO)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`4.2. Reinforcement Learning, Page 1`), the core mechanism governs how state and sensitivity transform across `Reasoning & RL` [1]:
+Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`A.2. Conventional Post-Training Paradigm, Page 1`), the core mechanism governs how state and sensitivity transform across `Reasoning & RL` [1]:
 
 $$\mathcal{J}_{\text{grpo-criti}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Group Relative Policy Optimization (GRPO)` processes concrete inputs involving `Reinforcement`, `Learning`, `Algorithm`, `order`, `training`:
+Let's walk through what happens on a single forward/execution pass when `Group Relative Policy Optimization (GRPO)` processes concrete inputs involving `sequential`, `application`, `combines`, `complementary`, `strengths`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Reasoning & RL` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,7 +87,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Group Relative Policy Optimization (GRPO)** shifts the effective scale or latency seen by the *immediately following* stage. In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
@@ -108,4 +108,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Group Relative Policy Optimization (GRPO)` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1].

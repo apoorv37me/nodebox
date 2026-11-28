@@ -28,9 +28,9 @@ sources:
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization.
+  location: 2.2.1. Basic Architecture, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.2.1. Basic Architecture)'
+  excerpt: <!-- Start of picture text --> 𝑁𝑠 𝑁𝑟<br>h 𝑡 ′ = u 𝑡 + ∑︁ FFN 𝑖 ( 𝑠 ) ( u 𝑡 ) + ∑︁ 𝑔𝑖 , 𝑡 FFN 𝑖 ( 𝑟 ) ( u 𝑡 ), (20)<br>𝑖 =1 𝑖 =1<br><!-- End of picture text --> <!-- Start of picture text --> 𝑠𝑖 , 𝑡 , 𝑠𝑖 , 𝑡 ∈ Topk({ 𝑠 𝑗
 ---
 
 ## Why This Piece Exists on the Map

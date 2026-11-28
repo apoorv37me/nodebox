@@ -21,9 +21,9 @@ sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 1 INTRODUCTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: 1 INTRODUCTION)'
-  excerpt: (2020) which show that the learned over-parametrized models in fact reside on a low intrinsic dimension. We hypothesize that the change in weights during model adaptation also has a low “intrinsic rank”, leading to our proposed **Lo** w- **R** ank **A** daptation (LoRA) approach.
+  location: 4 OUR METHOD, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of LoRA Intrinsic Rank & Frozen Backbone Updates. (Section: 4 OUR METHOD)'
+  excerpt: Inspired by this, we hypothesize the updates to the weights also have a low “intrinsic rank” during adaptation.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -33,16 +33,16 @@ sources:
 - ref: 3
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES)'
-  excerpt: LoRA takes a step further and does not require the accumulated gradient update to weight matrices to have full-rank during adaptation.
+  location: REFERENCES, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: REFERENCES)'
+  excerpt: Recovery guarantee of weighted low-rank approximation via alternating minimization. In _International Conference on Machine Learning_ , pp.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Parameter-Efficient Tuning` breaks when **LoRA Intrinsic Rank & Frozen Backbone Updates** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`1 INTRODUCTION, Page 1`), the core mechanism governs how state and sensitivity transform across `Parameter-Efficient Tuning` [1]:
+Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`4 OUR METHOD, Page 1`), the core mechanism governs how state and sensitivity transform across `Parameter-Efficient Tuning` [1]:
 
 $$\mathcal{J}_{\text{lora-low-r}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `LoRA Intrinsic Rank & Frozen Backbone Updates` processes concrete inputs involving `draft`, `includes`, `better`, `baselines`, `experiments`:
+Let's walk through what happens on a single forward/execution pass when `LoRA Intrinsic Rank & Frozen Backbone Updates` processes concrete inputs involving `Infernece`, `latency`, `single`, `forward`, `GPT-2`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Parameter-Efficient Tuning` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

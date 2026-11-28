@@ -20,30 +20,30 @@ cross_topic_links:
 - llm-t2-z-loss-router-stability-idea
 sources:
 - ref: 1
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
-- ref: 2
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.4.2 KL Divergence Between Gaussians
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: Notice that the direction sampling from the wide Gaussian is four times noisier than its reverse, meaning it requires sixteen times as many samples to reach the same accuracy.
-- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
   location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.1 ADAM’S UPDATE RULE)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 2.1 ADAM’S UPDATE RULE)'
   excerpt: Since _α_ sets (an upper bound of) the magnitude of steps in parameter space, we can often deduce the right order of magnitude of _α_ such that optima can be reached from _θ_ 0 within some number of iterations.
+- ref: 2
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
+  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
+- ref: 3
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 4 Direct Preference Optimization, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4 Direct Preference Optimization)'
+  excerpt: Now that we have the probability of human preference data in terms of the optimal policy rather than the reward model, we can formulate a maximum likelihood objective for a parametrized policy _πθ_ .
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Probability & Gradients` breaks when **Importance Sampling & Clipped Likelihood Ratios** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1`), the core mechanism governs how state and sensitivity transform across `Probability & Gradients` [1]:
+Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`), the core mechanism governs how state and sensitivity transform across `Probability & Gradients` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -64,7 +64,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Importance Sampling & Clipped Likelihood Ratios` processes concrete inputs involving `Start`, `picture`, `denote`, `element-wise`, `multiplication`:
+Let's walk through what happens on a single forward/execution pass when `Importance Sampling & Clipped Likelihood Ratios` processes concrete inputs involving `common`, `scenarios`, `since`, `effective`, `magnitude`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Probability & Gradients` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -88,10 +88,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Importance Sampling & Clipped Likelihood Ratios** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Importance Sampling & Clipped Likelihood Ratios** shifts the effective scale or latency seen by the *immediately following* stage. In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -109,4 +109,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Importance Sampling & Clipped Likelihood Ratios` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1].

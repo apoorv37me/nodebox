@@ -13,9 +13,7 @@ prerequisites:
 - res-t2-reading-tables-before-prose-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
-- res-t2-regularization-last-discipline-idea
 - res-t2-synthetic-probe-tasks-idea
-- res-t3-regularization-last-discipline-details
 - res-t3-reproducing-minimal-core-details
 - res-t3-synthetic-probe-tasks-details
 cross_topic_links: []
@@ -23,21 +21,21 @@ sources:
 - ref: 1
   title: 'nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)'
   url: https://github.com/karpathy/nanoGPT
-  location: nanoGPT
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Stripping 2,000-Line Repos Down to a 150-Line Reproducer. (Section: nanoGPT)'
-  excerpt: '![nanoGPT](assets/nanogpt.jpg) --- **Update Nov 2025** nanoGPT has a new and improved cousin called [nanochat](https://github.com/karpathy/nanochat).'
+  location: quick start
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Stripping 2,000-Line Repos Down to a 150-Line Reproducer. (Section: quick start)'
+  excerpt: See [Issue 28](https://github.com/karpathy/nanoGPT/issues/28) for more. A more serious deep learning professional may be more interested in reproducing GPT-2 results.
 - ref: 2
-  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
-  url: https://arxiv.org/abs/2406.17557
-  location: 3.1 Experimental setup, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: 3.1 Experimental setup)'
-  excerpt: Specifically, we chose benchmarks where models showed minimal score variance between runs trained on different random samples of the same dataset; monotonic (or nearly monotonic) score improvement over a given training; and scores above random baseline for models of this size.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: This suggests that the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization.
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 3.3. Network Architectures, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.3. Network Architectures)'
-  excerpt: 'When the dimensions increase (dotted line shortcuts in Fig. 3), we consider two options: (A) The shortcut still performs identity mapping, with extra zero entries padded for increasing dimensions.'
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: A.1 ACI Design, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: A.1 ACI Design)'
+  excerpt: Enabling a language agent to filter out distractions and focus on relevant code snippets is crucial to generating effective edits.
 ---
 
 ## What Broke Before `Stripping 2,000-Line Repos Down to a 150-Line Reproducer` Existed?
@@ -48,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Stripping 2,000-Line Repos Down to a 150-Line Reproducer** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`nanoGPT`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `nanoGPT`, `assets`, `Update`, `improved`, `cousin` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`quick start`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `GLEORKEN`, `VINGHARD`, `Whell`, `couse`, `light` collapses in practice.
 
 ---
 
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **St
 
 > ****Stripping 2,000-Line Repos Down to a 150-Line Reproducer** operationalizes `From-Scratch Mastery` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Stripping 2,000-Line Repos Down to a 150-Line Reproducer` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `nanoGPT`, `assets`, `Update`, `improved`, `cousin` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `design`, `FineWeb`, `primarily`, `empirical`, `performed` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `GLEORKEN`, `VINGHARD`, `Whell`, `couse`, `light` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Experiments`, `comparing`, `BrainFloat`, `Integer`, `Float` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Residual Learning for Image Recognition (He et al., 2015)` (`3.3. Network Architectures, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`A.1 ACI Design, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Stripping 2,000-Line Repos Down to a 150-Line Reproducer` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].

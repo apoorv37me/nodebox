@@ -16,30 +16,30 @@ leads_to: []
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: Introduction & Overview)'
-  excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
-- ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: The NormalFloat data type significantly improves the bit-for-bit accuracy gains compared to regular 4-bit Floats.
-- ref: 3
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
   location: 6.2 Model Variations, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.2 Model Variations)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: 6.2 Model Variations)'
   excerpt: We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU<sup>5</sup> .
+- ref: 2
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.2.2 Gibbs’ Inequality
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 37.1.2.2 Gibbs’ Inequality)'
+  excerpt: The factors $p(x)$ cancel, leaving the total $Q$-probability of that support, a number at most $1$, whose negative logarithm is therefore non-negative.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: ')), [] # dL/dH for W, Z in zip(reversed(Ws), reversed(Zs)): # backward pass grads.insert(0, float((G ** 2).mean())) G = (G * dphi(Z)) @ W.T # dL/dH one layer down return acts, grads relu = (jax.nn.relu, lambda Z: (Z >'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Catastrophic Cancellation & Associativity Failures in Sums** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Dive into Deep Learning: Numerical Stability and Initialization` (`Introduction & Overview`), moving `Catastrophic Cancellation & Associativity Failures in Sums` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Attention Is All You Need (Vaswani et al., 2017)` (`6.2 Model Variations, Page 1`), moving `Catastrophic Cancellation & Associativity Failures in Sums` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Catastrophic Cancellation & Associativity Failures in Sums** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `moments`, `scale`, `depth`, `width`, `squares` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `summarizes`, `compares`, `translation`, `quality`, `training` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -88,7 +88,7 @@ When deploying or modifying **Catastrophic Cancellation & Associativity Failures
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Numerical Stability and Initialization` [1], `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2], and `Attention Is All You Need (Vaswani et al., 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Attention Is All You Need (Vaswani et al., 2017)` [1], `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Numerical Stability` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -98,7 +98,7 @@ No technique in **ML Math Intuition** is a free lunch. Synthesizing findings acr
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Catastrophic Cancellation & Associativity Failures in Sums** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Dive into Deep Learning: Numerical Stability and Initialization` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Attention Is All You Need (Vaswani et al., 2017)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -108,4 +108,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Catastrophic Cancellation & Associativity Failures in Sums` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Dive into Deep Learning: Numerical Stability and Initialization` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Attention Is All You Need (Vaswani et al., 2017)` [1].

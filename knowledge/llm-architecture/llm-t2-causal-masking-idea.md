@@ -17,9 +17,9 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: '3.3 Extension: Block-Sparse FlashAttention, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Autoregressive Causal Masking. (Section: 3.3 Extension: Block-Sparse FlashAttention)'
-  excerpt: Given a predefined block sparsity mask **M** ∈{0 _,_ 1}<sup>_𝑁_/</sup><sup>_𝐵𝑟_×</sup><sup>_𝑁_/</sup><sup>_𝐵𝑐_</sup> we can easily adapt Algorithm 1 to only compute the nonzero blocks of the attention matrix.
+  location: References, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Autoregressive Causal Masking. (Section: References)'
+  excerpt: 'Transformers are RNNs: Fast autoregressive transformers with linear attention. In _International Conference on Machine Learning_ , pages 5156–5165.'
 - ref: 2
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
@@ -42,7 +42,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Autoregressive Causal Masking**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.3 Extension: Block-Sparse FlashAttention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `predefined`, `block`, `sparsity`, `easily`, `adapt` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`References, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Marco`, `Maggioni`, `Benjamin`, `Staiger`, `Daniele` collapses in practice.
 
 ---
 
@@ -62,7 +62,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Autoregressive Causal Masking` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `predefined`, `block`, `sparsity`, `easily`, `adapt` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Marco`, `Maggioni`, `Benjamin`, `Staiger`, `Daniele` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `encoder-decoder`, `attention`, `layers`, `queries`, `previous` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 

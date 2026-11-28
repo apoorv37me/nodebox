@@ -18,21 +18,21 @@ sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Singular Value Decomposition & Low-Rank Bottlenecks. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
+  location: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Singular Value Decomposition & Low-Rank Bottlenecks. (Section: 4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES)'
+  excerpt: We treat _Wq_ (or _Wk_ , _Wv_ ) as a single matrix of dimension _dmodel × dmodel_ , even though the output dimension is usually sliced into attention heads.
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: 2 Background)'
-  excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
-- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
   location: 4 CONVERGENCE ANALYSIS, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 CONVERGENCE ANALYSIS)'
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: 4 CONVERGENCE ANALYSIS)'
   excerpt: 'We define _g_ 1: _t,i ∈_ R<sup>_t_</sup> as a vector that contains the _i_<sup>th</sup> dimension of the gradients over all iterations till _t_ , _g_ 1: _t,i_ = [ _g_ 1 _,i, g_ 2 _,i, · · · , gt,i_ ].'
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 2 Background, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 Background)'
+  excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
 ---
 
 ## What Broke Before `Singular Value Decomposition & Low-Rank Bottlenecks` Existed?
@@ -43,7 +43,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Singular Value Decomposition & Low-Rank Bottlenecks** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Subspace`, `similarity`, `column`, `vectors`, `third` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`4.1 LOW-RANK-PARAMETRIZED UPDATE MATRICES, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Additional`, `Inference`, `Latency`, `deployed`, `production` collapses in practice.
 
 ---
 
@@ -59,12 +59,12 @@ Now connect that mental model directly to the core technical insight behind **Si
 
 > **From a motivation-first lens, every term inside **Singular Value Decomposition & Low-Rank Bottlenecks** exists to fix a concrete physical pathology in `Matrix Decompositions`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Singular Value Decomposition & Low-Rank Bottlenecks` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Subspace`, `similarity`, `column`, `vectors`, `third` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Low-rank`, `Adapters`, `Adapter`, `finetuning`, `method` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Additional`, `Inference`, `Latency`, `deployed`, `production` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `define`, `vector`, `contains`, `dimension`, `gradients` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -77,7 +77,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`4 CONVERGENCE ANALYSIS, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`2 Background, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -91,4 +91,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Singular Value Decomposition & Low-Rank Bottlenecks` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2].

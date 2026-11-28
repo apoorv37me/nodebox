@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1 Entropy, Cross-Entropy, and KL Divergence
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Entropy as Wrong-Codebook Bit Penalty. (Section: 37.1 Entropy, Cross-Entropy, and KL Divergence)'
-  excerpt: 'We already encountered two of these ideas in the previous chapter: maximum likelihood minimizes a cross-entropy (Section 36.6.2.1), and the KL divergence is never negative (Section 36.4.2), a result known as Gibbs’ inequality.'
+  location: 37.1.3.1 The Irreducible Loss
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Entropy as Wrong-Codebook Bit Penalty. (Section: 37.1.3.1 The Irreducible Loss)'
+  excerpt: 'Three cases illustrate what it implies: - A model that predicts the uniform distribution suffers a cross-entropy of $\ln k$ on every input regardless of the labels, giving the familiar $2.30$ nats for $k = 10$.'
 - ref: 2
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
   location: Softmax classifier
   note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: Softmax classifier)'
-  excerpt: In the probabilistic interpretation, we are therefore minimizing the negative log likelihood of the correct class, which can be interpreted as performing *Maximum Likelihood Estimation* (MLE).
+  excerpt: The full cross-entropy loss that involves the softmax function might look scary if you’re seeing it for the first time but it is relatively easy to motivate.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.2.3 Cross-Entropy
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.2.3 Cross-Entropy)'
-  excerpt: 'Maximum likelihood on discrete data does precisely this: its average negative log-likelihood is the cross-entropy from the empirical data distribution to the model (Section 36.6.2.1).'
+  location: 37.1.3.1 The Irreducible Loss
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.3.1 The Irreducible Loss)'
+  excerpt: The inner expectation over $y$ is the cross-entropy $\textrm{CE}(p(\cdot \mid \mathbf{x}), q(\cdot \mid \mathbf{x}))$, so the decomposition Equation 37.1.5 applies pointwise at every $\mathbf{x}$ (all entropies are finite, at most $\log k$).
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Information Theory` breaks when **Cross-Entropy as Wrong-Codebook Bit Penalty** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1 Entropy, Cross-Entropy, and KL Divergence`), the core mechanism governs how state and sensitivity transform across `Information Theory` [1]:
+Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.1 The Irreducible Loss`), the core mechanism governs how state and sensitivity transform across `Information Theory` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Cross-Entropy as Wrong-Codebook Bit Penalty` processes concrete inputs involving `already`, `encountered`, `ideas`, `previous`, `chapter`:
+Let's walk through what happens on a single forward/execution pass when `Cross-Entropy as Wrong-Codebook Bit Penalty` processes concrete inputs involving `Proof`, `Condition`, `mathbf`, `inner`, `expectation`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Information Theory` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

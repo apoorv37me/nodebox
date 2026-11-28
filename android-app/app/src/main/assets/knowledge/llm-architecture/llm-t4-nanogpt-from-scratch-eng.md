@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: 'nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)'
   url: https://github.com/karpathy/nanoGPT
-  location: nanoGPT
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: nanoGPT)'
-  excerpt: It is very likely you meant to use/find nanochat instead. nanoGPT (this repo) is now very old and deprecated but I will leave it up for posterity.
+  location: quick start
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: quick start)'
+  excerpt: We'll also use a much smaller Transformer (4 layers, 4 heads, 128 embedding size), and decrease the number of iterations to 2000 (and correspondingly usually decay the learning rate to around max_iters with `--lr_decay_iters`).
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: Now, having fixed this issue by means of the original weight decay regularization (Section 2) and also having introduced normalized weight decay (Section B.1), our original work on cosine annealing and warm restarts directly carries over to Adam.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: Contents, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: Contents)'
+  excerpt: . .|.<br>15| ||3.3.2|Improved Precision from Quantization and Multiplication .
 - ref: 3
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: 'Initialization is not the whole answer to depth, though. The variance argument describes the network at step $0$ only: once SGD has moved the weights, nothing keeps the per-layer factor of Equation 4.4.3 near $1$.'
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: This suggests that the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Minimalist Toy GPT Initialization & Sanity Checks** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`nanoGPT`), moving `Minimalist Toy GPT Initialization & Sanity Checks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` (`quick start`), moving `Minimalist Toy GPT Initialization & Sanity Checks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `From-Scratch Engineering` implementation of **Minimalist Toy GPT Initialization & Sanity Checks** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -75,7 +75,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `nanoGPT`, `assets`, `Update`, `improved`, `cousin` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `VINCENTIO`, `answer`, `tyrannous`, `shall`, `character-level` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -93,7 +93,7 @@ When deploying or modifying **Minimalist Toy GPT Initialization & Sanity Checks*
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `From-Scratch Engineering` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -11,56 +11,38 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-host-client-server-bus-eng
 leads_to:
-- mcp-t4-aci-windowed-viewing-eng
-- mcp-t4-annotated-audience-content-eng
-- mcp-t4-argument-autocompletion-eng
-- mcp-t4-cursor-pagination-eng
-- mcp-t4-deterministic-unit-mocking-eng
-- mcp-t4-graceful-shutdown-sigterm-eng
 - mcp-t4-human-in-the-loop-consent-eng
-- mcp-t4-idempotent-local-mutations-eng
-- mcp-t4-mime-sniffer-safety-eng
-- mcp-t4-offline-airgapped-mcp-eng
-- mcp-t4-progress-tokens-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng
-- mcp-t4-rug-pull-dynamic-lists-eng
-- mcp-t4-sqlite-readonly-mcp-server-eng
-- mcp-t4-stateful-session-handles-eng
-- mcp-t4-symlink-escape-prevention-eng
-- mcp-t4-timeout-backpressure-eng
-- mcp-t4-tool-description-token-budget-eng
 - mcp-t4-tool-schema-contracts-eng
-- mcp-t4-toolformer-self-supervision-eng
-- mcp-t4-version-skew-fallbacks-eng
 cross_topic_links:
 - auto-t4-prompt-injection-and-messaging-eng
 sources:
 - ref: 1
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Server Tools, Resources & Agent-Computer Interfaces. (Section: 1 Introduction)'
-  excerpt: Figure 2 illustrates how ACIs provide LM agents with important functionality to interface with computers, similar to how code editors also help humans use computers more effectively.
+  location: '3 SWE-agent: Designing an ACI for Software Engineering, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Server Tools, Resources & Agent-Computer Interfaces. (Section: 3 SWE-agent: Designing an ACI for Software Engineering)'
+  excerpt: Similar to how humans can use tools like syntax highlighting to help them notice format errors when editing files in an IDE, we integrate a code linter into the edit function to alert the agent of mistakes it may have introduced when editing a file.
 - ref: 2
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: User Interaction Model)'
-  excerpt: However, implementations are free to expose tools through any interface pattern that suits their needs—the protocol itself does not mandate any specific user interaction model.
+  title: Model Context Protocol Official Python SDK Documentation
+  url: https://github.com/modelcontextprotocol/python-sdk
+  location: A server in 15 lines
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: A server in 15 lines)'
+  excerpt: '@mcp.tool() def add(a: int, b: int) -> int: """Add two numbers.""" return a + b @mcp.resource("greeting://{name}") def greeting(name: str) -> str: """Greet someone by name.""" return f"Hello,'
 - ref: 3
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Capability Negotiation
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Capability Negotiation)'
-  excerpt: 'MCP is built on several key design principles that inform its architecture and implementation: 1.'
+  title: 'Model Context Protocol Specification: Server Resources'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  location: User Interaction Model
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: User Interaction Model)'
+  excerpt: The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Server Tools, Resources & Agent-Computer Interfaces** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`1 Introduction, Page 1`), moving `Server Tools, Resources & Agent-Computer Interfaces` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`3 SWE-agent: Designing an ACI for Software Engineering, Page 1`), moving `Server Tools, Resources & Agent-Computer Interfaces` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Returning JSON-RPC protocol errors (`-32603`) when a user command fails hides the error message from the LLM in many host runtimes; recoverable domain errors (syntax failure, missing row) must return `result: { isError: true, content: [...] }` so the agent can self-correct.
 
@@ -91,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `GPT-4`, `Turbo`, `SWE-agent`, `solves`, `SWE-bench` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Similar`, `humans`, `tools`, `syntax`, `highlighting` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -109,7 +91,7 @@ When deploying or modifying **Server Tools, Resources & Agent-Computer Interface
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `Model Context Protocol Specification: Server Tools` [2], and `Model Context Protocol Specification: Architecture & Design Principles` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [1], `Model Context Protocol Official Python SDK Documentation` [2], and `Model Context Protocol Specification: Server Resources` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Core Primitives` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

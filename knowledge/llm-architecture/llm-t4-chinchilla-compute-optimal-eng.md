@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 3. Estimating the optimal parameter/training tokens allocation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Chinchilla Compute-Optimal Token Allocation. (Section: 3. Estimating the optimal parameter/training tokens allocation)'
+  location: '3.1. Approach 1: Fix model sizes and vary number of training tokens, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Chinchilla Compute-Optimal Token Allocation. (Section: 3.1. Approach 1: Fix model sizes and vary number of training toke)'
   excerpt: From these curves, we extracted the envelope of minimal loss per FLOP, and we used these points to estimate the optimal model size ( **center** ) for a given compute budget and the optimal number of training tokens ( **right** ).
 - ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.5.2. Compute Hardware, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 3.5.2. Compute Hardware)'
-  excerpt: Although helpful in achieving successful FP8 training, it is merely a compromise due to the Hopper architecture’s hardware deficiency in FP8 GEMM accumulation precision.
-- ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: 'The test loss of a Transformer trained to autoregressively model language can be predicted using a power-law when performance is limited by only either the number of non-embedding parameters _N_ , the dataset size _D_ , or the optimally allocated compute budget _C_ min (see Figure 1): 1.'
+  location: 6 Optimal Allocation of the Compute Budget, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 6 Optimal Allocation of the Compute Budget)'
+  excerpt: In this section we will adjust for this oversight. More importantly, we will use the results of Section 5 to determine the optimal _allocation_ of compute between model size _N_ and the quantity of data processed during training, namely 2 _B_ crit _S_ min.
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.4.2. Decoding, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4.2. Decoding)'
+  excerpt: Since the `MoE` part only needs to load the parameters of one expert, the memory access overhead is minimal, so using fewer SMs will not significantly affect the overall performance.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Chinchilla Compute-Optimal Token Allocation** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3. Estimating the optimal parameter/training tokens allocation, Page 1`), moving `Chinchilla Compute-Optimal Token Allocation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3.1. Approach 1: Fix model sizes and vary number of training tokens, Page 1`), moving `Chinchilla Compute-Optimal Token Allocation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Scaling Laws` implementation of **Chinchilla Compute-Optimal Token Allocation** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `suggests`, `performance`, `language`, `dependant`, `training` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Training`, `curve`, `envelope`, `different`, `launched` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -94,7 +94,7 @@ When deploying or modifying **Chinchilla Compute-Optimal Token Allocation** at s
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Scaling Laws` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

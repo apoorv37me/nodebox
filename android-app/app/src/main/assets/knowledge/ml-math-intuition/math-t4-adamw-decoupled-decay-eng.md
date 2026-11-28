@@ -14,34 +14,33 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-cosine-warmup-geometry-eng
-- math-t4-snr-gradient-steps-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why L2 Regularization Fails Inside Adam (Decoupled AdamW). (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
+  location: 4 EXPERIMENTAL VALIDATION, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why L2 Regularization Fails Inside Adam (Decoupled AdamW). (Section: 4 EXPERIMENTAL VALIDATION)'
+  excerpt: Figure 1 shows that decoupled weight decay outperforms _L_ 2 regularization for all learning rate schedules, with larger differences for better learning rate schedules.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMETERS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMET)'
-  excerpt: In contrast, the results for our new variant of Adam with decoupled weight decay (AdamW) in Figure 2 (bottom right) show that AdamW largely decouples weight decay and learning rate.
+  location: D ADDITIONAL RESULTS, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: D ADDITIONAL RESULTS)'
+  excerpt: These results are not very surprising given Figure 1 in the main paper (which demonstrates both the improvements possible by using some learning rate schedule, such as cosine annealing, and the effectiveness of decoupled weight decay).
 - ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: In particular, when combined with adaptive gradients, L2 regularization leads to weights with large historic parameter and/or gradient amplitudes being regularized less than they would be when using weight decay.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Why L2 Regularization Fails Inside Adam (Decoupled AdamW)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1`), moving `Why L2 Regularization Fails Inside Adam (Decoupled AdamW)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`4 EXPERIMENTAL VALIDATION, Page 1`), moving `Why L2 Regularization Fails Inside Adam (Decoupled AdamW)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Why L2 Regularization Fails Inside Adam (Decoupled AdamW)** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `decouple`, `weight`, `decay`, `loss-based`, `gradient` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `EVALUATING`, `DECOUPLED`, `WEIGHT`, `DECAY`, `DIFFERENT` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

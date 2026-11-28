@@ -14,9 +14,7 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t3-gradient-flow-histograms-details
-- res-t3-metric-loss-misalignment-details
 - res-t4-gradient-flow-histograms-eng
-- res-t4-metric-loss-misalignment-eng
 - res-t4-single-example-memorization-eng
 cross_topic_links:
 - llm-t2-rope-rotary-positions-idea
@@ -34,11 +32,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 37.1.3.3 Label Smoothing)'
   excerpt: Because a well-trained teacher’s softmax outputs are nearly one-hot, the probabilities it assigns to wrong classes are usually too tiny to exert much pull on the student.
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: More generally, gradients give you information about what depends on what in your network, which can be useful for debugging.
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Extracting insight from experimental results
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Extracting insight from experimental results)'
+  excerpt: '- In some cases, a large number of infeasible points can indicate a bug in the training code.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -90,10 +88,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Driving Training Loss to Zero on Two Examples** shifts the effective scale or latency seen by the *immediately following* stage. In `A Recipe for Training Neural Networks (Karpathy, 2019)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Driving Training Loss to Zero on Two Examples** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

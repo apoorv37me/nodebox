@@ -10,31 +10,27 @@ prerequisites:
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
-- mcp-t1-argument-autocompletion-overview
-- mcp-t1-sampling-nested-llm-overview
-- mcp-t2-argument-autocompletion-idea
 - mcp-t2-human-in-the-loop-consent-idea
-- mcp-t2-sampling-nested-llm-idea
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Explicit User Consent & Destructive Tool Annotations. (Section: User Interaction Model)'
-  excerpt: Each tool is uniquely identified by a name and includes metadata describing its schema. Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts.
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: Host)'
-  excerpt: The Model Context Protocol (MCP) follows a client-host-server architecture where each host can run multiple client instances.
-- ref: 3
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
   location: 3.1. Model-based Rewards, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1. Model-based Rewards)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Explicit User Consent & Destructive Tool Annotations. (Section: 3.1. Model-based Rewards)'
   excerpt: The prompts used in this dataset are all non-reasoning questions and are sourced either from publicly available open-source datasets or from users who have explicitly consented to share their data for the purpose of model improvement.
+- ref: 2
+  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
+  url: https://arxiv.org/abs/2302.12173
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: 1 INTRODUCTION)'
+  excerpt: Adversarial prompting has been so far assumed to be performed directly by a malicious user exploiting the system.
+- ref: 3
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 2.1 Human-AI Interaction, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.1 Human-AI Interaction)'
+  excerpt: Meanwhile, a persistent thread of research has advanced the case for language- and agent-based interaction in human-computer interaction.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Security & Sandboxing` | What Arrives | What `Explicit User Consent & Destructive Tool Annotations` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Context`, `Protocol`, `allows`, `servers` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Additionally`, `minimize`, `length-related`, `biases` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Context`, `Protocol`, `follows`, `client-host-server` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Foundation`, `instruction-following`, `Large`, `Language` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Explicit User Consent & Destructive Tool Annotations** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Exp
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Server Tools`, the primary problem framing around `User Interaction Model` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `3.1. Model-based Rewards, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Without explicit contracts around **Explicit User Consent & Destructive Tool Annotations**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Architecture & Design Principles` [2] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

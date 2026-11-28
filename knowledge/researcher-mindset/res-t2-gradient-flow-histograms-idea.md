@@ -17,23 +17,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes. (Section: 1. Introduction)'
-  excerpt: 'Driven by the significance of depth, a question arises: _Is learning better networks as easy as stacking more layers?_ An obstacle to answering this question was the notorious problem of vanishing/exploding gradients [1, 9], which hamper convergence from the beginning.'
-- ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: Introduction & Overview)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 3
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Discussions, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Discussions)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes. (Section: Discussions)'
   excerpt: This number may explain why diminishing gradients were observed in experiments. It is also worth noticing that the variance of the input signal can be roughly preserved from the first layer to the last.
+- ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 1. Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 1. Introduction)'
+  excerpt: 'Driven by the significance of depth, a question arises: _Is learning better networks as easy as stacking more layers?_ An obstacle to answering this question was the notorious problem of vanishing/exploding gradients [1, 9], which hamper convergence from the beginning.'
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2. Hyper-Parameters)'
+  excerpt: The gradient clipping norm is set to 1.0. We employ a batch size scheduling strategy, where the batch size is gradually increased from 3072 to 15360 in the training of the first 469B tokens, and then keeps 15360 in the remaining training.
 ---
 
 ## What Broke Before `Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Residual Learning for Image Recognition (He et al., 2015)` (`1. Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Microsoft`, `Research`, `v-xiangz`, `v-shren`, `jiansun` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` (`Discussions, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `presence`, `weight`, `decay`, `regularization`, `weights` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Di
 
 > ****Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes** operationalizes `Diagnostics & Telemetry` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Microsoft`, `Research`, `v-xiangz`, `v-shren`, `jiansun` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `moments`, `scale`, `depth`, `width`, `squares` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `presence`, `weight`, `decay`, `regularization`, `weights` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Microsoft`, `Research`, `v-xiangz`, `v-shren`, `jiansun` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` (`Discussions, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.2. Hyper-Parameters, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2].

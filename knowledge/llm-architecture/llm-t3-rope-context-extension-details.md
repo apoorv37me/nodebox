@@ -23,15 +23,15 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 2.3 Relative position embedding, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 2.3 Relative position embedding)'
-  excerpt: However, instead of directly adding the position to the context representation, RoPE proposes to incorporate the relative position information by multiplying with the sinusoidal functions.
+  location: 3.4.2 Computational efficient realization of rotary matrix multiplication, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RoPE Frequency Scaling & Long-Context Extension. (Section: 3.4.2 Computational efficient realization of rotary matrix multip)'
+  excerpt: <!-- Start of picture text --> x 1 cos mθ 1 −x 2 sin mθ 1<br> x 2   cos mθ 1   x 1   sin mθ 1 <br>       <br> x 3   cos mθ 2   −x 4   sin mθ 2 <br>       <br>R d Θ ,m x =  x 4  ⊗ 
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.1.3. Decoupled Rotary Position Embedding, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
-  excerpt: 'Equipped with the decoupled RoPE strategy, MLA performs the following computation: <!-- Start of picture text --> [ q 𝑡 𝑅 ,1 ; q 𝑡 𝑅 ,2 ; ...; q 𝑡 𝑅 , 𝑛ℎ ] = q 𝑡 𝑅 = RoPE( 𝑊 𝑄𝑅 c 𝑡 𝑄 ), (14)<br>k 𝑡 𝑅 = RoPE( 𝑊 𝐾𝑅 h 𝑡 ), (15)<br><!-- End of picture text -->'
+  location: 2.1.2. Low-Rank Key-Value Joint Compression, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 2.1.2. Low-Rank Key-Value Joint Compression)'
+  excerpt: However, RoPE is incompatible with low-rank KV compression. To be specific, RoPE is position-sensitive for both keys and queries.
 - ref: 3
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
@@ -44,7 +44,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Positional Geometry` breaks when **RoPE Frequency Scaling & Long-Context Extension** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`2.3 Relative position embedding, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
+Grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.4.2 Computational efficient realization of rotary matrix multiplication, Page 1`), the core mechanism governs how state and sensitivity transform across `Positional Geometry` [1]:
 
 $$\mathcal{J}_{\text{rope-conte}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `RoPE Frequency Scaling & Long-Context Extension` processes concrete inputs involving `element`, `d-dimensional`, `vector`, `proposed`, `related`:
+Let's walk through what happens on a single forward/execution pass when `RoPE Frequency Scaling & Long-Context Extension` processes concrete inputs involving `Start`, `picture`, `RoFormer`, `relative`, `upper`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Positional Geometry` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

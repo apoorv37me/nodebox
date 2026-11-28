@@ -27,17 +27,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
   excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
 - ref: 2
-  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
-  url: https://arxiv.org/abs/1802.01528
-  location: 5 The gradient of neuron activation, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 5 The gradient of neuron activation)'
-  excerpt: Let’s worry about _max_ later and focus on computing _∂∂_ **w**<sup>(</sup><sup>**w**</sup><sup>_·_</sup><sup>**x**+</sup><sup>_b_)and</sup>
+  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
+  url: https://arxiv.org/abs/2104.09864
+  location: 3.2.2 General form, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.2.2 General form)'
+  excerpt: Moreover, RoPE naturally incorporates relative position information through rotation matrix product instead of altering terms in the expanded formulation of additive position encoding when applied with self-attention.
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 2 Background, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2 Background)'
+  excerpt: 'LoRA augments a linear projection through an additional factorized projection. Given a projection **XW** = **Y** with **X** _∈_ R<sup>_b×h_</sup> , **W** _∈_ R<sup>_h×o_</sup> LoRA computes:'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Orthogonal Projections & Subspace Decomposition** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Orthogonal Projections & Subspace Decomposition** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

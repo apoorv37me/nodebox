@@ -21,23 +21,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.
-- ref: 2
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
+  location: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?)'
+  excerpt: To answer these questions, we project _W_ onto the _r_ -dimensional subspace of ∆ _W_ by computing _U_<sup>_⊤_</sup> _WV_<sup>_⊤_</sup> , with _U_ / _V_ being the left/right singular-vector matrix of ∆ _W_ .
+- ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 4.1. ImageNet Classification, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 4.1. ImageNet Classification)'
+  excerpt: We argue that this is because the zero-padded dimensions in A indeed have no residual learning. C is marginally better than B, and we attribute this to the extra parameters introduced by many (thirteen) projection shortcuts.
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 Background)'
-  excerpt: 'LoRA augments a linear projection through an additional factorized projection. Given a projection **XW** = **Y** with **X** _∈_ R<sup>_b×h_</sup> , **W** _∈_ R<sup>_h×o_</sup> LoRA computes:'
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: Other LoRA hyperparameters, such as the projection dimension _r_ , do not affect performance (see Appendix A).
 ---
 
 ## What Broke Before `Orthogonal Projections & Subspace Decomposition` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Orthogonal Projections & Subspace Decomposition** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.1 Scaled Dot-Product Attention, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `weight`, `assigned`, `computed`, `compatibility`, `function` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `further`, `investigate`, `relationship`, `particular`, `highly` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Or
 
 > **From a motivation-first lens, every term inside **Orthogonal Projections & Subspace Decomposition** exists to fix a concrete physical pathology in `Linear Algebra & Scaling`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Attention Is All You Need (Vaswani et al., 2017)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Orthogonal Projections & Subspace Decomposition` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `weight`, `assigned`, `computed`, `compatibility`, `function` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Subspace`, `similarity`, `column`, `vectors`, `third` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `further`, `investigate`, `relationship`, `particular`, `highly` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `parameter-free`, `identity`, `shortcuts`, `training`, `investigate` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`2 Background, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Orthogonal Projections & Subspace Decomposition` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Attention Is All You Need (Vaswani et al., 2017)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2].

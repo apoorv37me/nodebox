@@ -5,7 +5,7 @@ topic: Autonomous Workflows
 topic_slug: autonomous-workflows
 depth_tier: 1
 depth_label: Overview
-read_time_mins: 6
+read_time_mins: 7
 prerequisites:
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-react-event-loops-overview
@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: ACKNOWLEDGEMENTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Read-Only Inbox Indexing vs Draft-Only Outbound Gates. (Section: ACKNOWLEDGEMENTS)'
-  excerpt: We argue that this allows attackers to remotely affect users and cross crucial security boundaries via _Indirect Prompt Injection_ .
+  location: 'Observation 1: Attacks could only need to outline the goal, which models might autonomously implement., Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Read-Only Inbox Indexing vs Draft-Only Outbound Gates. (Section: Observation 1: Attacks could only need to outline the goal, which)'
+  excerpt: In this situation, the model will spread the injection to other models that may be reading those inbound messages, as demonstrated in Prompt 7 and Output 1.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -32,9 +32,9 @@ sources:
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: Our work delves into a comprehensive examination of various defensive strategies against indirect prompt injection attacks.
+  location: 2.2. Indirect Prompt Injection attacks, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.2. Indirect Prompt Injection attacks)'
+  excerpt: When LLM systems have access to external data sources (such as websites, emails, text messages, etc.), they are at risk of indirect prompt injection attacks [2], [14].
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Safe Messaging Workflows` | What Arrives | What `Read-Only Inbox Indexing vs Draft-Only Outbound Gates` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `applications`, `longer`, `stand-alone`, `units` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Different`, `social`, `engineering`, `persuasion` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Comparing`, `context`, `lengths`, `commonly` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +71,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Rea
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `ACKNOWLEDGEMENTS, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, the primary problem framing around `Observation 1: Attacks could only need to outline the goal, which models might autonomously implement., Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Read-Only Inbox Indexing vs Draft-Only Outbound Gates** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 

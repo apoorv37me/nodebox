@@ -24,17 +24,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines. (Section: 4 CONVERGENCE ANALYSIS)'
   excerpt: Other stochastic optimization methods include vSGD (Schaul et al., 2012), AdaDelta (Zeiler, 2012) and the natural Newton method from Roux & Fitzgibbon (2010), all setting stepsizes by estimating curvature 4 Published as a conference paper at ICLR 2015 from first-order information.
 - ref: 2
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 5.2 Results for L ( N, S min) and Performance with Model Size and)'
-  excerpt: Its universality suggests that the Hessian eigenvalue density is roughly independent of model size. The results for _L_ ( _N, S_ min) can be used to derive a lower-bound (and rough estimate) of the step at which early stopping should occur when training is data limited.
-- ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
   location: 4.2 Derivatives of vector element-wise binary operators, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.2 Derivatives of vector element-wise binary operators)'
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 Derivatives of vector element-wise binary operators)'
   excerpt: (Notation _fi_ ( _wi_ ) is technically an abuse of our notation because _fi_ and _gi_ are functions of vectors not individual elements.
+- ref: 3
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5.2 Results for L ( N, S min) and Performance with Model Size and)'
+  excerpt: Its universality suggests that the Hessian eigenvalue density is roughly independent of model size. The results for _L_ ( _N, S_ min) can be used to derive a lower-bound (and rough estimate) of the step at which early stopping should occur when training is data limited.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +63,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Sutskever`, `suggests`, `reducing`, `momentum` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `critical`, `batch`, `roughly`, `matches` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Consequently`, `reduces`, `becomes`, `erator` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +75,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Adam
 
 > *Treating **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

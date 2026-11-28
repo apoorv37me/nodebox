@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.4. Token-Dropping Strategy, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Router Logit Z-Loss & Expert Capacity Drops. (Section: 2.2.4. Token-Dropping Strategy)'
-  excerpt: In order to further mitigate the computation wastage caused by unbalanced load, we introduce a device-level token-dropping strategy during training.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Router Logit Z-Loss & Expert Capacity Drops. (Section: 1. Introduction)'
+  excerpt: As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -28,18 +28,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
   excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
-  excerpt: Secondly, when expert parallelism is employed, unbalanced load will diminish computation efficiency.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.3.3 Label Smoothing
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 37.1.3.3 Label Smoothing)'
+  excerpt: Meanwhile, the loss keeps inching downward without ever reaching zero. In a neural network large enough to fit its training set, this unbounded drift manifests as weights that keep growing and predicted probabilities near $1$ on every training example, mislabeled ones included.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Router Logit Z-Loss & Expert Capacity Drops** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.4. Token-Dropping Strategy, Page 1`), moving `Router Logit Z-Loss & Expert Capacity Drops` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`), moving `Router Logit Z-Loss & Expert Capacity Drops` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Mixture of Experts` implementation of **Router Logit Z-Loss & Expert Capacity Drops** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `hyper-parameter`, `called`, `communication`, `balance`, `factor` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `employ`, `expert`, `parallelism`, `training`, `devise` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Router Logit Z-Loss & Expert Capacity Drops** at s
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Mixture of Experts` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

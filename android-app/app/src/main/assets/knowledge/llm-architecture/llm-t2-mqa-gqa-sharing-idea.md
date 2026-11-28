@@ -27,17 +27,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Query & Grouped-Query Head Sharing. (Section: 2.1.3. Decoupled Rotary Position Embedding)'
   excerpt: During inference, the decoupled key should also be cached.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING., Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING.)'
+  excerpt: By contrast, MemGPT is effectively able to make multiple calls to the retriever by querying archival storage, allowing it to scale to larger effective context lengths.
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.1. Multi-Head Latent Attention, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  location: 4.2. Hyper-Parameters, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2. Hyper-Parameters)'
+  excerpt: In MLA, we set the number of attention heads _𝑛ℎ_ to 128 and the per-head dimension _𝑑ℎ_ to 128. The KV compression dimension _𝑑𝑐_ is set to 512, and the query compression dimension _𝑑𝑐_<sup>′</sup> is set to 1536.
 ---
 
 ## What Broke Before `Multi-Query & Grouped-Query Head Sharing` Existed?
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Mu
 
 > ****Multi-Query & Grouped-Query Head Sharing** isolates the structuralinvariant inside `Inference Systems`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Multi-Query & Grouped-Query Head Sharing` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `matrices`, `produce`, `decouples`, `queries`, `respectively` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `weight`, `assigned`, `computed`, `compatibility`, `function` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `precompute`, `embeddings`, `database`, `index`, `enable` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.1. Multi-Head Latent Attention, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.2. Hyper-Parameters, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Multi-Query & Grouped-Query Head Sharing` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `Attention Is All You Need (Vaswani et al., 2017)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [1] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2].

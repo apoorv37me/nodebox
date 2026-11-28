@@ -13,9 +13,7 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-schema-semantic-drift-details
 leads_to:
-- auto-t3-calendar-conflict-invariants-details
 - auto-t3-temporal-fact-invalidation-details
-- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links:
@@ -24,28 +22,28 @@ sources:
 - ref: 1
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4.2 Reflection, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Synthesizing Raw Event Logs into High-Level Reflections. (Section: 4.2 Reflection)'
-  excerpt: Reflections are generated periodically; in our implementation, we generate reflections when the sum of the importance scores for the latest events perceived by the agents exceeds a threshold (150 in our implementation).
+  location: ABSTRACT, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Synthesizing Raw Event Logs into High-Level Reflections. (Section: ABSTRACT)'
+  excerpt: To enable generative agents, we describe an architecture that extends a large language model to store a complete record of the agent’s experiences using natural language, synthesize those memories over time into higher-level reflections, and retrieve them dynamically to plan behavior.
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 4.3 Programming)'
-  excerpt: Next, we test self-reflection contribution by omitting the natural language explanation step following failed unit test suite evaluations.
+  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 3 Reflexion: reinforcement via verbal reflection)'
+  excerpt: AlphaCode, Self-Debugging and CodeRL are effective in fixing less-complex program bugs, but they rely upon ground truth test cases that invalidate pass@1 eligibility, and do not use self-reflection to bridge the gap between error identification and implementation improvement.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4 GENERATIVE AGENT ARCHITECTURE, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4 GENERATIVE AGENT ARCHITECTURE)'
-  excerpt: We expect that the architectural basics of generative agents—memory, planning, and reflection—will likely remain the same as language models improve.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: Human-AI interaction, agents, generative AI, large language models How might we craft an interactive artificial society that reflects believable human behavior?
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Memory Architectures` breaks when **Synthesizing Raw Event Logs into High-Level Reflections** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.2 Reflection, Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
+Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`ABSTRACT, Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -66,7 +64,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Synthesizing Raw Event Logs into High-Level Reflections` processes concrete inputs involving `Generative`, `agents`, `equipped`, `observational`, `memory`:
+Let's walk through what happens on a single forward/execution pass when `Synthesizing Raw Event Logs into High-Level Reflections` processes concrete inputs involving `authors`, `write`, `opinions`, `notice`, `initiate`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Memory Architectures` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

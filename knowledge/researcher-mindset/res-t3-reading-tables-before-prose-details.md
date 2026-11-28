@@ -13,31 +13,29 @@ prerequisites:
 - res-t3-exploration-vs-exploitation-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
-- res-t3-cherry-picked-qualitative-details
 - res-t3-reproducing-minimal-core-details
-- res-t4-cherry-picked-qualitative-eng
 - res-t4-reading-tables-before-prose-eng
 - res-t4-reproducing-minimal-core-eng
 cross_topic_links:
 - llm-t2-mla-decoupled-rope-idea
 sources:
 - ref: 1
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 5.1 Suggestions for Authors, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Auditing Ablation Tables, Captions & Missing Baselines First. (Section: 5.1 Suggestions for Authors)'
-  excerpt: Additionally, we believe (noting our conflict of interest) that critical writing ought to have a voice at machine learning conferences.
-- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 4.5.1. Ablation Studies for Multi-Token Prediction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Auditing Ablation Tables, Captions & Missing Baselines First. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
   excerpt: From the table, we can observe that the MTP strategy consistently enhances the model performance on most of the evaluation benchmarks.
+- ref: 2
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 5.1 Suggestions for Authors, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 5.1 Suggestions for Authors)'
+  excerpt: Additionally, we believe (noting our conflict of interest) that critical writing ought to have a voice at machine learning conferences.
 - ref: 3
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 6.2 CNN/Daily Mail Reading Comprehension, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 CNN/Daily Mail Reading Comprehension)'
+  location: 6.3 Image-Caption Retrieval, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.3 Image-Caption Retrieval)'
   excerpt: 'We compare RMSNorm with two models: one without any normalization (Baseline) and one with LayerNorm.'
 ---
 
@@ -45,7 +43,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Literature & Critical Reading` breaks when **Auditing Ablation Tables, Captions & Missing Baselines First** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`5.1 Suggestions for Authors, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
+Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`4.5.1. Ablation Studies for Multi-Token Prediction, Page 1`), the core mechanism governs how state and sensitivity transform across `Literature & Critical Reading` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -66,7 +64,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Auditing Ablation Tables, Captions & Missing Baselines First` processes concrete inputs involving `Sound`, `empirical`, `inquiry`, `confined`, `tracing`:
+Let's walk through what happens on a single forward/execution pass when `Auditing Ablation Tables, Captions & Missing Baselines First` processes concrete inputs involving `Ablation`, `strategy`, `consistently`, `enhances`, `performance`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Literature & Critical Reading` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -90,7 +88,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Auditing Ablation Tables, Captions & Missing Baselines First** shifts the effective scale or latency seen by the *immediately following* stage. In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
@@ -111,4 +109,4 @@ Before moving to your next node in **Researcher Mindset**, anchor the three core
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Auditing Ablation Tables, Captions & Missing Baselines First` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].

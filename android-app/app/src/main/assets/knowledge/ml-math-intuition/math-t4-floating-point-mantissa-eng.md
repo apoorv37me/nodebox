@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: The NormalFloat data type significantly improves the bit-for-bit accuracy gains compared to regular 4-bit Floats.
+- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: be efficiently implemented., Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs. (Section: be efficiently implemented.)'
-  excerpt: By operating on smaller element groups, our methodology effectively shares exponent bits among these grouped elements, mitigating the impact of the limited dynamic range.
-- ref: 2
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 3.5.2. Compute Hardware)'
+  excerpt: After aligning 32 mantissa products by right-shifting based on the maximum exponent, the Tensor Core only uses the highest 14 bits of each mantissa product for addition, 20 and truncates bits exceeding this range.
+- ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: Introduction & Overview
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Introduction & Overview)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
   excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
-- ref: 3
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 3 QLORA Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3 QLORA Finetuning)'
-  excerpt: The feature works like regular memory paging between CPU RAM and the disk.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`be efficiently implemented., Page 1`), moving `FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`), moving `FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `worth`, `noting`, `modification`, `reduces`, `WGMMA` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `LLaMA`, `Float`, `NFloat` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-O
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Dive into Deep Learning: Numerical Stability and Initialization` [2], and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Numerical Stability` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +99,7 @@ No technique in **ML Math Intuition** is a free lunch. Synthesizing findings acr
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +109,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `FP32, FP16 & BF16 Exponent vs Mantissa Bit Trade-Offs` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].

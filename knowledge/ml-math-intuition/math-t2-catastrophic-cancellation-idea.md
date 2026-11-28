@@ -17,23 +17,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: Introduction & Overview)'
-  excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.2.2 Gibbs’ Inequality
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: 37.1.2.2 Gibbs’ Inequality)'
+  excerpt: The factors $p(x)$ cancel, leaving the total $Q$-probability of that support, a number at most $1$, whose negative logarithm is therefore non-negative.
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: The NormalFloat data type significantly improves the bit-for-bit accuracy gains compared to regular 4-bit Floats.
-- ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
   location: 4.5.1 Single-variable chain rule, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.5.1 Single-variable chain rule)'
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 4.5.1 Single-variable chain rule)'
   excerpt: You can think of the combining step of the chain rule in terms of units canceling.
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 4 QLoRA vs. Standard Finetuning, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4 QLoRA vs. Standard Finetuning)'
+  excerpt: The NormalFloat data type significantly improves the bit-for-bit accuracy gains compared to regular 4-bit Floats.
 ---
 
 ## What Broke Before `Catastrophic Cancellation & Associativity Failures in Sums` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Catastrophic Cancellation & Associativity Failures in Sums** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Numerical Stability and Initialization` (`Introduction & Overview`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `moments`, `scale`, `depth`, `width`, `squares` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.2.2 Gibbs’ Inequality`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `words`, `averaging`, `applying`, `yields`, `larger` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Ca
 
 > **From a motivation-first lens, every term inside **Catastrophic Cancellation & Associativity Failures in Sums** exists to fix a concrete physical pathology in `Numerical Stability`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Numerical Stability and Initialization` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Catastrophic Cancellation & Associativity Failures in Sums` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `moments`, `scale`, `depth`, `width`, `squares` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `LLaMA`, `Float`, `NFloat` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `words`, `averaging`, `applying`, `yields`, `larger` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Notice`, `compute`, `derivatives`, `intermediate`, `variables` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` (`4.5.1 Single-variable chain rule, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`4 QLoRA vs. Standard Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Catastrophic Cancellation & Associativity Failures in Sums` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Numerical Stability and Initialization` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2].

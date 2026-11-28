@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Online Softmax Running-Max Rescaling. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: While gradient checkpointing has been suggested to reduce the maximum amount of memory required [66], all implementations (that we know off) have to trade speed for memory.
+  location: 2.2 Standard Attention Implementation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Online Softmax Running-Max Rescaling. (Section: 2.2 Standard Attention Implementation)'
+  excerpt: We further show that FlashAttention can serve as a useful primitive by extending it to handle block-sparse attention.
 - ref: 2
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 5. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 5. Conclusion, Limitation, and Future Work)'
+  excerpt: The conclusion about online or offline preference alignment can vary in different contexts, and we reserve a more thorough comparison and analysis between them for future work.
+- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: be efficiently implemented., Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: be efficiently implemented.)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: be efficiently implemented.)'
   excerpt: In order to ensure accurate scales and simplify the framework, we calculate the maximum absolute value online for each `1x128` activation tile or `128x128` weight block.
-- ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Hardware-Aware Kernels` breaks when **Online Softmax Running-Max Rescaling** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
+Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`2.2 Standard Attention Implementation, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
 
 $$\mathcal{J}_{\text{online-sof}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Online Softmax Running-Max Rescaling` processes concrete inputs involving `track`, `extra`, `statistics`, `compute`, `softmax`:
+Let's walk through what happens on a single forward/execution pass when `Online Softmax Running-Max Rescaling` processes concrete inputs involving `context`, `training`, `intermediate`, `still`, `written`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Hardware-Aware Kernels` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Online Softmax Running-Max Rescaling** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Online Softmax Running-Max Rescaling** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

@@ -31,9 +31,9 @@ sources:
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.2.3 Cross-Entropy
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.2.3 Cross-Entropy)'
-  excerpt: 'Maximum likelihood on discrete data does precisely this: its average negative log-likelihood is the cross-entropy from the empirical data distribution to the model (Section 36.6.2.1).'
+  location: 37.1.4.3 Maximum Entropy and the Gaussian
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.4.3 Maximum Entropy and the Gaussian)'
+  excerpt: 'The geometric distribution on the non-negative integers $\{0, 1, 2, \ldots\}$ is a third example: its surprisal is affine in the outcome, so it maximizes entropy among all distributions on the non-negative integers with a given mean.'
 ---
 
 ## What Broke Before `Cross-Entropy as Wrong-Codebook Bit Penalty` Existed?
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.2.3 Cross-Entropy`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.4.3 Maximum Entropy and the Gaussian`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

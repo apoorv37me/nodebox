@@ -30,9 +30,9 @@ sources:
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 5 Scaling Laws with Model Size and Training Time, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 5 Scaling Laws with Model Size and Training Time)'
-  excerpt: With this relation, models smaller than 10<sup>9</sup> parameters can be trained with minimal overfitting on the 22B token WebText2 dataset, but our largest models will encounter some mild overfitting.
+  location: Scaling Laws for Neural Language Models, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: Scaling Laws for Neural Language Models)'
+  excerpt: Larger models are significantly more sampleefficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence.
 - ref: 3
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
@@ -70,7 +70,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 | Design Force | Naive / Ad-Hoc Patch | How `Inference-Amortized Overtraining Beyond Chinchilla` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `estimated`, `compute-optimal`, `frontier`, `predict`, `compute` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `relation`, `smaller`, `parameters`, `trained`, `minimal` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Jared`, `Kaplan`, `McCandlish`, `Johns`, `Hopkins` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

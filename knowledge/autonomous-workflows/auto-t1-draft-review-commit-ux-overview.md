@@ -11,30 +11,28 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-dead-letter-audit-trails-overview
-- auto-t1-deterministic-replay-mocks-overview
 - auto-t2-dead-letter-audit-trails-idea
-- auto-t2-deterministic-replay-mocks-idea
 - auto-t2-draft-review-commit-ux-idea
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 6.2 Conditions)'
-  excerpt: In addition to the ablation conditions, we added a condition with human crowdworker-authored behavior intended to provide a human baseline.
-- ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: This feedback loop enables the system to learn from its actions and adjust its behavior accordingly.
+  location: 3.1. MemGPT for conversational agents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 3.1. MemGPT for conversational agents)'
+  excerpt: Does it spontaneously incorporate long-range user information to personalize messages? By evaluating on consistency and engagement, we can determine how well MemGPT handles the challenges of long-term conversational interaction compared to fixed-context baselines.
+- ref: 2
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 6.5 Results, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 6.5 Results)'
+  excerpt: For instance, when asked what she might get Wolfgang Schulz for his birthday, Maria Lopez, with no access to reflection, responded by acknowledging her uncertainty, stating that she did not know what Wolfgang likes, despite having had many interactions with him.
 - ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: ACKNOWLEDGEMENTS, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: ACKNOWLEDGEMENTS)'
-  excerpt: ChatGPT banned in Italy over privacy concerns.
+  location: 5.2 Limitations, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5.2 Limitations)'
+  excerpt: Carefully crafting prompts could lead to more believable utterances.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Safe Messaging Workflows` | What Arrives | What `Two-Phase Draft-and-Confirm UX for External Communications` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `three`, `ablated`, `architectures`, `observation` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Accuracy`, `ROUGE-L`, `GPT-3`, `Turbo` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `MemGPT`, `orchestrates`, `movement`, `context` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `example`, `Isabella`, `aware`, `candidacy` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Two-Phase Draft-and-Confirm UX for External Communications** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Two
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, the primary problem framing around `6.2 Conditions, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `3.1. MemGPT for conversational agents, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Two-Phase Draft-and-Confirm UX for External Communications** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

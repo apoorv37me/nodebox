@@ -30,11 +30,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Capability Negotiation)'
   excerpt: Capabilities determine which protocol features and primitives are available during a session.
 - ref: 3
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
   location: User Interaction Model
   note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: User Interaction Model)'
-  excerpt: 'Both `subscribe` and `listChanged` are optional—servers can support neither, either, or both: To discover available resources, clients send a`resources/list` request.'
+  excerpt: Roots in MCP are typically exposed through workspace or project configuration interfaces. For example, implementations could offer a workspace/project picker that allows users to select directories and files the server should have access to.
 ---
 
 ## From Clean Equations to Production Reality
@@ -89,7 +89,7 @@ When deploying or modifying **Granular Capability Flags (`listChanged`, `subscri
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [1], `Model Context Protocol Specification: Architecture & Design Principles` [2], and `Model Context Protocol Specification: Server Resources` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [1], `Model Context Protocol Specification: Architecture & Design Principles` [2], and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Protocol Architecture` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: stdio
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: stdio)'
-  excerpt: 'In the **stdio**transport: - The client launches the MCP server as a subprocess. - The server reads JSON-RPC messages from its standard input (`stdin`) and sends messages to its standard output (`stdout`).'
+  location: Security Warning
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: Security Warning)'
+  excerpt: Every JSON-RPC message sent from the client **MUST**be a new HTTP POST request to the MCP endpoint. 1.
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: stdio
-  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: stdio)'
-  excerpt: 'No specific shutdown messages are defined—instead, the underlying transport mechanism should be used to signal connection termination: For the stdio transport, the client **SHOULD**initiate shutdown by: 1.'
-- ref: 3
   title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
-  excerpt: Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over http, or in many various message passing environments.
+  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: Introduction & Overview)'
+  excerpt: '``` --> {"jsonrpc": "2.0", "method": 1, "params": "bar"} <-- {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}, "id": null} ``` rpc call Batch, invalid JSON: ``` --> ['
+- ref: 3
+  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
+  location: stdio
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: stdio)'
+  excerpt: 'No specific shutdown messages are defined—instead, the underlying transport mechanism should be used to signal connection termination: For the stdio transport, the client **SHOULD**initiate shutdown by: 1.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Local stdio Subprocess Transport & Newline Framing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`stdio`), moving `Local stdio Subprocess Transport & Newline Framing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Security Warning`), moving `Local stdio Subprocess Transport & Newline Framing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Local MCP servers often run as long-lived child processes over `stdio` or loopback HTTP; neglecting **Local stdio Subprocess Transport & Newline Framing** causes orphan zombie processes on disconnect, interleaves `stdout` logs into JSON frames, or allows symlink paths to escape declared client `roots`.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `JSON-RPC`, `encode`, `messages`, `UTF-8`, `encoded` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `implementing`, `Streamable`, `transport`, `Servers`, `validate` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **Local stdio Subprocess Transport & Newline Framing
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2], and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2], and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Transports` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

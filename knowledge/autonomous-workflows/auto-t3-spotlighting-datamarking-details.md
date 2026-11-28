@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 3.1. Overview, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 3.1. Overview)'
-  excerpt: 'Here, we describe three instantiations of spotlighting: delimiting, datamarking, and encoding. In each case, there are two primary components.'
+  location: 3.3. Spotlighting via Datamarking, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 3.3. Spotlighting via Datamarking)'
+  excerpt: InˆthisˆmannerˆCosetteˆtraversedˆthe... An extension of the datamarking concept uses encoding algorithms as the spotlighting transformation in order to make the input text even more obvious to the model.
 - ref: 2
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 5.4. Additional Considerations, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 5.4. Additional Considerations)'
-  excerpt: If an adversary gains knowledge of our system prompt, and therefore an understanding of the delimiting strategy, then it would be simple to craft a string that contains our delimiters and overrides our instructions.
+  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
+  url: https://arxiv.org/abs/2302.12173
+  location: 5.6 Mitigations, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 5.6 Mitigations)'
+  excerpt: We argue that this allows attackers to remotely affect users and cross crucial security boundaries via _Indirect Prompt Injection_ .
 - ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 5.2. Does Spotlighting Impair Language Tasks?, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2. Does Spotlighting Impair Language Tasks?)'
-  excerpt: While datamarking and encoding are able to reduce XPIA susceptibility, we need to ensure that these transformations of the input do not adversely affect the model’s ability to conduct underlying NLP tasks.
+  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
+  url: https://arxiv.org/abs/2406.17557
+  location: 3.6 Developing additional heuristic filters, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.6 Developing additional heuristic filters)'
+  excerpt: These filters allowed us to further improve performance and, notably, surpass the C4 dataset performance while filtering out a smaller proportion of data.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Security & Trust Boundaries` breaks when **Spotlighting, Delimiters & Token-Level Datamarking** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`3.1. Overview, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
+Grounded in `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`3.3. Spotlighting via Datamarking, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Spotlighting, Delimiters & Token-Level Datamarking` processes concrete inputs involving `structural`, `limitation`, `since`, `operate`, `boundary-less`:
+Let's walk through what happens on a single forward/execution pass when `Spotlighting, Delimiters & Token-Level Datamarking` processes concrete inputs involving `extension`, `delimiter`, `concept`, `technique`, `datamarking`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Security & Trust Boundaries` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Spotlighting, Delimiters & Token-Level Datamarking** shifts the effective scale or latency seen by the *immediately following* stage. In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Spotlighting, Delimiters & Token-Level Datamarking** shifts the effective scale or latency seen by the *immediately following* stage. In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

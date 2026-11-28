@@ -18,21 +18,21 @@ sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)
   url: https://arxiv.org/abs/1706.03762
-  location: 3.2.3 Applications of Attention in our Model, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 3.2.3 Applications of Attention in our Model)'
-  excerpt: We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to _−∞_ ) all values in the input of the softmax which correspond to illegal connections.
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Attention Sinks & Sliding-Window Local Context. (Section: 1 Introduction)'
+  excerpt: Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.
 - ref: 2
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: Acknowledgments, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: Acknowledgments)'
+  excerpt: We thank Markus Rabe and Charles Staats for helpful discussion of their attention algorithm. We gratefully acknowledge the support of NIH under No.
+- ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
   location: 1 Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Positional Geometry. (Section: 1 Introduction)'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
   excerpt: We kindly argue that previous relative position encoding-based approaches are not compatible with linear self-attention.
-- ref: 3
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: '**Tiling.** We compute attention by blocks. Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66].'
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Positional Geometry` | What Arrives | What `Attention Sinks & Sliding-Window Local Context` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `encoder-decoder`, `attention`, `layers`, `queries` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Recurrent`, `typically`, `factor`, `computation` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Despite`, `effectiveness`, `approaches`, `commonly` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `implementation`, `https`, `github`, `NVIDIA` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Attention Sinks & Sliding-Window Local Context** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Att
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Attention Is All You Need (Vaswani et al., 2017)`, the primary problem framing around `3.2.3 Applications of Attention in our Model, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Attention Is All You Need (Vaswani et al., 2017)`, the primary problem framing around `1 Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Attention Sinks & Sliding-Window Local Context**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2] and `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -81,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

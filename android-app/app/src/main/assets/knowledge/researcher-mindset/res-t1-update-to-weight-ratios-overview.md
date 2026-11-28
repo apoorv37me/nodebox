@@ -10,9 +10,7 @@ prerequisites:
 - res-t1-mathiness-vs-explanation-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
-- res-t1-scaling-small-to-large-overview
 - res-t1-seed-variance-error-bars-overview
-- res-t2-scaling-small-to-large-idea
 - res-t2-seed-variance-error-bars-idea
 - res-t2-update-to-weight-ratios-idea
 cross_topic_links: []
@@ -22,19 +20,19 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
   note: 'Primary evidence grounding the core mechanism and problem bounds of Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: 'To see how this variance propagation governs real training, we now define a 10-hidden-layer ReLU classifier `DeepMLP` parameterized by a per-layer standard-deviation rule `std(n_in, n_out)`:'
+  excerpt: '- Under He initialization, both activations and gradients stay near order $1$ across all 10 layers and training drops smoothly from the very first epoch.'
 - ref: 2
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: Setting these correctly will speed up convergence and eliminate “hockey stick” loss curves where in the first few iteration your network is basically just learning the bias.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.6 Exercises
+  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 37.1.6 Exercises)'
+  excerpt: At low temperature, which teacher logits have almost no influence on the loss? Hinton et al.
 - ref: 3
-  title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
-  url: https://arxiv.org/abs/1502.01852
-  location: Backward Propagation Case, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Backward Propagation Case)'
-  excerpt: As above, we assume that _wl_ and ∆ _yl_ are independent of each other, then ∆ _xl_ has zero mean for all _l_ , when _wl_ is initialized by a symmetric distribution around zero.
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 5.4 Regularization, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5.4 Regularization)'
+  excerpt: For the base model, we use a rate of _Pdrop_ = 0 _._ 1.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Diagnostics & Telemetry` | What Arrives | What `Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `activations`, `layer`, `gradient`, `Xavier` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `inits`, `lambda`, `n_out`, `Xavier` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `spatial`, `position`, `matter`, `average` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Evaluate`, `textrm`, `mathbf`, `logits` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +73,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Dive
 
 > *Skipping **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `A Recipe for Training Neural Networks (Karpathy, 2019)` [2] and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Attention Is All You Need (Vaswani et al., 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

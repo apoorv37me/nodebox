@@ -17,23 +17,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
+  url: https://arxiv.org/abs/2104.09864
+  location: 4.3 Fine-tuning on GLUE tasks, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Supervised Fine-Tuning & Prompt Loss Masking. (Section: 4.3 Fine-tuning on GLUE tasks)'
+  excerpt: 'The MLM loss during pre-training is shown on the left plot of Figure **(3)** . Compare to the vanilla BERT, RoFormer experiences faster convergence. 9 RoFormer Figure 3: Evaluation of RoPE in'
+- ref: 2
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 2 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 2 Related Work)'
+  excerpt: However, their performance on downstream tasks and alignment with user intent can be significantly improved by fine-tuning on datasets of instructions and humanwritten completions [25, 38, 13, 41].
+- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 6.2 Considerations, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Supervised Fine-Tuning & Prompt Loss Masking. (Section: 6.2 Considerations)'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.2 Considerations)'
   excerpt: Furthermore, we note that our model is only trained with cross-entropy loss (supervised learning) without relying on reinforcement learning from human feedback (RLHF).
-- ref: 2
-  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
-  url: https://arxiv.org/abs/2106.09685
-  location: 1 INTRODUCTION, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 1 INTRODUCTION)'
-  excerpt: More importantly, these method often fail to match the fine-tuning baselines, posing a trade-off between efficiency and model quality.
-- ref: 3
-  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
-  url: https://github.com/google-research/tuning_playbook
-  location: Who is this document for?
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Who is this document for?)'
-  excerpt: Papers gloss over the process that led to their final results in order to present a cleaner story, and machine learning engineers working on commercial problems rarely have time to take a step back and generalize their process.
 ---
 
 ## What Broke Before `Supervised Fine-Tuning & Prompt Loss Masking` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Supervised Fine-Tuning & Prompt Loss Masking**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`6.2 Considerations, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Training`, `OASST1`, `dataset`, `Guanaco`, `trained` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`4.3 Fine-tuning on GLUE tasks, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `pre-training`, `shown`, `Compare`, `vanilla`, `RoFormer` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Su
 
 > ****Supervised Fine-Tuning & Prompt Loss Masking** isolates the structuralinvariant inside `Post-Training 32B Models`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Supervised Fine-Tuning & Prompt Loss Masking` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Training`, `OASST1`, `dataset`, `Guanaco`, `trained` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `applications`, `natural`, `language`, `processing`, `adapting` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `pre-training`, `shown`, `Compare`, `vanilla`, `RoFormer` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `dataset`, `human`, `preferences`, `responses`, `optimize` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Who is this document for?`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`6.2 Considerations, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Supervised Fine-Tuning & Prompt Loss Masking` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [1] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2].

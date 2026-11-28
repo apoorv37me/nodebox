@@ -9,45 +9,32 @@ read_time_mins: 6
 prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
-- auto-t4-abstention-uncertainty-routing-eng
-- auto-t4-adversarial-eval-suites-eng
-- auto-t4-attachment-parser-sandboxes-eng
-- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
-- auto-t4-checkpoint-saga-rollbacks-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng
 - auto-t4-email-triage-state-machine-eng
-- auto-t4-exponential-retry-jitter-eng
 - auto-t4-generative-memory-scoring-eng
-- auto-t4-graceful-handoff-packets-eng
 - auto-t4-idempotent-message-dedup-eng
-- auto-t4-logit-bias-distortion-eng
 - auto-t4-observation-masking-compaction-eng
-- auto-t4-parallel-readonly-fanout-eng
-- auto-t4-prompt-caching-prefixes-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-reflexion-episodic-critique-eng
-- auto-t4-semantic-loop-detection-eng
 - auto-t4-spotlighting-datamarking-eng
 - auto-t4-temporal-fact-invalidation-eng
-- auto-t4-thread-context-threading-eng
 - auto-t4-tool-output-provenance-tags-eng
-- auto-t4-working-memory-scratchpads-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
   url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: 3.2 METHODS)'
-  excerpt: B) **While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps** , leading to more reasoning error rate than CoT.
+  location: 5 RELATED WORK, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: 5 RELATED WORK)'
+  excerpt: We have proposed ReAct – a simple yet effective method for synergizing reasoning and acting in large language models.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4 GENERATIVE AGENT ARCHITECTURE, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 4 GENERATIVE AGENT ARCHITECTURE)'
-  excerpt: From the memory stream, records are retrieved as relevant to plan the agent’s actions and react appropriately to the environment.
+  location: 4.3 Planning and Reacting, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 4.3 Planning and Reacting)'
+  excerpt: This process can be adjusted to match the desired granularity. _4.3.1 Reacting and Updating Plans._ Generative agents operate in an action loop where, at each time step, they perceive the world around them and those perceived observations are stored in their memory stream.
 - ref: 3
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
@@ -60,7 +47,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Event-Driven ReAct Loops vs Open-Loop Chains** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`3.2 METHODS, Page 1`), moving `Event-Driven ReAct Loops vs Open-Loop Chains` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`5 RELATED WORK, Page 1`), moving `Event-Driven ReAct Loops vs Open-Loop Chains` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Unbounded ReAct loops can get trapped repeating identical failing tool calls (`search('foo') -> empty -> search('foo')`), burning tokens indefinitely unless the host hashes `(tool_name, canonical_args)` and trips a deterministic circuit breaker.
 
@@ -99,7 +86,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `ReAct`, `outperforms`, `Fever`, `slightly`, `behind` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `SayCan`, `prompted`, `directly`, `predict`, `possible` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

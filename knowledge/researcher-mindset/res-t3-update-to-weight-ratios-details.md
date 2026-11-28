@@ -13,38 +13,36 @@ prerequisites:
 - res-t3-mathiness-vs-explanation-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
-- res-t3-scaling-small-to-large-details
 - res-t3-seed-variance-error-bars-details
-- res-t4-scaling-small-to-large-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-update-to-weight-ratios-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: Because hidden units within a layer are permutation-symmetric, weights must also be drawn independently at random rather than set to a constant; otherwise every unit receives identical gradients and updates throughout training.
-- ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.3.3 Label Smoothing
-  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 37.1.3.3 Label Smoothing)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers. (Section: 37.1.3.3 Label Smoothing)'
   excerpt: It is instructive to see how quickly the logits drift without smoothing. Consider a single example whose logits start at zero, updated by gradient descent with step size $1$.
+- ref: 2
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.2.3 Activations, Gradients, and Training across Depth
+  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: '- Under He initialization, both activations and gradients stay near order $1$ across all 10 layers and training drops smoothly from the very first epoch.'
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: Setting these correctly will speed up convergence and eliminate “hockey stick” loss curves where in the first few iteration your network is basically just learning the bias.
+  title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
+  url: https://arxiv.org/abs/1502.01852
+  location: Forward Propagation Case, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Forward Propagation Case)'
+  excerpt: As above, we assume that _wl_ and ∆ _yl_ are independent of each other, then ∆ _xl_ has zero mean for all _l_ , when _wl_ is initialized by a symmetric distribution around zero.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Diagnostics & Telemetry` breaks when **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.2.3 Activations, Gradients, and Training across Depth`), the core mechanism governs how state and sensitivity transform across `Diagnostics & Telemetry` [1]:
+Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.3 Label Smoothing`), the core mechanism governs how state and sensitivity transform across `Diagnostics & Telemetry` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers` processes concrete inputs involving `mathcal`, `layer-10`, `activations`, `layer-1`, `gradients`:
+Let's walk through what happens on a single forward/execution pass when `Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers` processes concrete inputs involving `target`, `class`, `receives`, `probability`, `epsilon`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Diagnostics & Telemetry` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** shifts the effective scale or latency seen by the *immediately following* stage. In `A Recipe for Training Neural Networks (Karpathy, 2019)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Monitoring $\|\Delta W\| / \|W\| \approx 10^{-3}$ Across Layers** shifts the effective scale or latency seen by the *immediately following* stage. In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

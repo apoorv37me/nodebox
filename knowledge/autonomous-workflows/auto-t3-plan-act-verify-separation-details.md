@@ -13,9 +13,7 @@ prerequisites:
 - auto-t3-deterministic-router-first-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
-- auto-t3-hybrid-episodic-recall-details
 - auto-t3-tool-output-provenance-tags-details
-- auto-t4-hybrid-episodic-recall-eng
 - auto-t4-plan-act-verify-separation-eng
 - auto-t4-tool-output-provenance-tags-eng
 cross_topic_links: []
@@ -23,28 +21,28 @@ sources:
 - ref: 1
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 2 Related work, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: 2 Related work)'
-  excerpt: AlphaCode, Self-Debugging and CodeRL are effective in fixing less-complex program bugs, but they rely upon ground truth test cases that invalidate pass@1 eligibility, and do not use self-reflection to bridge the gap between error identification and implementation improvement.
+  location: 4.3 Programming, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: 4.3 Programming)'
+  excerpt: Given the implementation of Reflexion, false negatives are preferred over false positives as the agent may be able to use self-reflection to identify the incorrect test(s) and prompt itself to keep the original code completion intact.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.1 Evaluation Procedure, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 6.1 Evaluation Procedure)'
-  excerpt: The evaluators ranked the believability of the conditions from most to least believable. All conditions were used to independently answer each of the interview questions.
+  location: 6 CONTROLLED EVALUATION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 6 CONTROLLED EVALUATION)'
+  excerpt: Does a community of agents demonstrate information diffusion, relationship formation, and agent coordination across different pockets of the community?
 - ref: 3
-  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
-  url: https://arxiv.org/abs/2302.12173
-  location: 5.4 Reproducibility, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.4 Reproducibility)'
-  excerpt: As this is a moving-target evaluation, we invite the community to build upon our taxonomy with more demonstrations.
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 5.2 Analysis of Agent Behavior, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2 Analysis of Agent Behavior)'
+  excerpt: Tests are either handwritten or generated synthetically via fuzz testing. In recent months, the rapid development of LMs has begun to saturate many of these benchmarks.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Agent Control Loops` breaks when **Separating Generation from Independent Verification** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`2 Related work, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
+Grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Separating Generation from Independent Verification` processes concrete inputs involving `decider`, `reason`, `several`, `generations`, `retry`:
+Let's walk through what happens on a single forward/execution pass when `Separating Generation from Independent Verification` processes concrete inputs involving `Benchmark`, `Language`, `Reflexion`, `HumanEval`, `Overall`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Agent Control Loops` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Separating Generation from Independent Verification** shifts the effective scale or latency seen by the *immediately following* stage. In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Separating Generation from Independent Verification** shifts the effective scale or latency seen by the *immediately following* stage. In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

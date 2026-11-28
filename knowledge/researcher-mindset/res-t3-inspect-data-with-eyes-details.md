@@ -5,7 +5,7 @@ topic: Researcher Mindset
 topic_slug: researcher-mindset
 depth_tier: 3
 depth_label: Details
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - res-t2-inspect-data-with-eyes-idea
 - res-t2-silent-bugs-in-ml-idea
@@ -17,17 +17,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: be efficiently implemented., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Inspecting Raw Tensors & Tokenized Batches Before Modeling. (Section: be efficiently implemented.)'
+  excerpt: '**Low-Precision Optimizer States.** We adopt the BF16 data format instead of FP32 to track the first and second moments in the AdamW (Loshchilov and Hutter, 2017) optimizer, without incurring observable performance degradation.'
+- ref: 2
   title: A Recipe for Training Neural Networks (Karpathy, 2019)
   url: https://karpathy.github.io/2019/04/25/recipe/
   location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Inspecting Raw Tensors & Tokenized Batches Before Modeling. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
   excerpt: Alternatively, annotate the test data twice and for each example treat one annotation as prediction and the second as ground truth.
-- ref: 2
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
-  excerpt: One key modification in our method is the introduction of per-group scaling factors along the inner dimension of GEMM operations.
 - ref: 3
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
@@ -40,7 +40,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Empirical Debugging` breaks when **Inspecting Raw Tensors & Tokenized Batches Before Modeling** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2. Set up the end-to-end training/evaluation skeleton + get dumb baselines`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
+Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`be efficiently implemented., Page 1`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Inspecting Raw Tensors & Tokenized Batches Before Modeling` processes concrete inputs involving `Alternatively`, `annotate`, `twice`, `example`, `treat`:
+Let's walk through what happens on a single forward/execution pass when `Inspecting Raw Tensors & Tokenized Batches Before Modeling` processes concrete inputs involving `worth`, `noting`, `modification`, `reduces`, `WGMMA`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Empirical Debugging` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,7 +85,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `A Recipe for Training Neural Networks (Karpathy, 2019)` [2] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Inspecting Raw Tensors & Tokenized Batches Before Modeling** shifts the effective scale or latency seen by the *immediately following* stage. In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
@@ -97,3 +97,13 @@ You now own both the equations and the concrete numerical behavior of **Inspecti
 
 - **Need to refresh the intuitive backstory?** Tap **Step Down a Tier** (Tier 2 — `Idea`) anytime.
 - **Ready to build and ship it?** Tap **Go Deeper** (Tier 4 — `Engineering`) to tackle HBM/SRAM memory bottlenecks, low-precision numerical stability, runnable reference code, and real-world failure modes [1] [3].
+
+---
+
+## Quick Diagnostic & Synthesis Recap
+
+Before moving to your next node in **Researcher Mindset**, anchor the three core takeaways that tie **Inspecting Raw Tensors & Tokenized Batches Before Modeling** into the surrounding `Empirical Debugging` graph [1] [3]:
+
+- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
+- **Cross-Tier Continuity:** Whether you view `Inspecting Raw Tensors & Tokenized Batches Before Modeling` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].

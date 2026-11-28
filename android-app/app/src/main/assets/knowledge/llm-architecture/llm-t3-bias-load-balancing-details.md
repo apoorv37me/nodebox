@@ -26,7 +26,7 @@ sources:
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Auxiliary-Loss-Free Dynamic Bias Routing. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
+  excerpt: The sequence-wise balance loss encourages the expert load on each sequence to be balanced. 9
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -66,7 +66,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Auxiliary-Loss-Free Dynamic Bias Routing` processes concrete inputs involving `denote`, `numbers`, `shared`, `experts`, `routed`:
+Let's walk through what happens on a single forward/execution pass when `Auxiliary-Loss-Free Dynamic Bias Routing` processes concrete inputs involving `Start`, `picture`, `balance`, `factor`, `hyper-parameter`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Mixture of Experts` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

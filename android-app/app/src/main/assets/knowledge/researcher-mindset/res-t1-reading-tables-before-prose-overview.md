@@ -10,9 +10,7 @@ prerequisites:
 - res-t1-exploration-vs-exploitation-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
-- res-t1-cherry-picked-qualitative-overview
 - res-t1-reproducing-minimal-core-overview
-- res-t2-cherry-picked-qualitative-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-reproducing-minimal-core-idea
 cross_topic_links: []
@@ -26,15 +24,15 @@ sources:
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 6.2 Conditions)'
-  excerpt: Bernstein identify whether the architecture meets a basic level of behavioral competency. This ensures that we are not solely comparing ablations to each other without a behavioral grounding.
+  location: 6.4 Analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 6.4 Analysis)'
+  excerpt: Our findings suggest that the full architecture of generative agents generates the most believable behavior among all the conditions.
 - ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 6.2 CNN/Daily Mail Reading Comprehension, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 6.2 CNN/Daily Mail Reading Comprehension)'
+  excerpt: 'We compare RMSNorm with two models: one without any normalization (Baseline) and one with LayerNorm.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Sound`, `empirical`, `inquiry`, `confined` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `three`, `ablated`, `architectures`, `observation` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Separately`, `investigate`, `statistical`, `significance` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Auditing Ablation Tables, Captions & Missing Baselines First** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +73,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Trou
 
 > *Skipping **Auditing Ablation Tables, Captions & Missing Baselines First** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

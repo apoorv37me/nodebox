@@ -10,17 +10,15 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 - llm-t1-web-crawl-deduplication-overview
 leads_to:
-- llm-t1-32b-serving-throughput-overview
-- llm-t2-32b-serving-throughput-idea
 - llm-t2-contaminations-decon-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 2 Background, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of N-Gram Decontamination & Benchmark Integrity. (Section: 2 Background)'
-  excerpt: '**CC-100** [28] uses the `cc_net` pipeline, which includes fastText for language identification, performs paragraph-level hash-based deduplication, and retains only the text that is assigned a low perplexity by a n-gram language model trained on Wikipedia.'
+  location: 3.4 Deduplication, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of N-Gram Decontamination & Benchmark Integrity. (Section: 3.4 Deduplication)'
+  excerpt: We chose to collect each document’s 5-grams, obtained using an English word tokenizer [57], and computed MinHashes using 112 hash functions in total, split into 14 buckets of 8 hashes each — targeting documents that are at least 75% similar.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -28,11 +26,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 4.3. Long Context Extension)'
   excerpt: Our evaluation is based on our internal evaluation framework integrated in our HAI-LLM framework.
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 3.1.4. Long Context Extension, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1.4. Long Context Extension)'
-  excerpt: Our evaluation is based on our internal evaluation framework integrated 13 in our HAI-LLM framework.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 8 Limitations and Discussion, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 8 Limitations and Discussion)'
+  excerpt: We should ensure as a community that the benchmarks measure what we care about. While we provide a detailed evaluation for general chatbot performance, another limitation is that we only do a limited responsible AI evaluation of Guanaco.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +57,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Pretraining Data Cleaning` | What Arrives | What `N-Gram Decontamination & Benchmark Integrity` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `focus`, `carefully`, `design`, `effective` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `aggregators`, `mirrors`, `templated`, `pages` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `phase`, `sequence`, `length`, `increased` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -69,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **N-G
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)`, the primary problem framing around `2 Background, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)`, the primary problem framing around `3.4 Deduplication, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **N-Gram Decontamination & Benchmark Integrity**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -81,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

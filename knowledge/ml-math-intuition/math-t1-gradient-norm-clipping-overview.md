@@ -10,31 +10,29 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-logsumexp-trick-overview
 leads_to:
-- math-t1-finite-difference-gradcheck-overview
 - math-t1-floating-point-mantissa-overview
-- math-t2-finite-difference-gradcheck-idea
 - math-t2-floating-point-mantissa-idea
 - math-t2-gradient-norm-clipping-idea
 cross_topic_links: []
 sources:
 - ref: 1
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Gradient clipping
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Global L2 Gradient Clipping Near Steep Loss Cliffs. (Section: Gradient clipping)'
+  excerpt: '- Extremely aggressive gradient clipping is in essence a strange way of reducing the learning rate. If we find ourselves using extremely aggressive clipping, we probably should just cut the learning rate instead.'
+- ref: 2
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Global L2 Gradient Clipping Near Steep Loss Cliffs. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 2
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: ')), [] # dL/dH for W, Z in zip(reversed(Ws), reversed(Zs)): # backward pass grads.insert(0, float((G ** 2).mean())) G = (G * dphi(Z)) @ W.T # dL/dH one layer down return acts, grads relu = (jax.nn.relu, lambda Z: (Z >'
+- ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
   location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
   excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
-- ref: 3
-  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
-  url: https://cs231n.github.io/optimization-2/
-  location: Introduction
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Introduction)'
-  excerpt: In this section we will develop expertise with an intuitive understanding of **backpropagation**, which is a way of computing gradients of expressions through recursive application of **chain rule**.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Numerical Stability` | What Arrives | What `Global L2 Gradient Clipping Near Steep Loss Cliffs` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `forward`, `activations`, `backward`, `gradients` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `doesn`, `threshold`, `tuned`, `adaptive` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `along`, `gradient` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `reversed`, `backward`, `grads`, `insert` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Global L2 Gradient Clipping Near Steep Loss Cliffs** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Glo
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Dive into Deep Learning: Numerical Stability and Initialization`, the primary problem framing around `4.4.1.1 A Product over Layers` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)`, the primary problem framing around `Gradient clipping` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Global L2 Gradient Clipping Near Steep Loss Cliffs** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

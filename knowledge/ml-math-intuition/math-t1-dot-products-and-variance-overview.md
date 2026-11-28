@@ -11,24 +11,16 @@ leads_to:
 - math-t1-adamw-decoupled-decay-overview
 - math-t1-adaptive-second-moments-overview
 - math-t1-bayes-prior-regularization-overview
-- math-t1-block-matrix-partitioning-overview
-- math-t1-calibration-brier-ece-overview
 - math-t1-catastrophic-cancellation-overview
 - math-t1-cosine-similarity-temperature-overview
 - math-t1-cross-entropy-coding-overview
-- math-t1-diagonal-preconditioning-overview
 - math-t1-eigenvalues-conditioning-overview
-- math-t1-ema-polyak-weight-averaging-overview
-- math-t1-finite-difference-gradcheck-overview
 - math-t1-gradient-norm-clipping-overview
-- math-t1-implicit-broadcasting-bugs-overview
 - math-t1-importance-sampling-ratios-overview
-- math-t1-lipschitz-smoothness-step-overview
 - math-t1-logsumexp-trick-overview
 - math-t1-matrix-multiply-views-overview
 - math-t1-mle-to-nll-equivalence-overview
 - math-t1-orthogonal-projections-overview
-- math-t1-perplexity-branching-factor-overview
 - math-t1-sgd-minibatch-variance-overview
 - math-t1-softmax-and-saturation-overview
 - math-t1-vector-chain-rule-overview
@@ -36,25 +28,17 @@ leads_to:
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-adaptive-second-moments-idea
 - math-t2-bayes-prior-regularization-idea
-- math-t2-block-matrix-partitioning-idea
-- math-t2-calibration-brier-ece-idea
 - math-t2-catastrophic-cancellation-idea
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-cross-entropy-coding-idea
-- math-t2-diagonal-preconditioning-idea
 - math-t2-dot-products-and-variance-idea
 - math-t2-eigenvalues-conditioning-idea
-- math-t2-ema-polyak-weight-averaging-idea
-- math-t2-finite-difference-gradcheck-idea
 - math-t2-gradient-norm-clipping-idea
-- math-t2-implicit-broadcasting-bugs-idea
 - math-t2-importance-sampling-ratios-idea
-- math-t2-lipschitz-smoothness-step-idea
 - math-t2-logsumexp-trick-idea
 - math-t2-matrix-multiply-views-idea
 - math-t2-mle-to-nll-equivalence-idea
 - math-t2-orthogonal-projections-idea
-- math-t2-perplexity-branching-factor-idea
 - math-t2-sgd-minibatch-variance-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-vector-chain-rule-idea
@@ -74,11 +58,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 5 The gradient of neuron activation)'
   excerpt: Let’s worry about _max_ later and focus on computing _∂∂_ **w**<sup>(</sup><sup>**w**</sup><sup>_·_</sup><sup>**x**+</sup><sup>_b_)and</sup>
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While for small values of _dk_ the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of _dk_ [3].
+  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
+  url: https://cs231n.github.io/optimization-2/
+  location: now suppose we had the gradient on D from above in the circuit
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: now suppose we had the gradient on D from above in the circuit)'
+  excerpt: There is always exactly one way of achieving this so that the dimensions work out. For example, `X` is of size \[10 x 3\] and `dD` of size \[5 x 3\], so if we want `dW` and `W` has shape \[5 x 10\], then the only way of achieving this is with `dD.dot(X.T)`, as shown above.
 ---
 
 ## Why This Piece Exists on the Map
@@ -119,7 +103,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Dive
 
 > *Initializing a $4096$-wide neural layer with naive $\mathcal{N}(0, 1)$ weights multiplies activation variance by $4096$ at every single layer; after just three layers, activations exceed $4096^3 \approx 6.8 \times 10^{10}$ and overflow FP16 (`65504`) on step zero.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -127,7 +111,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Attention Is All You Need (Vaswani et al., 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

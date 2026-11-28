@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Depth-Aware Residual Scaling & Logit Softcapping. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
   excerpt: 'Softmax couples columns of **K** , so we decompose the large softmax with scaling [51, 60, 66]. For numerical stability, the softmax of vector _𝑥_ ∈ R<sup>_𝐵_</sup> is computed as: <!-- Start of picture text --> 𝑚 ( 𝑥 ) := max 𝑖 𝑥𝑖, 𝑓 ( 𝑥 ) := 𝑒 𝑥 1− 𝑚 ( 𝑥 ) .'
 - ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 4.2. CIFAR-10 and Analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.2. CIFAR-10 and Analysis)'
+  excerpt: The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. This phenomenon is similar to that on ImageNet (Fig.
+- ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: 'Initialization is not the whole answer to depth, though. The variance argument describes the network at step $0$ only: once SGD has moved the weights, nothing keeps the per-layer factor of Equation 4.4.3 near $1$.'
-- ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 4.5.1. Ablation Studies for Multi-Token Prediction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.5.1. Ablation Studies for Multi-Token Prediction)'
-  excerpt: On top of them, keeping the training data and the other architectures the same, we append a 1-depth MTP module onto them and train two models with the MTP strategy for comparison.
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: 'class DeepMLP(d2l.Classifier): """A deep MLP whose weights have the standard deviation std(n_in, n_out).""" def __init__(self, std, lr, depth=10, width=256): super().__init__() self.save_hyperparameters(ignore=[''std''])'
 ---
 
 ## From Clean Equations to Production Reality
@@ -93,7 +93,7 @@ When deploying or modifying **Depth-Aware Residual Scaling & Logit Softcapping**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Dive into Deep Learning: Numerical Stability and Initialization` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `Deep Residual Learning for Image Recognition (He et al., 2015)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Normalization & Stability` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

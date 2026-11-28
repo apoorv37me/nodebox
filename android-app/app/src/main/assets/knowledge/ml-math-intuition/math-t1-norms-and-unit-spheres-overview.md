@@ -21,17 +21,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of L1, L2 & RMS Norms in High-Dimensional Spaces. (Section: 5 p RMSNorm)'
   excerpt: We add RMSNorm to different models, comparing against an unnormalized baseline and LayerNorm.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding _dv_ -dimensional > 4To illustrate why the dot products get large, assume that the components of _q_ and _k_ are independent random variables with mean 0 and variance 1.
+  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
+  url: https://cs231n.github.io/linear-classify/
+  location: Parameterized mapping from images to label scores
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: Parameterized mapping from images to label scores)'
+  excerpt: '**Analogy of images as high-dimensional points.** Since the images are stretched into high-dimensional column vectors, we can interpret each image as a single point in this space (e.g.'
 - ref: 3
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.5 Exercises
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.5 Exercises)'
-  excerpt: Beyond step $0$, deeper architectures pair variance-preserving initialization with normalization layers and residual connections to keep signals well scaled as weights evolve.
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  excerpt: With L2 regularization both types of gradients are normalized by their typical (summed) magnitudes, and therefore weights _x_ with large typical gradient magnitude _s_ are regularized by a smaller relative amount than other weights.
 ---
 
 ## Why This Piece Exists on the Map
@@ -60,7 +60,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `re-scaling`, `invariance`, `property`, `RMSNorm` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `weight`, `assigned`, `computed`, `compatibility` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `computed`, `scores`, `match`, `ground` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **L1, L2 & RMS Norms in High-Dimensional Spaces** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -72,7 +72,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Root
 
 > *Treating **L1, L2 & RMS Norms in High-Dimensional Spaces** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Attention Is All You Need (Vaswani et al., 2017)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -80,7 +80,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Numerical Stability and Initialization`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

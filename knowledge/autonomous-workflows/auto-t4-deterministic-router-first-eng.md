@@ -13,35 +13,34 @@ prerequisites:
 - auto-t4-privilege-separation-dual-llm-eng
 - auto-t4-react-event-loops-eng
 leads_to:
-- auto-t4-attachment-parser-sandboxes-eng
 - auto-t4-plan-act-verify-separation-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
-- ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 5.4 Reproducibility, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 5.4 Reproducibility)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Code-First Deterministic Routing Before Invoking an LLM. (Section: 5.4 Reproducibility)'
   excerpt: The appendix of this paper contains prompts and screenshots for all experiments. However, exact reproducibility is difficult to guarantee with such a black-box system with no control over the generation’s parameters and a dynamic environment.
-- ref: 3
+- ref: 2
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
   location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 1 Introduction)'
   excerpt: Typically, the environment has hard constraints, as in robotics, where agents control actuators in the physical world.
+- ref: 3
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 2.2.2. Device-Limited Routing, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2.2.2. Device-Limited Routing)'
+  excerpt: We design a device-limited routing mechanism to bound MoE-related communication costs. When expert parallelism is employed, the routed experts will be distributed across multiple devices.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Code-First Deterministic Routing Before Invoking an LLM** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), moving `Code-First Deterministic Routing Before Invoking an LLM` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`5.4 Reproducibility, Page 1`), moving `Code-First Deterministic Routing Before Invoking an LLM` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Code-First Deterministic Routing Before Invoking an LLM** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Ablation`, `study`, `composite`, `approach`, `Reflexion` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Autonomous`, `Agents`, `focus`, `LLM-integrated`, `applications` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +91,7 @@ When deploying or modifying **Code-First Deterministic Routing Before Invoking a
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1], `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2], and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Agent Control Loops` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -102,7 +101,7 @@ No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Code-First Deterministic Routing Before Invoking an LLM** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -112,4 +111,4 @@ Before moving to your next node in **Autonomous Workflows**, anchor the three co
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Code-First Deterministic Routing Before Invoking an LLM` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1].

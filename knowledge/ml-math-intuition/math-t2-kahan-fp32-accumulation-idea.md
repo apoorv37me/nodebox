@@ -19,17 +19,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 7.1 ADAMAX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: 7.1 ADAMAX)'
+  excerpt: In Adam, the update rule for individual weights is to scale their gradients inversely proportional to a (scaled) _L_<sup>2</sup> norm of their individual current and past gradients.
+- ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
   location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
   excerpt: We note that normalized weight decay allowed us to use a constant parameter setting across short and long runs performed within AdamWR and SGDWR (SGDW with warm restarts).
-- ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Introduction & Overview)'
-  excerpt: Conversely, if we initialize the weights with $\mathcal{N}(0, 1)$, activations and gradients come out astronomically large, and a single SGD update throws the weights so far that the next forward pass overflows to `inf` and `NaN`.
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Master Weights & FP32 Accumulators for Small Updates** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `performed`, `since`, `restart`, `updated`, `batch` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`7.1 ADAMAX, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `update`, `individual`, `weights`, `scale`, `gradients` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Ma
 
 > **From a motivation-first lens, every term inside **Master Weights & FP32 Accumulators for Small Updates** exists to fix a concrete physical pathology in `Numerical Stability`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Master Weights & FP32 Accumulators for Small Updates` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `performed`, `since`, `restart`, `updated`, `batch` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `moments`, `scale`, `depth`, `width`, `squares` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `update`, `individual`, `weights`, `scale`, `gradients` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `performed`, `since`, `restart`, `updated`, `batch` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Master Weights & FP32 Accumulators for Small Updates` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2].

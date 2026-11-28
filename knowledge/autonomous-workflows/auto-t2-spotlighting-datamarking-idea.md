@@ -5,7 +5,7 @@ topic: Autonomous Workflows
 topic_slug: autonomous-workflows
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - auto-t1-react-event-loops-overview
 - auto-t1-schema-semantic-drift-overview
@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 3.1. Overview, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 3.1. Overview)'
-  excerpt: 'Here, we describe three instantiations of spotlighting: delimiting, datamarking, and encoding. In each case, there are two primary components.'
+  location: 5.2. Does Spotlighting Impair Language Tasks?, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Spotlighting, Delimiters & Token-Level Datamarking. (Section: 5.2. Does Spotlighting Impair Language Tasks?)'
+  excerpt: While datamarking and encoding are able to reduce XPIA susceptibility, we need to ensure that these transformations of the input do not adversely affect the model’s ability to conduct underlying NLP tasks.
 - ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
@@ -31,9 +31,9 @@ sources:
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 5.4. Additional Considerations, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.4. Additional Considerations)'
-  excerpt: If an adversary gains knowledge of our system prompt, and therefore an understanding of the delimiting strategy, then it would be simple to craft a string that contains our delimiters and overrides our instructions.
+  location: 5.2. Does Spotlighting Impair Language Tasks?, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 5.2. Does Spotlighting Impair Language Tasks?)'
+  excerpt: Additionally, the datamarking transformation does not show a detrimental impact on downstream NLP tasks. However, if high-capacity LLMs are being used (such as GPT-4), our ultimate recommendation is to use an encoding approach.
 ---
 
 ## What Broke Before `Spotlighting, Delimiters & Token-Level Datamarking` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Spotlighting, Delimiters & Token-Level Datamarking** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`3.1. Overview, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `structural`, `limitation`, `since`, `operate`, `boundary-less` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`5.2. Does Spotlighting Impair Language Tasks?, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `datamarking`, `ineffective`, `nature`, `applicable`, `encoding` collapses in practice.
 
 ---
 
@@ -64,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Spotlighting, Delimiters & Token-Level Datamarking` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `structural`, `limitation`, `since`, `operate`, `boundary-less` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `datamarking`, `ineffective`, `nature`, `applicable`, `encoding` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `observations`, `point`, `another`, `critical`, `insight` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`5.4. Additional Considerations, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` (`5.2. Does Spotlighting Impair Language Tasks?, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

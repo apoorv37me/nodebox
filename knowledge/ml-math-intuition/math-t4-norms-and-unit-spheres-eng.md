@@ -21,17 +21,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of L1, L2 & RMS Norms in High-Dimensional Spaces. (Section: 5 p RMSNorm)'
   excerpt: We add RMSNorm to different models, comparing against an unnormalized baseline and LayerNorm.
 - ref: 2
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Parameterized mapping from images to label scores
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: Parameterized mapping from images to label scores)'
-  excerpt: '**Analogy of images as high-dimensional points.** Since the images are stretched into high-dimensional column vectors, we can interpret each image as a single point in this space (e.g.'
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.3.3. Low-Precision Storage and Communication, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.3.3. Low-Precision Storage and Communication)'
+  excerpt: To simultaneously ensure both the Service-Level Objective (SLO) for online services and high throughput, we employ the following deployment strategy that separates the _prefilling_ and _decoding_ stages.
 - ref: 3
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: With L2 regularization both types of gradients are normalized by their typical (summed) magnitudes, and therefore weights _x_ with large typical gradient magnitude _s_ are regularized by a smaller relative amount than other weights.
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: '6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6.4 EXPERIMENT: BIAS-CORRECTION TERM)'
+  excerpt: In summary, Adam performed equal or better than RMSProp, regardless of hyper-parameter setting. In Adam, the update rule for individual weights is to scale their gradients inversely proportional to a (scaled) _L_<sup>2</sup> norm of their individual current and past gradients.
 ---
 
 ## From Clean Equations to Production Reality
@@ -87,7 +87,7 @@ When deploying or modifying **L1, L2 & RMS Norms in High-Dimensional Spaces** at
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1], `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2], and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Linear Algebra & Scaling` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

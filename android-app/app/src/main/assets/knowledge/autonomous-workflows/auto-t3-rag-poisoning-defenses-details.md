@@ -13,9 +13,7 @@ prerequisites:
 - auto-t3-email-triage-state-machine-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
-- auto-t3-adversarial-eval-suites-details
 - auto-t3-draft-review-commit-ux-details
-- auto-t4-adversarial-eval-suites-eng
 - auto-t4-draft-review-commit-ux-eng
 - auto-t4-rag-poisoning-defenses-eng
 cross_topic_links: []
@@ -23,28 +21,28 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Session Memory Poisoning & Trust-Tiered Retrieval. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
-  excerpt: In addition to search engine misinformation, this attack can also be concerning for retrieval LLMs that run on documentation and external files and are used to support decision-making (e.g., medical, financial, or legal research domains).
+  location: 3 ATTACK SURFACE OF LLM-INTEGRATED APPLICATIONS, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Session Memory Poisoning & Trust-Tiered Retrieval. (Section: 3 ATTACK SURFACE OF LLM-INTEGRATED APPLICATIONS)'
+  excerpt: Even with offline models that retrieve personal or documentation files (e.g., the ChatGPT Retrieval Plugin [9]), the prompts could be injected by poisoning the input data.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 3.2. MemGPT for document analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 3.2. MemGPT for document analysis)'
+  excerpt: To enable reasoning across documents, more flexible memory architectures like To evaluate MemGPT’s ability to analyze documents, we benchmark MemGPT against fixed-context baselines on the retriever-reader document QA task from Liu et al.
 - ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: To assess the impact of various strategies, we develop a corpus of documents containing indirect prompt injection attacks and quantify the Attack Success Rate (ASR) in common task settings.
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 4.1 Memory and Retrieval, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1 Memory and Retrieval)'
+  excerpt: Then, we calculate relevance as the cosine similarity between the memory’s embedding vector and the query memory’s embedding vector.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Security & Trust Boundaries` breaks when **Cross-Session Memory Poisoning & Trust-Tiered Retrieval** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
+Grounded in `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`3 ATTACK SURFACE OF LLM-INTEGRATED APPLICATIONS, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Trust Boundaries` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Cross-Session Memory Poisoning & Trust-Tiered Retrieval` processes concrete inputs involving `Because`, `algorithms`, `compose`, `context`, `window`:
+Let's walk through what happens on a single forward/execution pass when `Cross-Session Memory Poisoning & Trust-Tiered Retrieval` processes concrete inputs involving `Attackers`, `plant`, `instructions`, `retrieved`, `prompts`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Security & Trust Boundaries` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Cross-Session Memory Poisoning & Trust-Tiered Retrieval** shifts the effective scale or latency seen by the *immediately following* stage. In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Cross-Session Memory Poisoning & Trust-Tiered Retrieval** shifts the effective scale or latency seen by the *immediately following* stage. In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

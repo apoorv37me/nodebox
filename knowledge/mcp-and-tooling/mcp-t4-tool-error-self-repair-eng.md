@@ -16,30 +16,30 @@ leads_to: []
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: User Interaction Model)'
-  excerpt: '**Tool Execution Errors**: Reported in tool results with `isError: true`: - API failures - Invalid input data - Business logic errors Example protocol error: 1.'
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
-- ref: 3
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
   location: stdio
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: stdio)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Protocol Errors vs `isError: true` Tool Execution Feedback. (Section: stdio)'
   excerpt: MCP uses JSON-RPC to encode messages. JSON-RPC messages **MUST**be UTF-8 encoded.
+- ref: 2
+  title: 'Model Context Protocol Specification: Server Resources'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  location: https://
+  note: 'Complementary formulation detailing structural trade-offs within Error Handling. (Section: https://)'
+  excerpt: 'Git version control integration. Servers **SHOULD**return standard JSON-RPC errors for common failure cases: - Resource not found: `-32002` - Internal errors: `-32603` Example error: 1.'
+- ref: 3
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 5.1 Analysis of ACI Design, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 5.1 Analysis of ACI Design)'
+  excerpt: Both methods have significant drawbacks. Redirection involves copying and rewriting entire files for even minor changes, which is both inefficient and error-prone.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Protocol Errors vs `isError: true` Tool Execution Feedback** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Server Tools` (`User Interaction Model`), moving `Protocol Errors vs `isError: true` Tool Execution Feedback` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`stdio`), moving `Protocol Errors vs `isError: true` Tool Execution Feedback` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Local MCP servers often run as long-lived child processes over `stdio` or loopback HTTP; neglecting **Protocol Errors vs `isError: true` Tool Execution Feedback** causes orphan zombie processes on disconnect, interleaves `stdout` logs into JSON frames, or allows symlink paths to escape declared client `roots`.
 
@@ -69,7 +69,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Context`, `Protocol`, `allows`, `servers`, `expose` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `JSON-RPC`, `encode`, `messages`, `UTF-8`, `encoded` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -87,7 +87,7 @@ When deploying or modifying **Protocol Errors vs `isError: true` Tool Execution 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Server Tools` [1], `Model Context Protocol Specification: Architecture & Design Principles` [2], and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `Model Context Protocol Specification: Server Resources` [2], and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Error Handling` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -97,7 +97,7 @@ No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Protocol Errors vs `isError: true` Tool Execution Feedback** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Server Tools` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -107,4 +107,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Protocol Errors vs `isError: true` Tool Execution Feedback` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Tools` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1].

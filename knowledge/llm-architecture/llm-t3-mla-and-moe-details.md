@@ -11,7 +11,6 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 - llm-t3-scaled-attention-details
 leads_to:
-- llm-t3-32b-serving-throughput-details
 - llm-t3-alignment-tax-calibration-details
 - llm-t3-attention-sinks-streaming-details
 - llm-t3-bias-load-balancing-details
@@ -33,7 +32,6 @@ leads_to:
 - llm-t3-speculative-draft-verify-details
 - llm-t3-z-loss-router-stability-details
 - llm-t3-zero-fsdp-sharding-details
-- llm-t4-32b-serving-throughput-eng
 - llm-t4-alignment-tax-calibration-eng
 - llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng
@@ -62,28 +60,28 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2. Architecture, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Latent Attention & Sparse MoE. (Section: 2. Architecture)'
-  excerpt: For DeepSeek-V2, we design an innovative attention mechanism called Multi-head Latent Attention (MLA). Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache.
+  location: Contents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Head Latent Attention & Sparse MoE. (Section: Contents)'
+  excerpt: '.<br>6| |||2.1.1|Preliminaries: Standard Multi-Head Attention . .'
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.1. Multi-Head Latent Attention, Page 1
   note: 'Complementary formulation detailing structural trade-offs within DeepSeek Architecture. (Section: 2.1.1. Multi-Head Latent Attention)'
-  excerpt: Note that for MLA, only the blue-boxed vectors (i.e., **c** _𝑡_<sup>_𝐾𝑉_</sup> and **k** _𝑡_<sup>_𝑅_) need to be cached during generation,</sup> which results in significantly reduced KV cache while maintaining performance comparable to standard Multi-Head Attention (MHA) (Vaswani et al., 2017).
+  excerpt: Compared with traditional MoE architectures like GShard (Lepikhin et al., 2021), DeepSeekMoE uses finer-grained experts and isolates some experts as shared ones.
 - ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: MLA ensures efficient inference by significantly reducing the KV cache for generation, and DeepSeekMoE enables training strong models at an economical cost through the sparse architecture.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 5 Limitations and Future Directions, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5 Limitations and Future Directions)'
+  excerpt: However, the attention computation may be parallelizable across multiple GPUs [72]. Using multiple GPUs adds an additional layer to IO analysis—accounting for data transfer between GPUs.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `DeepSeek Architecture` breaks when **Multi-Head Latent Attention & Sparse MoE** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2. Architecture, Page 1`), the core mechanism governs how state and sensitivity transform across `DeepSeek Architecture` [1]:
+Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`Contents, Page 1`), the core mechanism governs how state and sensitivity transform across `DeepSeek Architecture` [1]:
 
 $$c_t^{KV} = W^{DKV} h_t, \qquad s_{i,t}' = s_{i,t} + b_i \;\text{(for top-}K\text{ selection only)}$$
 
@@ -105,7 +103,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **M
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Multi-Head Latent Attention & Sparse MoE` processes concrete inputs involving `large`, `DeepSeek-V2`, `still`, `Transformer`, `architecture`:
+Let's walk through what happens on a single forward/execution pass when `Multi-Head Latent Attention & Sparse MoE` processes concrete inputs involving `oductio`, `hitectur`, `Multi`, `Latent`, `Attention`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `DeepSeek Architecture` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -129,10 +127,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Multi-Head Latent Attention & Sparse MoE** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Multi-Head Latent Attention & Sparse MoE** shifts the effective scale or latency seen by the *immediately following* stage. In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

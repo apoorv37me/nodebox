@@ -18,23 +18,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.
-- ref: 2
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
   location: 3.2.2 General form, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 3.2.2 General form)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Orthogonal Projections & Subspace Decomposition. (Section: 3.2.2 General form)'
   excerpt: Moreover, RoPE naturally incorporates relative position information through rotation matrix product instead of altering terms in the expanded formulation of additive position encoding when applied with self-attention.
+- ref: 2
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 2 Background, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 2 Background)'
+  excerpt: 'LoRA augments a linear projection through an additional factorized projection. Given a projection **XW** = **Y** with **X** _∈_ R<sup>_b×h_</sup> , **W** _∈_ R<sup>_h×o_</sup> LoRA computes:'
 - ref: 3
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
   location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
   note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
+  excerpt: We only look at the 48th layer (out of 96) due to space constraint, but the conclusion holds for other layers as well, as shown in Section H.1.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Linear Algebra & Scaling` | What Arrives | What `Orthogonal Projections & Subspace Decomposition` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `weight`, `assigned`, `computed`, `compatibility` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `orthogonal`, `matrix` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Start`, `picture`, `orthogonal`, `matrix` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Different`, `finetuning`, `methods`, `memory` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Orthogonal Projections & Subspace Decomposition** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Ort
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Attention Is All You Need (Vaswani et al., 2017)`, the primary problem framing around `3.2.1 Scaled Dot-Product Attention, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)`, the primary problem framing around `3.2.2 General form, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Orthogonal Projections & Subspace Decomposition** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

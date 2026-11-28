@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: References, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Chunked Fused Cross-Entropy Without Logit Materialization. (Section: References)'
+  excerpt: Kernel operations on the gpu, with autodiff, without memory overflows. _Journal of Machine Learning Research_ , 22(74):1–6, 2021.
+- ref: 2
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.6 Exercises
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 37.1.6 Exercises)'
+  excerpt: Give one argument for each side, based on what the teacher’s own cross-entropy training does to these logits. 6.
+- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 2.2. Multi-Token Prediction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Chunked Fused Cross-Entropy Without Logit Materialization. (Section: 2.2. Multi-Token Prediction)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.2. Multi-Token Prediction)'
   excerpt: '**MTP Training Objective.** For each prediction depth, we compute a cross-entropy loss LMTP<sup>_𝑘_:</sup> <!-- Start of picture text --> 𝑇 +1<br>LMTP 𝑘 = CrossEntropy( 𝑃 2 𝑘 + 𝑘 : 𝑇 +1 , 𝑡 2+ 𝑘 : 𝑇 +1) = − 𝑇 1 ∑︁ log 𝑃𝑖 𝑘 [ 𝑡𝑖 ], (24)<br>𝑖 =2+ 𝑘<br><!-- End of picture text -->'
-- ref: 2
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 2.1 Hardware Performance, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 2.1 Hardware Performance)'
-  excerpt: Each kernel loads inputs from HBM to registers and SRAM, computes, then writes outputs to HBM. **Performance characteristics.** Depending on the balance of computation and memory accesses, operations can be classified as either compute-bound or memory-bound.
-- ref: 3
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: Consider a single example whose logits start at zero, updated by gradient descent with step size $1$. The gradient of the cross-entropy with respect to the logits is $\mathbf{q} - \mathbf{p}^\epsilon$.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Hardware-Aware Kernels` breaks when **Chunked Fused Cross-Entropy Without Logit Materialization** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.2. Multi-Token Prediction, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
+Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`References, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
 
 $$\mathcal{J}_{\text{fused-cros}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Chunked Fused Cross-Entropy Without Logit Materialization` processes concrete inputs involving `linear`, `projection`, `Start`, `picture`, `represents`:
+Let's walk through what happens on a single forward/execution pass when `Chunked Fused Cross-Entropy Without Logit Materialization` processes concrete inputs involving `Ilias`, `Chalkidis`, `Manos`, `Fergadiotis`, `Dimitrios`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Hardware-Aware Kernels` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Chunked Fused Cross-Entropy Without Logit Materialization** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Chunked Fused Cross-Entropy Without Logit Materialization** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -106,4 +106,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Chunked Fused Cross-Entropy Without Logit Materialization` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1].

@@ -18,20 +18,20 @@ sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Rejection Sampling & Verifier-Guided Data Curation. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
-  excerpt: Subsequently, we apply rejection sampling and SFT once more. This stage incorporates both reasoning and nonreasoning datasets into the SFT process, enabling the model to not only excel in reasoning tasks but also demonstrate advanced writing capabilities.
+  location: 6. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Rejection Sampling & Verifier-Guided Data Curation. (Section: 6. Conclusion, Limitation, and Future Work)'
+  excerpt: Future versions will address this by implementing rejection sampling on software engineering data or incorporating asynchronous evaluations during the RL process to improve efficiency.
 - ref: 2
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
   location: A FineWeb Datasheet, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: A FineWeb Datasheet)'
-  excerpt: We<br>also include separate splits for each CommonCrawl<br>dump.
+  excerpt: Tony, one of the`<br>`Wedgwood chefs, suggested`<br>`sprinkling on some toasted`<br>`crushed peanuts at the end to`<br>`create extra crunch, which I`<br>`thought was a great idea.
 - ref: 3
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 3. DeepSeek-R1, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3. DeepSeek-R1)'
+  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
   excerpt: Subsequently, we apply rejection sampling and SFT once more. This stage incorporates both reasoning and nonreasoning datasets into the SFT process, enabling the model to not only excel in reasoning tasks but also demonstrate advanced writing capabilities.
 ---
 
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Post-Training 32B Models` | What Arrives | What `Rejection Sampling & Verifier-Guided Data Curation` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Language`, `Mixing`, `DeepSeek-R1`, `currently` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Wedgwood`, `chefs`, `suggested`, `sprinkling` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Dataset`, `Details`, `Purpose`, `released` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Rejection Sampling & Verifier-Guided Data Curation** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Rej
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `2.3. Incentivize Reasoning Capability in LLMs, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `6. Conclusion, Limitation, and Future Work, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Rejection Sampling & Verifier-Guided Data Curation**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 

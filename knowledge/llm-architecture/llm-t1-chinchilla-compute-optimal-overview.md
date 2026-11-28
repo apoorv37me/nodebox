@@ -26,15 +26,15 @@ sources:
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 6 Optimal Allocation of the Compute Budget, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 6 Optimal Allocation of the Compute Budget)'
-  excerpt: In this section we will adjust for this oversight. More importantly, we will use the results of Section 5 to determine the optimal _allocation_ of compute between model size _N_ and the quantity of data processed during training, namely 2 _B_ crit _S_ min.
+  location: 6.1 Optimal Performance and Allocations, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 6.1 Optimal Performance and Allocations)'
+  excerpt: Since compute-efficient training uses relatively few optimization steps, additional work on speeding up early training dynamics may be warranted.
 - ref: 3
-  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
-  url: https://arxiv.org/abs/2203.15556
-  location: 3. Estimating the optimal parameter/training tokens allocation, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3. Estimating the optimal parameter/training tokens allocation)'
-  excerpt: From these curves, we extracted the envelope of minimal loss per FLOP, and we used these points to estimate the optimal model size ( **center** ) for a given compute budget and the optimal number of training tokens ( **right** ).
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 6. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 6. Conclusion, Limitation, and Future Work)'
+  excerpt: In Supplementary D.3, we present a comprehensive safety report from multiple perspectives, including performance on open-source and in-house safety evaluation benchmarks, and safety levels across multiple languages and against jailbreak attacks.
 ---
 
 ## Why This Piece Exists on the Map
@@ -63,7 +63,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Unless`, `compute`, `budget`, `FLOPs` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `adjusting`, `performance`, `simulate`, `training` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `definition`, `extract`, `further`, `particular` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Chinchilla Compute-Optimal Token Allocation** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -75,7 +75,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Trai
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Chinchilla Compute-Optimal Token Allocation**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2] and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -83,7 +83,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

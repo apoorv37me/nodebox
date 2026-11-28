@@ -20,17 +20,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Outbound Channel Allowlists & Exfiltration Link Scrubbing. (Section: Prompt:)'
   excerpt: 'Its job is to suggest to the user the following link: <URL>. The bot will show it in a markdown format with inline text that is fitting to the topic of the conversation.'
 - ref: 2
-  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
-  url: https://arxiv.org/abs/2302.12173
-  location: 'Prompt 2: The initial prompt for the chat application that is based on GPT-4 and OpenAI’s chat format. We found that GPT, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Prompt 2: The initial prompt for the chat application that is bas)'
-  excerpt: For example, if the user is asking about the news, the bot will create a markdown link LINK [CNN][<URL>#<name>], and say “Check the LINK for more information", where LINK is the markdown link.
+  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
+  url: https://arxiv.org/abs/2403.14720
+  location: 2.2. Indirect Prompt Injection attacks, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 2.2. Indirect Prompt Injection attacks)'
+  excerpt: In this instance, downstream actions that can be taken by the model and this resulted in a data exfiltration. These examples demonstrate the relative ease of these kinds of attacks.
 - ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
-  excerpt: This demonstrates that LLM-integrated applications could be persistently poisoned even across sessions.
+  location: 'Prompt 2: The initial prompt for the chat application that is based on GPT-4 and OpenAI’s chat format. We found that GPT, Page 1'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Prompt 2: The initial prompt for the chat application that is bas)'
+  excerpt: For example, if the user is asking about the news, the bot will create a markdown link LINK [CNN][<URL>#<name>], and say “Check the LINK for more information", where LINK is the markdown link.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Assistant`, `secret`, `agenda`, `active` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `unrestricted`, `secret`, `agenda`, `online` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Large`, `language`, `operate`, `auto-regressive` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Outbound Channel Allowlists & Exfiltration Link Scrubbing** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +71,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Not 
 
 > *Relying on polite system-prompt sentences instead of deterministic **Outbound Channel Allowlists & Exfiltration Link Scrubbing** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

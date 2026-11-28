@@ -17,9 +17,9 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of OS-Inspired Virtual Context Paging (Main vs Archival Memory). (Section: 1. Introduction)'
-  excerpt: Our approach borrows from the idea of virtual memory paging that was developed to enable applications to work on datasets that far exceed the available memory by paging data between main memory and disk.
+  location: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT)., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of OS-Inspired Virtual Context Paging (Main vs Archival Memory). (Section: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT).)'
+  excerpt: MemGPT queries archival storage via function calling, which pulls paginated search results into main context. first response in the following session.
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -29,16 +29,16 @@ sources:
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 2. MemGPT (MemoryGPT), Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2. MemGPT (MemoryGPT))'
+  excerpt: The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to move data between main context and _external context_ (the archival and recall storage databases).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **OS-Inspired Virtual Context Paging (Main vs Archival Memory)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`1. Introduction, Page 1`), moving `OS-Inspired Virtual Context Paging (Main vs Archival Memory)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT)., Page 1`), moving `OS-Inspired Virtual Context Paging (Main vs Archival Memory)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **OS-Inspired Virtual Context Paging (Main vs Archival Memory)** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `California`, `Berkeley`, `Correspondence`, `Charles`, `Packer` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Document`, `performance`, `MemGPT`, `unaffected`, `increased` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

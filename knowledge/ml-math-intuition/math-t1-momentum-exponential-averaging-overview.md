@@ -11,18 +11,16 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 leads_to:
 - math-t1-adaptive-second-moments-overview
-- math-t1-saddle-points-high-dim-overview
 - math-t2-adaptive-second-moments-idea
 - math-t2-momentum-exponential-averaging-idea
-- math-t2-saddle-points-high-dim-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 3 INITIALIZATION BIAS CORRECTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 3 INITIALIZATION BIAS CORRECTION)'
-  excerpt: Let us initialize the exponential moving average as _v_ 0 = 0 (a vector of zeros).
+  location: 4 CONVERGENCE ANALYSIS, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 4 CONVERGENCE ANALYSIS)'
+  excerpt: (Sutskever et al., 2013) suggests reducing the momentum coefficient in the end of training can improve convergence.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -61,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Optimization Landscapes` | What Arrives | What `Polyak & Exponential Moving Average Momentum` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `initialize`, `exponential`, `moving`, `average` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Theorem`, `implies`, `features`, `sparse` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Looking`, `propose`, `decay`, `weights` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Pol
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `3 INITIALIZATION BIAS CORRECTION, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `4 CONVERGENCE ANALYSIS, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Polyak & Exponential Moving Average Momentum** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

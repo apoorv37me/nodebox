@@ -25,11 +25,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Case Studies in Discovery. (Section: How many trials are needed to get good results with quasi-random )'
   excerpt: Applying 1000 steps of learning rate warmup resolves this particular instance of instability, allowing stable training at max learning rate of .1.</p>
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: The deeper network has higher training error, and thus test error. Similar phenomena on ImageNet is presented in Fig.
+  title: A Recipe for Training Neural Networks (Karpathy, 2019)
+  url: https://karpathy.github.io/2019/04/25/recipe/
+  location: 1. Become one with the data
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1. Become one with the data)'
+  excerpt: The outliers especially almost always uncover some bugs in data quality or preprocessing. Now that we understand our data can we reach for our super fancy Multi-scale ASPP FPN ResNet and begin training awesome models?
 ---
 
 ## Why This Piece Exists on the Map
@@ -70,7 +70,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Deep
 
 > *Skipping **How a Simple Training-Error Plot Sparked Residual Networks** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2] and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -78,7 +78,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Deep Residual Learning for Image Recognition (He et al., 2015)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `A Recipe for Training Neural Networks (Karpathy, 2019)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

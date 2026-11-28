@@ -5,7 +5,7 @@ topic: Researcher Mindset
 topic_slug: researcher-mindset
 depth_tier: 3
 depth_label: Details
-read_time_mins: 6
+read_time_mins: 5
 prerequisites:
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-input-independent-baselines-idea
@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 2 Background)'
-  excerpt: To prevent the outlier issue, a common approach is to chunk the input tensor into blocks that are independently quantized, each with their own quantization constant _c_ .
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 3 QLORA Finetuning)'
+  excerpt: Since pretrained neural network weights usually have a zero-centered normal distribution with standard deviation _σ_ (see Appendix F), we can transform all weights to a single fixed distribution by scaling _σ_ such that the distribution fits exactly into the range of our data type.
 - ref: 2
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: We are also armed with our performance for an input-independent baseline, the performance of a few dumb baselines (we better beat these), and we have a rough sense of the performance of a human (we hope to reach this).
-- ref: 3
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
-  location: 2. Related Work, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2. Related Work)'
-  excerpt: Let us consider _H_ ( **x** ) as an underlying mapping to be fit by a few stacked layers (not necessarily the entire net), with **x** denoting the inputs to the first of these layers.
+  location: 4.2. CIFAR-10 and Analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 4.2. CIFAR-10 and Analysis)'
+  excerpt: The network inputs are 32 _×_ 32 images, with the per-pixel mean subtracted. The first layer is 3 _×_ 3 convolutions.
+- ref: 3
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.3.1 The Irreducible Loss
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.3.1 The Irreducible Loss)'
+  excerpt: A plateau at the floor is simply a property of the data; only a plateau above the floor points to a limitation of the model or its training.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Empirical Debugging` breaks when **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`2 Background, Page 1`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
+Grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`), the core mechanism governs how state and sensitivity transform across `Empirical Debugging` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` processes concrete inputs involving `Different`, `finetuning`, `methods`, `memory`, `requirements`:
+Let's walk through what happens on a single forward/execution pass when `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` processes concrete inputs involving `Since`, `pretrained`, `neural`, `network`, `weights`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Empirical Debugging` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `A Recipe for Training Neural Networks (Karpathy, 2019)` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Deep Residual Learning for Image Recognition (He et al., 2015)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Residual Learning for Image Recognition (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -101,13 +101,3 @@ You now own both the equations and the concrete numerical behavior of **Zeroing 
 
 - **Need to refresh the intuitive backstory?** Tap **Step Down a Tier** (Tier 2 — `Idea`) anytime.
 - **Ready to build and ship it?** Tap **Go Deeper** (Tier 4 — `Engineering`) to tackle HBM/SRAM memory bottlenecks, low-precision numerical stability, runnable reference code, and real-world failure modes [1] [3].
-
----
-
-## Quick Diagnostic & Synthesis Recap
-
-Before moving to your next node in **Researcher Mindset**, anchor the three core takeaways that tie **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** into the surrounding `Empirical Debugging` graph [1] [3]:
-
-- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
-- **Cross-Tier Continuity:** Whether you view `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].

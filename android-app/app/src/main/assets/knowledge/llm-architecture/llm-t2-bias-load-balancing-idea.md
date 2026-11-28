@@ -25,19 +25,19 @@ sources:
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Auxiliary-Loss-Free Dynamic Bias Routing. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
+  excerpt: The sequence-wise balance loss encourages the expert load on each sequence to be balanced.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
-  excerpt: During the training of DeepSeek-V2, we design three kinds of auxiliary losses, for controlling expert-level load balance (LExpBal), device-level load balance (LDevBal), and communication balance (LCommBal), respectively.
+  location: 3.1.2. Hyper-Parameters, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 3.1.2. Hyper-Parameters)'
+  excerpt: We set the maximum sequence length to 4K, and train DeepSeek-V2 on 8.1T tokens. We leverage pipeline parallelism to deploy different layers of a model on different devices, and for each layer, the routed experts will be uniformly deployed on 8 devices ( _𝐷_ = 8).
 - ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: Through the dynamic adjustment, DeepSeek-V3 keeps balanced expert load during training, and achieves better performance than models that encourage load balance through pure auxiliary losses.
+  location: 1. Introduction, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1. Introduction)'
+  excerpt: Firstly, DeepSeek-V3 pioneers an auxiliary-loss-free strategy (Wang et al., 2024a) for load balancing, with the aim of minimizing the adverse impact on model performance that arises from the effort to encourage load balancing.
 ---
 
 ## What Broke Before `Auxiliary-Loss-Free Dynamic Bias Routing` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Auxiliary-Loss-Free Dynamic Bias Routing**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `denote`, `numbers`, `shared`, `experts`, `routed` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `balance`, `factor`, `hyper-parameter`, `assigned`, `extremely` collapses in practice.
 
 ---
 
@@ -68,8 +68,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Auxiliary-Loss-Free Dynamic Bias Routing` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `denote`, `numbers`, `shared`, `experts`, `routed` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `balance`, `consideration`, `automatically`, `learned`, `routing` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `balance`, `factor`, `hyper-parameter`, `assigned`, `extremely` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Training`, `Hyper-Parameters`, `employ`, `AdamW`, `optimizer` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`1. Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

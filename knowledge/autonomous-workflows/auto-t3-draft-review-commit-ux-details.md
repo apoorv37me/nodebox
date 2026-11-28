@@ -14,24 +14,22 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-dead-letter-audit-trails-details
-- auto-t3-deterministic-replay-mocks-details
 - auto-t4-dead-letter-audit-trails-eng
-- auto-t4-deterministic-replay-mocks-eng
 - auto-t4-draft-review-commit-ux-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 6.2 Conditions)'
-  excerpt: In addition to the ablation conditions, we added a condition with human crowdworker-authored behavior intended to provide a human baseline.
+  location: 6.4 Analysis, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 6.4 Analysis)'
+  excerpt: 'In the second phase, we synthesized the resulting codes from the **Figure 8: The full generative agent architecture produces more believable behavior than the ablated architectures and the human crowdworkers.'
 - ref: 2
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: ACKNOWLEDGEMENTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: ACKNOWLEDGEMENTS)'
-  excerpt: ChatGPT banned in Italy over privacy concerns.
+  location: 3.2 Threats, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 3.2 Threats)'
+  excerpt: Other automated attacks that do not involve humans in the loop could be possible, e.g., attacks against personal assistants that can read emails (containing instructions), access personal data, and send emails accordingly.
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -44,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Safe Messaging Workflows` breaks when **Two-Phase Draft-and-Confirm UX for External Communications** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.2 Conditions, Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
+Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.4 Analysis, Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Two-Phase Draft-and-Confirm UX for External Communications` processes concrete inputs involving `three`, `ablated`, `architectures`, `observation`, `reflection`:
+Let's walk through what happens on a single forward/execution pass when `Two-Phase Draft-and-Confirm UX for External Communications` processes concrete inputs involving `Separately`, `investigate`, `statistical`, `significance`, `applied`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Safe Messaging Workflows` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

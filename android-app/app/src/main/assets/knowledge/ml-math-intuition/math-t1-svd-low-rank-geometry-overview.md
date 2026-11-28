@@ -17,19 +17,19 @@ sources:
   url: https://arxiv.org/abs/2106.09685
   location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Singular Value Decomposition & Low-Rank Bottlenecks. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
+  excerpt: We argue that increasing _r_ does not cover a more meaningful subspace, which suggests that a low-rank adaptation matrix is sufficient.
 - ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: References)'
+  excerpt: Pushing stochastic gradient towards second-order methods–backpropagation learning with transformations in nonlinearities.
+- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: 2 Background)'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2 Background)'
   excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
-- ref: 3
-  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
-  url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Contents)'
-  excerpt: 4|Vector reductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . . . .<br>31| ||8.5|Chain rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .
 ---
 
 ## Why This Piece Exists on the Map
@@ -56,9 +56,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Matrix Decompositions` | What Arrives | What `Singular Value Decomposition & Low-Rank Bottlenecks` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Subspace`, `similarity`, `column`, `vectors` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Validation`, `accuracy`, `WikiSQL`, `MultiNLI` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Low-rank`, `Adapters`, `Adapter`, `finetuning` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Ripley`, `recognition`, `neural`, `networks_` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Singular Value Decomposition & Low-Rank Bottlenecks** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -70,7 +70,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `LoRA
 
 > *Treating **Singular Value Decomposition & Low-Rank Bottlenecks** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Deep Residual Learning for Image Recognition (He et al., 2015)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -78,7 +78,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Selective Activation Recomputation in Backward Pass. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: In contrast, even with more FLOPs, our recomputation speeds up the backward pass due to reduced HBM accesses (Fig.
+  location: 2.2 Standard Attention Implementation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Selective Activation Recomputation in Backward Pass. (Section: 2.2 Standard Attention Implementation)'
+  excerpt: We show how to compute exact attention with fewer HBM reads/writes and without storing large intermediate matrices for the backward pass.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -33,18 +33,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.3.3. Low-Precision Storage and Communication)'
   excerpt: To reduce the memory consumption, it is a natural choice to cache activations in FP8 format for the backward pass of the `Linear` operator.
 - ref: 3
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: We propose FlashAttention, a new attention algorithm that computes exact attention with far fewer memory accesses.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 3.1.3. Infrastructures, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1.3. Infrastructures)'
+  excerpt: Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Hardware-Aware Kernels` breaks when **Selective Activation Recomputation in Backward Pass** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
+Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`2.2 Standard Attention Implementation, Page 1`), the core mechanism governs how state and sensitivity transform across `Hardware-Aware Kernels` [1]:
 
 $$\mathcal{J}_{\text{activation}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Selective Activation Recomputation in Backward Pass` processes concrete inputs involving `track`, `extra`, `statistics`, `compute`, `softmax`:
+Let's walk through what happens on a single forward/execution pass when `Selective Activation Recomputation in Backward Pass` processes concrete inputs involving `context`, `training`, `intermediate`, `still`, `written`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Hardware-Aware Kernels` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Selective Activation Recomputation in Backward Pass** shifts the effective scale or latency seen by the *immediately following* stage. In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Selective Activation Recomputation in Backward Pass** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

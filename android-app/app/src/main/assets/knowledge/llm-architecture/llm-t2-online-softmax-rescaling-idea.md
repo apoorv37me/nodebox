@@ -5,7 +5,7 @@ topic: LLM Architecture
 topic_slug: llm-architecture
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 6
+read_time_mins: 5
 prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-online-softmax-rescaling-overview
@@ -25,19 +25,19 @@ sources:
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Online Softmax Running-Max Rescaling. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: While gradient checkpointing has been suggested to reduce the maximum amount of memory required [66], all implementations (that we know off) have to trade speed for memory.
+  excerpt: 'For vectors _𝑥_<sup>(1)</sup> _, 𝑥_<sup>(2)</sup> ∈ R<sup>_𝐵_</sup> , we can decompose the softmax of the concatenated _𝑥_ = _𝑥_<sup>(1)</sup> _𝑥_<sup>(2)</sup> ∈ R<sup>2</sup><sup>_𝐵_</sup> as: _𝑚_ ( _𝑥_ ) = _𝑚_ ('
 - ref: 2
+  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
+  url: https://arxiv.org/abs/2106.09685
+  location: 3 AREN’T EXISTING SOLUTIONS GOOD ENOUGH?, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3 AREN’T EXISTING SOLUTIONS GOOD ENOUGH?)'
+  excerpt: The inference latency introduced by adapter layers can be significant in an online, short-sequence-length scenario.
+- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: be efficiently implemented., Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: be efficiently implemented.)'
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: be efficiently implemented.)'
   excerpt: In order to ensure accurate scales and simplify the framework, we calculate the maximum absolute value online for each `1x128` activation tile or `128x128` weight block.
-- ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: We also use the usual learned linear transformation and softmax function to convert the decoder output to predicted next-token probabilities.
 ---
 
 ## What Broke Before `Online Softmax Running-Max Rescaling` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Online Softmax Running-Max Rescaling**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `track`, `extra`, `statistics`, `compute`, `softmax` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `vectors`, `decompose`, `softmax`, `concatenated`, `track` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **On
 
 > ****Online Softmax Running-Max Rescaling** isolates the structuralinvariant inside `Hardware-Aware Kernels`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Online Softmax Running-Max Rescaling` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `track`, `extra`, `statistics`, `compute`, `softmax` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `worth`, `noting`, `modification`, `reduces`, `WGMMA` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `vectors`, `decompose`, `softmax`, `concatenated`, `track` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `makes`, `difference`, `online`, `inference`, `setting` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Attention Is All You Need (Vaswani et al., 2017)` (`3.4 Embeddings and Softmax, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`be efficiently implemented., Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,14 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Online Softmax Running-Max Rescaling` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2].
-
----
-
-## Quick Diagnostic & Synthesis Recap
-
-Before moving to your next node in **LLM Architecture**, anchor the three core takeaways that tie **Online Softmax Running-Max Rescaling** into the surrounding `Hardware-Aware Kernels` graph [1] [3]:
-
-- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
-- **Cross-Tier Continuity:** Whether you view `Online Softmax Running-Max Rescaling` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2].

@@ -20,23 +20,23 @@ cross_topic_links:
 - llm-t3-all-to-all-ep-comm-details
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.4.2 KL Divergence Between Gaussians
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 37.1.4.2 KL Divergence Between Gaussians)'
-  excerpt: Notice that the direction sampling from the wide Gaussian is four times noisier than its reverse, meaning it requires sixteen times as many samples to reach the same accuracy.
-- ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
-- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
   location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.1 ADAM’S UPDATE RULE)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 2.1 ADAM’S UPDATE RULE)'
   excerpt: Since _α_ sets (an upper bound of) the magnitude of steps in parameter space, we can often deduce the right order of magnitude of _α_ such that optima can be reached from _θ_ 0 within some number of iterations.
+- ref: 2
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Gradient clipping
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: Gradient clipping)'
+  excerpt: learning rate, momentum) and the regularization hyperparameters. - Smaller batch sizes introduce more noise into the training algorithm due to sample variance, and this noise can have a regularizing effect.
+- ref: 3
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 4.1 Proposed L ( N, D ) Equation, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Proposed L ( N, D ) Equation)'
+  excerpt: However, this argument assumes that 1 _/D_ corrections dominate over other sources of variance, such as the finite batch size and other limits on the efficacy of optimization.
 ---
 
 ## What Broke Before `Importance Sampling & Clipped Likelihood Ratios` Existed?
@@ -47,7 +47,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Importance Sampling & Clipped Likelihood Ratios** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.4.2 KL Divergence Between Gaussians`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `closed`, `sampled`, `standard`, `errors`, `estimate` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `common`, `scenarios`, `since`, `effective`, `magnitude` collapses in practice.
 
 ---
 
@@ -63,12 +63,12 @@ Now connect that mental model directly to the core technical insight behind **Im
 
 > **From a motivation-first lens, every term inside **Importance Sampling & Clipped Likelihood Ratios** exists to fix a concrete physical pathology in `Probability & Gradients`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Importance Sampling & Clipped Likelihood Ratios` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `closed`, `sampled`, `standard`, `errors`, `estimate` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Start`, `picture`, `denote`, `element-wise`, `multiplication` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `common`, `scenarios`, `since`, `effective`, `magnitude` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `doesn`, `threshold`, `tuned`, `adaptive`, `strategy` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -81,7 +81,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`4.1 Proposed L ( N, D ) Equation, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -95,4 +95,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Importance Sampling & Clipped Likelihood Ratios` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2].

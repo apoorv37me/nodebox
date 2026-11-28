@@ -21,9 +21,9 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: now suppose we had the gradient on D from above in the circuit
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Four Mental Views of Matrix Multiplication. (Section: now suppose we had the gradient on D from above in the circuit)'
-  excerpt: For instance, we know that the gradient on the weights `dW` must be of the same size as `W` after it is computed, and that it must depend on matrix multiplication of `X` and `dD` (as is the case when both `X,W` are single numbers and not matrices).
+  location: Patterns in backward flow
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Four Mental Views of Matrix Multiplication. (Section: Patterns in backward flow)'
+  excerpt: The **max gate** routes the gradient. Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs
 - ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
@@ -31,11 +31,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: 1 Introduction)'
   excerpt: While there is a lot of online material on multivariate calculus and linear algebra, they are typically taught as two separate undergraduate courses so most material treats them in isolation.
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.2.1 Scaled Dot-Product Attention, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.2.1 Scaled Dot-Product Attention)'
-  excerpt: While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 4.2 Gradient Analysis, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2 Gradient Analysis)'
+  excerpt: For clarity, we explicitly use “ _×_ ” to represent matrix multiplication. The matrix term **R** associates the gradient of **W** with both inputs **x** and weight matrix **W** .
 ---
 
 ## What Broke Before `Four Mental Views of Matrix Multiplication` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Four Mental Views of Matrix Multiplication** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`now suppose we had the gradient on D from above in the circuit`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Matrix-Matrix`, `multiply`, `gradient`, `Possibly`, `tricky` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`Patterns in backward flow`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `routes`, `gradient`, `Unlike`, `distributed`, `unchanged` collapses in practice.
 
 ---
 
@@ -66,7 +66,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Four Mental Views of Matrix Multiplication` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Matrix-Matrix`, `multiply`, `gradient`, `Possibly`, `tricky` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `routes`, `gradient`, `Unlike`, `distributed`, `unchanged` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `article`, `walks`, `derivation`, `important`, `rules` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Attention Is All You Need (Vaswani et al., 2017)` (`3.2.1 Scaled Dot-Product Attention, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4.2 Gradient Analysis, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

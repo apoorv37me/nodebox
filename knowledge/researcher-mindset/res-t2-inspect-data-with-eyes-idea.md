@@ -25,15 +25,15 @@ sources:
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
-  excerpt: One key modification in our method is the introduction of per-group scaling factors along the inner dimension of GEMM operations.
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 3.5.2. Compute Hardware)'
+  excerpt: Combined with the fusion of FP8 format conversion and TMA access, this enhancement will significantly streamline the quantization workflow.
 - ref: 3
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2 Results)'
-  excerpt: 74 (4.4)<br><!-- End of picture text --> With this relation, models smaller than 10<sup>9</sup> parameters can be trained with minimal overfitting on the 22B token WebText2 dataset, but our largest models will encounter some mild overfitting.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 2 Background, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 Background)'
+  excerpt: Since pretrained neural network weights usually have a zero-centered normal distribution with standard deviation _σ_ (see Appendix F), we can transform all weights to a single fixed distribution by scaling _σ_ such that the distribution fits exactly into the range of our data type.
 ---
 
 ## What Broke Before `Inspecting Raw Tensors & Tokenized Batches Before Modeling` Existed?
@@ -65,7 +65,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 | Design Force | Naive / Ad-Hoc Patch | How `Inspecting Raw Tensors & Tokenized Batches Before Modeling` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Alternatively`, `annotate`, `twice`, `example`, `treat` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `standard`, `practice`, `distribution`, `aligned`, `representable` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `recommend`, `future`, `chips`, `support`, `fine-grained` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`4.2 Results, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`2 Background, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

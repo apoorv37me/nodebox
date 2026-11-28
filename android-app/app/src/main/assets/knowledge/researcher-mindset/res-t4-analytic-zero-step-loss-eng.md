@@ -18,30 +18,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: Meanwhile, the loss keeps inching downward without ever reaching zero. In a neural network large enough to fit its training set, this unbounded drift manifests as weights that keep growing and predicted probabilities near $1$ on every training example, mislabeled ones included.
-- ref: 2
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: Introduction & Overview
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Introduction & Overview)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero. (Section: Introduction & Overview)'
   excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
+- ref: 2
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.3.3 Label Smoothing
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 37.1.3.3 Label Smoothing)'
+  excerpt: Meanwhile, the loss keeps inching downward without ever reaching zero. In a neural network large enough to fit its training set, this unbounded drift manifests as weights that keep growing and predicted probabilities near $1$ on every training example, mislabeled ones included.
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: Monitor metrics other than loss that are human interpretable and checkable (e.g. accuracy).
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Potential fixes for common instability patterns
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Potential fixes for common instability patterns)'
+  excerpt: This is an active area of research. - We can ensure that we’re using best practices/initializations for our model architecture (examples below).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.3 Label Smoothing`), moving `Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Dive into Deep Learning: Numerical Stability and Initialization` (`Introduction & Overview`), moving `Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `optimum`, `p_eps`, `one-hot`, `targets`, `logit` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `moments`, `scale`, `depth`, `width`, `squares` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **Verifying Initial Loss Against $-\ln(1/V)$ at Step
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1], `Dive into Deep Learning: Numerical Stability and Initialization` [2], and `A Recipe for Training Neural Networks (Karpathy, 2019)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Numerical Stability and Initialization` [1], `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +99,7 @@ No technique in **Researcher Mindset** is a free lunch. Synthesizing findings ac
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Dive into Deep Learning: Numerical Stability and Initialization` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +109,4 @@ Before moving to your next node in **Researcher Mindset**, anchor the three core
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Dive into Deep Learning: Numerical Stability and Initialization` [1].

@@ -11,24 +11,22 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t1-gradient-flow-histograms-overview
-- res-t1-metric-loss-misalignment-overview
 - res-t2-gradient-flow-histograms-idea
-- res-t2-metric-loss-misalignment-idea
 - res-t2-single-example-memorization-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 4.2 Results, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Driving Training Loss to Zero on Two Examples. (Section: 4.2 Results)'
-  excerpt: Perhaps such a tiny dataset represents a different regime for language modeling, as overfitting happens very early in training (see Figure 16).
+  location: 4 Charting the Infinite Data Limit and Overfitting, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Driving Training Loss to Zero on Two Examples. (Section: 4 Charting the Infinite Data Limit and Overfitting)'
+  excerpt: This provides guidance on how much data we would need to train models of increasing size while keeping overfitting under control.
 - ref: 2
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: Data augmentation is a regularization strategy that we may incorporate later, but for now it is just another opportunity to introduce some dumb bug.
+  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
+  url: https://arxiv.org/abs/2303.11366
+  location: 2 Related work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2 Related work)'
+  excerpt: Self-Debugging [7] employs a debugging component that is used to improve existing implementations given feedback from a code execution environment.
 - ref: 3
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
@@ -61,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Empirical Debugging` | What Arrives | What `Driving Training Loss to Zero on Two Examples` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Parameter`, `to_L_`, `obtain`, `excellent` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `includes`, `images` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `spatial`, `position`, `matter`, `average` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `decider`, `reason`, `several`, `generations` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Driving Training Loss to Zero on Two Examples** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Dri
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, the primary problem framing around `4.2 Results, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, the primary problem framing around `4 Charting the Infinite Data Limit and Overfitting, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Skipping **Driving Training Loss to Zero on Two Examples** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `A Recipe for Training Neural Networks (Karpathy, 2019)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Researcher Mindset**—referenced across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

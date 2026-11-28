@@ -16,9 +16,9 @@ sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 1 INTRODUCTION)'
-  excerpt: Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems.
+  location: '6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS)'
+  excerpt: Though Adam shows marginal improvement over SGD with momentum, it adapts learning rate scale for different layers instead of hand picking manually as in SGD.
 - ref: 2
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
@@ -30,7 +30,7 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
   note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: 'runs = {''ReLU, N(0, 0.01²)'': moments(*relu, 0.01), ''ReLU, N(0, 1)'': moments(*relu, 1.0), ''sigmoid, N(0, 1/256)'': moments(*sigmoid, 1 / 16)} for name, (acts, grads) in runs.items(): print(f''{name}: gradient mean square'
+  excerpt: 'def moments(phi, dphi, scale, depth=10, width=256, n=256): """Mean squares of the activations and of their gradients, per layer.""" Ws = [scale * tf.random.normal((width, width)) for _ in range(depth)] H, Zs, acts ='
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,7 +57,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Optimization Landscapes` | What Arrives | What `RMSProp & Per-Coordinate Second-Moment Preconditioning` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `denote`, `power`, `Require`, `Stepsize` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Published`, `conference`, `Convolutional`, `neural` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Szeliski`, `Locally`, `adapted`, `hierarchical` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -67,7 +67,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **RMS
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `1 INTRODUCTION, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **RMSProp & Per-Coordinate Second-Moment Preconditioning** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

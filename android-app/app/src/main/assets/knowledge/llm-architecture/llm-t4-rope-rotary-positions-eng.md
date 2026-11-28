@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.2.2 General form, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: 3.2.2 General form)'
-  excerpt: Moreover, RoPE naturally incorporates relative position information through rotation matrix product instead of altering terms in the expanded formulation of additive position encoding when applied with self-attention.
+  location: 3.4.3 Long-term decay of RoPE, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Rotary Position Embedding (RoPE). (Section: 3.4.3 Long-term decay of RoPE)'
+  excerpt: '<!-- Start of picture text --> relative upper bound<br>20<br>18<br>16<br>14<br>12<br>10<br>8<br>relative distance<br>50 100 150 200 250<br><!-- End of picture text --> Figure 2: Long-term decay of RoPE.'
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -30,16 +30,16 @@ sources:
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.3 Properties of RoPE, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.3 Properties of RoPE)'
-  excerpt: Since RoPE injects position information by rotation, which keeps the norm of hidden representations unchanged, we can combine RoPE with linear attention by multiplying the rotation matrix with the outputs of the non-negative functions.
+  location: 3.4.1 Derivation of RoPE under 2D, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4.1 Derivation of RoPE under 2D)'
+  excerpt: <!-- Start of picture text --> q m = fq ( x q, m ) ,<br>(20)<br>k n = fk ( x k, n ) ,<br><!-- End of picture text --> where the subscripts of **_q_** _m_ and **_k_** _n_ indicate the encoded positions information.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Rotary Position Embedding (RoPE)** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.2.2 General form, Page 1`), moving `Rotary Position Embedding (RoPE)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` (`3.4.3 Long-term decay of RoPE, Page 1`), moving `Rotary Position Embedding (RoPE)` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Positional Geometry` implementation of **Rotary Position Embedding (RoPE)** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `orthogonal`, `matrix`, `ensures` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `relative`, `upper`, `bound` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

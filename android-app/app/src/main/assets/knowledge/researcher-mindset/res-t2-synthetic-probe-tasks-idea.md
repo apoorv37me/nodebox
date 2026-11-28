@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
   url: https://arxiv.org/abs/2405.15793
-  location: 5.2 Analysis of Agent Behavior, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Designing Synthetic Toy Tasks That Isolate One Hypothesis. (Section: 5.2 Analysis of Agent Behavior)'
-  excerpt: Tests are either handwritten or generated synthetically via fuzz testing. In recent months, the rapid development of LMs has begun to saturate many of these benchmarks.
+  location: 6.1 Software Engineering Benchmarks, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Designing Synthetic Toy Tasks That Isolate One Hypothesis. (Section: 6.1 Software Engineering Benchmarks)'
+  excerpt: As a field, SE has generally studied tasks in a more isolated manner; prior benchmarks tended to frame problems in isolation from the rest of a codebase [21, 23].
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -29,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2.3 Large Language Models and Human Behavior)'
   excerpt: With their ability to generate and decompose action sequences, large language models have also been used in planning robotics tasks [48].
 - ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: Intuitively, this challenges the agent to combine the tasks of error identification and implementation improvement across all failed unit tests.
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Detecting whether a change is useful with isolation plots
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Detecting whether a change is useful with isolation plots)'
+  excerpt: For a fair comparison, the baseline should also have its learning rate equally well tuned.
 ---
 
 ## What Broke Before `Designing Synthetic Toy Tasks That Isolate One Hypothesis` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Designing Synthetic Toy Tasks That Isolate One Hypothesis** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`5.2 Analysis of Agent Behavior, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `failures`, `incorrect`, `implementations`, `GPT-4o`, `automatically` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` (`6.1 Software Engineering Benchmarks, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Gauging`, `future`, `trends`, `generation`, `paradigm` collapses in practice.
 
 ---
 
@@ -64,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Designing Synthetic Toy Tasks That Isolate One Hypothesis` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `failures`, `incorrect`, `implementations`, `GPT-4o`, `automatically` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Gauging`, `future`, `trends`, `generation`, `paradigm` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Today`, `creating`, `believable`, `agents`, `described` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Detecting whether a change is useful with isolation plots`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

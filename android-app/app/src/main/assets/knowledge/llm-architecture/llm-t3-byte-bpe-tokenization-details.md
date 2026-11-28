@@ -19,30 +19,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Byte-Level BPE & Vocabulary Trade-Offs. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: To this end, we add "positional encodings" to the input embeddings at the bottoms of the encoder and decoder stacks.
-- ref: 2
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
   location: 5.1 BASELINES, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 5.1 BASELINES)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Byte-Level BPE & Vocabulary Trade-Offs. (Section: 5.1 BASELINES)'
   excerpt: These special tokens have trainable word embeddings and are generally not in the model’s vocabulary. Where to place such tokens can have an impact on performance.
-- ref: 3
+- ref: 2
   title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
   url: https://arxiv.org/abs/2307.09702
   location: 3 Iterative FSM Processing and Indexing, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3 Iterative FSM Processing and Indexing)'
+  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3 Iterative FSM Processing and Indexing)'
   excerpt: Furthermore, since _σ_ is constructed outside of the token sampling procedure, its run-time cost is effectively irrelevant, although it theoretically requires memory equal to the number of states in the FSM (i.e.
+- ref: 3
+  title: Attention Is All You Need (Vaswani et al., 2017)
+  url: https://arxiv.org/abs/1706.03762
+  location: 3.4 Embeddings and Softmax, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.4 Embeddings and Softmax)'
+  excerpt: To this end, we add "positional encodings" to the input embeddings at the bottoms of the encoder and decoder stacks.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Tokenization & Embeddings` breaks when **Byte-Level BPE & Vocabulary Trade-Offs** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Attention Is All You Need (Vaswani et al., 2017)` (`3.4 Embeddings and Softmax, Page 1`), the core mechanism governs how state and sensitivity transform across `Tokenization & Embeddings` [1]:
+Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`5.1 BASELINES, Page 1`), the core mechanism governs how state and sensitivity transform across `Tokenization & Embeddings` [1]:
 
 $$\mathcal{J}_{\text{byte-bpe-t}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Byte-Level BPE & Vocabulary Trade-Offs` processes concrete inputs involving `Similarly`, `sequence`, `transduction`, `learned`, `embeddings`:
+Let's walk through what happens on a single forward/execution pass when `Byte-Level BPE & Vocabulary Trade-Offs` processes concrete inputs involving `RoBERTabase`, `RoBERTalarge`, `DeBERTaXXL`, `different`, `adaptation`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Tokenization & Embeddings` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [2] and `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Byte-Level BPE & Vocabulary Trade-Offs** shifts the effective scale or latency seen by the *immediately following* stage. In `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Byte-Level BPE & Vocabulary Trade-Offs** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -108,4 +108,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Byte-Level BPE & Vocabulary Trade-Offs` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Attention Is All You Need (Vaswani et al., 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1].

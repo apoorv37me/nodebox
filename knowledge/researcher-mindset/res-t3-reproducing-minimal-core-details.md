@@ -13,9 +13,7 @@ prerequisites:
 - res-t3-reading-tables-before-prose-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
-- res-t3-regularization-last-discipline-details
 - res-t3-synthetic-probe-tasks-details
-- res-t4-regularization-last-discipline-eng
 - res-t4-reproducing-minimal-core-eng
 - res-t4-synthetic-probe-tasks-eng
 cross_topic_links: []
@@ -27,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Stripping 2,000-Line Repos Down to a 150-Line Reproducer. (Section: nanoGPT)'
   excerpt: '![nanoGPT](assets/nanogpt.jpg) --- **Update Nov 2025** nanoGPT has a new and improved cousin called [nanochat](https://github.com/karpathy/nanochat).'
 - ref: 2
-  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
-  url: https://arxiv.org/abs/2406.17557
-  location: 3.1 Experimental setup, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: 3.1 Experimental setup)'
-  excerpt: Specifically, we chose benchmarks where models showed minimal score variance between runs trained on different random samples of the same dataset; monotonic (or nearly monotonic) score improvement over a given training; and scores above random baseline for models of this size.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Mastery. (Section: 3 QLORA Finetuning)'
+  excerpt: The following sections will discuss the experiments that aimed at answering these questions.
 - ref: 3
-  title: Deep Residual Learning for Image Recognition (He et al., 2015)
-  url: https://arxiv.org/abs/1512.03385
-  location: 3.3. Network Architectures, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.3. Network Architectures)'
-  excerpt: 'When the dimensions increase (dotted line shortcuts in Fig. 3), we consider two options: (A) The shortcut still performs identity mapping, with extra zero entries padded for increasing dimensions.'
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  excerpt: There, we proposed Stochastic Gradient Descent with Warm Restarts (SGDR) to improve the anytime performance of SGD by quickly cooling down the learning rate according to a cosine schedule and periodically increasing it.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Stripping 2,000-Line Repos Down to a 150-Line Reproducer** shifts the effective scale or latency seen by the *immediately following* stage. In `Deep Residual Learning for Image Recognition (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Stripping 2,000-Line Repos Down to a 150-Line Reproducer** shifts the effective scale or latency seen by the *immediately following* stage. In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

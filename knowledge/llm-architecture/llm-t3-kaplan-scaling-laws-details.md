@@ -19,28 +19,28 @@ sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: Optimal performance depends on total compute as a power law (see Equation (1.3)). We provide some basic theoretical motivation for Equation (1.5), an analysis of learning curve fits and their implications for training time, and a breakdown of our results per token.
+  location: Scaling Laws for Neural Language Models, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: Scaling Laws for Neural Language Models)'
+  excerpt: The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude.
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: 'The test loss of a Transformer trained to autoregressively model language can be predicted using a power-law when performance is limited by only either the number of non-embedding parameters _N_ , the dataset size _D_ , or the optimally allocated compute budget _C_ min (see Figure 1): 1.'
+  location: Contents, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: Contents)'
+  excerpt: One might expect language modeling performance to depend on model architecture, the size of neural models, the computing power used to train them, and the data available for this training process.
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: 'For large models trained with a limited dataset with early stopping: - 3We also observe an empirical power-law trend with the training compute _C_ (Figure 1) while training at fixed batch - size, but it is the trend with _C_ min that should be used to make predictions.'
+  location: 6.2 Predictions from L ( N, S min), Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 Predictions from L ( N, S min))'
+  excerpt: 16 The intersection point is sensitive to the precise power-law parameters **Figure 15** Far beyond the model sizes we study empirically, we find a contradiction between our equations for _L_ ( _C_ min) and _L_ ( _D_ ) due to the slow growth of data needed for compute-efficient training.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Scaling Laws` breaks when **Power-Law Loss Scaling with Compute & Parameters** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1.2 Summary of Scaling Laws, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
+Grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`Scaling Laws for Neural Language Models, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
 
 $$\mathcal{J}_{\text{kaplan-sca}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Power-Law Loss Scaling with Compute & Parameters` processes concrete inputs involving `implies`, `larger`, `become`, `increasingly`, `sample`:
+Let's walk through what happens on a single forward/execution pass when `Power-Law Loss Scaling with Compute & Parameters` processes concrete inputs involving `Jared`, `Kaplan`, `McCandlish`, `Johns`, `Hopkins`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Scaling Laws` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

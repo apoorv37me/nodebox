@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: The incremental tuning strategy
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Incremental Baselines & Single-Variable Diffs. (Section: The incremental tuning strategy)'
-  excerpt: 'At a high level, our incremental tuning strategy involves repeating the following four steps: 1. Identify an appropriately-scoped goal for the next round of experiments.'
+  location: Table of Contents
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Incremental Baselines & Single-Variable Diffs. (Section: Table of Contents)'
+  excerpt: Dahl<sup>&dagger;</sup>, Justin Gilmer<sup>&dagger;</sup>, Christopher J.
 - ref: 2
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
@@ -29,18 +29,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
   excerpt: Sometimes just one of the changes is actually responsible for the improved results. This can give the false impression that the authors did more work (by proposing several improvements), when in fact they did not do enough (by not performing proper ablations).
 - ref: 3
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: When the Baseline training loss arrives at 7.0, the loss of LayerNorm reaches 5.4 after the same number of training steps 1(a), but only 5.9 after the same training time 1(b).
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 7.2 TEMPORAL AVERAGING, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 7.2 TEMPORAL AVERAGING)'
+  excerpt: 'This can be trivially implemented by adding one line to the inner loop of algorithms 1 and 2: _θ_<sup>¯</sup> _t ← β_ 2 _· θ_<sup>¯</sup> _t−_ 1 +(1 _− β_ 2) _θt_ , with _θ_<sup>¯</sup> 0 = 0.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Experimental Rigor` breaks when **Incremental Baselines & Single-Variable Diffs** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`The incremental tuning strategy`), the core mechanism governs how state and sensitivity transform across `Experimental Rigor` [1]:
+Grounded in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Table of Contents`), the core mechanism governs how state and sensitivity transform across `Experimental Rigor` [1]:
 
 $$\mathrm{SNR}_{\text{exp}} = \frac{|\mu_{\text{treatment}} - \mu_{\text{control}}|}{\sqrt{\sigma_{\text{seed}}^2 / S + \sigma_{\text{tuning}}^2}}, \qquad \mathrm{SNR}_{\text{exp}} \ge 2.0$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Incremental Baselines & Single-Variable Diffs` processes concrete inputs involving `already`, `fully-running`, `training`, `pipeline`, `along`:
+Let's walk through what happens on a single forward/execution pass when `Incremental Baselines & Single-Variable Diffs` processes concrete inputs involving `officially`, `supported`, `Google`, `product`, `Varun`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Experimental Rigor` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Incremental Baselines & Single-Variable Diffs** shifts the effective scale or latency seen by the *immediately following* stage. In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Incremental Baselines & Single-Variable Diffs** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

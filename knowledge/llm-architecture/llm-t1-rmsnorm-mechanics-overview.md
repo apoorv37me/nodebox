@@ -20,21 +20,21 @@ sources:
 - ref: 1
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4 RMSNorm, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: 4 RMSNorm)'
-  excerpt: Intuitively, RMSNorm simplifies LayerNorm by totally removing the mean statistic in Eq. (3) at the cost of sacrificing the invariance that mean normalization affords.
+  location: Abstract, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: Abstract)'
+  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
 - ref: 2
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: Abstract, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: Abstract)'
-  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
+  location: 4.1 Invariance Analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.1 Invariance Analysis)'
+  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
 - ref: 3
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4.1 Invariance Analysis, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.1 Invariance Analysis)'
-  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
+  location: 7 Conclusion and Future Work, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 7 Conclusion and Future Work)'
+  excerpt: RMSNorm preserves the re-scaling invariance property of LayerNorm but eschews the re-centering invariance property which contributes less to the model training.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Normalization & Stability` | What Arrives | What `RMSNorm & Mean-Centering Invariance` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Zhang`, `Sennrich`, `Informatics`, `University` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Zhang`, `Sennrich`, `Informatics`, `University` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Invariance`, `measures`, `whether`, `normalization` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **RMSNorm & Mean-Centering Invariance** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,7 +71,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **RMS
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, the primary problem framing around `4 RMSNorm, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, the primary problem framing around `Abstract, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **RMSNorm & Mean-Centering Invariance**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 

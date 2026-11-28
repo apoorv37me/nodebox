@@ -33,11 +33,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 3.3.1. Mixed Precision Framework)'
   excerpt: '**Fine-Grained Quantization.** In low-precision training frameworks, overflows and underflows are common challenges due to the limited dynamic range of the FP8 format, which is constrained by its reduced exponent bits.'
 - ref: 3
-  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
-  url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Softmax classifier)'
-  excerpt: Dividing large numbers can be numerically unstable, so it is important to use a normalization trick.
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.4 Entropy and KL Divergence for Densities
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.4 Entropy and KL Divergence for Densities)'
+  excerpt: Consequently, the negative log-likelihood loss of a continuous model can fall below zero, and its floor shifts whenever we rescale the data.
 ---
 
 ## What Broke Before `The Log-Sum-Exp Shift Trick Against Overflow & Underflow` Existed?
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` (`Softmax classifier`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.4 Entropy and KL Divergence for Densities`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

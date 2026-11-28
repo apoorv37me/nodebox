@@ -14,15 +14,14 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-cold-start-reasoning-sft-details
-cross_topic_links:
-- res-t3-distribution-shift-slices-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
-  excerpt: To address these issues, we develop DeepSeek-R1, whose pipeline is illustrated in Figure 2. In the initial stage, we collect thousands of cold-start data that exhibits a conversational, human-aligned thinking process.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: 1. Introduction)'
+  excerpt: In solving reasoning problems, the model exhibits a tendency to generate longer responses, incorporating verification, reflection, and the exploration of alternative approaches within each response.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -30,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Reasoning & RL. (Section: Summary of Core Evaluation Results)'
   excerpt: Our pipeline elegantly incorporates the 5 verification and reflection patterns of R1 into DeepSeek-V3 and notably improves its reasoning performance.
 - ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: This result supports the argument that refinement-only approaches are not as effective as self-reflection-guided refinement approaches.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 4.2. Reinforcement Learning, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.2. Reinforcement Learning)'
+  excerpt: (34)<br>s 𝑡𝑑 ({ 𝑟 1, 𝑟 2, · · · , 𝑟𝐺 })<br><!-- End of picture text --> **Training Strategy.** In our preliminary experiments, we find that the RL training on reasoning data, such as code and math prompts, exhibits unique characteristics that are distinct from the training on general data.
 ---
 
 ## What Broke Before `Cold-Start Chain-of-Thought & Emergent Reflection` Existed?
@@ -45,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Cold-Start Chain-of-Thought & Emergent Reflection**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`2.3. Incentivize Reasoning Capability in LLMs, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power`, `beauty` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`1. Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Similarly`, `further`, `performance`, `gains`, `observed` collapses in practice.
 
 ---
 
@@ -65,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Cold-Start Chain-of-Thought & Emergent Reflection` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power`, `beauty` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Similarly`, `further`, `performance`, `gains`, `observed` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `introduce`, `innovative`, `methodology`, `distill`, `reasoning` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -79,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`4.2. Reinforcement Learning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

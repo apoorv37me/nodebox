@@ -11,59 +11,27 @@ prerequisites:
 - res-t1-toy-problems-and-ablations-overview
 - res-t2-three-pass-paper-reading-idea
 leads_to:
-- res-t2-ablation-additive-vs-subtractive-idea
-- res-t2-autograd-in-place-pitfalls-idea
-- res-t2-confounded-multi-trick-bundles-idea
-- res-t2-error-taxonomy-bucketing-idea
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-gradient-flow-histograms-idea
 - res-t2-input-independent-baselines-idea
-- res-t2-metric-loss-misalignment-idea
-- res-t2-nan-inf-anomaly-hunting-idea
-- res-t2-negative-results-lab-notebook-idea
-- res-t2-optimizer-epsilon-betas-idea
-- res-t2-pareto-frontiers-not-scalars-idea
-- res-t2-post-mortem-experiment-reviews-idea
 - res-t2-reading-tables-before-prose-idea
-- res-t2-reference-equivalence-tests-idea
-- res-t2-regularization-last-discipline-idea
-- res-t2-research-loop-velocity-idea
 - res-t2-seed-variance-error-bars-idea
-- res-t2-simplicity-bias-occams-razor-idea
 - res-t2-synthetic-probe-tasks-idea
-- res-t2-tokenizer-boundary-artifacts-idea
-- res-t2-writing-falsifiable-claims-idea
-- res-t3-ablation-additive-vs-subtractive-details
-- res-t3-autograd-in-place-pitfalls-details
-- res-t3-confounded-multi-trick-bundles-details
-- res-t3-error-taxonomy-bucketing-details
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details
-- res-t3-metric-loss-misalignment-details
-- res-t3-nan-inf-anomaly-hunting-details
-- res-t3-negative-results-lab-notebook-details
-- res-t3-optimizer-epsilon-betas-details
-- res-t3-pareto-frontiers-not-scalars-details
-- res-t3-post-mortem-experiment-reviews-details
 - res-t3-reading-tables-before-prose-details
-- res-t3-reference-equivalence-tests-details
-- res-t3-regularization-last-discipline-details
-- res-t3-research-loop-velocity-details
 - res-t3-seed-variance-error-bars-details
-- res-t3-simplicity-bias-occams-razor-details
 - res-t3-synthetic-probe-tasks-details
-- res-t3-tokenizer-boundary-artifacts-details
 - res-t3-toy-problems-and-ablations-details
-- res-t3-writing-falsifiable-claims-details
 cross_topic_links: []
 sources:
 - ref: 1
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Overfitting One Batch, Toy Problems & Rigorous Ablations. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: Careful study also often reveals limitations of challenge datasets while yielding stronger baselines.
+  location: 6.1 Countervailing Considerations, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Overfitting One Batch, Toy Problems & Rigorous Ablations. (Section: 6.1 Countervailing Considerations)'
+  excerpt: For example, the breakthrough paper on ImageNet classification [39] proposes multiple techniques without ablation studies, several of which were subsequently determined to be unnecessary.
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -86,7 +54,7 @@ Here is the exact bottleneck that forced their hand:
 
 Because autograd happily computes gradients through transposed masks, misaligned labels, and broken learning-rate schedules without raising Python exceptions, full-scale runs mask fatal bugs as 'slightly worse convergence' while wasting days of compute.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.2 Failure to Identify the Sources of Empirical Gains, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `machine`, `learning`, `review`, `process`, `places` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`6.1 Countervailing Considerations, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `believe`, `greater`, `rigor`, `exposition`, `science` collapses in practice.
 
 ---
 
@@ -106,8 +74,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Overfitting One Batch, Toy Problems & Rigorous Ablations` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `machine`, `learning`, `review`, `process`, `places` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `details`, `summary`, `Click`, `expand`, `Examining` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `believe`, `greater`, `rigor`, `exposition`, `science` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Although`, `cases`, `primary`, `objective`, `experiments` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

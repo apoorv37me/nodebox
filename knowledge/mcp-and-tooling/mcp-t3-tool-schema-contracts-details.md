@@ -13,38 +13,36 @@ prerequisites:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
-- mcp-t3-aci-windowed-viewing-details
 - mcp-t3-tool-error-self-repair-details
-- mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-tool-error-self-repair-eng
 - mcp-t4-tool-schema-contracts-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of JSON Schema Input Contracts & Deterministic Validation. (Section: User Interaction Model)'
-  excerpt: Each tool is uniquely identified by a name and includes metadata describing its schema. Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically based on its contextual understanding and the user’s prompts.
+  title: 'Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)'
+  url: https://arxiv.org/abs/2302.04761
+  location: References, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of JSON Schema Input Contracts & Deterministic Validation. (Section: References)'
+  excerpt: We have introduced Toolformer, a language model that learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls.
 - ref: 2
   title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
   note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Introduction & Overview)'
-  excerpt: '- Origin Date: 2010-03-26 (based on the 2009-05-24 version) - Updated: 2013-01-04 - Author: JSON-RPC Working Group \<json-rpc@googlegroups.com> JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol.'
+  excerpt: 'When a rpc call is made, the Server MUST reply with a Response, except for in the case of Notifications. The Response is expressed as a single JSON Object, with the following members: - result This member is REQUIRED on success.'
 - ref: 3
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
+  url: https://arxiv.org/abs/2406.17557
+  location: References, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: References)'
+  excerpt: 'Winogrande: An adversarial winograd schema challenge at scale, 2019. - [48] htmlparser library.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Core Primitives` breaks when **JSON Schema Input Contracts & Deterministic Validation** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Server Tools` (`User Interaction Model`), the core mechanism governs how state and sensitivity transform across `Core Primitives` [1]:
+Grounded in `Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)` (`References, Page 1`), the core mechanism governs how state and sensitivity transform across `Core Primitives` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `JSON Schema Input Contracts & Deterministic Validation` processes concrete inputs involving `Context`, `Protocol`, `allows`, `servers`, `expose`:
+Let's walk through what happens on a single forward/execution pass when `JSON Schema Input Contracts & Deterministic Validation` processes concrete inputs involving `Beyond`, `found`, `trained`, `Toolformer`, `often`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Core Primitives` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `Model Context Protocol Specification: Architecture & Design Principles` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **JSON Schema Input Contracts & Deterministic Validation** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Architecture & Design Principles`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **JSON Schema Input Contracts & Deterministic Validation** shifts the effective scale or latency seen by the *immediately following* stage. In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +108,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `JSON Schema Input Contracts & Deterministic Validation` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Tools` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)` [1].

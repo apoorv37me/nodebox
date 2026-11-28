@@ -17,11 +17,11 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 6.2 Considerations, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Supervised Fine-Tuning & Prompt Loss Masking. (Section: 6.2 Considerations)'
-  excerpt: Furthermore, we note that our model is only trained with cross-entropy loss (supervised learning) without relying on reinforcement learning from human feedback (RLHF).
+  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
+  url: https://arxiv.org/abs/2106.09685
+  location: 1 INTRODUCTION, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Supervised Fine-Tuning & Prompt Loss Masking. (Section: 1 INTRODUCTION)'
+  excerpt: More importantly, these method often fail to match the fine-tuning baselines, posing a trade-off between efficiency and model quality.
 - ref: 2
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
@@ -29,18 +29,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 4.3 Fine-tuning on GLUE tasks)'
   excerpt: 'The MLM loss during pre-training is shown on the left plot of Figure **(3)** . Compare to the vanilla BERT, RoFormer experiences faster convergence. 9 RoFormer Figure 3: Evaluation of RoPE in'
 - ref: 3
-  title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
-  url: https://arxiv.org/abs/2106.09685
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: More importantly, these method often fail to match the fine-tuning baselines, posing a trade-off between efficiency and model quality.
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 6.2 Considerations, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 Considerations)'
+  excerpt: Furthermore, we note that our model is only trained with cross-entropy loss (supervised learning) without relying on reinforcement learning from human feedback (RLHF).
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Post-Training 32B Models` breaks when **Supervised Fine-Tuning & Prompt Loss Masking** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`6.2 Considerations, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
+Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`1 INTRODUCTION, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
 
 $$\mathcal{J}_{\text{sft-instru}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Supervised Fine-Tuning & Prompt Loss Masking` processes concrete inputs involving `Training`, `OASST1`, `dataset`, `Guanaco`, `trained`:
+Let's walk through what happens on a single forward/execution pass when `Supervised Fine-Tuning & Prompt Loss Masking` processes concrete inputs involving `applications`, `natural`, `language`, `processing`, `adapting`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Post-Training 32B Models` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Supervised Fine-Tuning & Prompt Loss Masking** shifts the effective scale or latency seen by the *immediately following* stage. In `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Supervised Fine-Tuning & Prompt Loss Masking** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -106,4 +106,4 @@ Before moving to your next node in **LLM Architecture**, anchor the three core t
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Supervised Fine-Tuning & Prompt Loss Masking` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` [1].

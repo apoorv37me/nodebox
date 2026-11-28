@@ -16,17 +16,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
-- ref: 2
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
   location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 2.1 ADAM’S UPDATE RULE)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Importance Sampling & Clipped Likelihood Ratios. (Section: 2.1 ADAM’S UPDATE RULE)'
   excerpt: Since _α_ sets (an upper bound of) the magnitude of steps in parameter space, we can often deduce the right order of magnitude of _α_ such that optima can be reached from _θ_ 0 within some number of iterations.
+- ref: 2
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 5.2 Instability of Actor-Critic Algorithms, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 5.2 Instability of Actor-Critic Algorithms)'
+  excerpt: While this term does not affect the optimal solution, without it, the policy gradient of the objective could have high variance, making learning unstable.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Probability & Gradients` | What Arrives | What `Importance Sampling & Clipped Likelihood Ratios` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Start`, `picture`, `denote`, `element-wise` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `common`, `scenarios`, `since`, `effective` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `common`, `scenarios`, `since`, `effective` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `objective`, `optimized`, `prior`, `works` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Importance Sampling & Clipped Likelihood Ratios** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Imp
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, the primary problem framing around `3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `2.1 ADAM’S UPDATE RULE, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Importance Sampling & Clipped Likelihood Ratios** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

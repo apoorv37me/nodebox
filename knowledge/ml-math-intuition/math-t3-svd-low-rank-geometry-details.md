@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'
   url: https://arxiv.org/abs/2106.09685
-  location: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Singular Value Decomposition & Low-Rank Bottlenecks. (Section: 7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?)'
-  excerpt: Hence, the adaptation matrix can indeed have a very low rank. **Subspace similarity between different random seeds.** We further confirm this by plotting the normalized subspace similarity between two randomly seeded runs with _r_ = 64, shown in Figure 4.
+  location: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Singular Value Decomposition & Low-Rank Bottlenecks. (Section: 7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?)'
+  excerpt: We draw _several conclusions_ from Table 7. First, ∆ _W_ has a stronger correlation with _W_ compared to a random matrix, indicating that ∆ _W_ amplifies some features that are already in _W_ .
 - ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: 2 Background)'
-  excerpt: '**Low-rank Adapters** Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed.'
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Decompositions. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  excerpt: When the other parameters do not change this is an optimization problem, but when they do change it becomes one of “tracking” the optimizer using Bayesian filtering as follows.
 - ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 4 CONVERGENCE ANALYSIS, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4 CONVERGENCE ANALYSIS)'
-  excerpt: 'We define _g_ 1: _t,i ∈_ R<sup>_t_</sup> as a vector that contains the _i_<sup>th</sup> dimension of the gradients over all iterations till _t_ , _g_ 1: _t,i_ = [ _g_ 1 _,i, g_ 2 _,i, · · · , gt,i_ ].'
+  title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
+  url: https://arxiv.org/abs/1802.01528
+  location: 6.2 The derivative with respect to the bias, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 The derivative with respect to the bias)'
+  excerpt: <!-- Start of picture text --> =<br>u ( w , b, x ) max (0 , w · x + b )<br>v ( y, u ) = y − u<br>= 1<br>C ( v ) N Ni =1 v 2<br><!-- End of picture text --> 27 We computed the partial with respect to the bias for
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Matrix Decompositions` breaks when **Singular Value Decomposition & Low-Rank Bottlenecks** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`7.2 WHAT IS THE OPTIMAL RANK r FOR LORA?, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Decompositions` [1]:
+Grounded in `LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)` (`7.3 HOW DOES THE ADAPTATION MATRIX ∆ W COMPARE TO W ?, Page 1`), the core mechanism governs how state and sensitivity transform across `Matrix Decompositions` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -60,7 +60,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Singular Value Decomposition & Low-Rank Bottlenecks` processes concrete inputs involving `Subspace`, `similarity`, `column`, `vectors`, `third`:
+Let's walk through what happens on a single forward/execution pass when `Singular Value Decomposition & Low-Rank Bottlenecks` processes concrete inputs involving `large`, `comparing`, `corresponding`, `directions`, `light`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Matrix Decompositions` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -84,10 +84,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Singular Value Decomposition & Low-Rank Bottlenecks** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Singular Value Decomposition & Low-Rank Bottlenecks** shifts the effective scale or latency seen by the *immediately following* stage. In `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

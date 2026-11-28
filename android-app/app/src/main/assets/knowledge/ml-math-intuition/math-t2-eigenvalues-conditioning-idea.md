@@ -27,17 +27,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines. (Section: 4 CONVERGENCE ANALYSIS)'
   excerpt: Other stochastic optimization methods include vSGD (Schaul et al., 2012), AdaDelta (Zeiler, 2012) and the natural Newton method from Roux & Fitzgibbon (2010), all setting stepsizes by estimating curvature 4 Published as a conference paper at ICLR 2015 from first-order information.
 - ref: 2
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 5.2 Results for L ( N, S min) and Performance with Model Size and)'
-  excerpt: Its universality suggests that the Hessian eigenvalue density is roughly independent of model size. The results for _L_ ( _N, S_ min) can be used to derive a lower-bound (and rough estimate) of the step at which early stopping should occur when training is data limited.
-- ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.3.1 The Irreducible Loss
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 37.1.3.1 The Irreducible Loss)'
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 37.1.3.1 The Irreducible Loss)'
   excerpt: Consequently, at the population optimum over a model class rich enough to contain the truth, a classifier trained with cross-entropy outputs the true conditional probabilities.
+- ref: 3
+  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
+  url: https://arxiv.org/abs/2203.15556
+  location: 3.4. Optimal model scaling, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.4. Optimal model scaling)'
+  excerpt: In Table 3 we show the estimated number of FLOPs and tokens that would ensure that a model of a given size lies on the compute-optimal frontier.
 ---
 
 ## What Broke Before `Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines` Existed?
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **He
 
 > **From a motivation-first lens, every term inside **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** exists to fix a concrete physical pathology in `Optimization Landscapes`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Sutskever`, `suggests`, `reducing`, `momentum`, `coefficient` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `critical`, `batch`, `roughly`, `matches`, `gradient` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `answer`, `question`, `opening`, `final`, `clean` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.1 The Irreducible Loss`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3.4. Optimal model scaling, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2].

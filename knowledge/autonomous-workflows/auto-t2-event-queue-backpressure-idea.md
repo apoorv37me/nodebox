@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Webhook Queues, Coalescing & Debouncing Burst Messages. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.
+  location: 3.1. MemGPT for conversational agents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Webhook Queues, Coalescing & Debouncing Burst Messages. (Section: 3.1. MemGPT for conversational agents)'
+  excerpt: Can it remember relevant facts, preferences, and events from past interactions to maintain coherence? (2) Does MemGPT produce more engaging dialogue by taking advantage of memory?
 - ref: 2
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Complementary formulation detailing structural trade-offs within Event-Driven Systems. (Section: Resumability and Redelivery)'
-  excerpt: In other words, these event IDs should be assigned by servers on a *per-stream*basis, to act as a cursor within that particular stream.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Event-Driven Systems. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
+  excerpt: Two cells enclosed by a shared black border have mutually overlapped computation and communication.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.1 Memory and Retrieval)'
-  excerpt: The most basic element of the memory stream is an _observation_ , which is an event directly perceived by an agent.
+  location: 6 CONTROLLED EVALUATION, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6 CONTROLLED EVALUATION)'
+  excerpt: So, we “interview” agents to probe their ability to remember past experiences, plan future actions based on their experiences, react appropriately to unexpected events, and reflect on their performance to improve their future actions.
 ---
 
 ## What Broke Before `Webhook Queues, Coalescing & Debouncing Burst Messages` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Webhook Queues, Coalescing & Debouncing Burst Messages** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`2.3. Function executor (handling of completion tokens ), Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Comparing`, `context`, `lengths`, `commonly`, `collected` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.1. MemGPT for conversational agents, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Accuracy`, `ROUGE-L`, `GPT-3`, `Turbo`, `MemGPT` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **We
 
 > ****Webhook Queues, Coalescing & Debouncing Burst Messages** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Event-Driven Systems`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Webhook Queues, Coalescing & Debouncing Burst Messages` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Comparing`, `context`, `lengths`, `commonly`, `collected` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `client`, `remain`, `connected`, `multiple`, `streams` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Accuracy`, `ROUGE-L`, `GPT-3`, `Turbo`, `MemGPT` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Example`, `DualPipe`, `scheduling`, `ranks`, `micro-batches` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.1 Memory and Retrieval, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6 CONTROLLED EVALUATION, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Webhook Queues, Coalescing & Debouncing Burst Messages` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2].

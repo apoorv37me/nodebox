@@ -33,11 +33,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 Derivatives of vector element-wise binary operators)'
   excerpt: (Notation _fi_ ( _wi_ ) is technically an abuse of our notation because _fi_ and _gi_ are functions of vectors not individual elements.
 - ref: 3
-  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
-  url: https://arxiv.org/abs/2001.08361
-  location: 5.2 Results for L ( N, S min) and Performance with Model Size and Compute, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2 Results for L ( N, S min) and Performance with Model Size and)'
-  excerpt: Its universality suggests that the Hessian eigenvalue density is roughly independent of model size. The results for _L_ ( _N, S_ min) can be used to derive a lower-bound (and rough estimate) of the step at which early stopping should occur when training is data limited.
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: REFERENCES, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: REFERENCES)'
+  excerpt: Optimizing neural networks with kronecker-factored approximate curvature. In _International conference on machine learning_ , pp.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** shifts the effective scale or latency seen by the *immediately following* stage. In `Scaling Laws for Neural Language Models (Kaplan et al., 2020)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Hessian Curvature, Eigenvalues & Ill-Conditioned Ravines** shifts the effective scale or latency seen by the *immediately following* stage. In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

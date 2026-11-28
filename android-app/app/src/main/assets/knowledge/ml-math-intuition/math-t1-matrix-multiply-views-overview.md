@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Four Mental Views of Matrix Multiplication. (Section: 1 Introduction)'
   excerpt: While there is a lot of online material on multivariate calculus and linear algebra, they are typically taught as two separate undergraduate courses so most material treats them in isolation.
 - ref: 2
-  title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
-  url: https://cs231n.github.io/optimization-2/
-  location: now suppose we had the gradient on D from above in the circuit
-  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: now suppose we had the gradient on D from above in the circuit)'
-  excerpt: For instance, we know that the gradient on the weights `dW` must be of the same size as `W` after it is computed, and that it must depend on matrix multiplication of `X` and `dD` (as is the case when both `X,W` are single numbers and not matrices).
-- ref: 3
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
   location: Parameterized mapping from images to label scores
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Parameterized mapping from images to label scores)'
+  note: 'Complementary formulation detailing structural trade-offs within Linear Algebra & Scaling. (Section: Parameterized mapping from images to label scores)'
   excerpt: 'There are a few things to note: - First, note that the single matrix multiplication $W x_i$ is effectively evaluating 10 separate classifiers in parallel (one for each class), where each classifier is a row of **W**.'
+- ref: 3
+  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
+  url: https://arxiv.org/abs/1910.07467
+  location: 4.2 Gradient Analysis, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.2 Gradient Analysis)'
+  excerpt: For clarity, we explicitly use “ _×_ ” to represent matrix multiplication. The matrix term **R** associates the gradient of **W** with both inputs **x** and weight matrix **W** .
 ---
 
 ## Why This Piece Exists on the Map
@@ -62,7 +62,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `article`, `walks`, `derivation`, `important` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Matrix-Matrix`, `multiply`, `gradient`, `Possibly` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Linear`, `classifier`, `module`, `start` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Four Mental Views of Matrix Multiplication** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -74,7 +74,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `The 
 
 > *Treating **Four Mental Views of Matrix Multiplication** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [2] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [2] and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -82,7 +82,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

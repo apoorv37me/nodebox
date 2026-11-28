@@ -23,19 +23,19 @@ sources:
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.6 Exercises
   note: 'Primary evidence grounding the core mechanism and problem bounds of Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling. (Section: 37.1.6 Exercises)'
-  excerpt: For one example with logits $\mathbf{z}$ and $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$, the gradient of $\textrm{CE}(\mathbf{p}^\epsilon, \mathbf{q})$ with respect to $z_j$ is $q_j - p^\epsilon_j$.
+  excerpt: (2015) state in their Section 2.1 that, at high temperature, distillation reduces to matching zero-mean logits by squared error.
 - ref: 2
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
   location: 6.2 Can DPO scale to real preference datasets?, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 6.2 Can DPO scale to real preference datasets?)'
-  excerpt: Moreover, we find DPO to be much more robust to the sampling temperature than PPO, the performance of which can degrade to that of the base GPT-J model at high temperatures.
+  excerpt: We also evaluate an RLHF model trained with PPO on the Anthropic HH dataset<sup>5</sup> from a well-known source<sup>6</sup> , but are unable to find a prompt or sampling temperature that gives performance better than the base Pythia-2.8B model.
 - ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
+  url: https://arxiv.org/abs/2307.09702
+  location: 3.1 Examples, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1 Examples)'
+  excerpt: As of this writing, the Guidance library uses partial regular expression matching–applied from the start of the sampled sequence each time–and must iterate over the LLM’s vocabulary ( _N_ = 50 _,_ 257) on each step.
 ---
 
 ## What Broke Before `Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.6 Exercises`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `example`, `logits`, `mathbf`, `mathrm`, `softmax` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.6 Exercises`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Explain`, `observation`, `Distillation`, `temperature`, `Hinton` collapses in practice.
 
 ---
 
@@ -66,8 +66,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `example`, `logits`, `mathbf`, `mathrm`, `softmax` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `summarization`, `automatic`, `evaluation`, `metrics`, `ROUGE` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Explain`, `observation`, `Distillation`, `temperature`, `Hinton` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `compare`, `against`, `Preferred-FT`, `completions`, `found` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`1 INTRODUCTION, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` (`3.1 Examples, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

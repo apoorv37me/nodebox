@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Inference-Amortized Overtraining Beyond Chinchilla. (Section: 1. Introduction)'
-  excerpt: The energy cost of a large language model is amortized through its usage for inference an fine-tuning. The benefits of a more optimally trained smaller model, therefore, extend beyond the immediate benefits of its improved performance.
+  location: 5. Discussion & Conclusion, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Inference-Amortized Overtraining Beyond Chinchilla. (Section: 5. Discussion & Conclusion)'
+  excerpt: Though there has been significant recent work allowing larger and larger models to be trained, our analysis suggests an increased focus on dataset scaling is needed.
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
@@ -32,9 +32,9 @@ sources:
 - ref: 3
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 5. Discussion & Conclusion, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5. Discussion & Conclusion)'
-  excerpt: Though there has been significant recent work allowing larger and larger models to be trained, our analysis suggests an increased focus on dataset scaling is needed.
+  location: Training Compute-Optimal Large Language Models, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Training Compute-Optimal Large Language Models)'
+  excerpt: We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Scaling Laws` | What Arrives | What `Inference-Amortized Overtraining Beyond Chinchilla` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `estimated`, `compute-optimal`, `frontier`, `predict` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `training`, `large`, `comparable`, `scale` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `relation`, `smaller`, `parameters`, `trained` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +71,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Inf
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)`, the primary problem framing around `1. Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)`, the primary problem framing around `5. Discussion & Conclusion, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Inference-Amortized Overtraining Beyond Chinchilla**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 

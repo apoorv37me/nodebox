@@ -18,7 +18,7 @@ sources:
   url: https://arxiv.org/abs/1412.6980
   location: 10 APPENDIX, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Convexity, Jensen''s Inequality & Lower-Bound Intuition. (Section: 10 APPENDIX)'
-  excerpt: We apply Lemma 10.4 to the above inequality and derive the regret bound by summing across all the dimensions for _i ∈_ 1 _, ..., d_ in the upper bound of _ft_ ( _θt_ ) _− ft_ ( _θ_<sup>_∗_</sup> ) and the sequence of
+  excerpt: The following two lemmas are used to support our main theorem. We also use some definitions simplify our notation, where _gt_ ≜ _∇ft_ ( _θt_ ) and _gt,i_ as the _i_<sup>th</sup> element.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
@@ -57,7 +57,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Probability & Gradients` | What Arrives | What `Convexity, Jensen's Inequality & Lower-Bound Intuition` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `apply`, `Lemma`, `above`, `inequality` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Definition`, `function`, `convex`, `notice` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `words`, `averaging`, `applying`, `yields` [3] | Silent drift accumulates with no clear diagnostic trail |
 

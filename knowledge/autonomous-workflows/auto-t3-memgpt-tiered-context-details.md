@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of OS-Inspired Virtual Context Paging (Main vs Archival Memory). (Section: 1. Introduction)'
-  excerpt: Our approach borrows from the idea of virtual memory paging that was developed to enable applications to work on datasets that far exceed the available memory by paging data between main memory and disk.
+  location: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of OS-Inspired Virtual Context Paging (Main vs Archival Memory). (Section: 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING.)'
+  excerpt: By contrast, MemGPT is effectively able to make multiple calls to the retriever by querying archival storage, allowing it to scale to larger effective context lengths.
 - ref: 2
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
@@ -31,16 +31,16 @@ sources:
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT)., Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT).)'
+  excerpt: '**MemGPT utilizes memory to maintain coherence:** Table 2 shows the performance of MemGPT vs the fixedmemory baselines.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Memory Architectures` breaks when **OS-Inspired Virtual Context Paging (Main vs Archival Memory)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
+Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING., Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `OS-Inspired Virtual Context Paging (Main vs Archival Memory)` processes concrete inputs involving `California`, `Berkeley`, `Correspondence`, `Charles`, `Packer`:
+Let's walk through what happens on a single forward/execution pass when `OS-Inspired Virtual Context Paging (Main vs Archival Memory)` processes concrete inputs involving `document`, `fixed-context`, `baselines`, `performance`, `capped`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Memory Architectures` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

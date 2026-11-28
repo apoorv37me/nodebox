@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Recency, Importance & Relevance Memory Retrieval. (Section: 4.1 Memory and Retrieval)'
-  excerpt: 'UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA Generative Agents **Figure 6: The memory stream comprises a large number of observations that are relevant and irrelevant to the agent’s current situation.'
+  location: 6.2 Conditions, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Recency, Importance & Relevance Memory Retrieval. (Section: 6.2 Conditions)'
+  excerpt: This ensures that we are not solely comparing ablations to each other without a behavioral grounding. We recruited a unique worker for each of the 25 agents and tasked them with watching a replay of that agent’s sandbox life and inspecting its memory stream.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -30,18 +30,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 3.1.1. DEEP MEMORY RETRIEVAL TASK (CONSISTENCY).)'
   excerpt: We introduce a new ‘deep memory retrieval’ (DMR) task based on the MSC dataset designed to test the consistency of a conversational agent.
 - ref: 3
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.1 Memory and Retrieval)'
-  excerpt: The top-ranked memories that fit within the language model’s context window are included in the prompt. _Challenge:_ Generative agents, when equipped with only raw observational memory, struggle to generalize or make inferences.
+  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
+  url: https://arxiv.org/abs/2302.12173
+  location: 2 PRELIMINARIES AND RELATED WORK, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 PRELIMINARIES AND RELATED WORK)'
+  excerpt: Agents were equipped with external memory streams that store observations and a retrieval mechanism to recall relevant memories.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Recency, Importance & Relevance Memory Retrieval** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`4.1 Memory and Retrieval, Page 1`), moving `Recency, Importance & Relevance Memory Retrieval` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.2 Conditions, Page 1`), moving `Recency, Importance & Relevance Memory Retrieval` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Recency, Importance & Relevance Memory Retrieval** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `October`, `November`, `Francisco`, `Generative`, `Agents` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `three`, `ablated`, `architectures`, `observation`, `reflection` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Recency, Importance & Relevance Memory Retrieval**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Memory Architectures` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

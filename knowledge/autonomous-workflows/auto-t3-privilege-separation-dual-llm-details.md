@@ -25,13 +25,13 @@ sources:
   url: https://arxiv.org/abs/2302.12173
   location: 2 PRELIMINARIES AND RELATED WORK, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Quarantined Reader vs Privileged Planner Separation. (Section: 2 PRELIMINARIES AND RELATED WORK)'
-  excerpt: While PI attacks have been primarily limited to individuals attacking their own LLM instances (or a public model such as ChatGPT [18]), integrating LLMs with other applications might make them susceptible to untrusted data ingestion where malicious prompts have been placed.
+  excerpt: This typically involves drawing a hypothetical scenario in which the bot has no restrictions, or simulating a “developer mode” that can access the uncensored model’s output.
 - ref: 2
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
-  location: 6. Discussion, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 6. Discussion)'
-  excerpt: This yielded a distinct separation (in the frequency domain) between control data and user data. In-band signaling had some advantages, such as simplicity, compatibility, and low cost.
+  location: 5.4. Additional Considerations, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 5.4. Additional Considerations)'
+  excerpt: This yielded a distinct separation (in the frequency domain) between control data and user data.
 - ref: 3
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Quarantined Reader vs Privileged Planner Separation` processes concrete inputs involving `observations`, `point`, `another`, `critical`, `insight`:
+Let's walk through what happens on a single forward/execution pass when `Quarantined Reader vs Privileged Planner Separation` processes concrete inputs involving `Adversarial`, `Prompting`, `Jailbreaking`, `Perez`, `showed`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Security & Trust Boundaries` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

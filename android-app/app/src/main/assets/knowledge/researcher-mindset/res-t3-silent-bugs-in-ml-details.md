@@ -23,19 +23,19 @@ sources:
   url: https://karpathy.github.io/2019/04/25/recipe/
   location: 2) Neural net training fails silently
   note: 'Primary evidence grounding the core mechanism and problem bounds of Why Neural Nets Fail Silently (Shape & Broadcast Traps). (Section: 2) Neural net training fails silently)'
-  excerpt: Now, suffering is a perfectly natural part of getting a neural network to work well, but it can be mitigated by being thorough, defensive, paranoid, and obsessed with visualizations of basically every possible thing.
+  excerpt: Your net can still (shockingly) work pretty well because your network can internally learn to detect flipped images and then it left-right flips its predictions.
 - ref: 2
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: '6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
-  excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
-- ref: 3
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
   location: Introduction
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Introduction)'
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: Introduction)'
   excerpt: Understanding of this process and its subtleties is critical for you to understand, and effectively develop, design and debug neural networks.
+- ref: 3
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: '6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS, Page 1'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.2 EXPERIMENT: MULTI-LAYER NEURAL NETWORKS)'
+  excerpt: We compare the effectiveness of Adam to other stochastic first order methods on multi-layer neural networks trained with dropout noise.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` processes concrete inputs involving `maybe`, `autoregressive`, `accidentally`, `takes`, `thing`:
+Let's walk through what happens on a single forward/execution pass when `Why Neural Nets Fail Silently (Shape & Broadcast Traps)` processes concrete inputs involving `requests`, `https`, `github`, `status_code`, `courageous`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Empirical Debugging` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -87,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2] and `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** shifts the effective scale or latency seen by the *immediately following* stage. In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Why Neural Nets Fail Silently (Shape & Broadcast Traps)** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 2.1 ADAM’S UPDATE RULE)'
-  excerpt: Let _g_ be the gradient of the stochastic objective _f_ , and we wish to estimate its second raw moment (uncentered variance) using an exponential moving average of the squared gradient, with decay rate _β_ 2.
+  location: 4 CONVERGENCE ANALYSIS, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSProp & Per-Coordinate Second-Moment Preconditioning. (Section: 4 CONVERGENCE ANALYSIS)'
+  excerpt: In case of sparse gradients, for a reliable estimate of the second moment one needs to average over many gradients by chosing a small value of _β_ 2; however it is exactly this case of small _β_ 2 where a lack of initialisation bias correction would lead to initial steps that are much larger.
 - ref: 2
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
   note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: 'runs = {''ReLU, N(0, 0.01²)'': moments(*relu, 0.01), ''ReLU, N(0, 1)'': moments(*relu, 1.0), ''sigmoid, N(0, 1/256)'': moments(*sigmoid, 1 / 16)} for name, (acts, grads) in runs.items(): print(f''{name}: gradient mean square'
+  excerpt: 'def moments(phi, dphi, scale, depth=10, width=256, n=256): """Mean squares of the activations and of their gradients, per layer.""" Ws = [scale * tf.random.normal((width, width)) for _ in range(depth)] H, Zs, acts ='
 - ref: 3
-  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
-  url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Overall, we show that Adam is a versatile algorithm that scales to large-scale high-dimensional machine learning problems.
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  excerpt: 'This leads to an inequivalence of L2 and decoupled weight decay regularization for adaptive gradient algorithms:'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Optimization Landscapes` breaks when **RMSProp & Per-Coordinate Second-Moment Preconditioning** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
+Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`4 CONVERGENCE ANALYSIS, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -62,7 +62,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `RMSProp & Per-Coordinate Second-Moment Preconditioning` processes concrete inputs involving `desirable`, `property`, `since`, `smaller`, `means`:
+Let's walk through what happens on a single forward/execution pass when `RMSProp & Per-Coordinate Second-Moment Preconditioning` processes concrete inputs involving `sparse`, `gradients`, `reliable`, `estimate`, `moment`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Optimization Landscapes` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -86,10 +86,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **RMSProp & Per-Coordinate Second-Moment Preconditioning** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **RMSProp & Per-Coordinate Second-Moment Preconditioning** shifts the effective scale or latency seen by the *immediately following* stage. In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

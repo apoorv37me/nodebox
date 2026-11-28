@@ -21,28 +21,28 @@ sources:
 - ref: 1
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Verbal Self-Critique & Episodic Trial Memory (Reflexion). (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Verbal Self-Critique & Episodic Trial Memory (Reflexion). (Section: 1 Introduction)'
+  excerpt: In this paper, we propose an alternative approach called _Reflexion_ that uses verbal reinforcement to help agents learn from prior failings.
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: After the first trial, to amplify _r_ 0 to a feedback form that can be used for improvement by an LLM, the Self-Reflection model analyzes the set of _{τ_ 0 _, r_ 0 _}_ to produce a summary _sr_ 0 which is stored in the memory _mem_ .
+  location: '4.2 Reasoning: HotpotQA, Page 1'
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 4.2 Reasoning: HotpotQA)'
+  excerpt: Next, we add an element of episodic memory (EPM) by including the most recent trajectory. For the Reflexion agent, we implement the standard self-reflection step as a final pass.
 - ref: 3
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: 'To summarize, our contributions are the following: - We propose Reflexion, a new paradigm for ‘verbal‘ reinforcement that parameterizes a policy as an agent’s memory encoding paired with a choice of LLM parameters.'
+  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3 Reflexion: reinforcement via verbal reflection)'
+  excerpt: '**Self-reflection** The Self-Reflection model instantiated as an LLM, plays a crucial role in the Reflexion framework by generating verbal self-reflections to provide valuable feedback for future trials.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Agent Control Loops` breaks when **Verbal Self-Critique & Episodic Trial Memory (Reflexion)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`3 Reflexion: reinforcement via verbal reflection, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
+Grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`1 Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -63,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Verbal Self-Critique & Episodic Trial Memory (Reflexion)` processes concrete inputs involving `feedback`, `informative`, `scalar`, `rewards`, `stored`:
+Let's walk through what happens on a single forward/execution pass when `Verbal Self-Critique & Episodic Trial Memory (Reflexion)` processes concrete inputs involving `Recent`, `works`, `ReAct`, `SayCan`, `Toolformer`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Agent Control Loops` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

@@ -20,19 +20,19 @@ sources:
   url: https://arxiv.org/abs/1802.01528
   location: Contents, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multivariate Chain Rule & Reverse-Mode Accumulation. (Section: Contents)'
-  excerpt: . .<br>14| |||4.5.2<br>Single-variable total-derivative chain rule<br>.
+  excerpt: .<br>29| ||8.2|Element-wise operations on vectors .
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: now backprop through q = x + y
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: now backprop through q = x + y)'
-  excerpt: Chain rule says that the gate should take that gradient and multiply it into every gradient it normally computes for all of its inputs.
+  location: done! phew
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: done! phew)'
+  excerpt: This follows the *multivariable chain rule* in Calculus, which states that if a variable branches out to different parts of the circuit, then the gradients that flow back to it will add.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Contents)'
-  excerpt: 4|Vector reductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . . . .<br>31| ||8.5|Chain rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . . .
+  location: 4.5.3 Vector chain rule, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.5.3 Vector chain rule)'
+  excerpt: All you need is the vector chain rule because the single-variable formulas are special cases of the vector chain rule.
 ---
 
 ## From Clean Equations to Production Reality
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `oduction`, `Scalar`, `derivative`, `rules`, `vector` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Vector`, `chain`, `gradient`, `neuron`, `activation` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

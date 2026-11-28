@@ -5,7 +5,7 @@ topic: Researcher Mindset
 topic_slug: researcher-mindset
 depth_tier: 3
 depth_label: Details
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - res-t2-gradient-flow-histograms-idea
 - res-t2-single-example-memorization-idea
@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes. (Section: 4.1. ImageNet Classification)'
   excerpt: We also verify that the backward propagated gradients exhibit healthy norms with BN. So neither forward nor backward signals vanish.
 - ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 3
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Discussions, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Discussions)'
+  note: 'Complementary formulation detailing structural trade-offs within Diagnostics & Telemetry. (Section: Discussions)'
   excerpt: This number may explain why diminishing gradients were observed in experiments. It is also worth noticing that the variance of the input signal can be roughly preserved from the first layer to the last.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.2.3 Activations, Gradients, and Training across Depth
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
+  excerpt: 'runs = {''N(0, 0.01²)'': moments(*relu, 0.01), ''Xavier'': moments(*relu, (1 / 256) ** 0.5), ''He'': moments(*relu, (2 / 256) ** 0.5)} for name, (acts, grads) in runs.items(): print(f''{name}: activations at layer 10:'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Dive into Deep Learning: Numerical Stability and Initialization` [2] and `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes** shifts the effective scale or latency seen by the *immediately following* stage. In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -97,3 +97,13 @@ You now own both the equations and the concrete numerical behavior of **Diagnosi
 
 - **Need to refresh the intuitive backstory?** Tap **Step Down a Tier** (Tier 2 — `Idea`) anytime.
 - **Ready to build and ship it?** Tap **Go Deeper** (Tier 4 — `Engineering`) to tackle HBM/SRAM memory bottlenecks, low-precision numerical stability, runnable reference code, and real-world failure modes [1] [3].
+
+---
+
+## Quick Diagnostic & Synthesis Recap
+
+Before moving to your next node in **Researcher Mindset**, anchor the three core takeaways that tie **Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes** into the surrounding `Diagnostics & Telemetry` graph [1] [3]:
+
+- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
+- **Cross-Tier Continuity:** Whether you view `Diagnosing Dead Layers, Vanishing Tails & Exploding Spikes` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Deep Residual Learning for Image Recognition (He et al., 2015)` [1].

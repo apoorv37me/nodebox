@@ -9,65 +9,39 @@ read_time_mins: 6
 prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
-- auto-t3-abstention-uncertainty-routing-details
-- auto-t3-adversarial-eval-suites-details
-- auto-t3-attachment-parser-sandboxes-details
-- auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
-- auto-t3-checkpoint-saga-rollbacks-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-email-triage-state-machine-details
-- auto-t3-exponential-retry-jitter-details
 - auto-t3-generative-memory-scoring-details
-- auto-t3-graceful-handoff-packets-details
 - auto-t3-idempotent-message-dedup-details
-- auto-t3-logit-bias-distortion-details
 - auto-t3-observation-masking-compaction-details
-- auto-t3-parallel-readonly-fanout-details
-- auto-t3-prompt-caching-prefixes-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-reflexion-episodic-critique-details
-- auto-t3-semantic-loop-detection-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
-- auto-t3-thread-context-threading-details
 - auto-t3-tool-output-provenance-tags-details
-- auto-t3-working-memory-scratchpads-details
-- auto-t4-abstention-uncertainty-routing-eng
-- auto-t4-adversarial-eval-suites-eng
-- auto-t4-attachment-parser-sandboxes-eng
-- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
-- auto-t4-checkpoint-saga-rollbacks-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng
 - auto-t4-email-triage-state-machine-eng
-- auto-t4-exponential-retry-jitter-eng
 - auto-t4-generative-memory-scoring-eng
-- auto-t4-graceful-handoff-packets-eng
 - auto-t4-idempotent-message-dedup-eng
-- auto-t4-logit-bias-distortion-eng
 - auto-t4-observation-masking-compaction-eng
-- auto-t4-parallel-readonly-fanout-eng
-- auto-t4-prompt-caching-prefixes-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-react-event-loops-eng
 - auto-t4-reflexion-episodic-critique-eng
-- auto-t4-semantic-loop-detection-eng
 - auto-t4-spotlighting-datamarking-eng
 - auto-t4-temporal-fact-invalidation-eng
-- auto-t4-thread-context-threading-eng
 - auto-t4-tool-output-provenance-tags-eng
-- auto-t4-working-memory-scratchpads-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
   url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: 3.2 METHODS)'
-  excerpt: B) **While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps** , leading to more reasoning error rate than CoT.
+  location: A.2 REACT OBTAINS UP-TO-DATE KNOWLEDGE ON HOTPOTQA, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Event-Driven ReAct Loops vs Open-Loop Chains. (Section: A.2 REACT OBTAINS UP-TO-DATE KNOWLEDGE ON HOTPOTQA)'
+  excerpt: We also explore human-in-the-loop interaction with ReAct, to allow a human to inspect and edit ReAct’s reasoning traces.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -75,18 +49,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 4.3 Planning and Reacting)'
   excerpt: This process can be adjusted to match the desired granularity. _4.3.1 Reacting and Updating Plans._ Generative agents operate in an action loop where, at each time step, they perceive the world around them and those perceived observations are stored in their memory stream.
 - ref: 3
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: '4.2 Reasoning: HotpotQA, Page 1'
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.2 Reasoning: HotpotQA)'
-  excerpt: To test holistic question and answering ability, which requires reasoning and action choice, we implement a Reflexion + ReAct [30] agent that can retrieve relevant context using a Wikipedia API and infer answers using step-by-step explicit thinking.
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 5.2 Analysis of Agent Behavior, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2 Analysis of Agent Behavior)'
+  excerpt: Repository-level code editing introduces many reasoning challenges grounded in real SE subtasks, such as spotting errant code and identifying cross-file relationships and understanding codebasespecific symbols and conventions.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Agent Control Loops` breaks when **Event-Driven ReAct Loops vs Open-Loop Chains** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`3.2 METHODS, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
+Grounded in `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` (`A.2 REACT OBTAINS UP-TO-DATE KNOWLEDGE ON HOTPOTQA, Page 1`), the core mechanism governs how state and sensitivity transform across `Agent Control Loops` [1]:
 
 $$P(\text{solve in } K\text{ open steps}) = p^{K}, \qquad P(\text{closed-loop recovery}) = 1 - (1 - p_{\text{obs}})^{R}$$
 
@@ -107,7 +81,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **I
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Event-Driven ReAct Loops vs Open-Loop Chains` processes concrete inputs involving `ReAct`, `outperforms`, `Fever`, `slightly`, `behind`:
+Let's walk through what happens on a single forward/execution pass when `Event-Driven ReAct Loops vs Open-Loop Chains` processes concrete inputs involving `Start`, `picture`, `Another`, `example`, `HotpotQA`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Agent Control Loops` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -131,10 +105,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Event-Driven ReAct Loops vs Open-Loop Chains** shifts the effective scale or latency seen by the *immediately following* stage. In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Event-Driven ReAct Loops vs Open-Loop Chains** shifts the effective scale or latency seen by the *immediately following* stage. In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

@@ -20,19 +20,19 @@ sources:
   url: https://arxiv.org/abs/2303.11366
   location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
   note: 'Primary evidence grounding the core mechanism and problem bounds of Verbal Self-Critique & Episodic Trial Memory (Reflexion). (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: After the first trial, to amplify _r_ 0 to a feedback form that can be used for improvement by an LLM, the Self-Reflection model analyzes the set of _{τ_ 0 _, r_ 0 _}_ to produce a summary _sr_ 0 which is stored in the memory _mem_ .
+  excerpt: 'ai, oi ] using πθ<br>Evaluate τt using Me<br>Generate self-reflection srt using Msr<br>Obs / Reward Environment Action Append srt to mem<br>Increment t<br>end while<br>return<br><!-- End of picture text --> Figure 2: (a) Diagram of Reflexion.'
 - ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: '3 Reflexion: reinforcement via verbal reflection, Page 1'
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 3 Reflexion: reinforcement via verbal reflection)'
-  excerpt: In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.
+  location: 4.3 Programming, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 4.3 Programming)'
+  excerpt: Next, we add an element of episodic memory (EPM) by including the most recent trajectory. For the Reflexion agent, we implement the standard self-reflection step as a final pass.
 - ref: 3
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: 'To summarize, our contributions are the following: - We propose Reflexion, a new paradigm for ‘verbal‘ reinforcement that parameterizes a policy as an agent’s memory encoding paired with a choice of LLM parameters.'
+  location: 2 Related work, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Related work)'
+  excerpt: In this paper, we show that several of these concepts can be enhanced with _self-reflection_ to build a persisting memory of self-reflective experiences which allows an agent to identify its own errors and self-suggest lessons to learn from its mistakes over time.
 ---
 
 ## From Clean Equations to Production Reality
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `trial`, `amplify`, `feedback`, `improvement`, `Self-Reflection` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `AlphaCode`, `Self-Debugging`, `CodeRL`, `effective`, `fixing` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

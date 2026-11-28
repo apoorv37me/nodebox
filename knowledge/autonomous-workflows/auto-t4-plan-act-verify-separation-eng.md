@@ -13,22 +13,21 @@ prerequisites:
 - auto-t4-deterministic-router-first-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
-- auto-t4-hybrid-episodic-recall-eng
 - auto-t4-tool-output-provenance-tags-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 2 Related work, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: 2 Related work)'
-  excerpt: AlphaCode, Self-Debugging and CodeRL are effective in fixing less-complex program bugs, but they rely upon ground truth test cases that invalidate pass@1 eligibility, and do not use self-reflection to bridge the gap between error identification and implementation improvement.
+  location: C.3 Reflexion Self-reflection instruction and example, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Separating Generation from Independent Verification. (Section: C.3 Reflexion Self-reflection instruction and example)'
+  excerpt: The f</mark> i <mark>rst line</mark> of <mark>your</mark> r <mark>esponse should have</mark> 4 <mark>spaces</mark> of i <mark>ndentation</mark> so <mark>that</mark> it <mark>f</mark> i <mark>ts syntactically with the user provided signature.
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.1 Evaluation Procedure, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 6.1 Evaluation Procedure)'
-  excerpt: The evaluators ranked the believability of the conditions from most to least believable. All conditions were used to independently answer each of the interview questions.
+  location: 6.4 Analysis, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Agent Control Loops. (Section: 6.4 Analysis)'
+  excerpt: Separately, to investigate the statistical significance of these results, we applied the Kruskal-Wallis test [56], a non-parametric alternative to the one-way ANOVA, to the raw rank data.
 - ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
@@ -41,7 +40,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Separating Generation from Independent Verification** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`2 Related work, Page 1`), moving `Separating Generation from Independent Verification` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`C.3 Reflexion Self-reflection instruction and example, Page 1`), moving `Separating Generation from Independent Verification` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Separating Generation from Independent Verification** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `decider`, `reason`, `several`, `generations`, `retry` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `esponse`, `spaces`, `ndentation`, `syntactically`, `provided` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

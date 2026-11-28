@@ -20,9 +20,9 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: Patterns in backward flow
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Patterns in backward flow)'
-  excerpt: Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs (the input that had the highest value during the forward pass).
+  location: Intuitive understanding of backpropagation
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Intuitive understanding of backpropagation)'
+  excerpt: During the backward pass in which the chain rule is applied recursively backwards through the circuit, the add gate (which is an input to the multiply gate) learns that the gradient for its output was -4.
 - ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
@@ -61,7 +61,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Matrix Calculus` | What Arrives | What `Add, Multiply & Max Gates as Gradient Routers` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `routes`, `gradient`, `Unlike`, `distributed` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `backward`, `chain`, `applied`, `recursively` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `tackle`, `partials`, `neuron`, `activation` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +71,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Add
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, the primary problem framing around `Patterns in backward flow` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation`, the primary problem framing around `Intuitive understanding of backpropagation` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Add, Multiply & Max Gates as Gradient Routers** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: stdio
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: stdio)'
-  excerpt: 'In the **stdio**transport: - The client launches the MCP server as a subprocess. - The server reads JSON-RPC messages from its standard input (`stdin`) and sends messages to its standard output (`stdout`).'
+  location: Custom Transports
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Local stdio Subprocess Transport & Newline Framing. (Section: Custom Transports)'
+  excerpt: Implementers who choose to support custom transports **MUST**ensure they preserve the JSON-RPC message format and lifecycle requirements defined by MCP.
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: stdio
-  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: stdio)'
-  excerpt: 'No specific shutdown messages are defined—instead, the underlying transport mechanism should be used to signal connection termination: For the stdio transport, the client **SHOULD**initiate shutdown by: 1.'
-- ref: 3
   title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Introduction & Overview)'
-  excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
+  note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: Introduction & Overview)'
+  excerpt: Each system extension is defined in a related specification. All system extensions are OPTIONAL.
+- ref: 3
+  title: Model Context Protocol Official Python SDK Documentation
+  url: https://github.com/modelcontextprotocol/python-sdk
+  location: A server in 15 lines
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: A server in 15 lines)'
+  excerpt: '`Client` can also launch a local server as a stdio subprocess or take any custom transport; [Clients](https://py.sdk.modelcontextprotocol.io/client/) has the rest.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Transports` breaks when **Local stdio Subprocess Transport & Newline Framing** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`stdio`), the core mechanism governs how state and sensitivity transform across `Transports` [1]:
+Grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Custom Transports`), the core mechanism governs how state and sensitivity transform across `Transports` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Local stdio Subprocess Transport & Newline Framing` processes concrete inputs involving `JSON-RPC`, `encode`, `messages`, `UTF-8`, `encoded`:
+Let's walk through what happens on a single forward/execution pass when `Local stdio Subprocess Transport & Newline Framing` processes concrete inputs involving `Accept`, `server`, `point`, `either`, `transport`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Transports` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2] and `Model Context Protocol Official Python SDK Documentation` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Local stdio Subprocess Transport & Newline Framing** shifts the effective scale or latency seen by the *immediately following* stage. In `JSON-RPC 2.0 Specification (JSON-RPC Working Group)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Local stdio Subprocess Transport & Newline Framing** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Official Python SDK Documentation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

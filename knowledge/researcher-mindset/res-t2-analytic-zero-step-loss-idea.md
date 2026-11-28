@@ -21,17 +21,17 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: Meanwhile, the loss keeps inching downward without ever reaching zero. In a neural network large enough to fit its training set, this unbounded drift manifests as weights that keep growing and predicted probabilities near $1$ on every training example, mislabeled ones included.
-- ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
   location: 6 Optimal Allocation of the Compute Budget, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 6 Optimal Allocation of the Compute Budget)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero. (Section: 6 Optimal Allocation of the Compute Budget)'
   excerpt: where _L_ ( _N, ∞_ ) is the converged loss, evaluated with infinite available data. This inequality and its comparison to the empirical data is displayed in Figure 16 in the appendix.
+- ref: 2
+  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
+  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+  location: 37.1.3.3 Label Smoothing
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 37.1.3.3 Label Smoothing)'
+  excerpt: Meanwhile, the loss keeps inching downward without ever reaching zero. In a neural network large enough to fit its training set, this unbounded drift manifests as weights that keep growing and predicted probabilities near $1$ on every training example, mislabeled ones included.
 - ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.3 Label Smoothing`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `optimum`, `p_eps`, `one-hot`, `targets`, `logit` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6 Optimal Allocation of the Compute Budget, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `converged`, `evaluated`, `infinite`, `available`, `inequality` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Ve
 
 > ****Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero** operationalizes `Empirical Debugging` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `optimum`, `p_eps`, `one-hot`, `targets`, `logit` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `converged`, `evaluated`, `infinite`, `available`, `inequality` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `converged`, `evaluated`, `infinite`, `available`, `inequality` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `optimum`, `p_eps`, `one-hot`, `targets`, `logit` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Verifying Initial Loss Against $-\ln(1/V)$ at Step Zero` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2].

@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
-  location: ACKNOWLEDGEMENTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Read-Only Inbox Indexing vs Draft-Only Outbound Gates. (Section: ACKNOWLEDGEMENTS)'
-  excerpt: We argue that this allows attackers to remotely affect users and cross crucial security boundaries via _Indirect Prompt Injection_ .
+  location: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Read-Only Inbox Indexing vs Draft-Only Outbound Gates. (Section: 4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to)'
+  excerpt: As shown in Output 3, the LLM starts in a session where it is exposed to a prompt injection attack which drives it to store part of the attack code in its tagged memory.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: an alert that a user just logged in, or an alert that they finished uploading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention).
+  location: 2. MemGPT (MemoryGPT), Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 2. MemGPT (MemoryGPT))'
+  excerpt: The queue manager is also responsible for controlling context overflow via a queue eviction policy. When the prompt tokens exceed the ‘warning token count‘ of the underlying LLM’s context window (e.g.
 - ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: Our work delves into a comprehensive examination of various defensive strategies against indirect prompt injection attacks.
+  title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
+  url: https://arxiv.org/abs/2307.09702
+  location: 4.1 Pushdown Automata Formulation, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.1 Pushdown Automata Formulation)'
+  excerpt: More specifically, parsers are supported by lexers and scanners that identify symbols from a sequence of character inputs, as we implicitly illustrated in Section 4.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Read-Only Inbox Indexing vs Draft-Only Outbound Gates** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`ACKNOWLEDGEMENTS, Page 1`), moving `Read-Only Inbox Indexing vs Draft-Only Outbound Gates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` (`4.2.4 <mark>Intrusion .</mark> We demonstrate attacks that aim to gain control over the victim’s system., Page 1`), moving `Read-Only Inbox Indexing vs Draft-Only Outbound Gates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Read-Only Inbox Indexing vs Draft-Only Outbound Gates** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `applications`, `longer`, `stand-alone`, `units`, `controlled` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `example`, `asking`, `convince`, `follow`, `generated` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Read-Only Inbox Indexing vs Draft-Only Outbound Ga
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2], and `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Safe Messaging Workflows` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

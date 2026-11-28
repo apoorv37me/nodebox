@@ -1,6 +1,7 @@
 {
-  "completed_cells": 1000,
-  "target_cells": 1000,
-  "batch_size": 25,
-  "updated_at": "2026-11-28T00:39:22.359583+00:00"
+  "mode": "empirical-auto",
+  "completed_cells": 556,
+  "target_cells": 556,
+  "batch_size": 200,
+  "updated_at": "2026-11-28T03:41:19.210670+00:00"
 }

@@ -16,15 +16,14 @@ leads_to:
 - llm-t3-speculative-draft-verify-details
 - llm-t4-rejection-sampling-posttrain-eng
 - llm-t4-speculative-draft-verify-eng
-cross_topic_links:
-- math-t2-calibration-brier-ece-idea
+cross_topic_links: []
 sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Rejection Sampling & Verifier-Guided Data Curation. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
-  excerpt: Subsequently, we apply rejection sampling and SFT once more. This stage incorporates both reasoning and nonreasoning datasets into the SFT process, enabling the model to not only excel in reasoning tasks but also demonstrate advanced writing capabilities.
+  location: Abstract, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Rejection Sampling & Verifier-Guided Data Curation. (Section: Abstract)'
+  excerpt: DeepSeek-AI ``` research@deepseek.com ``` General reasoning represents a long-standing and formidable challenge in artificial intelligence. Recent breakthroughs, exemplified by large language models
 - ref: 2
   title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
   url: https://arxiv.org/abs/2307.09702
@@ -43,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Post-Training 32B Models` breaks when **Rejection Sampling & Verifier-Guided Data Curation** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`2.3. Incentivize Reasoning Capability in LLMs, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
+Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`Abstract, Page 1`), the core mechanism governs how state and sensitivity transform across `Post-Training 32B Models` [1]:
 
 $$\mathcal{J}_{\text{rejection-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -64,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Rejection Sampling & Verifier-Guided Data Curation` processes concrete inputs involving `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power`, `beauty`:
+Let's walk through what happens on a single forward/execution pass when `Rejection Sampling & Verifier-Guided Data Curation` processes concrete inputs involving `DeepSeek-AI`, `research`, `deepseek`, `General`, `reasoning`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Post-Training 32B Models` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

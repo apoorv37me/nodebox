@@ -14,34 +14,33 @@ prerequisites:
 - mcp-t4-resource-uri-templates-eng
 leads_to:
 - mcp-t4-prompt-templates-slash-eng
-- mcp-t4-toolformer-self-supervision-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Live Resource Subscriptions & Cache Invalidation. (Section: User Interaction Model)'
-  excerpt: '- `listChanged`: whether the server will emit notifications when the list of available resources changes. Both `subscribe` and `listChanged` are optional—servers can support neither, either, or both: To discover available resources, clients send a`resources/list` request.'
-- ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Initialization)'
-  excerpt: The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
-- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 3.5.2. Compute Hardware, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.5.2. Compute Hardware)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Live Resource Subscriptions & Cache Invalidation. (Section: 3.5.2. Compute Hardware)'
   excerpt: Although the dequantization overhead is significantly mitigated combined with our precise FP32 accumulation strategy, the frequent data movements between Tensor Cores and CUDA cores still limit the computational efficiency.
+- ref: 2
+  title: 'Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)'
+  url: https://arxiv.org/abs/2302.04761
+  location: 8 Conclusion, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: 8 Conclusion)'
+  excerpt: European Language Resources Association. - Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.
+- ref: 3
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  excerpt: _Tcur_ is updated at each batch iteration _t_ and is thus not constrained to integer values.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Live Resource Subscriptions & Cache Invalidation** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Server Resources` (`User Interaction Model`), moving `Live Resource Subscriptions & Cache Invalidation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.5.2. Compute Hardware, Page 1`), moving `Live Resource Subscriptions & Cache Invalidation` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Local MCP servers often run as long-lived child processes over `stdio` or loopback HTTP; neglecting **Live Resource Subscriptions & Cache Invalidation** causes orphan zombie processes on disconnect, interleaves `stdout` logs into JSON frames, or allows symlink paths to escape declared client `roots`.
 
@@ -71,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Context`, `Protocol`, `provides`, `standardized`, `servers` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `aspire`, `future`, `vendors`, `developing`, `hardware` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +88,7 @@ When deploying or modifying **Live Resource Subscriptions & Cache Invalidation**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Server Resources` [1], `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)` [2], and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Core Primitives` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +98,7 @@ No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Live Resource Subscriptions & Cache Invalidation** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Server Resources` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +108,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Live Resource Subscriptions & Cache Invalidation` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Resources` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].

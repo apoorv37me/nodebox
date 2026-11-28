@@ -14,15 +14,14 @@ prerequisites:
 - auto-t4-react-event-loops-eng
 leads_to:
 - auto-t4-dead-letter-audit-trails-eng
-- auto-t4-deterministic-replay-mocks-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 6.2 Conditions)'
-  excerpt: In addition to the ablation conditions, we added a condition with human crowdworker-authored behavior intended to provide a human baseline.
+  location: 6.5 Results, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Two-Phase Draft-and-Confirm UX for External Communications. (Section: 6.5 Results)'
+  excerpt: For instance, when asked what she might get Wolfgang Schulz for his birthday, Maria Lopez, with no access to reflection, responded by acknowledging her uncertainty, stating that she did not know what Wolfgang likes, despite having had many interactions with him.
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
@@ -41,7 +40,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Two-Phase Draft-and-Confirm UX for External Communications** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.2 Conditions, Page 1`), moving `Two-Phase Draft-and-Confirm UX for External Communications` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`6.5 Results, Page 1`), moving `Two-Phase Draft-and-Confirm UX for External Communications` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Two-Phase Draft-and-Confirm UX for External Communications** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `three`, `ablated`, `architectures`, `observation`, `reflection` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `example`, `Isabella`, `aware`, `candidacy`, `local` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

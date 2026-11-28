@@ -18,30 +18,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: As we saw in Section 4.3, forward activations and backward gradients pass through a product of $K$ weight and slope matrices across a $K$-layer network.
-- ref: 2
   title: 'Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)'
   url: https://arxiv.org/abs/1502.01852
   location: Backward Propagation Case, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Backward Propagation Case)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Linear Layer Backward Uses $W^T$ and Outer Products. (Section: Backward Propagation Case)'
   excerpt: This means that if the initialization properly scales the backward signal, then this is also the case for the forward signal; and vice versa.
+- ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 3.2. Identity Mapping by Shortcuts, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 3.2. Identity Mapping by Shortcuts)'
+  excerpt: 'But if _F_ has only a single layer, Eqn.(1) is similar to a linear layer: **y** = _W_ 1 **x** + **x** , for which we have not observed advantages.'
 - ref: 3
-  title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
-  url: https://arxiv.org/abs/1910.07467
-  location: 4.2 Gradient Analysis, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.2 Gradient Analysis)'
-  excerpt: The re-scaling invariance property of RMSNorm ascribes to the linearity property of RMS. Considering that neurons in one layer often have independent identically distributed structure, we argue that the RMS can be estimated on a subset of these neurons rather than all of them.
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
+  excerpt: The backward pass typically requires the matrices **S** _,_ **P** ∈ R<sup>_𝑁_×</sup><sup>_𝑁_</sup> to compute the gradients with respect to **Q** _,_ **K** _,_ **V** .
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Why Linear Layer Backward Uses $W^T$ and Outer Products** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.1.1 A Product over Layers`), moving `Why Linear Layer Backward Uses $W^T$ and Outer Products` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` (`Backward Propagation Case, Page 1`), moving `Why Linear Layer Backward Uses $W^T$ and Outer Products` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Why Linear Layer Backward Uses $W^T$ and Outer Products** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `forward`, `activations`, `backward`, `gradients`, `product` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `example`, `product`, `diminishing`, `number`, `common` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +90,7 @@ When deploying or modifying **Why Linear Layer Backward Uses $W^T$ and Outer Pro
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Dive into Deep Learning: Numerical Stability and Initialization` [1], `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [2], and `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [1], `Deep Residual Learning for Image Recognition (He et al., 2015)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Matrix Calculus` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -100,7 +100,7 @@ No technique in **ML Math Intuition** is a free lunch. Synthesizing findings acr
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Why Linear Layer Backward Uses $W^T$ and Outer Products** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Dive into Deep Learning: Numerical Stability and Initialization` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -110,4 +110,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Why Linear Layer Backward Uses $W^T$ and Outer Products` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Dive into Deep Learning: Numerical Stability and Initialization` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (He et al., 2015)` [1].

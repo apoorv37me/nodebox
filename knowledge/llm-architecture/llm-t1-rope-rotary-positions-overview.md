@@ -28,9 +28,9 @@ sources:
 - ref: 3
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'
   url: https://arxiv.org/abs/2104.09864
-  location: 3.1 Formulation, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 3.1 Formulation)'
-  excerpt: RoFormer In this section, we discuss the proposed rotary position embedding (RoPE). We first formulate the relative position encoding problem in Section **(3.1)** , we then derive the RoPE in Section **(3.2)** and investigate its properties in Section **(3.3)** .
+  location: 2.3 Relative position embedding, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.3 Relative position embedding)'
+  excerpt: However, instead of directly adding the position to the context representation, RoPE proposes to incorporate the relative position information by multiplying with the sinusoidal functions.
 ---
 
 ## Why This Piece Exists on the Map

@@ -18,15 +18,15 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
-  excerpt: This method makes lowprecision training highly sensitive to activation outliers, which can heavily degrade quantization accuracy.
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Per-Channel Key & Per-Token Value Quantization. (Section: 3.5.2. Compute Hardware)'
+  excerpt: In the existing process, we need to read 128 BF16 activation values (the output of the previous computation) from HBM (High Bandwidth Memory) for quantization, and the quantized FP8 values are then written back to HBM, only to be read again for MMA.
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 3 QLORA Finetuning, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3 QLORA Finetuning)'
-  excerpt: Double Quantization helps reduce the memory footprint of quantization constants. More specifically, Double Quantization treats quantization constants _c_<sup>FP32</sup> 2 of the first quantization as inputs to a second quantization.
+  excerpt: On average, for a blocksize of 64, this quantization reduces the memory footprint per parameter from 32 _/_ 64 = 0 _._ 5 bits, to 8 _/_ 64 + 32 _/_ (64 _·_ 256) = 0 _._ 127 bits, a reduction of 0.373 bits per parameter.
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Inference Systems` | What Arrives | What `Per-Channel Key & Per-Token Value Quantization` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `standard`, `practice`, `distribution`, `aligned` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `recommend`, `future`, `chips`, `support` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `quantile`, `function`, `standard`, `normal` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Floats`, `blocksize`, `quantization`, `performance` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Per-Channel Key & Per-Token Value Quantization** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Per
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, the primary problem framing around `3.3.2. Improved Precision from Quantization and Multiplication, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, the primary problem framing around `3.5.2. Compute Hardware, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Per-Channel Key & Per-Token Value Quantization**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 

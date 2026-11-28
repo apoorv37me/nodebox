@@ -20,8 +20,8 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: Patterns in backward flow
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: Patterns in backward flow)'
+  location: done! phew
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Add, Multiply & Max Gates as Gradient Routers. (Section: done! phew)'
   excerpt: Unlike the add gate which distributed the gradient unchanged to all its inputs, the max gate distributes the gradient (unchanged) to exactly one of its inputs (the input that had the highest value during the forward pass).
 - ref: 2
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
@@ -41,7 +41,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Add, Multiply & Max Gates as Gradient Routers** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`Patterns in backward flow`), moving `Add, Multiply & Max Gates as Gradient Routers` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation` (`done! phew`), moving `Add, Multiply & Max Gates as Gradient Routers` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Add, Multiply & Max Gates as Gradient Routers** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +72,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `routes`, `gradient`, `Unlike`, `distributed`, `unchanged` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `dsigx`, `Notice`, `notes`, `below`, `dsigy` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

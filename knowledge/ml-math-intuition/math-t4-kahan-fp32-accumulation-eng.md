@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: We note that normalized weight decay allowed us to use a constant parameter setting across short and long runs performed within AdamWR and SGDWR (SGDW with warm restarts).
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Master Weights & FP32 Accumulators for Small Updates. (Section: 3 QLORA Finetuning)'
+  excerpt: We dequantize the storage data type to the computation data type to perform the forward and backward pass, but we only compute weight gradients for the LoRA parameters which use 16-bit BrainFloat.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: be efficiently implemented., Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: be efficiently implemented.)'
-  excerpt: However, the master weights (stored by the optimizer) and gradients (used for batch size accumulation) are still retained in FP32 to ensure numerical stability throughout training.
+  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
+  excerpt: '**Increasing Accumulation Precision.** Low-precision GEMM operations often suffer from underflow issues, and their accuracy largely depends on high-precision accumulation, which is commonly performed in an FP32 precision (Kalamkar et al., 2019; Narang et al., 2017).'
 - ref: 3
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
-  excerpt: Conversely, if we initialize the weights with $\mathcal{N}(0, 1)$, activations and gradients come out astronomically large, and a single SGD update throws the weights so far that the next forward pass overflows to `inf` and `NaN`.
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  excerpt: We note that normalized weight decay allowed us to use a constant parameter setting across short and long runs performed within AdamWR and SGDWR (SGDW with warm restarts).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Master Weights & FP32 Accumulators for Small Updates** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1`), moving `Master Weights & FP32 Accumulators for Small Updates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`), moving `Master Weights & FP32 Accumulators for Small Updates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Master Weights & FP32 Accumulators for Small Updates** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `performed`, `since`, `restart`, `updated`, `batch` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `doubleDequant`, `k-bit`, `dequant`, `blocksize`, `higher` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **Master Weights & FP32 Accumulators for Small Updat
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Numerical Stability` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +99,7 @@ No technique in **ML Math Intuition** is a free lunch. Synthesizing findings acr
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Master Weights & FP32 Accumulators for Small Updates** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +109,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Master Weights & FP32 Accumulators for Small Updates` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].

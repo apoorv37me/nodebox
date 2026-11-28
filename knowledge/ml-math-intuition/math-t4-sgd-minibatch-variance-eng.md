@@ -13,22 +13,21 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 - math-t4-upstream-local-gradients-eng
 leads_to:
-- math-t4-block-matrix-partitioning-eng
 - math-t4-momentum-exponential-averaging-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 2.1 ADAM’S UPDATE RULE, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Mini-Batch Gradient Estimator Variance & Step Decay. (Section: 2.1 ADAM’S UPDATE RULE)'
-  excerpt: Let _g_ be the gradient of the stochastic objective _f_ , and we wish to estimate its second raw moment (uncentered variance) using an exponential moving average of the squared gradient, with decay rate _β_ 2.
+  location: 7.1 ADAMAX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Mini-Batch Gradient Estimator Variance & Step Decay. (Section: 7.1 ADAMAX)'
+  excerpt: 'All operations on vectors are element-wise. **Require:** _α_ : Stepsize **Require:** _β_ 1 _, β_ 2 _∈_ [0 _,_ 1): Exponential decay rates **Require:** _f_ ( _θ_ ): Stochastic objective function with parameters _θ_'
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> µ post = µ prior + Σ post × g , (3)<br><!-- End of picture text --> where **_g_** is the gradient of the log likelihood of the mini batch at time _t_ .
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 1 INTRODUCTION)'
+  excerpt: We also demonstrate that our decoupled weight decay renders the optimal settings of the learning rate and the weight decay factor much more independent, thereby easing hyperparameter optimization (see Figure 2).
 - ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
@@ -41,7 +40,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **Mini-Batch Gradient Estimator Variance & Step Decay** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`), moving `Mini-Batch Gradient Estimator Variance & Step Decay` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`7.1 ADAMAX, Page 1`), moving `Mini-Batch Gradient Estimator Variance & Step Decay` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Mini-Batch Gradient Estimator Variance & Step Decay** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `desirable`, `property`, `since`, `smaller`, `means` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `operations`, `vectors`, `element-wise`, `Require`, `Stepsize` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

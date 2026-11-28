@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: Optimal performance depends on total compute as a power law (see Equation (1.3)). We provide some basic theoretical motivation for Equation (1.5), an analysis of learning curve fits and their implications for training time, and a breakdown of our results per token.
+  location: 6.3 Contradictions and a Conjecture, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Power-Law Loss Scaling with Compute & Parameters. (Section: 6.3 Contradictions and a Conjecture)'
+  excerpt: The most obvious interpretation is that our scaling laws break down at or before we reach this point, which is still many orders of magnitude away in both compute and model size.
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 1.2 Summary of Scaling Laws, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 1.2 Summary of Scaling Laws)'
-  excerpt: 'The test loss of a Transformer trained to autoregressively model language can be predicted using a power-law when performance is limited by only either the number of non-embedding parameters _N_ , the dataset size _D_ , or the optimally allocated compute budget _C_ min (see Figure 1): 1.'
+  location: 7 Related Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 7 Related Work)'
+  excerpt: EfficientNets [TL19] also appear to obey an approximate power-law relation between accuracy and model size. Very recent work [RRBS19b] studies scaling with both dataset size and model size for a variety of datasets, and fits an ansatz similar to ours.
 - ref: 3
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 6.3 Contradictions and a Conjecture, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6.3 Contradictions and a Conjecture)'
-  excerpt: The most obvious interpretation is that our scaling laws break down at or before we reach this point, which is still many orders of magnitude away in both compute and model size.
+  location: 1.2 Summary of Scaling Laws, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1.2 Summary of Scaling Laws)'
+  excerpt: The power laws _α_ N _, α_ D _, αC_<sup>min</sup> specify the degree of performance improvement expected as we scale up _N_ , _D_ , or _C_ min; for example, doubling the number of parameters yields a loss that is smaller by a factor 2<sup>_−αN_</sup> = 0 _._ 95.
 ---
 
 ## What Broke Before `Power-Law Loss Scaling with Compute & Parameters` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Power-Law Loss Scaling with Compute & Parameters**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1.2 Summary of Scaling Laws, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `implies`, `larger`, `become`, `increasingly`, `sample` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6.3 Contradictions and a Conjecture, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `According`, `expect`, `bottlenecked`, `dataset`, `overfitting` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Power-Law Loss Scaling with Compute & Parameters` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `implies`, `larger`, `become`, `increasingly`, `sample` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `compute`, `becomes`, `available`, `choose`, `allocate` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `According`, `expect`, `bottlenecked`, `dataset`, `overfitting` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `recent`, `HAD19`, `investigated`, `scaling`, `perhaps` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`6.3 Contradictions and a Conjecture, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1.2 Summary of Scaling Laws, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

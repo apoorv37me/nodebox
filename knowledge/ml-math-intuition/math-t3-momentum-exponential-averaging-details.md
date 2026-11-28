@@ -14,18 +14,16 @@ prerequisites:
 - math-t3-softmax-and-saturation-details
 leads_to:
 - math-t3-adaptive-second-moments-details
-- math-t3-saddle-points-high-dim-details
 - math-t4-adaptive-second-moments-eng
 - math-t4-momentum-exponential-averaging-eng
-- math-t4-saddle-points-high-dim-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 3 INITIALIZATION BIAS CORRECTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 3 INITIALIZATION BIAS CORRECTION)'
-  excerpt: Let us initialize the exponential moving average as _v_ 0 = 0 (a vector of zeros).
+  location: 7.1 ADAMAX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 7.1 ADAMAX)'
+  excerpt: Alternatively, an exponential moving average over the parameters can</sup> be used, giving higher weight to more recent parameter values.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -44,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Optimization Landscapes` breaks when **Polyak & Exponential Moving Average Momentum** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`3 INITIALIZATION BIAS CORRECTION, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
+Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`7.1 ADAMAX, Page 1`), the core mechanism governs how state and sensitivity transform across `Optimization Landscapes` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Polyak & Exponential Moving Average Momentum` processes concrete inputs involving `initialize`, `exponential`, `moving`, `average`, `vector`:
+Let's walk through what happens on a single forward/execution pass when `Polyak & Exponential Moving Average Momentum` processes concrete inputs involving `Start`, `picture`, `corresponds`, `remarkably`, `simple`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Optimization Landscapes` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

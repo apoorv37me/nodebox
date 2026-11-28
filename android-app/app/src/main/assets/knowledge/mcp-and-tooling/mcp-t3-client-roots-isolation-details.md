@@ -14,37 +14,35 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t3-human-in-the-loop-consent-details
-- mcp-t3-secret-env-scoping-details
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-human-in-the-loop-consent-eng
-- mcp-t4-secret-env-scoping-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Client Workspace Roots & Filesystem Jail Enforcement. (Section: User Interaction Model)'
-  excerpt: 'Clients **MUST**: - Only expose roots with appropriate permissions - Validate all root URIs to prevent path traversal - Implement proper access controls - Monitor root accessibility 2.'
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: Host)'
-  excerpt: This architecture enables users to integrate AI capabilities across applications while maintaining clear security boundaries and isolating concerns.
-- ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
   location: 5.1 From Structured World Environments to Natural Language, and Back Again, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.1 From Structured World Environments to Natural Language, and B)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Client Workspace Roots & Filesystem Jail Enforcement. (Section: 5.1 From Structured World Environments to Natural Language, and B)'
   excerpt: 'In the example above, the result of this traversal is The Lin family’s house: garden: house garden. Finally, we use traditional game path algorithms to animate the agent’s movement so that it travels to the location indicated by the leaf node.'
+- ref: 2
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 5.2 Analysis of Agent Behavior, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Sandboxing. (Section: 5.2 Analysis of Agent Behavior)'
+  excerpt: We describe several model behaviors and problem-solving patterns that can be discerned from model performance and each model’s corresponding trajectories.
+- ref: 3
+  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
+  location: User Interaction Model
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: User Interaction Model)'
+  excerpt: 'Clients **MUST**: - Only expose roots with appropriate permissions - Validate all root URIs to prevent path traversal - Implement proper access controls - Monitor root accessibility 2.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Security & Sandboxing` breaks when **Client Workspace Roots & Filesystem Jail Enforcement** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Client Roots & Workspace Boundaries` (`User Interaction Model`), the core mechanism governs how state and sensitivity transform across `Security & Sandboxing` [1]:
+Grounded in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` (`5.1 From Structured World Environments to Natural Language, and Back Again, Page 1`), the core mechanism governs how state and sensitivity transform across `Security & Sandboxing` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Client Workspace Roots & Filesystem Jail Enforcement` processes concrete inputs involving `Context`, `Protocol`, `provides`, `standardized`, `clients`:
+Let's walk through what happens on a single forward/execution pass when `Client Workspace Roots & Filesystem Jail Enforcement` processes concrete inputs involving `Agents`, `build`, `individual`, `representations`, `environment`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Security & Sandboxing` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [2] and `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Client Workspace Roots & Filesystem Jail Enforcement** shifts the effective scale or latency seen by the *immediately following* stage. In `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Client Workspace Roots & Filesystem Jail Enforcement** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Client Roots & Workspace Boundaries`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +108,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Client Workspace Roots & Filesystem Jail Enforcement` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [1].

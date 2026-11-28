@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-11-28T03:41:09.523508+00:00",
+  "methodology": {
+    "description": "Empirical per-topic concept sizing combining 384-d semantic cluster diversity (cosine < 0.83), non-boilerplate section breadth, and 1:1 token mass parity.",
+    "cosine_cluster_threshold": 0.83,
+    "weights": {
+      "semantic_clusters": 0.45,
+      "sections_div_4": 0.3,
+      "tokens_div_4400": 0.25
+    },
+    "tiers_per_concept": 4
+  },
+  "totals": {
+    "verified_sources": 43,
+    "total_rag_chunks": 1334,
+    "substantive_rag_chunks": 1168,
+    "distinct_sections": 575,
+    "substantive_tokens": 584533,
+    "semantic_clusters_cos83": 139,
+    "recommended_concepts": 139,
+    "recommended_cells": 556
+  },
+  "topics": [
+    {
+      "topic_slug": "llm-architecture",
+      "topic_title": "LLM Architecture",
+      "verified_sources": 14,
+      "total_chunks": 554,
+      "substantive_chunks": 467,
+      "distinct_sections": 230,
+      "substantive_tokens": 233292,
+      "semantic_clusters_cos83": 42,
+      "recommended_concepts": 49,
+      "recommended_cells": 196,
+      "tokens_per_cell": 1190.3,
+      "chunks_per_cell": 2.38
+    },
+    {
+      "topic_slug": "mcp-and-tooling",
+      "topic_title": "MCP & Tooling",
+      "verified_sources": 10,
+      "total_chunks": 115,
+      "substantive_chunks": 97,
+      "distinct_sections": 43,
+      "substantive_tokens": 47932,
+      "semantic_clusters_cos83": 17,
+      "recommended_concepts": 14,
+      "recommended_cells": 56,
+      "tokens_per_cell": 855.9,
+      "chunks_per_cell": 1.73
+    },
+    {
+      "topic_slug": "ml-math-intuition",
+      "topic_title": "ML Math Intuition",
+      "verified_sources": 8,
+      "total_chunks": 278,
+      "substantive_chunks": 265,
+      "distinct_sections": 111,
+      "substantive_tokens": 132558,
+      "semantic_clusters_cos83": 37,
+      "recommended_concepts": 33,
+      "recommended_cells": 132,
+      "tokens_per_cell": 1004.2,
+      "chunks_per_cell": 2.01
+    },
+    {
+      "topic_slug": "autonomous-workflows",
+      "topic_title": "Autonomous Workflows",
+      "verified_sources": 7,
+      "total_chunks": 234,
+      "substantive_chunks": 201,
+      "distinct_sections": 107,
+      "substantive_tokens": 101362,
+      "semantic_clusters_cos83": 23,
+      "recommended_concepts": 24,
+      "recommended_cells": 96,
+      "tokens_per_cell": 1055.9,
+      "chunks_per_cell": 2.09
+    },
+    {
+      "topic_slug": "researcher-mindset",
+      "topic_title": "Researcher Mindset",
+      "verified_sources": 4,
+      "total_chunks": 153,
+      "substantive_chunks": 138,
+      "distinct_sections": 84,
+      "substantive_tokens": 69389,
+      "semantic_clusters_cos83": 20,
+      "recommended_concepts": 19,
+      "recommended_cells": 76,
+      "tokens_per_cell": 913.0,
+      "chunks_per_cell": 1.82
+    }
+  ]
+}

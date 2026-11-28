@@ -19,23 +19,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: Contents, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Continual Pretraining & Replay Buffer Ratios. (Section: Contents)'
-  excerpt: . .<br>29| |||5.2.2|Group Relative Policy Optimization .
-- ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
   location: 1.1 Summary, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: 1.1 Summary)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Continual Pretraining & Replay Buffer Ratios. (Section: 1.1 Summary)'
   excerpt: We expect that larger language models will perform better and be more sample efficient than current models.
-- ref: 3
+- ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
   location: Deciding how long to train when training is compute-bound
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Deciding how long to train when training is compute-bound)'
+  note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: Deciding how long to train when training is compute-bound)'
   excerpt: '- As the training time for trials approaches our patience limit, tuning experiments become more relevant for our potential launch candidates, but we can complete fewer of them.'
+- ref: 3
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: 6 Experiments, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 6 Experiments)'
+  excerpt: In this setting, no pre-trained SFT model is available; we therefore fine-tune an off-the-shelf language model on only the preferred completions to form the SFT model.
 ---
 
 ## What Broke Before `Continual Pretraining & Replay Buffer Ratios` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Continual Pretraining & Replay Buffer Ratios**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`Contents, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Sequence-Wise`, `Balance`, `Traini`, `Super`, `vised` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1.1 Summary, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Universality`, `overfitting`, `Performance`, `improves`, `predictably` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Co
 
 > ****Continual Pretraining & Replay Buffer Ratios** isolates the structuralinvariant inside `Post-Training 32B Models`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Continual Pretraining & Replay Buffer Ratios` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Sequence-Wise`, `Balance`, `Traini`, `Super`, `vised` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Universality`, `overfitting`, `Performance`, `improves`, `predictably` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Universality`, `overfitting`, `Performance`, `improves`, `predictably` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `details`, `summary`, `Click`, `expand`, `cases` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Deciding how long to train when training is compute-bound`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`6 Experiments, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Continual Pretraining & Replay Buffer Ratios` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2].

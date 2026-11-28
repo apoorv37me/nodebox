@@ -23,9 +23,9 @@ sources:
 - ref: 1
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 3. Estimating the optimal parameter/training tokens allocation, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Chinchilla Compute-Optimal Token Allocation. (Section: 3. Estimating the optimal parameter/training tokens allocation)'
-  excerpt: From these curves, we extracted the envelope of minimal loss per FLOP, and we used these points to estimate the optimal model size ( **center** ) for a given compute budget and the optimal number of training tokens ( **right** ).
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Chinchilla Compute-Optimal Token Allocation. (Section: 1. Introduction)'
+  excerpt: We verify this by training a more _compute-optimal_ 70B model, called _Chinchilla_ , on 1.4 trillion tokens.
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
@@ -35,16 +35,16 @@ sources:
 - ref: 3
   title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
   url: https://arxiv.org/abs/2203.15556
-  location: 3.4. Optimal model scaling, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.4. Optimal model scaling)'
-  excerpt: While there is significant uncertainty extrapolating out many orders of magnitude, our analysis clearly suggests that given the training compute budget for many current LLMs, smaller models should have been trained on more tokens to achieve the most performant model.
+  location: 4.1. Model and training details, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1. Model and training details)'
+  excerpt: The full set of hyperparameters used to train _Chinchilla_ are given in Table 4. _Chinchilla_ uses the same model architecture and training setup as _Gopher_ with the exception of the differences listed below.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Scaling Laws` breaks when **Chinchilla Compute-Optimal Token Allocation** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`3. Estimating the optimal parameter/training tokens allocation, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
+Grounded in `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
 
 $$\mathcal{J}_{\text{chinchilla}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Chinchilla Compute-Optimal Token Allocation` processes concrete inputs involving `suggests`, `performance`, `language`, `dependant`, `training`:
+Let's walk through what happens on a single forward/execution pass when `Chinchilla Compute-Optimal Token Allocation` processes concrete inputs involving `estimated`, `compute-optimal`, `frontier`, `predict`, `compute`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Scaling Laws` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

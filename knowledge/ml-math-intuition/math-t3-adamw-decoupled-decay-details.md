@@ -14,10 +14,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 leads_to:
 - math-t3-cosine-warmup-geometry-details
-- math-t3-snr-gradient-steps-details
 - math-t4-adamw-decoupled-decay-eng
 - math-t4-cosine-warmup-geometry-eng
-- math-t4-snr-gradient-steps-eng
 cross_topic_links: []
 sources:
 - ref: 1
@@ -29,15 +27,15 @@ sources:
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMETERS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMET)'
-  excerpt: In contrast, the results for our new variant of Adam with decoupled weight decay (AdamW) in Figure 2 (bottom right) show that AdamW largely decouples weight decay and learning rate.
+  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
+  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
 - ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark> and <mark>Adam with decoupled weight decay (AdamW)</m, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Algorithm 2 <mark>Adam with L</mark> 2 <mark>regularization</mark)'
-  excerpt: Having shown that L2 regularization and weight decay regularization differ for adaptive gradient algorithms raises the question of how they differ and how to interpret their effects.
+  location: 6 ACKNOWLEDGMENTS, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6 ACKNOWLEDGMENTS)'
+  excerpt: It would be interesting to integrate our findings on weight decay into other methods which attempt to improve Adam, e.g, normalized direction-preserving Adam (Zhang et al., 2017).
 ---
 
 ## Under the Hood: Step-by-Step Mechanics

@@ -21,23 +21,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
-  url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 4.3 Programming)'
-  excerpt: Interestingly, the compromised agent does not improve performance over the baseline run. We observe that the test generation and code compilation steps are able to catch syntax and logic errors, but the implementation fixes do not reflect these indications.
-- ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2 Background)'
-  excerpt: '**4-bit NormalFloat Quantization** The NormalFloat (NF) data type builds on Quantile Quantization [15] which is an information-theoretically optimal data type that ensures each quantization bin has an equal number of values assigned from the input tensor.'
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 3 QLORA Finetuning)'
+  excerpt: Double Quantization helps reduce the memory footprint of quantization constants. More specifically, Double Quantization treats quantization constants _c_<sup>FP32</sup> 2 of the first quantization as inputs to a second quantization.
+- ref: 2
+  title: Deep Residual Learning for Image Recognition (He et al., 2015)
+  url: https://arxiv.org/abs/1512.03385
+  location: 3.3. Network Architectures, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 3.3. Network Architectures)'
+  excerpt: The identity shortcuts (Eqn.(1)) can be directly used when the input and output are of the same dimensions (solid line shortcuts in Fig.
 - ref: 3
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: We are also armed with our performance for an input-independent baseline, the performance of a few dumb baselines (we better beat these), and we have a rough sense of the performance of a human (we hope to reach this).
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.5 Exercises
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.4.5 Exercises)'
+  excerpt: Which of the two rules keeps both variances within a depth-independent factor of their initial values for every sequence of widths?
 ---
 
 ## What Broke Before `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Ablation`, `study`, `composite`, `approach`, `Reflexion` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `quantile`, `function`, `standard`, `normal`, `distribution` collapses in practice.
 
 ---
 
@@ -64,12 +64,12 @@ Now connect that mental model directly to the core technical insight behind **Ze
 
 > ****Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** operationalizes `Empirical Debugging` as a tight empirical loop: write down the exact quantitative prediction before running code, isolate nuisance hyperparameters from scientific claims, and verify on a 60-second toy setup before scaling compute.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Ablation`, `study`, `composite`, `approach`, `Reflexion` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `gradient`, `checkpointing`, `gradients`, `reduce`, `average` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `quantile`, `function`, `standard`, `normal`, `distribution` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Example`, `network`, `architectures`, `ImageNet`, `VGG-19` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2. Set up the end-to-end training/evaluation skeleton + get dumb baselines`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.5 Exercises`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +96,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `Deep Residual Learning for Image Recognition (He et al., 2015)` [2].

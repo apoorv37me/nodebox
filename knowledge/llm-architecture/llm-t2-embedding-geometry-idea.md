@@ -18,23 +18,23 @@ cross_topic_links:
 - res-t3-degradation-paradox-resnet-details
 sources:
 - ref: 1
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.4 Embeddings and Softmax, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 3.4 Embeddings and Softmax)'
-  excerpt: Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension _d_ model.
-- ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3. FP8 Training, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 3.3. FP8 Training)'
-  excerpt: This arrangement enables the physical sharing of parameters and gradients, of the shared embedding and output head, between the MTP module and the main model.
-- ref: 3
+  location: 2.2. Multi-Token Prediction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Token Embedding Subspaces & Weight Tying. (Section: 2.2. Multi-Token Prediction)'
+  excerpt: Note that for each MTP module, its embedding layer is shared with the main model.
+- ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 3.2 Performance with Non-Embedding Parameter Count N, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.2 Performance with Non-Embedding Parameter Count N)'
-  excerpt: We present power-law relationships between performance and context position Appendix D.5, where increasingly large powers for larger models suggest improved ability to quickly recognize patterns.
+  location: 2.1 Parameter and Compute Scaling of Transformers, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Tokenization & Embeddings. (Section: 2.1 Parameter and Compute Scaling of Transformers)'
+  excerpt: Our models also have _n_ vocab _d_ model parameters in an embedding matrix, and use _n_ ctx _d_ model parameters for positional embeddings, but we do not include these when discussing the ‘model size’ _N_ ; we will see that this produces significantly cleaner scaling laws.
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 7 Related Work, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 7 Related Work)'
+  excerpt: '**Instruction Finetuning** To help a pretrained LLM follow the instructions provided in a prompt, instruction finetuning uses input-output pairs of various data sources to finetune a pretrained LLM to generate the output given the input as a prompt.'
 ---
 
 ## What Broke Before `Token Embedding Subspaces & Weight Tying` Existed?
@@ -45,7 +45,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Token Embedding Subspaces & Weight Tying**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Attention Is All You Need (Vaswani et al., 2017)` (`3.4 Embeddings and Softmax, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`2.2. Multi-Token Prediction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `module`, `consists`, `shared`, `embedding`, `layer` collapses in practice.
 
 ---
 
@@ -61,12 +61,12 @@ Now connect that mental model directly to the core technical insight behind **To
 
 > ****Token Embedding Subspaces & Weight Tying** isolates the structuralinvariant inside `Tokenization & Embeddings`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Attention Is All You Need (Vaswani et al., 2017)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Token Embedding Subspaces & Weight Tying` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Similarly`, `sequence`, `transduction`, `learned`, `embeddings` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Shared`, `Embedding`, `Multi-Token`, `Prediction`, `DualPipe` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `module`, `consists`, `shared`, `embedding`, `layer` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `excluded`, `biases`, `sub-leading`, `terms`, `vocab` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -79,7 +79,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`3.2 Performance with Non-Embedding Parameter Count N, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`7 Related Work, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -93,4 +93,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Token Embedding Subspaces & Weight Tying` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Attention Is All You Need (Vaswani et al., 2017)` [1] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2].

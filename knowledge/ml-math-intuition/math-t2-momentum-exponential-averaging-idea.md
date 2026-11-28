@@ -14,10 +14,8 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 leads_to:
 - math-t2-adaptive-second-moments-idea
-- math-t2-saddle-points-high-dim-idea
 - math-t3-adaptive-second-moments-details
 - math-t3-momentum-exponential-averaging-details
-- math-t3-saddle-points-high-dim-details
 cross_topic_links: []
 sources:
 - ref: 1
@@ -27,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 3 INITIALIZATION BIAS CORRECTION)'
   excerpt: Let us initialize the exponential moving average as _v_ 0 = 0 (a vector of zeros).
 - ref: 2
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.1.1 A Product over Layers
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
-- ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
   location: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE)'
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE)'
   excerpt: This yields our proposed variant of SGD with momentum using decoupled weight decay ( **SGDW** ). This simple modification explicitly decouples _λ_ and _α_ (although some problem-dependent implicit coupling may of course remain as for any two hyperparameters).
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
 ---
 
 ## What Broke Before `Polyak & Exponential Moving Average Momentum` Existed?
@@ -64,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Po
 
 > **From a motivation-first lens, every term inside **Polyak & Exponential Moving Average Momentum** exists to fix a concrete physical pathology in `Optimization Landscapes`—preserving directional alignment, bounding curvature sensitivity, or keeping log-probabilities inside representable IEEE-754 floating-point range.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Polyak & Exponential Moving Average Momentum` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `initialize`, `exponential`, `moving`, `average`, `vector` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `forward`, `activations`, `backward`, `gradients`, `product` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Looking`, `propose`, `decay`, `weights`, `simultaneously` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Dive into Deep Learning: Numerical Stability and Initialization` (`4.4.1.1 A Product over Layers`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -96,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Polyak & Exponential Moving Average Momentum` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Dive into Deep Learning: Numerical Stability and Initialization` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2].

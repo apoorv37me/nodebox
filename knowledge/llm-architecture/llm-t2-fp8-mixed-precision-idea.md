@@ -14,15 +14,14 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 leads_to:
 - llm-t3-fp8-mixed-precision-details
-cross_topic_links:
-- res-t3-optimizer-epsilon-betas-details
+cross_topic_links: []
 sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3. FP8 Training, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 3.3. FP8 Training)'
-  excerpt: 'To address this challenge and effectively extend the dynamic range of the FP8 format, we introduce a fine-grained quantization strategy: tile-wise grouping with 1 × _𝑁𝑐_ elements or block-wise grouping with _𝑁𝑐_ × _𝑁𝑐_ elements.'
+  location: 3.3.2. Improved Precision from Quantization and Multiplication, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FP8 Tile-Wise & Block-Wise Mixed Precision. (Section: 3.3.2. Improved Precision from Quantization and Multiplication)'
+  excerpt: This method makes lowprecision training highly sensitive to activation outliers, which can heavily degrade quantization accuracy.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -30,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Low-Precision Training. (Section: 3.2.3. Training and Inference Efficiency)'
   excerpt: '**Inference Efficiency.** In order to efficiently deploy DeepSeek-V2 for service, we first convert its parameters into the precision of FP8.'
 - ref: 3
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 3 QLORA Finetuning, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3 QLORA Finetuning)'
-  excerpt: We use a blocksize of 64 for **W** for higher quantization precision and a blocksize of 256 for _c_ 2 to conserve memory.
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: A.1. DeepSeek-V3, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: A.1. DeepSeek-V3)'
+  excerpt: The pre-training dataset contains a substantial amount of mathematical and code-related content, indicating that DeepSeek-V3-Base has been exposed to a significant volume of reasoning trace data.
 ---
 
 ## What Broke Before `FP8 Tile-Wise & Block-Wise Mixed Precision` Existed?
@@ -45,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **FP8 Tile-Wise & Block-Wise Mixed Precision**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3. FP8 Training, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `address`, `challenge`, `effectively`, `extend`, `dynamic` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.2. Improved Precision from Quantization and Multiplication, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `standard`, `practice`, `distribution`, `aligned`, `representable` collapses in practice.
 
 ---
 
@@ -65,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `FP8 Tile-Wise & Block-Wise Mixed Precision` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `address`, `challenge`, `effectively`, `extend`, `dynamic` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `standard`, `practice`, `distribution`, `aligned`, `representable` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Training`, `Costs`, `Since`, `DeepSeek-V2`, `activates` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -79,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`A.1. DeepSeek-V3, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

@@ -24,17 +24,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Quarantined Reader vs Privileged Planner Separation. (Section: 2 PRELIMINARIES AND RELATED WORK)'
   excerpt: While PI attacks have been primarily limited to individuals attacking their own LLM instances (or a public model such as ChatGPT [18]), integrating LLMs with other applications might make them susceptible to untrusted data ingestion where malicious prompts have been placed.
 - ref: 2
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 6. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 6. Conclusion, Limitation, and Future Work)'
+  excerpt: 'Even if DeepSeek-R1 achieves frontier results on reasoning benchmarks, it still faces several capability limitations, as outlined below: **Structure Output and Tool Use:** Currently, the structural output capabilities of DeepSeek-R1 remain suboptimal compared to existing models.'
+- ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720
   location: 6. Discussion, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 6. Discussion)'
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 6. Discussion)'
   excerpt: This yielded a distinct separation (in the frequency domain) between control data and user data. In-band signaling had some advantages, such as simplicity, compatibility, and low cost.
-- ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV)., Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV).)'
-  excerpt: The goal of this task is to demonstrate how MemGPT can collate information from multiple data sources. In the original KV task, the authors generated a synthetic dataset of keyvalue pairs, where each key and value is a 128-bit UUID (universally unique identifier).
 ---
 
 ## From Clean Equations to Production Reality
@@ -92,7 +92,7 @@ When deploying or modifying **Quarantined Reader vs Privileged Planner Separatio
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Security & Trust Boundaries` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

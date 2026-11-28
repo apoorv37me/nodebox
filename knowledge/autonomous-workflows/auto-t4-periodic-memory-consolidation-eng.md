@@ -13,7 +13,6 @@ prerequisites:
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-schema-semantic-drift-eng
 leads_to:
-- auto-t4-calendar-conflict-invariants-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links: []
 sources:
@@ -28,13 +27,13 @@ sources:
   url: https://arxiv.org/abs/2303.11366
   location: 4.3 Programming, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 4.3 Programming)'
-  excerpt: Next, we test self-reflection contribution by omitting the natural language explanation step following failed unit test suite evaluations.
+  excerpt: This result supports the argument that refinement-only approaches are not as effective as self-reflection-guided refinement approaches.
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4 GENERATIVE AGENT ARCHITECTURE, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 GENERATIVE AGENT ARCHITECTURE)'
-  excerpt: We expect that the architectural basics of generative agents—memory, planning, and reflection—will likely remain the same as language models improve.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: To enable generative agents, we describe an agent architecture that stores, synthesizes, and applies relevant memories to generate believable behavior using a large language model.
 ---
 
 ## From Clean Equations to Production Reality

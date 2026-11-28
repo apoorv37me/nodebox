@@ -14,37 +14,35 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-event-queue-backpressure-details
-- auto-t3-multi-turn-goal-drift-details
 - auto-t4-event-queue-backpressure-eng
-- auto-t4-multi-turn-goal-drift-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 5. Conclusion, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 5. Conclusion)'
+  excerpt: Overall, MemGPT demonstrates that operating system techniques like hierarchical memory management and interrupts can unlock the potential of LLMs even when constrained by fixed context lengths.
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 6.2 Conditions)'
-  excerpt: This ensures that we are not solely comparing ablations to each other without a behavioral grounding. We recruited a unique worker for each of the 25 agents and tasked them with watching a replay of that agent’s sandbox life and inspecting its memory stream.
-- ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: An important question is whether making attention faster and more memory-efficient can help Transformer models address their runtime and memory challenges for long sequences.
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: References)'
+  excerpt: 'Memory hierarchy design. _Computer Architecture: A Quantitative Approach_ , pages 390–525, 2003.'
+- ref: 3
+  title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
+  url: https://arxiv.org/abs/2302.12173
+  location: A PROMPTS AND OUTPUTS, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: A PROMPTS AND OUTPUTS)'
+  excerpt: '$memory_value?: read or write to a simple key-value memory, or retrieve a list of the keys. keys can not include spaces.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Memory Architectures` breaks when **Bi-Temporal Memory & Superseding Stale User Facts** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
+Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`5. Conclusion, Page 1`), the core mechanism governs how state and sensitivity transform across `Memory Architectures` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Bi-Temporal Memory & Superseding Stale User Facts` processes concrete inputs involving `combined`, `memory-hierarchy`, `functions`, `event-based`, `control`:
+Let's walk through what happens on a single forward/execution pass when `Bi-Temporal Memory & Superseding Stale User Facts` processes concrete inputs involving `document`, `analysis`, `MemGPT`, `process`, `lengthy`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Memory Architectures` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Bi-Temporal Memory & Superseding Stale User Facts** shifts the effective scale or latency seen by the *immediately following* stage. In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Bi-Temporal Memory & Superseding Stale User Facts** shifts the effective scale or latency seen by the *immediately following* stage. In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

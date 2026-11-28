@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4 RMSNorm, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: 4 RMSNorm)'
-  excerpt: Intuitively, RMSNorm simplifies LayerNorm by totally removing the mean statistic in Eq. (3) at the cost of sacrificing the invariance that mean normalization affords.
+  location: 4.2 Gradient Analysis, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of RMSNorm & Mean-Centering Invariance. (Section: 4.2 Gradient Analysis)'
+  excerpt: '[23] who argue that the success of normalization methods does not come from the added stability to layer inputs, but due to increased smoothness of the optimization landscape).'
 - ref: 2
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: 4.1 Invariance Analysis, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 4.1 Invariance Analysis)'
-  excerpt: Invariance measures whether model output after normalization changes highly in accordance with its input and weight matrix.
+  location: 6.1 Machine Translation, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Normalization & Stability. (Section: 6.1 Machine Translation)'
+  excerpt: This supports our hypothesis that re-scaling invariance is the core property of LayerNorm, and that RMSNorm is an effective substitute.
 - ref: 3
   title: Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)
   url: https://arxiv.org/abs/1910.07467
-  location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Abstract)'
-  excerpt: In this paper, we hypothesize that re-centering invariance in LayerNorm is dispensable and propose root mean square layer normalization, or _RMSNorm_ .
+  location: 6.1 Machine Translation, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.1 Machine Translation)'
+  excerpt: We treat Transformer with no normalization as our Baseline, and compare RMSNorm-enhanced Transformer with LayerNorm-equipped Transformer.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Normalization & Stability` breaks when **RMSNorm & Mean-Centering Invariance** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4 RMSNorm, Page 1`), the core mechanism governs how state and sensitivity transform across `Normalization & Stability` [1]:
+Grounded in `Root Mean Square Layer Normalization (Zhang & Sennrich, 2019)` (`4.2 Gradient Analysis, Page 1`), the core mechanism governs how state and sensitivity transform across `Normalization & Stability` [1]:
 
 $$\mathcal{J}_{\text{rmsnorm-me}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `RMSNorm & Mean-Centering Invariance` processes concrete inputs involving `Intuitively`, `RMSNorm`, `simplifies`, `LayerNorm`, `totally`:
+Let's walk through what happens on a single forward/execution pass when `RMSNorm & Mean-Centering Invariance` processes concrete inputs involving `above`, `analysis`, `considers`, `effect`, `scaling`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Normalization & Stability` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

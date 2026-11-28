@@ -34,11 +34,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 2.3. Function executor (handling of completion tokens ))'
   excerpt: an alert that a user just logged in, or an alert that they finished uploading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention).
 - ref: 3
-  title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
-  url: https://arxiv.org/abs/2403.14720
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: Our work delves into a comprehensive examination of various defensive strategies against indirect prompt injection attacks.
+  title: Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)
+  url: https://arxiv.org/abs/2307.09702
+  location: 3 Iterative FSM Processing and Indexing, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3 Iterative FSM Processing and Indexing)'
+  excerpt: The result is a list of sub-sequences detailing the states through which the FSM would traverses when accepting the provided string.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -90,10 +90,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [2] and `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Read-Only Inbox Indexing vs Draft-Only Outbound Gates** shifts the effective scale or latency seen by the *immediately following* stage. In `Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Read-Only Inbox Indexing vs Draft-Only Outbound Gates** shifts the effective scale or latency seen by the *immediately following* stage. In `Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

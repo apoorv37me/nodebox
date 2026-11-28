@@ -16,21 +16,21 @@ sources:
 - ref: 1
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
-  location: Softmax classifier
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: Softmax classifier)'
-  excerpt: In other words, the cross-entropy objective *wants* the predicted distribution to have all of its mass on the correct answer.
+  location: Summary
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Softmax + Cross-Entropy Simplifies to $(p - y)$. (Section: Summary)'
+  excerpt: These readings are optional and contain pointers of interest. - Deep Learning using Linear Support Vector Machines from Charlie Tang 2013 presents some results claiming that the L2SVM outperforms Softmax.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: The training objective is the ordinary cross-entropy $\textrm{CE}(\mathbf{p}^\epsilon, \mathbf{q})$ against this smoothed target (the same loss used in Section 7.6).
+  location: 37.1.3.4 Knowledge Distillation
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: 37.1.3.4 Knowledge Distillation)'
+  excerpt: As with any fixed target distribution, the loss is minimized when the student reproduces the target itself, so the decomposition Equation 37.1.5 adds nothing new here.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: '2 Review: Scalar derivative rules, Page 1'
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2 Review: Scalar derivative rules)'
-  excerpt: '|**Rule**<br>**Constant**|_f_(_x_)<br>_c_|**Scalar derivative notation**<br>**with respect to** _x_<br>0<br>|**Example**<br>_d_<br>_dx_<sup>99 = 0</sup>| |---|---|---|---|'
+  location: 4.5.2 Single-variable total-derivative chain rule, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.5.2 Single-variable total-derivative chain rule)'
+  excerpt: Using the intermediate variables even more aggressively, let’s see how we can simplify our singlevariable total-derivative chain rule to its final form.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,9 +57,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Matrix Calculus` | What Arrives | What `Why Softmax + Cross-Entropy Simplifies to $(p - y)$` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Softmax`, `classifier`, `hence`, `minimizing` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Additionally`, `prediction`, `image`, `since` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `target`, `class`, `receives`, `probability` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `fixed`, `target`, `distribution`, `minimized` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Why Softmax + Cross-Entropy Simplifies to $(p - y)$** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -67,7 +67,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Why
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy`, the primary problem framing around `Softmax classifier` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy`, the primary problem framing around `Summary` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Why Softmax + Cross-Entropy Simplifies to $(p - y)$** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

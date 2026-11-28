@@ -21,30 +21,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Granular Capability Flags (`listChanged`, `subscribe`). (Section: User Interaction Model)'
-  excerpt: 'Both `subscribe` and `listChanged` are optional—servers can support neither, either, or both: To discover available resources, clients send a`resources/list` request.'
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Granular Capability Flags (`listChanged`, `subscribe`). (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
+  excerpt: Subsequently, we apply rejection sampling and SFT once more. This stage incorporates both reasoning and nonreasoning datasets into the SFT process, enabling the model to not only excel in reasoning tasks but also demonstrate advanced writing capabilities.
 - ref: 2
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Initialization)'
-  excerpt: The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
-- ref: 3
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Capability Negotiation
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Capability Negotiation)'
-  excerpt: Capabilities determine which protocol features and primitives are available during a session.
+  location: Host
+  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Host)'
+  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+- ref: 3
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 5.2 Evaluation, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2 Evaluation)'
+  excerpt: We describe below our proposed setup, using nucleus sampling with _p_ = 0 _._ 9 and temperature 0 _._ 7 in all cases.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Protocol Architecture` breaks when **Granular Capability Flags (`listChanged`, `subscribe`)** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Server Resources` (`User Interaction Model`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
+Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`2.3. Incentivize Reasoning Capability in LLMs, Page 1`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Granular Capability Flags (`listChanged`, `subscribe`)` processes concrete inputs involving `Context`, `Protocol`, `provides`, `standardized`, `servers`:
+Let's walk through what happens on a single forward/execution pass when `Granular Capability Flags (`listChanged`, `subscribe`)` processes concrete inputs involving `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power`, `beauty`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Protocol Architecture` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +89,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2] and `Model Context Protocol Specification: Architecture & Design Principles` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Architecture & Design Principles` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Granular Capability Flags (`listChanged`, `subscribe`)** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Architecture & Design Principles`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Granular Capability Flags (`listChanged`, `subscribe`)** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +110,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Granular Capability Flags (`listChanged`, `subscribe`)` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Resources` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1].

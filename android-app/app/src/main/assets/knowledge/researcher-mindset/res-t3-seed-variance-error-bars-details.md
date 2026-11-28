@@ -13,9 +13,7 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t3-update-to-weight-ratios-details
 leads_to:
-- res-t3-autograd-in-place-pitfalls-details
 - res-t3-compute-matched-fairness-details
-- res-t4-autograd-in-place-pitfalls-eng
 - res-t4-compute-matched-fairness-eng
 - res-t4-seed-variance-error-bars-eng
 cross_topic_links: []
@@ -27,17 +25,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Multi-Seed Variance vs Fake 0.2% Leaderboard Gains. (Section: After exploration concludes)'
   excerpt: '- For example, different random initializations, training data shuffles, dropout masks, patterns of data augmentation operations, and orderings of parallel arithmetic operations, are all potential sources of trial variance.'
 - ref: 2
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.2 Failure to Identify the Sources of Empirical Gains, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 3.2 Failure to Identify the Sources of Empirical Gains)'
-  excerpt: The community may have benefited more by learning the details of the hyper-parameter tuning without the distractions.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 5.2 Evaluation, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 5.2 Evaluation)'
+  note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 5.2 Evaluation)'
   excerpt: Similar to Chiang et al. [10], we repeat this procedure 10,000 times with different random seeds to control for ordering effects, e.g., the effect of which model pairs compete with each other first.
+- ref: 3
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 2 Disclaimers, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2 Disclaimers)'
+  excerpt: Research into new areas often involves exploration predicated on intuitions that have yet to coalesce into crisp formal representations.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Multi-Seed Variance vs Fake 0.2% Leaderboard Gains** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Multi-Seed Variance vs Fake 0.2% Leaderboard Gains** shifts the effective scale or latency seen by the *immediately following* stage. In `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

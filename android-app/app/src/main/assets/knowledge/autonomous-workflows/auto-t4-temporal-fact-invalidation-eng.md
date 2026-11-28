@@ -14,7 +14,6 @@ prerequisites:
 - auto-t4-react-event-loops-eng
 leads_to:
 - auto-t4-event-queue-backpressure-eng
-- auto-t4-multi-turn-goal-drift-eng
 cross_topic_links: []
 sources:
 - ref: 1
@@ -24,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Bi-Temporal Memory & Superseding Stale User Facts. (Section: 1. Introduction)'
   excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
 - ref: 2
-  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
-  url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: 6.2 Conditions)'
-  excerpt: This ensures that we are not solely comparing ablations to each other without a behavioral grounding. We recruited a unique worker for each of the 25 agents and tasked them with watching a replay of that agent’s sandbox life and inspecting its memory stream.
-- ref: 3
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: An important question is whether making attention faster and more memory-efficient can help Transformer models address their runtime and memory challenges for long sequences.
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Memory Architectures. (Section: References)'
+  excerpt: Do transformers need deep long-range memory? In _Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics_ , Online, July 2020.
+- ref: 3
+  title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
+  url: https://arxiv.org/abs/2304.03442
+  location: 3.4 Emergent Social Behaviors, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4 Emergent Social Behaviors)'
+  excerpt: Agents perceive their environment, and all perceptions are saved in a comprehensive record of the agent’s experiences called the memory stream.
 ---
 
 ## From Clean Equations to Production Reality
@@ -92,7 +91,7 @@ When deploying or modifying **Bi-Temporal Memory & Superseding Stale User Facts*
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2], and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2], and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Memory Architectures` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

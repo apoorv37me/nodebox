@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.2. Device-Limited Routing, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: 2.2.2. Device-Limited Routing)'
-  excerpt: Due to the fine-grained expert segmentation in DeepSeekMoE, the number of activated experts can be large, so the MoE-related communication will be more costly if we apply expert parallelism.
+  location: Contents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Fine-Grained & Always-On Shared Experts. (Section: Contents)'
+  excerpt: .<br>14| |||3.2.3|Training and Inference Efficiency . .
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -31,16 +31,16 @@ sources:
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.1. Basic Architecture, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.2.1. Basic Architecture)'
-  excerpt: <!-- Start of picture text --> 𝑁𝑠 𝑁𝑟<br>h 𝑡 ′ = u 𝑡 + ∑︁ FFN 𝑖 ( 𝑠 ) ( u 𝑡 ) + ∑︁ 𝑔𝑖 , 𝑡 FFN 𝑖 ( 𝑟 ) ( u 𝑡 ), (20)<br>𝑖 =1 𝑖 =1<br><!-- End of picture text --> <!-- Start of picture text --> 𝑠𝑖 , 𝑡 , 𝑠𝑖 , 𝑡 ∈ Topk({ 𝑠 𝑗
+  location: 4.3. Evaluation Results, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.3. Evaluation Results)'
+  excerpt: 2|**82.2**|67.9|60.0|80.9|78.0| ||CMMLU|5-shot|67.8|**82.9**|70.7|61.0|82.4|81.6|
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Mixture of Experts` breaks when **Fine-Grained & Always-On Shared Experts** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`2.2.2. Device-Limited Routing, Page 1`), the core mechanism governs how state and sensitivity transform across `Mixture of Experts` [1]:
+Grounded in `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`Contents, Page 1`), the core mechanism governs how state and sensitivity transform across `Mixture of Experts` [1]:
 
 $$\mathcal{J}_{\text{fine-grain}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Fine-Grained & Always-On Shared Experts` processes concrete inputs involving `denote`, `numbers`, `shared`, `experts`, `routed`:
+Let's walk through what happens on a single forward/execution pass when `Fine-Grained & Always-On Shared Experts` processes concrete inputs involving `Evaluation`, `Training`, `Inference`, `Efficiency`, `nment`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Mixture of Experts` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

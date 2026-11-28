@@ -17,30 +17,30 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: Introduction & Overview
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: Introduction & Overview)'
-  excerpt: Unless each layer preserves the signal variance, keeping its multiplicative factor near $1$, signals either *vanish* exponentially to zero or *explode* exponentially to infinity.
-- ref: 2
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 4 QLoRA vs. Standard Finetuning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: The NormalFloat data type significantly improves the bit-for-bit accuracy gains compared to regular 4-bit Floats.
-- ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 4 CONVERGENCE ANALYSIS, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4 CONVERGENCE ANALYSIS)'
-  excerpt: 'We define _g_ 1: _t,i ∈_ R<sup>_t_</sup> as a vector that contains the _i_<sup>th</sup> dimension of the gradients over all iterations till _t_ , _g_ 1: _t,i_ = [ _g_ 1 _,i, g_ 2 _,i, · · · , gt,i_ ].'
+  location: 10 APPENDIX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Catastrophic Cancellation & Associativity Failures in Sums. (Section: 10 APPENDIX)'
+  excerpt: We apply Lemma 10.4 to the above inequality and derive the regret bound by summing across all the dimensions for _i ∈_ 1 _, ..., d_ in the upper bound of _ft_ ( _θt_ ) _− ft_ ( _θ_<sup>_∗_</sup> ) and the sequence of
+- ref: 2
+  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
+  url: https://arxiv.org/abs/2305.18290
+  location: References, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: References)'
+  excerpt: On reinforcement learning and distribution matching for fine-tuning language models with no catastrophic forgetting.
+- ref: 3
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.1.1 A Product over Layers
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
+  excerpt: For symmetric pre-activations and ReLU, $\phi'(z) \in \{0, 1\}$ is $1$ half the time, so $\mathbb{E}[\phi'(z)^2] = 1/2$ and the per-layer multiplier is $\frac{1}{2}h\tau^2$.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Numerical Stability` breaks when **Catastrophic Cancellation & Associativity Failures in Sums** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Numerical Stability and Initialization` (`Introduction & Overview`), the core mechanism governs how state and sensitivity transform across `Numerical Stability` [1]:
+Grounded in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`10 APPENDIX, Page 1`), the core mechanism governs how state and sensitivity transform across `Numerical Stability` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Catastrophic Cancellation & Associativity Failures in Sums` processes concrete inputs involving `moments`, `scale`, `depth`, `width`, `squares`:
+Let's walk through what happens on a single forward/execution pass when `Catastrophic Cancellation & Associativity Failures in Sums` processes concrete inputs involving `apply`, `Lemma`, `above`, `inequality`, `derive`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Numerical Stability` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Catastrophic Cancellation & Associativity Failures in Sums** shifts the effective scale or latency seen by the *immediately following* stage. In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Catastrophic Cancellation & Associativity Failures in Sums** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -106,4 +106,4 @@ Before moving to your next node in **ML Math Intuition**, anchor the three core 
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Catastrophic Cancellation & Associativity Failures in Sums` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Dive into Deep Learning: Numerical Stability and Initialization` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1].

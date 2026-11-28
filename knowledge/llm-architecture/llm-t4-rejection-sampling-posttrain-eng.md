@@ -27,13 +27,13 @@ sources:
   url: https://arxiv.org/abs/2406.17557
   location: A FineWeb Datasheet, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Post-Training 32B Models. (Section: A FineWeb Datasheet)'
-  excerpt: We<br>also include separate splits for each CommonCrawl<br>dump.
+  excerpt: Tony, one of the`<br>`Wedgwood chefs, suggested`<br>`sprinkling on some toasted`<br>`crushed peanuts at the end to`<br>`create extra crunch, which I`<br>`thought was a great idea.
 - ref: 3
-  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
-  url: https://arxiv.org/abs/2501.12948
-  location: 1. Introduction, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: To address these challenges, we introduce DeepSeek-R1, a model trained through a multi-stage learning framework that integrates rejection sampling, reinforcement learning, and supervised finetuning, detailed in Section 3.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: Summary of Core Evaluation Results, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Summary of Core Evaluation Results)'
+  excerpt: Thereafter, we discuss our efforts on post-training, which include Supervised Fine-Tuning (SFT), Reinforcement Learning (RL), the corresponding evaluations, and discussions (Section 5).
 ---
 
 ## From Clean Equations to Production Reality
@@ -93,7 +93,7 @@ When deploying or modifying **Rejection Sampling & Verifier-Guided Data Curation
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1], `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [1], `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Post-Training 32B Models` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

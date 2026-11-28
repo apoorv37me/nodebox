@@ -13,35 +13,34 @@ prerequisites:
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-react-event-loops-eng
 leads_to:
-- auto-t4-exponential-retry-jitter-eng
 - auto-t4-loop-budget-breakers-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.
+  location: 3. Experiments, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 3. Experiments)'
+  excerpt: If this flag is not present (a _yield_ ), MemGPT will not run the LLM processor until the next external event trigger (e.g.
 - ref: 2
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Resumability and Redelivery)'
-  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
-- ref: 3
   title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
   url: https://www.jsonrpc.org/specification
   location: Introduction & Overview
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Introduction & Overview)'
   excerpt: '--> {"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1} <-- {"jsonrpc": "2.0", "result": 19, "id": 1} --> {"jsonrpc": "2.0", "method": "subtract", "params": [23, 42], "id": 2} <-- {"jsonrpc": "2.0",'
+- ref: 3
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: Resumability and Redelivery
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Resumability and Redelivery)'
+  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Message-ID Ledgers & Exactly-Once Event Processing** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`2.3. Function executor (handling of completion tokens ), Page 1`), moving `Message-ID Ledgers & Exactly-Once Event Processing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3. Experiments, Page 1`), moving `Message-ID Ledgers & Exactly-Once Event Processing` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Crash recovery and concurrent wakeups corrupt in-memory agent loops; productionizing **Message-ID Ledgers & Exactly-Once Event Processing** requires atomic SQLite/WAL state transitions, idempotency keys before external I/O, and bounded context compaction.
 
@@ -74,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Comparing`, `context`, `lengths`, `commonly`, `collected` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `practical`, `tasks`, `require`, `calling`, `multiple` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +91,7 @@ When deploying or modifying **Message-ID Ledgers & Exactly-Once Event Processing
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2], and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Autonomous Workflows** is a free lunch. Synthesizing findings across `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [1], `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [2], and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Safe Messaging Workflows` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

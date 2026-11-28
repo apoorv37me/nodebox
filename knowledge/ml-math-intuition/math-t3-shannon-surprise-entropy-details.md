@@ -23,28 +23,28 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.1.1 Self-Information
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Self-Information (Surprise) & Shannon Entropy. (Section: 37.1.1.1 Self-Information)'
-  excerpt: The first three card reports carry $0$, $\ln 4 \approx 1.39$, and $\ln 52 \approx 3.95$ nats. In bits, where one bit is the information gained from a single fair coin flip, they carry $0$, $2$, and $5.70$.
+  location: 37.1.1.2 Entropy
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Self-Information (Surprise) & Shannon Entropy. (Section: 37.1.1.2 Entropy)'
+  excerpt: A variable taking the values $1$, $100$, $10^6$, and $10^9$ with the dyadic probabilities still has an entropy of $1.75$ bits.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.1.1 Self-Information
-  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 37.1.1.1 Self-Information)'
-  excerpt: The less probable an event is, the more we learn by observing it. Shannon (Shannon 1948) quantified this idea with the *self-information* of an outcome $x$ that occurs with probability $p(x)$,
+  location: 37.1.1.2 Entropy
+  note: 'Complementary formulation detailing structural trade-offs within Information Theory. (Section: 37.1.1.2 Entropy)'
+  excerpt: Each outcome is identified in $\log_2(1/p_i)$ questions, which is its self-information in bits. By contrast, a questioner who ignores the probabilities asks “Is it $a$ or $b$?” and then “Which of the two?”, always needing $2$ questions.
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.1.1 Self-Information
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.1.1 Self-Information)'
-  excerpt: 'Its *entropy* is the expected self-information of its outcome, $$ H(X) = -\mathbb{E}_{x \sim P}[\log p(x)] = -\sum_i p_i \log p_i, \tag{37.1.1} $$ with the convention $0 \log 0 = 0$, justified by continuity ($t \log t \to 0$ as $t \to 0$): an impossible outcome contributes nothing.'
+  location: 37.1 Entropy, Cross-Entropy, and KL Divergence
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1 Entropy, Cross-Entropy, and KL Divergence)'
+  excerpt: 'The base of the logarithm is merely a choice of unit: base $2$ measures information in *bits*, while base $e$ measures it in *nats*.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Information Theory` breaks when **Self-Information (Surprise) & Shannon Entropy** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.1.1 Self-Information`), the core mechanism governs how state and sensitivity transform across `Information Theory` [1]:
+Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.1.2 Entropy`), the core mechanism governs how state and sensitivity transform across `Information Theory` [1]:
 
 $$g_t = \nabla_{\theta} \mathcal{L}(\theta_t), \qquad \Delta \theta_t = -\eta \, P_t^{-1} g_t, \qquad \|\Delta \theta_t\|_2 \propto \frac{\|g_t\|_2}{\sqrt{\kappa(P_t) + \epsilon}}$$
 
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **F
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Self-Information (Surprise) & Shannon Entropy` processes concrete inputs involving `Consider`, `reports`, `freshly`, `shuffled`, `cards`:
+Let's walk through what happens on a single forward/execution pass when `Self-Information (Surprise) & Shannon Entropy` processes concrete inputs involving `tfrac12`, `tfrac14`, `tfrac18`, `function`, `entropy`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Information Theory` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

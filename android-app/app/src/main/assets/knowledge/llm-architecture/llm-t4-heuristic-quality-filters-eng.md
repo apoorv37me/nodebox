@@ -27,13 +27,13 @@ sources:
   url: https://arxiv.org/abs/2406.17557
   location: 2 Background, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 2 Background)'
-  excerpt: '**RedPajama** [34] is a composite dataset that includes Common Crawl-sourced text processed using the `cc_net` pipeline as well as quality filtering using a classifier trained to distinguish Wikipedia level content from random Common Crawl samples.'
+  excerpt: The lack of access to high-quality large-scale pretraining datasets and lack of information about their curation has led to concerns of a growing gap between proprietary and public knowledge.
 - ref: 3
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 3.7 The final FineWeb dataset, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.7 The final FineWeb dataset)'
-  excerpt: Note that to train these models we randomly sampled 350 billion tokens from each dataset, without upsampling any individual Common Crawl snapshot.
+  location: 2 Background, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Background)'
+  excerpt: '**RedPajama** [34] is a composite dataset that includes Common Crawl-sourced text processed using the `cc_net` pipeline as well as quality filtering using a classifier trained to distinguish Wikipedia level content from random Common Crawl samples.'
 ---
 
 ## From Clean Equations to Production Reality

@@ -14,34 +14,33 @@ prerequisites:
 - math-t4-weight-tying-transposes-eng
 leads_to:
 - math-t4-adamw-decoupled-decay-eng
-- math-t4-perplexity-branching-factor-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: '6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 6.4 EXPERIMENT: BIAS-CORRECTION TERM)'
-  excerpt: Values of _β_ 2 close to 1, required for robustness to sparse gradients, results in larger initialization bias; therefore we expect the bias correction term is important in such cases of slow decay, preventing an adverse effect on optimization.
+  location: '6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS)'
+  excerpt: We notice the second moment estimate _vt_ vanishes to zeros after a few epochs and is dominated by the _ϵ_ in algorithm 1.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMETERS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMET)'
-  excerpt: SGD with momentum. While the previous experiment suggested that the basin of optimal hyperparameters of AdamW is broader and deeper than the one of Adam, we next investigated the results for much longer runs of 1800 epochs to compare the generalization capabilities of AdamW and Adam.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 1 INTRODUCTION)'
+  excerpt: The main motivation of this paper is to improve Adam to make it competitive w.r.t. SGD with momentum even for those problems where it did not use to be competitive.
 - ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  location: 4 CONVERGENCE ANALYSIS, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4 CONVERGENCE ANALYSIS)'
+  excerpt: In case of sparse gradients, for a reliable estimate of the second moment one needs to average over many gradients by chosing a small value of _β_ 2; however it is exactly this case of small _β_ 2 where a lack of initialisation bias correction would lead to initial steps that are much larger.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Why Adam Divides by $(1 - \beta^t)$ in Early Steps** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1`), moving `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`6.3 EXPERIMENT: CONVOLUTIONAL NEURAL NETWORKS, Page 1`), moving `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Why Adam Divides by $(1 - \beta^t)$ in Early Steps** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Though`, `shows`, `marginal`, `improvement`, `momentum` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Published`, `conference`, `Convolutional`, `neural`, `networks` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

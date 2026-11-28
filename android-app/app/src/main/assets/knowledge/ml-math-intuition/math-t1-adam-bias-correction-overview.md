@@ -11,18 +11,16 @@ prerequisites:
 - math-t1-weight-tying-transposes-overview
 leads_to:
 - math-t1-adamw-decoupled-decay-overview
-- math-t1-perplexity-branching-factor-overview
 - math-t2-adam-bias-correction-idea
 - math-t2-adamw-decoupled-decay-idea
-- math-t2-perplexity-branching-factor-idea
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: '6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1'
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 6.4 EXPERIMENT: BIAS-CORRECTION TERM)'
-  excerpt: Values of _β_ 2 close to 1, required for robustness to sparse gradients, results in larger initialization bias; therefore we expect the bias correction term is important in such cases of slow decay, preventing an adverse effect on optimization.
+  location: 2 ALGORITHM, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Why Adam Divides by $(1 - \beta^t)$ in Early Steps. (Section: 2 ALGORITHM)'
+  excerpt: However, these moving averages are initialized as (vectors of) 0’s, leading to moment estimates that are biased towards zero, especially during the initial timesteps, and especially when the decay rates are small (i.e.
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
@@ -32,9 +30,9 @@ sources:
 - ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 INTRODUCTION)'
-  excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
+  location: 5 RELATED WORK, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 5 RELATED WORK)'
+  excerpt: Using large models and datasets, we demonstrate Adam can efficiently solve practical deep learning problems.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Optimization Landscapes` | What Arrives | What `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Though`, `shows`, `marginal`, `improvement` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `moving`, `averages`, `initialized`, `vectors` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `regularization`, `bottom`, `hyperparameter`, `settings` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Why
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `6.4 EXPERIMENT: BIAS-CORRECTION TERM, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, the primary problem framing around `2 ALGORITHM, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Treating **Why Adam Divides by $(1 - \beta^t)$ in Early Steps** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 

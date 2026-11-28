@@ -16,15 +16,14 @@ leads_to:
 - llm-t3-catastrophic-forgetting-replay-details
 - llm-t4-catastrophic-forgetting-replay-eng
 - llm-t4-critical-batch-size-eng
-cross_topic_links:
-- math-t2-snr-gradient-steps-idea
+cross_topic_links: []
 sources:
 - ref: 1
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: 5 Scaling Laws with Model Size and Training Time, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 5 Scaling Laws with Model Size and Training Time)'
-  excerpt: It was argued that there is a critical batch size _B_ crit for training; for _B_ up to _B_ crit the batch size can be increased with very minimal degradation in compute-efficiency, whereas for _B > B_ crit increases in _B_ result in diminishing returns.
+  location: 1.2 Summary of Scaling Laws, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Gradient Noise Scale & Critical Batch Size. (Section: 1.2 Summary of Scaling Laws)'
+  excerpt: Training at the critical batch size provides a roughly optimal compromise between time and compute efficiency.
 - ref: 2
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
@@ -43,7 +42,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Scaling Laws` breaks when **Gradient Noise Scale & Critical Batch Size** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`5 Scaling Laws with Model Size and Training Time, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
+Grounded in `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` (`1.2 Summary of Scaling Laws, Page 1`), the core mechanism governs how state and sensitivity transform across `Scaling Laws` [1]:
 
 $$\mathcal{J}_{\text{critical-b}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -64,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Gradient Noise Scale & Critical Batch Size` processes concrete inputs involving `relation`, `smaller`, `parameters`, `trained`, `minimal`:
+Let's walk through what happens on a single forward/execution pass when `Gradient Noise Scale & Critical Batch Size` processes concrete inputs involving `implies`, `larger`, `become`, `increasingly`, `sample`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Scaling Laws` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

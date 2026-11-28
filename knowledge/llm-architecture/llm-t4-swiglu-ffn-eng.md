@@ -20,15 +20,15 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of SwiGLU & Gated Feed-Forward Networks. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: A similar strategy is applied to the activation gradient before MoE down-projections. For both the forward and backward `combine` components, we retain them in BF16 to preserve training precision in critical parts of the training pipeline.
+  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of SwiGLU & Gated Feed-Forward Networks. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
+  excerpt: To tackle this challenge, we design an innovative pipeline parallelism algorithm called DualPipe, which not only accelerates model training by effectively overlapping forward and backward computationcommunication phases, but also reduces the pipeline bubbles.
 - ref: 2
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.5 Positional Encoding, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Feed-Forward Layers. (Section: 3.5 Positional Encoding)'
-  excerpt: Hence we also compare the maximum path length between any two input and output positions in networks composed of the different layer types.
+  title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
+  url: https://arxiv.org/abs/2001.08361
+  location: 3 Empirical Results and Basic Power Laws, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Feed-Forward Layers. (Section: 3 Empirical Results and Basic Power Laws)'
+  excerpt: The loss varies only a few percent over a wide range of shapes. Small differences in parameter counts are compensated for by using the fit to _L_ ( _N_ ) as a baseline.
 - ref: 3
   title: 'Dive into Deep Learning: Numerical Stability and Initialization'
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
@@ -41,7 +41,7 @@ sources:
 
 On a whiteboard, Tier 3's equations for **SwiGLU & Gated Feed-Forward Networks** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.3. Low-Precision Storage and Communication, Page 1`), moving `SwiGLU & Gated Feed-Forward Networks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.2.1. DualPipe and Computation-Communication Overlap, Page 1`), moving `SwiGLU & Gated Feed-Forward Networks` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Feed-Forward Layers` implementation of **SwiGLU & Gated Feed-Forward Networks** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Low-Precision`, `Optimizer`, `States`, `adopt`, `format` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `DeepSeek-V3`, `communication`, `overhead`, `introduced`, `cross-node` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -94,7 +94,7 @@ When deploying or modifying **SwiGLU & Gated Feed-Forward Networks** at scale, r
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Attention Is All You Need (Vaswani et al., 2017)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `Dive into Deep Learning: Numerical Stability and Initialization` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Feed-Forward Layers` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

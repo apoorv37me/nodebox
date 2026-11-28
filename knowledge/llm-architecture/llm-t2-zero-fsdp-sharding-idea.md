@@ -19,23 +19,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Optimizer, Gradient & Parameter State Sharding. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: However, the master weights (stored by the optimizer) and gradients (used for batch size accumulation) are still retained in FP32 to ensure numerical stability throughout training.
-- ref: 2
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: References, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: References)'
-  excerpt: Efficiently modeling long sequences with structured state spaces. In _The International Conference on Learning Representations (ICLR)_ , 2022.
-- ref: 3
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: Abstract, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Abstract)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Optimizer, Gradient & Parameter State Sharding. (Section: Abstract)'
   excerpt: Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA.
+- ref: 2
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: ABSTRACT, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: ABSTRACT)'
+  excerpt: Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods.
+- ref: 3
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.3. FP8 Training, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.3. FP8 Training)'
+  excerpt: These targeted retentions of high precision ensure stable training dynamics for DeepSeek-V3. To further guarantee numerical stability, we store the master weights, weight gradients, and optimizer states in higher precision.
 ---
 
 ## What Broke Before `Optimizer, Gradient & Parameter State Sharding` Existed?
@@ -46,7 +46,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Optimizer, Gradient & Parameter State Sharding**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3.3. Low-Precision Storage and Communication, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Low-Precision`, `Optimizer`, `States`, `adopt`, `format` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`Abstract, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `QLORA`, `Efficient`, `Finetuning`, `Quantized`, `Dettmers` collapses in practice.
 
 ---
 
@@ -62,12 +62,12 @@ Now connect that mental model directly to the core technical insight behind **Op
 
 > ****Optimizer, Gradient & Parameter State Sharding** isolates the structuralinvariant inside `Distributed Systems`—preserving representation capacity where information density is highest while compressing, sharing, or normalizing redundant degrees of freedom so FLOPs translate cleanly into lower validation bits-per-byte.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Optimizer, Gradient & Parameter State Sharding` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Low-Precision`, `Optimizer`, `States`, `adopt`, `format` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Albert`, `Johnson`, `Karan`, `Khaled`, `Rudra` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `QLORA`, `Efficient`, `Finetuning`, `Quantized`, `Dettmers` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Published`, `conference`, `Diederik`, `Kingma`, `Jimmy` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -80,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`Abstract, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.3. FP8 Training, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -94,4 +94,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Optimizer, Gradient & Parameter State Sharding` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1] and `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [2].

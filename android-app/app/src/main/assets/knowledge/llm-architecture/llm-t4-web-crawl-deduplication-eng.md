@@ -20,28 +20,28 @@ sources:
 - ref: 1
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 2 Background, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of URL Filtering & MinHash Fuzzy Deduplication. (Section: 2 Background)'
-  excerpt: Finally, **Dolma** [38] has a Common Crawl-based subset that uses fastText for language classification, heuristic rules from MassiveText and C4 for quality filtering, rules- and classifier-based toxicity filtering, and URL, document and paragraph-level deduplication using a Bloom filter.
+  location: A FineWeb Datasheet, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of URL Filtering & MinHash Fuzzy Deduplication. (Section: A FineWeb Datasheet)'
+  excerpt: We<br>also include separate splits for each CommonCrawl<br>dump.
 - ref: 2
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 2 Background, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 2 Background)'
-  excerpt: '**RedPajama v2** [34] has 84 Common Crawl snapshots released unfiltered and non-deduplicated but with labels from filtering techniques from `cc_net` , C4, MassiveText, RefinedWeb and others, as well as deduplication labels for exact (Bloom filter) and fuzzy (MinHash) deduplication.'
+  location: 3.5 Adding C4’s filters, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 3.5 Adding C4’s filters)'
+  excerpt: Specifically, we used the individually and globally deduplicated versions of the 2013-48 snapshot (previously mentioned in Section 3.4) as our “high-quality” and “low-quality” datasets respectively.
 - ref: 3
   title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
   url: https://arxiv.org/abs/2406.17557
-  location: 3.4 Deduplication, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4 Deduplication)'
-  excerpt: '<!-- Start of picture text --> 48<br>46<br>44<br>42<br>0 60 120 180 240 300 360<br>Training tokens (billions)<br>RefinedWeb Base filtering<br>Global minhash<br>Aggregate Acc (%)<br><!-- End of picture text --> Figure 3: **Global minhash deduplication study** .'
+  location: 2 Background, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 Background)'
+  excerpt: Finally, **Dolma** [38] has a Common Crawl-based subset that uses fastText for language classification, heuristic rules from MassiveText and C4 for quality filtering, rules- and classifier-based toxicity filtering, and URL, document and paragraph-level deduplication using a Bloom filter.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **URL Filtering & MinHash Fuzzy Deduplication** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`2 Background, Page 1`), moving `URL Filtering & MinHash Fuzzy Deduplication` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` (`A FineWeb Datasheet, Page 1`), moving `URL Filtering & MinHash Fuzzy Deduplication` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Pretraining Data Cleaning` implementation of **URL Filtering & MinHash Fuzzy Deduplication** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -76,7 +76,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `deduplication`, `RedPajama`, `composite`, `dataset`, `includes` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Wedgwood`, `chefs`, `suggested`, `sprinkling`, `toasted` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

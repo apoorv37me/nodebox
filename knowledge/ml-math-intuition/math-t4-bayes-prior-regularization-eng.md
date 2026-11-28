@@ -20,19 +20,19 @@ sources:
   url: https://arxiv.org/abs/1711.05101
   location: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE GRADIENT METHODS AS BAYESIAN FILTERING, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Gaussian vs Laplace Priors as L2 vs L1 Penalties. (Section: 3 JUSTIFICATION OF DECOUPLED WEIGHT DECAY VIA A VIEW OF ADAPTIVE )'
-  excerpt: <!-- Start of picture text --> where ⊙ and √ · denote element-wise multiplication and square root, respectively, and λ ′ = α λ .<br><!-- End of picture text --> When the other parameters do not change this is an
+  excerpt: Cosine annealing yields clearly superior results. where **_Q_** is the covariance of Gaussian perturbations of the weights, and **_A_** is a regularizer to avoid values growing unboundedly over time.
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.6 Exercises
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.6 Exercises)'
-  excerpt: What does your answer say about a Gaussian model for a target with two well-separated modes?
+  location: 37.1.4.3 Maximum Entropy and the Gaussian
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.4.3 Maximum Entropy and the Gaussian)'
+  excerpt: 'Among all densities with those two moments, the Gaussian has the largest differential entropy. In this precise sense, a Gaussian noise model makes the fewest assumptions: it commits to a mean and a variance, and to nothing else.'
 - ref: 3
   title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
   url: https://cs231n.github.io/linear-classify/
   location: Multiclass Support Vector Machine loss
   note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Multiclass Support Vector Machine loss)'
-  excerpt: The most appealing property is that penalizing large weights tends to improve generalization, because it means that no input dimension can have a very large influence on the scores all by itself.
+  excerpt: 'The most common regularization penalty is the squared **L2** norm that discourages large weights through an elementwise quadratic penalty over all parameters: In the expression above, we are summing up all the squared elements of $W$.'
 ---
 
 ## From Clean Equations to Production Reality
@@ -70,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Start`, `picture`, `denote`, `element-wise`, `multiplication` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `parameters`, `change`, `optimization`, `problem`, `becomes` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 

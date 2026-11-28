@@ -25,19 +25,19 @@ sources:
   url: https://arxiv.org/abs/2205.14135
   location: 3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Selective Activation Recomputation in Backward Pass. (Section: 3.1 An Efficient Attention Algorithm With Tiling and Recomputatio)'
-  excerpt: In contrast, even with more FLOPs, our recomputation speeds up the backward pass due to reduced HBM accesses (Fig.
+  excerpt: '- 10: On chip, compute _𝑚_ ˜ _𝑖𝑗_ = rowmax( **S** _𝑖𝑗_ ) ∈ R<sup>_𝐵𝑟_</sup> , **P**<sup>˜</sup> _𝑖𝑗_ = exp( **S** _𝑖𝑗_ − _𝑚_ ˜ _𝑖𝑗_ ) ∈ R<sup>_𝐵𝑟_×</sup><sup>_𝐵𝑐_</sup> (pointwise), _ℓ_<sup>˜</sup> _𝑖𝑗_ = rowsum('
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.3.3. Low-Precision Storage and Communication, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.3.3. Low-Precision Storage and Communication)'
-  excerpt: To reduce the memory consumption, it is a natural choice to cache activations in FP8 format for the backward pass of the `Linear` operator.
+  location: 3.4.1. Prefilling, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Hardware-Aware Kernels. (Section: 3.4.1. Prefilling)'
+  excerpt: Given the substantial computation involved in the prefilling stage, the overhead of computing this routing scheme is almost negligible.
 - ref: 3
-  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
-  url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: We propose FlashAttention, a new attention algorithm that computes exact attention with far fewer memory accesses.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 3.1.3. Infrastructures, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.1.3. Infrastructures)'
+  excerpt: Given that DeepSeek-V2 has relatively few activated parameters, and a portion of the operators are recomputed to save activation memory, it can be trained without the necessity of tensor parallelism, thereby decreasing the communication overhead.
 ---
 
 ## What Broke Before `Selective Activation Recomputation in Backward Pass` Existed?
@@ -48,7 +48,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Selective Activation Recomputation in Backward Pass**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `track`, `extra`, `statistics`, `compute`, `softmax` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.1 An Efficient Attention Algorithm With Tiling and Recomputation, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `compute`, `rowmax`, `pointwise`, `rowsum`, `Write` collapses in practice.
 
 ---
 
@@ -68,8 +68,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Selective Activation Recomputation in Backward Pass` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `track`, `extra`, `statistics`, `compute`, `softmax` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Low-Precision`, `Optimizer`, `States`, `adopt`, `format` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `compute`, `rowmax`, `pointwise`, `rowsum`, `Write` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Furthermore`, `prefilling`, `stage`, `improve`, `throughput` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +82,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`1 Introduction, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` (`3.1.3. Infrastructures, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

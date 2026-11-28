@@ -22,15 +22,15 @@ sources:
 - ref: 2
   title: 'Stanford CS231n Notes: Optimization Landscapes & Intuitive Backpropagation'
   url: https://cs231n.github.io/optimization-2/
-  location: Introduction
-  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: Introduction)'
-  excerpt: In this section we will develop expertise with an intuitive understanding of **backpropagation**, which is a way of computing gradients of expressions through recursive application of **chain rule**.
+  location: now backprop through q = x + y
+  note: 'Complementary formulation detailing structural trade-offs within Matrix Calculus. (Section: now backprop through q = x + y)'
+  excerpt: Chain rule says that the gate should take that gradient and multiply it into every gradient it normally computes for all of its inputs.
 - ref: 3
   title: The Matrix Calculus You Need For Deep Learning (Parr & Howard, 2018)
   url: https://arxiv.org/abs/1802.01528
-  location: Contents, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Contents)'
-  excerpt: . .<br>14| |||4.5.2<br>Single-variable total-derivative chain rule<br>.
+  location: 4.5.2 Single-variable total-derivative chain rule, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.5.2 Single-variable total-derivative chain rule)'
+  excerpt: Using the intermediate variables even more aggressively, let’s see how we can simplify our singlevariable total-derivative chain rule to its final form.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 | :--- | :--- | :--- | :--- |
 | **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `dramatic`, `foreshadowing`, `notice`, `summation` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Contents`, `Motivation`, `develop`, `expertise` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `multiplication`, `chain`, `gradient`, `variables` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Multivariate Chain Rule & Reverse-Mode Accumulation** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 

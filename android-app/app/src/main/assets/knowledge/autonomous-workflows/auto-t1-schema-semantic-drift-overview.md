@@ -18,23 +18,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
-  url: https://arxiv.org/abs/2210.03629
-  location: 3.2 METHODS, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 3.2 METHODS)'
-  excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
-- ref: 2
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
   location: 4.3 Programming, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 4.3 Programming)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Syntactic Validity vs Semantic Hallucination in Structured Outputs. (Section: 4.3 Programming)'
   excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
+- ref: 2
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)'
+  url: https://arxiv.org/abs/2210.03629
+  location: 3.2 METHODS, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Structured Outputs. (Section: 3.2 METHODS)'
+  excerpt: 'Some key observations are as follows: A) **Hallucination is a serious problem for CoT** , resulting in much higher false positive rate than ReAct (14% vs.'
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 6.2 Conditions, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 6.2 Conditions)'
-  excerpt: Bernstein identify whether the architecture meets a basic level of behavioral competency. This ensures that we are not solely comparing ablations to each other without a behavioral grounding.
+  location: 1 INTRODUCTION, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 INTRODUCTION)'
+  excerpt: The architecture leverages the powerful prompting capabilities of large language models and supplements those capabilities to support longer-term agent coherence, the ability to manage dynamically evolving memory, and recursively produce higher-level reflections.
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,9 +61,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Structured Outputs` | What Arrives | What `Syntactic Validity vs Semantic Hallucination in Structured Outputs` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `ReAct`, `outperforms`, `Fever`, `slightly` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Ablation`, `study`, `composite`, `approach` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Ablation`, `study`, `composite`, `approach` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `ReAct`, `outperforms`, `Fever`, `slightly` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Syntactic Validity vs Semantic Hallucination in Structured Outputs** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -71,11 +71,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Syn
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)`, the primary problem framing around `3.2 METHODS, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)`, the primary problem framing around `4.3 Programming, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Syntactic Validity vs Semantic Hallucination in Structured Outputs** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)` [2] and `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

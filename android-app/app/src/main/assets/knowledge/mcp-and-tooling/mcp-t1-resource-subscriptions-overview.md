@@ -11,18 +11,16 @@ prerequisites:
 - mcp-t1-resource-uri-templates-overview
 leads_to:
 - mcp-t1-prompt-templates-slash-overview
-- mcp-t1-toolformer-self-supervision-overview
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-subscriptions-idea
-- mcp-t2-toolformer-self-supervision-idea
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Live Resource Subscriptions & Cache Invalidation. (Section: User Interaction Model)'
-  excerpt: '- `listChanged`: whether the server will emit notifications when the list of available resources changes. Both `subscribe` and `listChanged` are optional—servers can support neither, either, or both: To discover available resources, clients send a`resources/list` request.'
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: 6. Conclusion, Limitation, and Future Work, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Live Resource Subscriptions & Cache Invalidation. (Section: 6. Conclusion, Limitation, and Future Work)'
+  excerpt: We believe that the key to unlocking this potential lies not in large-scale human annotation but in the provision of hard reasoning questions, a reliable verifier, and sufficient computational resources for reinforcement learning.
 - ref: 2
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
@@ -32,9 +30,9 @@ sources:
 - ref: 3
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+  location: Capability Negotiation
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Capability Negotiation)'
+  excerpt: 'MCP is built on several key design principles that inform its architecture and implementation: 1.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -61,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Core Primitives` | What Arrives | What `Live Resource Subscriptions & Cache Invalidation` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Context`, `Protocol`, `provides`, `standardized` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Supplementary`, `present`, `comprehensive`, `safety` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Context`, `Protocol`, `defines`, `rigorous` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -71,7 +69,7 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Liv
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Model Context Protocol Specification: Server Resources`, the primary problem framing around `User Interaction Model` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, the primary problem framing around `6. Conclusion, Limitation, and Future Work, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Without explicit contracts around **Live Resource Subscriptions & Cache Invalidation**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 

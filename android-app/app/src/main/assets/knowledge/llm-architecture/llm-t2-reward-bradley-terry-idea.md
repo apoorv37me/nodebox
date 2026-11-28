@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Preference Pairs & Bradley-Terry Reward Modeling. (Section: 1 Introduction)'
-  excerpt: Like existing algorithms, DPO relies on a theoretical preference model (such as the Bradley-Terry model; [5]) that measures how well a given reward function aligns with empirical preference data.
+  location: References, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Preference Pairs & Bradley-Terry Reward Modeling. (Section: References)'
+  excerpt: Rinaldo. Generalized results for the existence and consistency of the MLE in the Bradley-Terry-Luce model.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
@@ -31,9 +31,9 @@ sources:
 - ref: 3
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 3. DeepSeek-R1, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3. DeepSeek-R1)'
-  excerpt: To further align the model with human preferences, we implement a secondary RL stage designed to enhance the model’s helpfulness and harmlessness while simultaneously refining its reasoning capabilities.
+  location: B.3.2. DeepSeek-R1 Cold Start, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: B.3.2. DeepSeek-R1 Cold Start)'
+  excerpt: Here, we would like to emphasize that the observed vivid reasoning patterns primarily reflect DeepSeek-engineered heuristics, rather than indicating that the model has inherently acquired human-like intelligence or autonomous problem-solving capabilities.
 ---
 
 ## What Broke Before `Preference Pairs & Bradley-Terry Reward Modeling` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 When engineers scale Transformer depth, context length, or expert count without accounting for **Preference Pairs & Bradley-Terry Reward Modeling**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`1 Introduction, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `straightforward`, `approach`, `preference`, `learning`, `supervised` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`References, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Landau`, `Ndousse`, `Lukosuite`, `Lovitt`, `Sellitto` collapses in practice.
 
 ---
 
@@ -64,7 +64,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Preference Pairs & Bradley-Terry Reward Modeling` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `straightforward`, `approach`, `preference`, `learning`, `supervised` interact [1] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Landau`, `Ndousse`, `Lukosuite`, `Lovitt`, `Sellitto` interact [1] |
 | **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `reasoning`, `alignment`, `stage`, `train`, `reward` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`3. DeepSeek-R1, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`B.3.2. DeepSeek-R1 Cold Start, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

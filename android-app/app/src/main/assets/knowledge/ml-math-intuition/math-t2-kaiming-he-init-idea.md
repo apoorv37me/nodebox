@@ -29,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Numerical Stability. (Section: Comparisons with “ Xavier ” Initialization 7)'
   excerpt: In [7], the derived variance is adopted for uniform distributions, and the forward and backward cases are averaged.
 - ref: 3
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
-  excerpt: We note that normalized weight decay allowed us to use a constant parameter setting across short and long runs performed within AdamWR and SGDWR (SGDW with warm restarts).
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 2.1 ADAM’S UPDATE RULE, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2.1 ADAM’S UPDATE RULE)'
+  excerpt: As explained in section 2, Adam utilizes initialization bias correction terms. We will here derive the term for the second moment estimate; the derivation for the first moment estimate is completely analogous.
 ---
 
 ## What Broke Before `Variance-Preserving Initialization ($2/n_{\text{in}}$ vs $1/n_{\text{in}}$)` Existed?
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` (`B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2.1 ADAM’S UPDATE RULE, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

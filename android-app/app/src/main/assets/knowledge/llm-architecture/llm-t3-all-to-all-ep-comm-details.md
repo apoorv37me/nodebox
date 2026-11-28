@@ -22,28 +22,28 @@ sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
-  location: 3.1. Compute Clusters, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Node Expert Parallelism & DualPipe Overlap. (Section: 3.1. Compute Clusters)'
-  excerpt: More importantly, it overlaps the computation and communication phases across forward and backward processes, thereby addressing the challenge of heavy communication overhead introduced by cross-node expert parallelism.
+  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cross-Node Expert Parallelism & DualPipe Overlap. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
+  excerpt: This overlap also ensures that, as the model further scales up, as long as we maintain a constant computation-to-communication ratio, we can still employ fine-grained experts across nodes while achieving a near-zero all-to-all communication overhead.
 - ref: 2
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 3.1.3. Infrastructures, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: 3.1.3. Infrastructures)'
-  excerpt: Moreover, in order to further improve the training efficiency, we overlap the computation of shared experts with the expert parallel all-to-all communication.
+  location: 3.1.2. Hyper-Parameters, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Distributed Systems. (Section: 3.1.2. Hyper-Parameters)'
+  excerpt: We set the maximum sequence length to 4K, and train DeepSeek-V2 on 8.1T tokens. We leverage pipeline parallelism to deploy different layers of a model on different devices, and for each layer, the routed experts will be uniformly deployed on 8 devices ( _𝐷_ = 8).
 - ref: 3
-  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
-  url: https://arxiv.org/abs/2412.19437
-  location: 3.2.1. DualPipe and Computation-Communication Overlap, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.2.1. DualPipe and Computation-Communication Overlap)'
-  excerpt: To tackle this challenge, we design an innovative pipeline parallelism algorithm called DualPipe, which not only accelerates model training by effectively overlapping forward and backward computationcommunication phases, but also reduces the pipeline bubbles.
+  title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
+  url: https://arxiv.org/abs/2501.12948
+  location: B.1. RL Infrastructure, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: B.1. RL Infrastructure)'
+  excerpt: Additionally, we have integrated the DualPipe algorithm, utilized in DeepSeek-V3 training, to achieve efficient pipeline parallelism.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Distributed Systems` breaks when **Cross-Node Expert Parallelism & DualPipe Overlap** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.1. Compute Clusters, Page 1`), the core mechanism governs how state and sensitivity transform across `Distributed Systems` [1]:
+Grounded in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.2.1. DualPipe and Computation-Communication Overlap, Page 1`), the core mechanism governs how state and sensitivity transform across `Distributed Systems` [1]:
 
 $$\mathcal{J}_{\text{all-to-all}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -64,7 +64,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Cross-Node Expert Parallelism & DualPipe Overlap` processes concrete inputs involving `Computation`, `Communication`, `DISPATCH`, `COMBINE`, `Forward`:
+Let's walk through what happens on a single forward/execution pass when `Cross-Node Expert Parallelism & DualPipe Overlap` processes concrete inputs involving `employs`, `bidirectional`, `pipeline`, `scheduling`, `feeds`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Distributed Systems` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -88,10 +88,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Cross-Node Expert Parallelism & DualPipe Overlap** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Cross-Node Expert Parallelism & DualPipe Overlap** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

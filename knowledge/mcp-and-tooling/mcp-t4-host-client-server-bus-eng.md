@@ -5,62 +5,44 @@ topic: MCP & Tooling
 topic_slug: mcp-and-tooling
 depth_tier: 4
 depth_label: Engineering
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
-- mcp-t4-aci-linter-gated-edits-eng
-- mcp-t4-binary-blob-chunking-eng
-- mcp-t4-cancellation-notifications-eng
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
-- mcp-t4-composable-mcp-chains-eng
-- mcp-t4-confused-deputy-oauth-eng
-- mcp-t4-error-code-taxonomy-eng
-- mcp-t4-git-diff-mcp-inspector-eng
-- mcp-t4-jsonrpc-batching-concurrency-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
-- mcp-t4-multi-server-namespacing-eng
-- mcp-t4-ping-liveness-heartbeats-eng
-- mcp-t4-rate-limiting-local-apis-eng
 - mcp-t4-resource-subscriptions-eng
-- mcp-t4-sampling-nested-llm-eng
-- mcp-t4-schema-hallucination-modes-eng
-- mcp-t4-schema-strict-additionalprops-eng
-- mcp-t4-search-before-read-pattern-eng
-- mcp-t4-secret-env-scoping-eng
 - mcp-t4-stdio-transport-framing-eng
-- mcp-t4-structured-logging-eng
 - mcp-t4-tool-error-self-repair-eng
-- mcp-t4-tool-poisoning-descriptions-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: Resumability and Redelivery
+  note: 'Primary evidence grounding the core mechanism and problem bounds of MCP Host-Client-Server Topology & M×N Problem. (Section: Resumability and Redelivery)'
+  excerpt: An MCP “session” consists of logically related interactions between a client and a server, beginning with the initialization phase.
+- ref: 2
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
   location: Host
-  note: 'Primary evidence grounding the core mechanism and problem bounds of MCP Host-Client-Server Topology & M×N Problem. (Section: Host)'
+  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: Host)'
   excerpt: The Model Context Protocol (MCP) follows a client-host-server architecture where each host can run multiple client instances.
-- ref: 2
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: User Interaction Model
-  note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: User Interaction Model)'
-  excerpt: The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information.
 - ref: 3
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Initialization)'
-  excerpt: The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
+  location: stdio
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: stdio)'
+  excerpt: During the operation phase, the client and server exchange messages according to the negotiated capabilities.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **MCP Host-Client-Server Topology & M×N Problem** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Architecture & Design Principles` (`Host`), moving `MCP Host-Client-Server Topology & M×N Problem` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Resumability and Redelivery`), moving `MCP Host-Client-Server Topology & M×N Problem` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Over `stdio`, writing `print()` debug logs to `stdout` corrupts the newline-delimited JSON-RPC frame stream immediately; local MCP servers must bind all human/diagnostic logging strictly to `stderr` or `notifications/message`.
 
@@ -91,7 +73,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Context`, `Protocol`, `follows`, `client-host-server`, `architecture` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `client`, `remain`, `connected`, `multiple`, `streams` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -109,7 +91,7 @@ When deploying or modifying **MCP Host-Client-Server Topology & M×N Problem** a
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Architecture & Design Principles` [1], `Model Context Protocol Specification: Server Resources` [2], and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1], `Model Context Protocol Specification: Architecture & Design Principles` [2], and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Protocol Architecture` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -119,7 +101,7 @@ No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **MCP Host-Client-Server Topology & M×N Problem** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Architecture & Design Principles` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -129,4 +111,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `MCP Host-Client-Server Topology & M×N Problem` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Architecture & Design Principles` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1].

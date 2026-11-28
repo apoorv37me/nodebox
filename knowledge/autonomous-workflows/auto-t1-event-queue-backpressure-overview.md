@@ -16,9 +16,9 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Webhook Queues, Coalescing & Debouncing Burst Messages. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 2.1. Main context ( prompt tokens ), Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Webhook Queues, Coalescing & Debouncing Burst Messages. (Section: 2.1. Main context ( prompt tokens ))'
+  excerpt: The queue manager writes both the incoming message and the generated LLM output to recall storage (the MemGPT message database).
 - ref: 2
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
@@ -26,11 +26,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Event-Driven Systems. (Section: 4.1 Memory and Retrieval)'
   excerpt: The most basic element of the memory stream is an _observation_ , which is an event directly perceived by an agent.
 - ref: 3
-  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
-  url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: Resumability and Redelivery
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Resumability and Redelivery)'
+  excerpt: In other words, these event IDs should be assigned by servers on a *per-stream*basis, to act as a cursor within that particular stream.
 ---
 
 ## Why This Piece Exists on the Map
@@ -57,7 +57,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Event-Driven Systems` | What Arrives | What `Webhook Queues, Coalescing & Debouncing Burst Messages` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `combined`, `memory-hierarchy`, `functions`, `event-based` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Working`, `context`, `fixed-size`, `write` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `Creating`, `generative`, `agents`, `simulate` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -67,11 +67,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Web
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `1. Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, the primary problem framing around `2.1. Main context ( prompt tokens ), Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *Relying on polite system-prompt sentences instead of deterministic **Webhook Queues, Coalescing & Debouncing Burst Messages** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **Autonomous Workflows**—referenced across `Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)` [2] and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -79,7 +79,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

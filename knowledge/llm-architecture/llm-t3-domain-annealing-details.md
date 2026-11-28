@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Data Mixing Ratios & Mid-Training Context Annealing. (Section: 4. Regularize)'
   excerpt: Do not get over-excited about unsupervised pretraining.
 - ref: 2
-  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
-  url: https://arxiv.org/abs/2203.15556
-  location: References, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: References)'
-  excerpt: Yoon. In-datacenter performance analysis of a tensor processing unit.
+  title: 'The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)'
+  url: https://arxiv.org/abs/2406.17557
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Pretraining Data Cleaning. (Section: 1 Introduction)'
+  excerpt: Ultimately, the curation choices made when developing a pretraining dataset can have a huge impact on the downstream capabilities and performance of an LLM.
 - ref: 3
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
   url: https://arxiv.org/abs/2405.04434
-  location: 2.2.4. Token-Dropping Strategy, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.2.4. Token-Dropping Strategy)'
-  excerpt: We enrich our pre-training corpus with high-quality data from various sources, and meanwhile improve the quality-based filtering algorithm.
+  location: Contents, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Contents)'
+  excerpt: . . . . .|. .<br>10| |||2.2.4|Token-Dropping Strategy . . . . . . . . . . . . . . . . . . . . . . . . . .|. .<br>11| |**3**|**Pre-**|**Trainin**|**g**|**11**| ||3.1|Experi|mental Setups . . . . . . . . . . . . . . . . .
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -85,7 +85,7 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Penedo et al., 2024)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
 2. **Coupling Between Adjacent Stages:** Modifying **Data Mixing Ratios & Mid-Training Context Annealing** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].

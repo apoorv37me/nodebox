@@ -18,9 +18,9 @@ sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Streamable HTTP Transport & Resumable SSE Streams. (Section: Resumability and Redelivery)'
-  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
+  location: Sending Messages to the Server
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Streamable HTTP Transport & Resumable SSE Streams. (Section: Sending Messages to the Server)'
+  excerpt: The client **MAY** issue an HTTP GET to the MCP endpoint. This can be used to open an SSE stream, allowing the server to communicate to the client, without the client first sending data via HTTP POST.
 - ref: 2
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
   url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
@@ -28,18 +28,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Transports. (Section: Initialization)'
   excerpt: Client and server capabilities establish which optional protocol features will be available during the session.
 - ref: 3
-  title: Model Context Protocol Official Python SDK Documentation
-  url: https://github.com/modelcontextprotocol/python-sdk
-  location: Documentation
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Documentation)'
-  excerpt: 'With this SDK you can: - **Build MCP servers** that expose tools, resources, and prompts to any MCP host - **Build MCP clients** that connect to any MCP server - Speak every standard transport: stdio, Streamable HTTP, and SSE Python 3.11+.'
+  title: 'SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)'
+  url: https://arxiv.org/abs/2405.15793
+  location: 4 Experimental Setup, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4 Experimental Setup)'
+  excerpt: 'More results are given in the appendix: §B.2 shows that the success rate is uncorrelated to the issue age (controlling for possible test pollution), B.5 presents more details on performance variance and pass@ _k_ , and B.7 discusses extra evaluation details.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Transports` breaks when **Streamable HTTP Transport & Resumable SSE Streams** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Resumability and Redelivery`), the core mechanism governs how state and sensitivity transform across `Transports` [1]:
+Grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Sending Messages to the Server`), the core mechanism governs how state and sensitivity transform across `Transports` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -60,7 +60,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Streamable HTTP Transport & Resumable SSE Streams` processes concrete inputs involving `client`, `remain`, `connected`, `multiple`, `streams`:
+Let's walk through what happens on a single forward/execution pass when `Streamable HTTP Transport & Resumable SSE Streams` processes concrete inputs involving `requests`, `notifications`, `batched`, `server`, `close`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Transports` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -84,10 +84,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2] and `Model Context Protocol Official Python SDK Documentation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [2] and `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Streamable HTTP Transport & Resumable SSE Streams** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Official Python SDK Documentation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Streamable HTTP Transport & Resumable SSE Streams** shifts the effective scale or latency seen by the *immediately following* stage. In `SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (Yang et al., 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

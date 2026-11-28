@@ -14,10 +14,8 @@ prerequisites:
 - math-t2-weight-tying-transposes-idea
 leads_to:
 - math-t2-adamw-decoupled-decay-idea
-- math-t2-perplexity-branching-factor-idea
 - math-t3-adam-bias-correction-details
 - math-t3-adamw-decoupled-decay-details
-- math-t3-perplexity-branching-factor-details
 cross_topic_links: []
 sources:
 - ref: 1
@@ -29,14 +27,14 @@ sources:
 - ref: 2
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
-  location: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMETERS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4.2 DECOUPLING THE WEIGHT DECAY AND INITIAL LEARNING RATE PARAMET)'
-  excerpt: SGD with momentum. While the previous experiment suggested that the basin of optimal hyperparameters of AdamW is broader and deeper than the one of Adam, we next investigated the results for much longer runs of 1800 epochs to compare the generalization capabilities of AdamW and Adam.
+  location: 4 EXPERIMENTAL VALIDATION, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 4 EXPERIMENTAL VALIDATION)'
+  excerpt: The proposed SGDW and AdamW (right column) have a more separable hyperparameter space. schedule, and a cosine annealing schedule (Loshchilov & Hutter, 2016).
 - ref: 3
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 1 INTRODUCTION, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 1 INTRODUCTION)'
+  location: 2 ALGORITHM, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 ALGORITHM)'
   excerpt: Section 3 explains our initialization bias correction technique, and section 4 provides a theoretical analysis of Adam’s convergence in online convex programming.
 ---
 
@@ -69,7 +67,7 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 | Design Force | Naive / Ad-Hoc Patch | How `Why Adam Divides by $(1 - \beta^t)$ in Early Steps` Resolves It |
 | :--- | :--- | :--- |
 | **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Though`, `shows`, `marginal`, `improvement`, `momentum` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `regularization`, `bottom`, `hyperparameter`, `settings`, `performed` so cost stays predictable [2] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `EVALUATING`, `DECOUPLED`, `WEIGHT`, `DECAY`, `DIFFERENT` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -82,7 +80,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`1 INTRODUCTION, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`2 ALGORITHM, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 

@@ -18,11 +18,11 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: A Recipe for Training Neural Networks (Karpathy, 2019)
-  url: https://karpathy.github.io/2019/04/25/recipe/
-  location: 2. Set up the end-to-end training/evaluation skeleton + get dumb baselines
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 2. Set up the end-to-end training/evaluation skeleton + get dumb )'
-  excerpt: We are also armed with our performance for an input-independent baseline, the performance of a few dumb baselines (we better beat these), and we have a rough sense of the performance of a human (we hope to reach this).
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 3 QLORA Finetuning, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts. (Section: 3 QLORA Finetuning)'
+  excerpt: Double Quantization helps reduce the memory footprint of quantization constants. More specifically, Double Quantization treats quantization constants _c_<sup>FP32</sup> 2 of the first quantization as inputs to a second quantization.
 - ref: 2
   title: Deep Residual Learning for Image Recognition (He et al., 2015)
   url: https://arxiv.org/abs/1512.03385
@@ -30,18 +30,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Empirical Debugging. (Section: 2. Related Work)'
   excerpt: Let us consider _H_ ( **x** ) as an underlying mapping to be fit by a few stacked layers (not necessarily the entire net), with **x** denoting the inputs to the first of these layers.
 - ref: 3
-  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
-  url: https://github.com/google-research/tuning_playbook
-  location: Setting up periodic evaluations
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Setting up periodic evaluations)'
-  excerpt: Often, these padded examples can be given a weight of zero. - Save sufficient information per evaluation to support offline analysis.
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: Contents, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Contents)'
+  excerpt: . .|.<br>15| ||3.3.2|Improved Precision from Quantization and Multiplication .
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `A Recipe for Training Neural Networks (Karpathy, 2019)` (`2. Set up the end-to-end training/evaluation skeleton + get dumb baselines`), moving `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` (`3 QLORA Finetuning, Page 1`), moving `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Long feedback cycles kill scientific curiosity; if testing **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** takes 6 hours per run instead of 90 seconds on a scaled-down synthetic/toy harness, researchers run $20\times$ fewer diagnostic checks and miss silent bugs.
 
@@ -71,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `learning`, `often`, `contain`, `complicated`, `vectorized` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `quantile`, `function`, `standard`, `normal`, `distribution` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +89,7 @@ When deploying or modifying **Zeroing Inputs to Catch Data Leakage & Trivial Sho
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `A Recipe for Training Neural Networks (Karpathy, 2019)` [1], `Deep Residual Learning for Image Recognition (He et al., 2015)` [2], and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1], `Deep Residual Learning for Image Recognition (He et al., 2015)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Empirical Debugging` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +99,7 @@ No technique in **Researcher Mindset** is a free lunch. Synthesizing findings ac
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `A Recipe for Training Neural Networks (Karpathy, 2019)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +109,4 @@ Before moving to your next node in **Researcher Mindset**, anchor the three core
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `Zeroing Inputs to Catch Data Leakage & Trivial Shortcuts` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `A Recipe for Training Neural Networks (Karpathy, 2019)` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [1].

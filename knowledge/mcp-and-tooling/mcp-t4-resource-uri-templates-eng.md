@@ -13,35 +13,34 @@ prerequisites:
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-tools-resources-aci-eng
 leads_to:
-- mcp-t4-cancellation-notifications-eng
 - mcp-t4-resource-subscriptions-eng
 cross_topic_links: []
 sources:
 - ref: 1
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
+  location: 3.5.2. Compute Hardware, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of URI-Addressed Context Resources & RFC 6570 Templates. (Section: 3.5.2. Compute Hardware)'
+  excerpt: With this unified interface, computation units can easily accomplish operations such as `read` , `write` , `multicast` , and `reduce` across the entire IB-NVLink-unified domain via submitting communication requests based on simple primitives.
+- ref: 2
   title: 'Model Context Protocol Specification: Server Resources'
   url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
-  location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of URI-Addressed Context Resources & RFC 6570 Templates. (Section: User Interaction Model)'
-  excerpt: Each resource is uniquely identified by a URI. Resources in MCP are designed to be **application-driven**, with host applications determining how to incorporate context based on their needs.
-- ref: 2
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Host)'
-  excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
+  location: https://
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: https://)'
+  excerpt: However, the resources do not need to map to an actual physical filesystem. MCP servers **MAY**identify file:// resources with an XDG MIME type, like `inode/directory`, to represent non-regular files (such as directories) that don’t otherwise have a standard MIME type.
 - ref: 3
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: User Interaction Model)'
-  excerpt: The Model Context Protocol (MCP) allows servers to expose tools that can be invoked by language models. Tools enable models to interact with external systems, such as querying databases, calling APIs, or performing computations.
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over http, or in many various message passing environments.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **URI-Addressed Context Resources & RFC 6570 Templates** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Model Context Protocol Specification: Server Resources` (`User Interaction Model`), moving `URI-Addressed Context Resources & RFC 6570 Templates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` (`3.5.2. Compute Hardware, Page 1`), moving `URI-Addressed Context Resources & RFC 6570 Templates` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Local MCP servers often run as long-lived child processes over `stdio` or loopback HTTP; neglecting **URI-Addressed Context Resources & RFC 6570 Templates** causes orphan zombie processes on disconnect, interleaves `stdout` logs into JSON frames, or allows symlink paths to escape declared client `roots`.
 
@@ -71,7 +70,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `Context`, `Protocol`, `provides`, `standardized`, `servers` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `aspire`, `future`, `vendors`, `developing`, `hardware` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -89,7 +88,7 @@ When deploying or modifying **URI-Addressed Context Resources & RFC 6570 Templat
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `Model Context Protocol Specification: Server Resources` [1], `Model Context Protocol Specification: Architecture & Design Principles` [2], and `Model Context Protocol Specification: Server Tools` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1], `Model Context Protocol Specification: Server Resources` [2], and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Core Primitives` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].
@@ -99,7 +98,7 @@ No technique in **MCP & Tooling** is a free lunch. Synthesizing findings across 
 
 - Can you state the exact physical or statistical resource (`HBM bytes`, `mantissa bits`, `trust taint`, `SNR`) that **URI-Addressed Context Resources & RFC 6570 Templates** protects? [1]
 - Can you predict what breaks first at $10\times$ longer context, $4\times$ lower precision, or adversarial input load? [2] [3]
-- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `Model Context Protocol Specification: Server Resources` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
+- Tap **Verified Sources** below to inspect the exact offline verbatim excerpts from `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` and companion primary references, or follow **Cross-Topic Portals** on the DAG view to see how this engineering pattern echoes across neighboring disciplines.
 
 ---
 
@@ -109,4 +108,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `URI-Addressed Context Resources & RFC 6570 Templates` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Resources` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [1].

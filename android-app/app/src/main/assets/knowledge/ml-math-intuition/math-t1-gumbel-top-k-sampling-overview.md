@@ -20,7 +20,7 @@ sources:
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.6 Exercises
   note: 'Primary evidence grounding the core mechanism and problem bounds of Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling. (Section: 37.1.6 Exercises)'
-  excerpt: For one example with logits $\mathbf{z}$ and $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$, the gradient of $\textrm{CE}(\mathbf{p}^\epsilon, \mathbf{q})$ with respect to $z_j$ is $q_j - p^\epsilon_j$.
+  excerpt: (2015) state in their Section 2.1 that, at high temperature, distillation reduces to matching zero-mean logits by squared error.
 - ref: 2
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
@@ -28,11 +28,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 6.2 Can DPO scale to real preference datasets?)'
   excerpt: Moreover, we find DPO to be much more robust to the sampling temperature than PPO, the performance of which can degrade to that of the base GPT-J model at high temperatures.
 - ref: 3
-  title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
-  url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.6 Exercises
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 37.1.6 Exercises)'
-  excerpt: (2015) state in their Section 2.1 that, at high temperature, distillation reduces to matching zero-mean logits by squared error.
+  title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
+  url: https://arxiv.org/abs/1412.6980
+  location: 10 APPENDIX, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 10 APPENDIX)'
+  excerpt: <!-- Start of picture text --> T m 2 t,i = T − 1 m 2 t,i + 1 − β 2 T ( T k =1 (1 − β 1) β 1 T −k gk,i ) 2<br> <br>t =1 tv t,i t =1 tv t,i (1 − β 1 T )2 T T j =1 (1 − β 2) β 2 T −j gj,i 2<br>T − 1 m 2 t,i 1 − β 2 T T T
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,7 +59,7 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Probability & Gradients` | What Arrives | What `Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `example`, `logits`, `mathbf`, `mathrm` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Explain`, `observation`, `Distillation`, `temperature` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
 | **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `summarization`, `automatic`, `evaluation`, `metrics` [3] | Silent drift accumulates with no clear diagnostic trail |
 
@@ -73,7 +73,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `Dive
 
 > *Treating **Temperature, Top-$p$ Nucleus & Gumbel-Max Sampling** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **ML Math Intuition**—referenced across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -81,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

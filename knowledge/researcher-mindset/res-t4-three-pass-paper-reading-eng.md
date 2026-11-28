@@ -10,26 +10,11 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t4-analytic-zero-step-loss-eng
-- res-t4-backward-from-bottleneck-eng
-- res-t4-batch-size-lr-coupling-eng
-- res-t4-checkpoint-divergence-restarts-eng
-- res-t4-cherry-picked-qualitative-eng
-- res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng
-- res-t4-distribution-shift-slices-eng
-- res-t4-eval-train-mode-bugs-eng
-- res-t4-floating-point-determinism-eng
-- res-t4-hyperparameter-transfer-checks-eng
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
-- res-t4-paper-reimplementation-traps-eng
-- res-t4-quasi-random-search-bounds-eng
-- res-t4-question-driven-reading-eng
 - res-t4-reproducing-minimal-core-eng
-- res-t4-sanity-checking-loss-reduction-eng
-- res-t4-sanity-checking-masks-eng
-- res-t4-scaling-small-to-large-eng
 - res-t4-silent-bugs-in-ml-eng
 - res-t4-single-example-memorization-eng
 - res-t4-toy-problems-and-ablations-eng
@@ -40,9 +25,9 @@ sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
   url: https://arxiv.org/abs/2205.14135
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Papers Strategically & Backwards from Failure Modes. (Section: 1 Introduction)'
-  excerpt: However, common Python interfaces to deep learning such as PyTorch and Tensorflow do not allow fine-grained control of memory access.
+  location: '3.2 Analysis: IO Complexity of FlashAttention, Page 1'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Reading Papers Strategically & Backwards from Failure Modes. (Section: 3.2 Analysis: IO Complexity of FlashAttention)'
+  excerpt: As block size increases, the number of HBM accesses decreases (as we make fewer passes over the input), and runtime decreases.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -50,18 +35,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Literature & Critical Reading. (Section: 3.3.3. Low-Precision Storage and Communication)'
   excerpt: These activations are also stored in FP8 with our fine-grained quantization method, striking a balance between memory efficiency and computational accuracy.
 - ref: 3
-  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
-  url: https://arxiv.org/abs/1807.03341
-  location: 3.4 Misuse of Language, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.4 Misuse of Language)'
-  excerpt: 'We identify three common avenues of language misuse in machine learning: suggestive definitions, overloaded terminology, and suitcase words.'
+  title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
+  url: https://arxiv.org/abs/2310.08560
+  location: 1. Introduction, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
+  excerpt: In addition, function calls can be leveraged to manage control flow between context management, response generation, and user interactions.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Reading Papers Strategically & Backwards from Failure Modes** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`1 Introduction, Page 1`), moving `Reading Papers Strategically & Backwards from Failure Modes` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`3.2 Analysis: IO Complexity of FlashAttention, Page 1`), moving `Reading Papers Strategically & Backwards from Failure Modes` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Published GitHub repositories frequently contain undocumented tricks (`logit_scale` clamps, custom data filters, gradient clipping) absent from the paper's equations; Pass 3 always diffs the forward/loss code path directly.
 
@@ -98,7 +83,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `argue`, `missing`, `principle`, `making`, `attention` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `Proposition`, `sequence`, `length`, `dimension`, `exist` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -116,7 +101,7 @@ When deploying or modifying **Reading Papers Strategically & Backwards from Fail
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **Researcher Mindset** is a free lunch. Synthesizing findings across `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Literature & Critical Reading` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

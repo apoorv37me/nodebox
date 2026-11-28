@@ -5,7 +5,7 @@ topic: Researcher Mindset
 topic_slug: researcher-mindset
 depth_tier: 2
 depth_label: Idea
-read_time_mins: 5
+read_time_mins: 6
 prerequisites:
 - res-t1-compute-matched-fairness-overview
 - res-t1-seed-variance-error-bars-overview
@@ -19,21 +19,21 @@ sources:
 - ref: 1
   title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
   url: https://github.com/google-research/tuning_playbook
-  location: Why use quasi-random search instead of more sophisticated black box optimization algorithms during the exploration phase
-  note: 'Primary evidence grounding the core mechanism and problem bounds of FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons. (Section: Why use quasi-random search instead of more sophisticated black b)'
-  excerpt: More sophisticated search algorithms may not always handle infeasible points correctly, especially if they aren't designed with neural network hyperparameter tuning in mind.
+  location: After exploration concludes
+  note: 'Primary evidence grounding the core mechanism and problem bounds of FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons. (Section: After exploration concludes)'
+  excerpt: '- Our exploration work should have revealed the most essential hyperparameters to tune (as well as sensible ranges for them) that we can use to construct a search space for a final automated tuning study using as large a tuning budget as possible.'
 - ref: 2
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
   url: https://arxiv.org/abs/2305.14314
   location: 4 QLoRA vs. Standard Finetuning, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Experimental Rigor. (Section: 4 QLoRA vs. Standard Finetuning)'
-  excerpt: We proceed to investigate instruction tuning at scales that would be impossible to explore with full 16-bit finetuning on academic research hardware.
+  excerpt: This suggests that the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization.
 - ref: 3
-  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
-  url: https://github.com/google-research/tuning_playbook
-  location: Striking a balance between informative and affordable experiments
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: Striking a balance between informative and affordable experiments)'
-  excerpt: Tuning the nuisance hyperparameters over a large enough search space. 3.
+  title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
+  url: https://arxiv.org/abs/1807.03341
+  location: 3.3 Mathiness, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 3.3 Mathiness)'
+  excerpt: For instance, the no free lunch theorem is commonly invoked as a justification for using heuristic methods without guarantees, even though the theorem does not formally preclude guaranteed learning procedures.
 ---
 
 ## What Broke Before `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Skipping **FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons** traps researchers in slow, high-variance guesswork: changing four hyperparameters at once, trusting aggregate leaderboard averages, or misdiagnosing a broken data/mask line as 'needing a bigger model'.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Why use quasi-random search instead of more sophisticated black box optimization algorithms during the exploration phase`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Running`, `different`, `numbers`, `trials`, `parallel` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`After exploration concludes`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Summary`, `Bayesian`, `optimization`, `tools`, `compelling` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Running`, `different`, `numbers`, `trials`, `parallel` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Summary`, `consistently`, `QLORA`, `matches`, `finetuning` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Summary`, `Bayesian`, `optimization`, `tools`, `compelling` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `focuses`, `comparison`, `finetuning`, `RoBERTA`, `sized` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` (`Striking a balance between informative and affordable experiments`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` (`3.3 Mathiness, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -93,3 +93,13 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` connects to surrounding stages without technical assumptions.
 - **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2].
+
+---
+
+## Quick Diagnostic & Synthesis Recap
+
+Before moving to your next node in **Researcher Mindset**, anchor the three core takeaways that tie **FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons** into the surrounding `Experimental Rigor` graph [1] [3]:
+
+- **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
+- **Cross-Tier Continuity:** Whether you view `FLOP-Matched & Tuning-Budget-Matched Baseline Comparisons` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [1].

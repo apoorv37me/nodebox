@@ -5,7 +5,7 @@ topic: LLM Architecture
 topic_slug: llm-architecture
 depth_tier: 4
 depth_label: Engineering
-read_time_mins: 6
+read_time_mins: 5
 prerequisites:
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-inference-aware-overtraining-details
@@ -26,15 +26,15 @@ sources:
 - ref: 2
   title: Scaling Laws for Neural Language Models (Kaplan et al., 2020)
   url: https://arxiv.org/abs/2001.08361
-  location: Scaling Laws for Neural Language Models, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: Scaling Laws for Neural Language Models)'
-  excerpt: Larger models are significantly more sampleefficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence.
+  location: 1.2 Summary of Scaling Laws, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Scaling Laws. (Section: 1.2 Summary of Scaling Laws)'
+  excerpt: We conjecture that this functional form may also parameterize the trained log-likelihood for other generative modeling tasks.
 - ref: 3
-  title: Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)
-  url: https://arxiv.org/abs/2203.15556
+  title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
+  url: https://arxiv.org/abs/2412.19437
   location: 1. Introduction, Page 1
   note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 1. Introduction)'
-  excerpt: The energy cost of a large language model is amortized through its usage for inference an fine-tuning. The benefits of a more optimally trained smaller model, therefore, extend beyond the immediate benefits of its improved performance.
+  excerpt: '- At an economical cost of only 2.664M H800 GPU hours, we complete the pre-training of DeepSeek-V3 on 14.8T tokens, producing the currently strongest open-source base model.'
 ---
 
 ## From Clean Equations to Production Reality
@@ -94,7 +94,7 @@ When deploying or modifying **Inference-Amortized Overtraining Beyond Chinchilla
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)` [1], `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Scaling Laws` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

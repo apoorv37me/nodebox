@@ -21,13 +21,13 @@ sources:
   url: https://arxiv.org/abs/1412.6980
   location: 10 APPENDIX, Page 1
   note: 'Primary evidence grounding the core mechanism and problem bounds of Convexity, Jensen''s Inequality & Lower-Bound Intuition. (Section: 10 APPENDIX)'
-  excerpt: We apply Lemma 10.4 to the above inequality and derive the regret bound by summing across all the dimensions for _i ∈_ 1 _, ..., d_ in the upper bound of _ft_ ( _θt_ ) _− ft_ ( _θ_<sup>_∗_</sup> ) and the sequence of
+  excerpt: '<!-- Start of picture text --> ∥g 1: T,i∥ 2 2 − g T,i 2 ≤∥g 1: T,i∥ 2 − gT 2 ,i<br>2 ∥g 1: T,i∥ 2<br>≤∥g 1: T,i∥ 2 − gT 2 ,i<br>2 TG 2 ∞<br><!-- End of picture text --> <!-- Start of picture text --> ∥g 1: T,i∥ 2 2 − g'
 - ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.2.2 Gibbs’ Inequality
-  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.2.2 Gibbs’ Inequality)'
-  excerpt: 'We need Jensen’s inequality for just one function, the logarithm, which is strictly concave: the logarithm of an average is at least the average of the logarithms.'
+  location: 37.1.1.4 Maximum Entropy on a Finite Set
+  note: 'Complementary formulation detailing structural trade-offs within Probability & Gradients. (Section: 37.1.1.4 Maximum Entropy on a Finite Set)'
+  excerpt: \tag{37.1.3} $$ The quantity inside the expectation is $\log p(x) - \log q(x) = (-\log q(x)) - (-\log p(x))$, which is the surprisal of the believer in $Q$ minus the surprisal of the believer in $P$.
 - ref: 3
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Treating **Convexity, Jensen's Inequality & Lower-Bound Intuition** as dry symbol-pushing hides the geometric failure mode: poorly scaled coordinates, asymmetric divergences, or finite-mantissa rounding quietly distort gradients until optimizationzigzags or collapses into `NaN`s.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`10 APPENDIX, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `apply`, `Lemma`, `above`, `inequality`, `derive` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`10 APPENDIX, Page 1`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `Start`, `picture`, `Rearrange`, `inequality`, `substitute` collapses in practice.
 
 ---
 
@@ -64,8 +64,8 @@ Why did researchers pick *this* exact structure instead of a dozen plausible alt
 
 | Design Force | Naive / Ad-Hoc Patch | How `Convexity, Jensen's Inequality & Lower-Bound Intuition` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `apply`, `Lemma`, `above`, `inequality`, `derive` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `words`, `averaging`, `applying`, `yields`, `larger` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `Start`, `picture`, `Rearrange`, `inequality`, `substitute` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `Notice`, `curve`, `concave`, `chord`, `joining` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---

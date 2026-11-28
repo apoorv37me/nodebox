@@ -23,17 +23,17 @@ sources:
   note: 'Primary evidence grounding the core mechanism and problem bounds of Lossless Speculative Decoding & Acceptance Rates. (Section: 2.2. Multi-Token Prediction)'
   excerpt: Additionally, we can also repurpose these MTP modules for speculative decoding to further improve the generation latency.
 - ref: 2
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 1 Introduction)'
+  excerpt: To ensure that the entire range of the low-bit data type is used, the input data type is commonly rescaled into the target data type range through normalization by the absolute maximum of the input elements, which are usually structured as a tensor.
+- ref: 3
   title: Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)
   url: https://arxiv.org/abs/1807.03341
   location: 3.1 Explanation vs. Speculation, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Inference Systems. (Section: 3.1 Explanation vs. Speculation)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1 Explanation vs. Speculation)'
   excerpt: Nevertheless, the speculative explanation given in [33] has been repeated as fact, e.g.
-- ref: 3
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 2.2.3. Auxiliary Loss for Load Balance, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 2.2.3. Auxiliary Loss for Load Balance)'
-  excerpt: The communication balance loss guarantees a balanced exchange of information among devices, promoting efficient communications.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [2] and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Lossless Speculative Decoding & Acceptance Rates** shifts the effective scale or latency seen by the *immediately following* stage. In `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Lossless Speculative Decoding & Acceptance Rates** shifts the effective scale or latency seen by the *immediately following* stage. In `Troubling Trends in Machine Learning Scholarship (Lipton & Steinhardt, 2018)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

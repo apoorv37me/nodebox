@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Calibration Drift & Post-Training Entropy Collapse. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: Consider a single example whose logits start at zero, updated by gradient descent with step size $1$. The gradient of the cross-entropy with respect to the logits is $\mathbf{q} - \mathbf{p}^\epsilon$.
+  location: 37.1.4.1 Differential Entropy
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Calibration Drift & Post-Training Entropy Collapse. (Section: 37.1.4.1 Differential Entropy)'
+  excerpt: The KL divergence is therefore invariant to invertible reparameterizations.
 - ref: 2
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
@@ -29,18 +29,18 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 1 Introduction)'
   excerpt: Given a dataset of human preferences over model responses, DPO can therefore optimize a policy using a simple binary cross entropy objective, producing the optimal policy to an implicit reward function fit to the preference data.
 - ref: 3
-  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
-  url: https://arxiv.org/abs/2305.14314
-  location: 7 Related Work, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 7 Related Work)'
-  excerpt: In our work, we show that LoRA adapters are able to reach full 16-bit finetuning performance. We leave it to future work to explore the tradeoffs of other PEFT approaches.
+  title: 'Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy'
+  url: https://cs231n.github.io/linear-classify/
+  location: Softmax classifier
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Softmax classifier)'
+  excerpt: In other words, the cross-entropy objective *wants* the predicted distribution to have all of its mass on the correct answer.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Alignment & RL` breaks when **Calibration Drift & Post-Training Entropy Collapse** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.3 Label Smoothing`), the core mechanism governs how state and sensitivity transform across `Alignment & RL` [1]:
+Grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.4.1 Differential Entropy`), the core mechanism governs how state and sensitivity transform across `Alignment & RL` [1]:
 
 $$\mathcal{J}_{\text{alignment-}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Calibration Drift & Post-Training Entropy Collapse` processes concrete inputs involving `target`, `class`, `receives`, `probability`, `epsilon`:
+Let's walk through what happens on a single forward/execution pass when `Calibration Drift & Post-Training Entropy Collapse` processes concrete inputs involving `divergence`, `invariant`, `invertible`, `reparameterizations`, `cross-entropy`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Alignment & RL` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -85,10 +85,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Calibration Drift & Post-Training Entropy Collapse** shifts the effective scale or latency seen by the *immediately following* stage. In `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Calibration Drift & Post-Training Entropy Collapse** shifts the effective scale or latency seen by the *immediately following* stage. In `Stanford CS231n Notes: Linear Classification, Hinge & Softmax Cross-Entropy`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

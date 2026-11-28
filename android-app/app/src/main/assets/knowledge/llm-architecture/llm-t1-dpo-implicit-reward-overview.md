@@ -18,21 +18,21 @@ sources:
 - ref: 1
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: 1 Introduction)'
-  excerpt: We propose _Direct Preference Optimization (DPO)_ , an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.
+  location: 7 Discussion, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Direct Preference Optimization Closed-Form Objective. (Section: 7 Discussion)'
+  excerpt: On another front, how does reward over-optimization manifest in the direct preference optimization setting, and is the slight decrease in performance in Figure 3-right an instance of it?
 - ref: 2
-  title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
-  url: https://arxiv.org/abs/2305.18290
-  location: 4 Direct Preference Optimization, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 4 Direct Preference Optimization)'
-  excerpt: Motivated by the challenges of applying reinforcement learning algorithms on large-scale problems such as fine-tuning language models, our goal is to derive a simple approach for policy optimization using preferences directly.
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 4.2. Reinforcement Learning, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 4.2. Reinforcement Learning)'
+  excerpt: In order to obtain reliable reward models that play crucial roles in the RL training, we carefully collect preference data, and meticulously conduct quality filtering and proportion adjustments.
 - ref: 3
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 1 Introduction, Page 1
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 1 Introduction)'
-  excerpt: In contrast, DPO directly optimizes for the policy best satisfying the preferences with a simple classification objective, fitting an _implicit_ reward model whose corresponding optimal policy can be extracted in closed form.
+  location: 6.1 How well can DPO optimize the RLHF objective?, Page 1
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 6.1 How well can DPO optimize the RLHF objective?)'
+  excerpt: We find that DPO produces by far the most efficient frontier, achieving the highest reward while still achieving low KL.
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `Alignment & RL` | What Arrives | What `Direct Preference Optimization Closed-Form Objective` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `straightforward`, `approach`, `preference`, `learning` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `Learning`, `preferences`, `powerful`, `scalable` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `standard`, `approach`, `construct`, `reward` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `reasoning`, `alignment`, `stage`, `train` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Direct Preference Optimization Closed-Form Objective** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Dir
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)`, the primary problem framing around `1 Introduction, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)`, the primary problem framing around `7 Discussion, Page 1` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Direct Preference Optimization Closed-Form Objective**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [2] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2] and `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 

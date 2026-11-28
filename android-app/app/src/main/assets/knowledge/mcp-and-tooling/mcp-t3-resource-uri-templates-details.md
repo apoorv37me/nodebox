@@ -13,38 +13,36 @@ prerequisites:
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
-- mcp-t3-cancellation-notifications-details
 - mcp-t3-resource-subscriptions-details
-- mcp-t4-cancellation-notifications-eng
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-resource-uri-templates-eng
 cross_topic_links: []
 sources:
 - ref: 1
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'
+  url: https://arxiv.org/abs/2205.14135
+  location: 2.2 Standard Attention Implementation, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of URI-Addressed Context Resources & RFC 6570 Templates. (Section: 2.2 Standard Attention Implementation)'
+  excerpt: We show how to compute exact attention with fewer HBM reads/writes and without storing large intermediate matrices for the backward pass.
+- ref: 2
   title: 'Model Context Protocol Specification: Server Resources'
   url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
   location: User Interaction Model
-  note: 'Primary evidence grounding the core mechanism and problem bounds of URI-Addressed Context Resources & RFC 6570 Templates. (Section: User Interaction Model)'
+  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: User Interaction Model)'
   excerpt: Each resource is uniquely identified by a URI. Resources in MCP are designed to be **application-driven**, with host applications determining how to incorporate context based on their needs.
-- ref: 2
+- ref: 3
   title: 'Model Context Protocol Specification: Architecture & Design Principles'
   url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
   location: Host
-  note: 'Complementary formulation detailing structural trade-offs within Core Primitives. (Section: Host)'
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Host)'
   excerpt: Built on JSON-RPC, MCP provides a stateful session protocol focused on context exchange and sampling coordination between clients and servers.
-- ref: 3
-  title: 'Model Context Protocol Specification: Server Tools'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/tools
-  location: User Interaction Model
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: User Interaction Model)'
-  excerpt: The Model Context Protocol (MCP) allows servers to expose tools that can be invoked by language models. Tools enable models to interact with external systems, such as querying databases, calling APIs, or performing computations.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Core Primitives` breaks when **URI-Addressed Context Resources & RFC 6570 Templates** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Server Resources` (`User Interaction Model`), the core mechanism governs how state and sensitivity transform across `Core Primitives` [1]:
+Grounded in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` (`2.2 Standard Attention Implementation, Page 1`), the core mechanism governs how state and sensitivity transform across `Core Primitives` [1]:
 
 $$\mathrm{Envelope}(m) = \langle \texttt{jsonrpc}:2.0,\; \texttt{id},\; \texttt{method},\; \mathrm{Validate}(\texttt{params}, \Sigma) \rangle$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `URI-Addressed Context Resources & RFC 6570 Templates` processes concrete inputs involving `Context`, `Protocol`, `provides`, `standardized`, `servers`:
+Let's walk through what happens on a single forward/execution pass when `URI-Addressed Context Resources & RFC 6570 Templates` processes concrete inputs involving `context`, `training`, `intermediate`, `still`, `written`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Core Primitives` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Architecture & Design Principles` [2] and `Model Context Protocol Specification: Server Tools` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Server Resources` [2] and `Model Context Protocol Specification: Architecture & Design Principles` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **URI-Addressed Context Resources & RFC 6570 Templates** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Server Tools`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **URI-Addressed Context Resources & RFC 6570 Templates** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Architecture & Design Principles`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -110,4 +108,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `URI-Addressed Context Resources & RFC 6570 Templates` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Server Resources` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)` [1].

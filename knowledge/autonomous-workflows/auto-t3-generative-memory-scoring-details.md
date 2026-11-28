@@ -35,9 +35,9 @@ sources:
 - ref: 3
   title: 'Generative Agents: Interactive Simulacra of Human Behavior (Park et al., 2023)'
   url: https://arxiv.org/abs/2304.03442
-  location: 4.1 Memory and Retrieval, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.1 Memory and Retrieval)'
-  excerpt: The top-ranked memories that fit within the language model’s context window are included in the prompt. _Challenge:_ Generative agents, when equipped with only raw observational memory, struggle to generalize or make inferences.
+  location: 6.1 Evaluation Procedure, Page 1
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 6.1 Evaluation Procedure)'
+  excerpt: We compared the generative agent architecture to ablations that disabled the agents’ access to some or all of its three types of memory in its memory stream—observation, reflection, and planning—and to a human crowdworker-authored condition.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -65,7 +65,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Recency, Importance & Relevance Memory Retrieval` processes concrete inputs involving `October`, `November`, `Francisco`, `Generative`, `Agents`:
+Let's walk through what happens on a single forward/execution pass when `Recency, Importance & Relevance Memory Retrieval` processes concrete inputs involving `Creating`, `generative`, `agents`, `simulate`, `human`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Memory Architectures` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

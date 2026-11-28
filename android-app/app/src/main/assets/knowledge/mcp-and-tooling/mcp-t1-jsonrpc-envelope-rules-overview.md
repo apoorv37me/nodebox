@@ -29,11 +29,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Wire Protocol. (Section: Security Warning)'
   excerpt: These *requests* and *notifications* **MAY** be batched. - The server **SHOULD NOT** close the SSE stream before sending a JSON-RPC *response* per each received JSON-RPC *request*, unless the session expires.
 - ref: 3
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: Initialization)'
-  excerpt: This also permits backwards compatibility with prior protocol versions that do not explicitly support JSON-RPC batches.
+  title: 'Model Context Protocol Specification: Server Resources'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  location: https://
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: https://)'
+  excerpt: 'Git version control integration. Servers **SHOULD**return standard JSON-RPC errors for common failure cases: - Resource not found: `-32002` - Internal errors: `-32603` Example error: 1.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -74,7 +74,7 @@ Why couldn't engineers and researchers just keep using simpler designs? In `JSON
 
 > *Without explicit contracts around **JSON-RPC 2.0 Request, Result & Notification Framing**, ad-hoc local tool integrations suffer from malformed JSON payloads, runaway subprocess deadlocks, context-window floods, or silent privilege escalation outside the user's workspace.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **MCP & Tooling**—referenced across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Model Context Protocol Specification: Server Resources` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -82,7 +82,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Model Context Protocol Specification: Lifecycle & Capability Negotiation`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Model Context Protocol Specification: Server Resources`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

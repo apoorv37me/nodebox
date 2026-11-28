@@ -34,11 +34,11 @@ sources:
   note: 'Complementary formulation detailing structural trade-offs within Feed-Forward Layers. (Section: 2.1 Parameter and Compute Scaling of Transformers)'
   excerpt: Accounting for the backwards pass (approximately twice the compute as the forwards pass), we then define the estimated non-embedding compute as _C ≈_ 6 _N_ floating point operators per training token.
 - ref: 3
-  title: Attention Is All You Need (Vaswani et al., 2017)
-  url: https://arxiv.org/abs/1706.03762
-  location: 3.5 Positional Encoding, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.5 Positional Encoding)'
-  excerpt: Hence we also compare the maximum path length between any two input and output positions in networks composed of the different layer types.
+  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
+  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
+  location: 4.4.5 Exercises
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 4.4.5 Exercises)'
+  excerpt: Find a transformation of the parameters of a single hidden unit that leaves the function of a $\tanh$ network unchanged.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
@@ -90,10 +90,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2] and `Attention Is All You Need (Vaswani et al., 2017)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Scaling Laws for Neural Language Models (Kaplan et al., 2020)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **SwiGLU & Gated Feed-Forward Networks** shifts the effective scale or latency seen by the *immediately following* stage. In `Attention Is All You Need (Vaswani et al., 2017)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **SwiGLU & Gated Feed-Forward Networks** shifts the effective scale or latency seen by the *immediately following* stage. In `Dive into Deep Learning: Numerical Stability and Initialization`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)

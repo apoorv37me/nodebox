@@ -19,9 +19,9 @@ sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 2.3. Incentivize Reasoning Capability in LLMs, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: 2.3. Incentivize Reasoning Capability in LLMs)'
-  excerpt: To address these issues, we develop DeepSeek-R1, whose pipeline is illustrated in Figure 2. In the initial stage, we collect thousands of cold-start data that exhibits a conversational, human-aligned thinking process.
+  location: 1. Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Cold-Start Chain-of-Thought & Emergent Reflection. (Section: 1. Introduction)'
+  excerpt: This training pipeline enables DeepSeek-R1 to inherit the reasoning capabilities of its predecessor, DeepSeek-R1-Zero, while aligning model behavior with human preferences through additional non-reasoning data.
 - ref: 2
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
@@ -40,7 +40,7 @@ sources:
 
 In Tier 2 (`Idea`), we saw *why* `Reasoning & RL` breaks when **Cold-Start Chain-of-Thought & Emergent Reflection** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`2.3. Incentivize Reasoning Capability in LLMs, Page 1`), the core mechanism governs how state and sensitivity transform across `Reasoning & RL` [1]:
+Grounded in `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` (`1. Introduction, Page 1`), the core mechanism governs how state and sensitivity transform across `Reasoning & RL` [1]:
 
 $$\mathcal{J}_{\text{cold-start}} = \mathcal{L}_{\text{CE}}(\theta) + \lambda \sum_{\ell=1}^{L} \Phi_\ell\!\left(h_\ell, \; \mathrm{Mem}_{\text{HBM}}(T, d)\right)$$
 
@@ -61,7 +61,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Cold-Start Chain-of-Thought & Emergent Reflection` processes concrete inputs involving `self-evolution`, `DeepSeek-R1-Zero`, `underscores`, `power`, `beauty`:
+Let's walk through what happens on a single forward/execution pass when `Cold-Start Chain-of-Thought & Emergent Reflection` processes concrete inputs involving `Although`, `DeepSeek-R1-Zero`, `demonstrates`, `excellent`, `reasoning`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Reasoning & RL` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].

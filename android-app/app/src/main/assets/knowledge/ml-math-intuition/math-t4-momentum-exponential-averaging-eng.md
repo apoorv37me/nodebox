@@ -14,34 +14,33 @@ prerequisites:
 - math-t4-softmax-and-saturation-eng
 leads_to:
 - math-t4-adaptive-second-moments-eng
-- math-t4-saddle-points-high-dim-eng
 cross_topic_links: []
 sources:
 - ref: 1
   title: 'Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)'
   url: https://arxiv.org/abs/1412.6980
-  location: 3 INITIALIZATION BIAS CORRECTION, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 3 INITIALIZATION BIAS CORRECTION)'
-  excerpt: Let us initialize the exponential moving average as _v_ 0 = 0 (a vector of zeros).
+  location: 7.1 ADAMAX, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Polyak & Exponential Moving Average Momentum. (Section: 7.1 ADAMAX)'
+  excerpt: 'All operations on vectors are element-wise. **Require:** _α_ : Stepsize **Require:** _β_ 1 _, β_ 2 _∈_ [0 _,_ 1): Exponential decay rates **Require:** _f_ ( _θ_ ): Stochastic objective function with parameters _θ_'
 - ref: 2
-  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
-  url: https://arxiv.org/abs/1711.05101
-  location: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE)'
-  excerpt: This yields our proposed variant of SGD with momentum using decoupled weight decay ( **SGDW** ). This simple modification explicitly decouples _λ_ and _α_ (although some problem-dependent implicit coupling may of course remain as for any two hyperparameters).
-- ref: 3
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
   url: https://arxiv.org/abs/2412.19437
   location: 3.2.2. Efficient Implementation of Cross-Node All-to-All Communication, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3.2.2. Efficient Implementation of Cross-Node All-to-All Communic)'
+  note: 'Complementary formulation detailing structural trade-offs within Optimization Landscapes. (Section: 3.2.2. Efficient Implementation of Cross-Node All-to-All Communic)'
   excerpt: '**Exponential Moving Average in CPU.** During training, we preserve the Exponential Moving Average (EMA) of the model parameters for early estimation of the model performance after learning rate decay.'
+- ref: 3
+  title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
+  url: https://arxiv.org/abs/1711.05101
+  location: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 2 DECOUPLING THE WEIGHT DECAY FROM THE GRADIENT-BASED UPDATE)'
+  excerpt: This yields our proposed variant of SGD with momentum using decoupled weight decay ( **SGDW** ). This simple modification explicitly decouples _λ_ and _α_ (although some problem-dependent implicit coupling may of course remain as for any two hyperparameters).
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Polyak & Exponential Moving Average Momentum** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`3 INITIALIZATION BIAS CORRECTION, Page 1`), moving `Polyak & Exponential Moving Average Momentum` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` (`7.1 ADAMAX, Page 1`), moving `Polyak & Exponential Moving Average Momentum` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > Exact textbook real-number identities frequently break in BF16 (only 7 mantissa bits, unit roundoff $2^{-7} \approx 0.0078$); implementing **Polyak & Exponential Moving Average Momentum** in production requires FP32 master reductions and algebraically shifted log-domain transforms.
 
@@ -72,7 +71,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `initialize`, `exponential`, `moving`, `average`, `vector` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `operations`, `vectors`, `element-wise`, `Require`, `Stepsize` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -90,7 +89,7 @@ When deploying or modifying **Polyak & Exponential Moving Average Momentum** at 
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1], `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2], and `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **ML Math Intuition** is a free lunch. Synthesizing findings across `Adam: A Method for Stochastic Optimization (Kingma & Ba, 2014)` [1], `DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)` [2], and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Optimization Landscapes` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

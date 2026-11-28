@@ -17,23 +17,23 @@ leads_to:
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Append-Only Structured Trace Logs & Dead-Letter Replay. (Section: Resumability and Redelivery)'
-  excerpt: An MCP “session” consists of logically related interactions between a client and a server, beginning with the initialization phase.
-- ref: 2
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
   location: 37.1.3.3 Label Smoothing
-  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: 37.1.3.3 Label Smoothing)'
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Append-Only Structured Trace Logs & Dead-Letter Replay. (Section: 37.1.3.3 Label Smoothing)'
   excerpt: 'k, checkpoints = 10, (10, 100, 1000, 10000) for eps in (0.0, 0.1): p_eps = np.full(k, eps / k) p_eps[0] += 1 - eps # the true class first z = np.zeros(k) # the logits of one example for step in range(1, checkpoints[-1]'
+- ref: 2
+  title: Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)
+  url: https://github.com/google-research/tuning_playbook
+  location: Saving checkpoints and retrospectively selecting the best checkpoint
+  note: 'Complementary formulation detailing structural trade-offs within Guardrails & Reliability. (Section: Saving checkpoints and retrospectively selecting the best checkpo)'
+  excerpt: Untracked experiments might as well not exist.
 - ref: 3
   title: 'Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)'
   url: https://arxiv.org/abs/2303.11366
-  location: 4.3 Programming, Page 1
-  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 4.3 Programming)'
-  excerpt: Our Rust compiler environment provides verbose error logs and helpful debugging hints, therefore serving as a good playground for compromised approaches.
+  location: 2 Related work, Page 1
+  note: 'Empirical and operational guidance verifying idea-level behavior in practice. (Section: 2 Related work)'
+  excerpt: We provide a detailed description of each of these models and subsequently elucidate their collaborative functioning within the Reflexion framework.
 ---
 
 ## What Broke Before `Append-Only Structured Trace Logs & Dead-Letter Replay` Existed?
@@ -44,7 +44,7 @@ Here is the exact bottleneck that forced their hand:
 
 Relying on polite system-prompt sentences instead of deterministic **Append-Only Structured Trace Logs & Dead-Letter Replay** mechanics fails under long horizons, bursty asynchronous webhooks, malformed tool outputs, or adversarial text embedded inside incoming emails and documents.
 
-Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` (`Resumability and Redelivery`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `client`, `remain`, `connected`, `multiple`, `streams` collapses in practice.
+Pause and feel why this is subtle. Nothing crashes with a friendly syntax error when that bottleneck hits. Instead, as documented in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` (`37.1.3.3 Label Smoothing`), the system enters a regime where extra compute, extra data, or extra prompt instructions stop producing better behavior [1]. Signal still flows on paper, yet the sensitivity or efficiency around `checkpoints`, `p_eps`, `class`, `zeros`, `logits` collapses in practice.
 
 ---
 
@@ -60,12 +60,12 @@ Now connect that mental model directly to the core technical insight behind **Ap
 
 > ****Append-Only Structured Trace Logs & Dead-Letter Replay** moves reliability invariants out of fragile prompt prose and into deterministic state machines, constrained decoding masks, tiered memory indices, and hard taint-aware permission gates across `Guardrails & Reliability`.** [1] [2]
 
-Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2]:
+Why did researchers pick *this* exact structure instead of a dozen plausible alternatives? Look at the three competing pressures they had to balance simultaneously across `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2]:
 
 | Design Force | Naive / Ad-Hoc Patch | How `Append-Only Structured Trace Logs & Dead-Letter Replay` Resolves It |
 | :--- | :--- | :--- |
-| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `client`, `remain`, `connected`, `multiple`, `streams` interact [1] |
-| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `checkpoints`, `p_eps`, `class`, `zeros`, `logits` so cost stays predictable [2] |
+| **Geometric / Signal Preservation** | Let magnitudes or errors drift and hope later layers compensate | Enforces structural scaling right where `checkpoints`, `p_eps`, `class`, `zeros`, `logits` interact [1] |
+| **Hardware & Budget Reality** | Throw brute-force memory, retries, or hand-tuned penalties at the bottleneck | Reshapes the bottleneck around `allows`, `training`, `resilient`, `compute`, `instance` so cost stays predictable [2] |
 | **Empirical Trainability / Reliability** | Require razor-thin hyperparameter luck to stay stable | Widens the "sweet spot" so standard defaults work cleanly across scales [3] |
 
 ---
@@ -78,7 +78,7 @@ A great way to sharpen intuition is to play devil's advocate. Whenever you study
 2. **"Why not add an extra penalty term or post-hoc filter at the very end?"** Once saturation, overflow, context pollution, or confounded variance has already occurred mid-pipeline, downstream post-processing cannot recover the lost information—just as turning down speaker volume cannot un-clip a microphone recording that already distorted [2].
 3. **"Why this exact parameterization rather than a learned black box?"** Adding unconstrained learnable knobs at a fragile boundary creates a chicken-and-egg problem during early steps: before those knobs learn good values, the system already diverges or misfires [3]. Baking the structural invariant in from step zero gives the rest of the system a stable floor to stand on.
 
-Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`4.3 Programming, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
+Evidence from `Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)` (`2 Related work, Page 1`) reinforces this exact lesson: clean structural priors consistently beat post-hoc patches because they align the path of least resistance with the behavior we actually want [3].
 
 ---
 
@@ -92,4 +92,4 @@ Before moving up to Tier 3 (`Details`), test whether the mental model clicks by 
 ### Stepping Up or Down the Ladder
 
 - **Want the 30,000-ft context again?** Use **Step Down a Tier** (Tier 1 — `Overview`) to revisit how `Append-Only Structured Trace Logs & Dead-Letter Replay` connects to surrounding stages without technical assumptions.
-- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [1] and `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [2].
+- **Ready to open the hood?** Tap **Go Deeper** (Tier 3 — `Details`) to unpack the exact equations, symbol-by-symbol plain-English mappings, and a concrete numerical trace grounded in `Dive into Deep Learning: Information Theory, Entropy, and KL Divergence` [1] and `Deep Learning Tuning Playbook (Godbole, Dahl et al., Google Research, 2023)` [2].

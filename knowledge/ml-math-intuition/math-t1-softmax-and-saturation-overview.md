@@ -10,7 +10,6 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-adam-bias-correction-overview
-- math-t1-conditioning-layernorm-overview
 - math-t1-cosine-warmup-geometry-overview
 - math-t1-floating-point-mantissa-overview
 - math-t1-gumbel-top-k-sampling-overview
@@ -19,20 +18,11 @@ leads_to:
 - math-t1-kaiming-he-init-overview
 - math-t1-kl-divergence-asymmetry-overview
 - math-t1-momentum-exponential-averaging-overview
-- math-t1-mutual-information-bottleneck-overview
-- math-t1-rank-one-outer-updates-overview
-- math-t1-rotational-orthogonal-matrices-overview
-- math-t1-saddle-points-high-dim-overview
 - math-t1-scalar-vs-numerator-jacobian-overview
 - math-t1-shannon-surprise-entropy-overview
-- math-t1-simplex-geometry-dirichlet-overview
-- math-t1-snr-gradient-steps-overview
 - math-t1-softmax-ce-fused-gradient-overview
-- math-t1-stop-gradient-detach-overview
-- math-t1-taylor-second-order-approx-overview
 - math-t1-upstream-local-gradients-overview
 - math-t2-adam-bias-correction-idea
-- math-t2-conditioning-layernorm-idea
 - math-t2-cosine-warmup-geometry-idea
 - math-t2-floating-point-mantissa-idea
 - math-t2-gumbel-top-k-sampling-idea
@@ -41,18 +31,10 @@ leads_to:
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea
 - math-t2-momentum-exponential-averaging-idea
-- math-t2-mutual-information-bottleneck-idea
-- math-t2-rank-one-outer-updates-idea
-- math-t2-rotational-orthogonal-matrices-idea
-- math-t2-saddle-points-high-dim-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
-- math-t2-simplex-geometry-dirichlet-idea
-- math-t2-snr-gradient-steps-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-softmax-ce-fused-gradient-idea
-- math-t2-stop-gradient-detach-idea
-- math-t2-taylor-second-order-approx-idea
 - math-t2-upstream-local-gradients-idea
 cross_topic_links: []
 sources:
@@ -73,7 +55,7 @@ sources:
   url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
   location: 4.4.1.1 A Product over Layers
   note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.1.1 A Product over Layers)'
-  excerpt: \end{aligned} \tag{4.4.2} $$ For a single example with upstream gradient row $\mathbf{g}'$ and downstream gradient row $\mathbf{g}$ across a layer of width $h$ whose weights $w_{ij}$ are drawn i.i.d.
+  excerpt: 'runs = {''ReLU, N(0, 0.01²)'': moments(*relu, 0.01), ''ReLU, N(0, 1)'': moments(*relu, 1.0), ''sigmoid, N(0, 1/256)'': moments(*sigmoid, 1 / 16)} for name, (acts, grads) in runs.items(): print(f''{name}: gradient mean square'
 ---
 
 ## Why This Piece Exists on the Map

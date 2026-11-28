@@ -18,28 +18,28 @@ sources:
 - ref: 1
   title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)'
   url: https://arxiv.org/abs/2305.18290
-  location: 2 Related Work, Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Preference Pairs & Bradley-Terry Reward Modeling. (Section: 2 Related Work)'
-  excerpt: Despite the appeal of using relative human preferences, fine-tuning large language models with reinforcement learning remains a major practical challenge; this work provides a theoretically-justified approach to optimizing relative preferences without RL.
+  location: 1 Introduction, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Preference Pairs & Bradley-Terry Reward Modeling. (Section: 1 Introduction)'
+  excerpt: At a high level, existing methods instill the desired behaviors into a language model using curated sets of human preferences representing the types of behaviors that humans find safe and helpful.
 - ref: 2
-  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
-  url: https://arxiv.org/abs/2405.04434
-  location: 4.2. Reinforcement Learning, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 4.2. Reinforcement Learning)'
-  excerpt: (35)<br><!-- End of picture text --> In the second human preference alignment stage, we adopt a multi-reward framework, which acquires rewards from a helpful reward model _𝑅𝑀ℎ𝑒𝑙𝑝𝑓𝑢𝑙_ , a safety reward model _𝑅𝑀𝑠𝑎𝑓𝑒𝑡𝑦_ , and a rule-based reward model _𝑅𝑀𝑟𝑢𝑙𝑒_ .
-- ref: 3
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'
   url: https://arxiv.org/abs/2501.12948
-  location: 3. DeepSeek-R1, Page 1
-  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 3. DeepSeek-R1)'
-  excerpt: To further align the model with human preferences, we implement a secondary RL stage designed to enhance the model’s helpfulness and harmlessness while simultaneously refining its reasoning capabilities.
+  location: 3.2.2. Training Details of the Second RL Stage, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Alignment & RL. (Section: 3.2.2. Training Details of the Second RL Stage)'
+  excerpt: We find that more training steps with the model based preference reward signal may lead to reward hacking, which is documented in Supplementary B.5.
+- ref: 3
+  title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'
+  url: https://arxiv.org/abs/2405.04434
+  location: 4.4. Discussion, Page 1
+  note: 'Empirical and operational guidance verifying engineering-level behavior in practice. (Section: 4.4. Discussion)'
+  excerpt: Exploring how to align a model with human preferences without 20 compromising its general performance presents a valuable direction for future research.
 ---
 
 ## From Clean Equations to Production Reality
 
 On a whiteboard, Tier 3's equations for **Preference Pairs & Bradley-Terry Reward Modeling** execute in zero time with infinite precision and unlimited memory. On real silicon and real operating systems, three harsh realities immediately take over: **memory bandwidth walls**, **finite-precision arithmetic / wire framing**, and **confounded ablation trade-offs** [1].
 
-In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`2 Related Work, Page 1`), moving `Preference Pairs & Bradley-Terry Reward Modeling` from paper formulation to production scale centers on one critical systems bottleneck [1]:
+In `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` (`1 Introduction, Page 1`), moving `Preference Pairs & Bradley-Terry Reward Modeling` from paper formulation to production scale centers on one critical systems bottleneck [1]:
 
 > On modern GPUs, Tensor Core math throughput outpaces HBM bandwidth by $>100\times$ FLOPs/byte; any `Alignment & RL` implementation of **Preference Pairs & Bradley-Terry Reward Modeling** that launches multiple unfused elementwise kernels becomes strictly memory-bandwidth bound.
 
@@ -74,7 +74,7 @@ Inspect three non-obvious engineering details embedded in that pattern:
 
 1. **Explicit Precision / Boundary Promotion:** Sensitive reductions, normalizers, or path/schema validations are executed in a safe domain (`float32` accumulators for low-precision tensors, or canonicalized deterministic checks before I/O) before casting or returning results [2].
 2. **Zero Silent Corruption:** Rather than letting invalid indices, `-inf` masks, newline framing bugs, or untrusted state silently propagate ten layers downstream, preconditions fail fast or return structured recoverable state [1] [3].
-3. **Memory & Context Locality:** Intermediate allocations around `dataset`, `human`, `preferences`, `responses`, `optimize` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
+3. **Memory & Context Locality:** Intermediate allocations around `goals`, `skillsets`, `desirable`, `imitate`, `example` avoid unnecessary full-tensor clones or unbounded buffer copies, keeping peak memory predictable under heavy concurrency [1].
 
 ---
 
@@ -92,7 +92,7 @@ When deploying or modifying **Preference Pairs & Bradley-Terry Reward Modeling**
 
 ## Empirical Ablation Lessons & Where It Breaks in Practice
 
-No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [1], `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [2], and `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [3], keep three hard-won researcher lessons in your lab notebook:
+No technique in **LLM Architecture** is a free lunch. Synthesizing findings across `Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)` [1], `DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)` [2], and `DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)` [3], keep three hard-won researcher lessons in your lab notebook:
 
 1. **Watch for Hidden Bottleneck Shifts:** Fixing the primary bottleneck in `Alignment & RL` immediately exposes the *next* bottleneck in line—for instance, shrinking KV-cache HBM reads shifts pressure onto projection compute or cross-node all-to-all dispatch; tightening schema gates shifts pressure onto error-message clarity for self-repair [1] [2].
 2. **Extreme Quantization & Tail Outliers:** Pushing weights, activations, or caches aggressively down to 4-bit or sub-block FP8 without per-tile/per-channel scaling re-introduces outlier clipping that erodes rare-token recall and multi-step reasoning accuracy [2].

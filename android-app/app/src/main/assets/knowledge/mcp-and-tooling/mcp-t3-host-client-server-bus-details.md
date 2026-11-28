@@ -9,84 +9,48 @@ read_time_mins: 6
 prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
-- mcp-t3-aci-linter-gated-edits-details
-- mcp-t3-binary-blob-chunking-details
-- mcp-t3-cancellation-notifications-details
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
-- mcp-t3-composable-mcp-chains-details
-- mcp-t3-confused-deputy-oauth-details
-- mcp-t3-error-code-taxonomy-details
-- mcp-t3-git-diff-mcp-inspector-details
-- mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
-- mcp-t3-multi-server-namespacing-details
-- mcp-t3-ping-liveness-heartbeats-details
-- mcp-t3-rate-limiting-local-apis-details
 - mcp-t3-resource-subscriptions-details
-- mcp-t3-sampling-nested-llm-details
-- mcp-t3-schema-hallucination-modes-details
-- mcp-t3-schema-strict-additionalprops-details
-- mcp-t3-search-before-read-pattern-details
-- mcp-t3-secret-env-scoping-details
 - mcp-t3-stdio-transport-framing-details
-- mcp-t3-structured-logging-details
 - mcp-t3-tool-error-self-repair-details
-- mcp-t3-tool-poisoning-descriptions-details
 - mcp-t3-tools-resources-aci-details
-- mcp-t4-aci-linter-gated-edits-eng
-- mcp-t4-binary-blob-chunking-eng
-- mcp-t4-cancellation-notifications-eng
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
-- mcp-t4-composable-mcp-chains-eng
-- mcp-t4-confused-deputy-oauth-eng
-- mcp-t4-error-code-taxonomy-eng
-- mcp-t4-git-diff-mcp-inspector-eng
 - mcp-t4-host-client-server-bus-eng
-- mcp-t4-jsonrpc-batching-concurrency-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
-- mcp-t4-multi-server-namespacing-eng
-- mcp-t4-ping-liveness-heartbeats-eng
-- mcp-t4-rate-limiting-local-apis-eng
 - mcp-t4-resource-subscriptions-eng
-- mcp-t4-sampling-nested-llm-eng
-- mcp-t4-schema-hallucination-modes-eng
-- mcp-t4-schema-strict-additionalprops-eng
-- mcp-t4-search-before-read-pattern-eng
-- mcp-t4-secret-env-scoping-eng
 - mcp-t4-stdio-transport-framing-eng
-- mcp-t4-structured-logging-eng
 - mcp-t4-tool-error-self-repair-eng
-- mcp-t4-tool-poisoning-descriptions-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:
 - ref: 1
-  title: 'Model Context Protocol Specification: Architecture & Design Principles'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/architecture
-  location: Host
-  note: 'Primary evidence grounding the core mechanism and problem bounds of MCP Host-Client-Server Topology & M×N Problem. (Section: Host)'
-  excerpt: The Model Context Protocol (MCP) follows a client-host-server architecture where each host can run multiple client instances.
+  title: Model Context Protocol Official Python SDK Documentation
+  url: https://github.com/modelcontextprotocol/python-sdk
+  location: Documentation
+  note: 'Primary evidence grounding the core mechanism and problem bounds of MCP Host-Client-Server Topology & M×N Problem. (Section: Documentation)'
+  excerpt: The [Model Context Protocol](https://modelcontextprotocol.io) lets you build servers that expose data and functionality to LLM applications in a secure, standardized way.
 - ref: 2
-  title: 'Model Context Protocol Specification: Server Resources'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/server/resources
+  title: 'Model Context Protocol Specification: Client Roots & Workspace Boundaries'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/client/roots
   location: User Interaction Model
   note: 'Complementary formulation detailing structural trade-offs within Protocol Architecture. (Section: User Interaction Model)'
-  excerpt: The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information.
+  excerpt: The Model Context Protocol (MCP) provides a standardized way for clients to expose filesystem “roots” to servers.
 - ref: 3
-  title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle
-  location: Initialization
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Initialization)'
-  excerpt: The Model Context Protocol (MCP) defines a rigorous lifecycle for client-server connections that ensures proper capability negotiation and state management.
+  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
+  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  location: stdio
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: stdio)'
+  excerpt: 'The protocol currently defines two standard transport mechanisms for client-server communication: 1. stdio, communication over standard in and standard out 2.'
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Protocol Architecture` breaks when **MCP Host-Client-Server Topology & M×N Problem** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `Model Context Protocol Specification: Architecture & Design Principles` (`Host`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
+Grounded in `Model Context Protocol Official Python SDK Documentation` (`Documentation`), the core mechanism governs how state and sensitivity transform across `Protocol Architecture` [1]:
 
 $$\mathcal{C}_{\text{integration}}: \underbrace{M \times N}_{\text{bespoke adapters}} \;\longrightarrow\; \underbrace{M + N}_{\text{MCP clients + servers}}, \qquad S_{\text{active}} = C_{\text{client}} \cap C_{\text{server}}$$
 
@@ -106,7 +70,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: **M
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `MCP Host-Client-Server Topology & M×N Problem` processes concrete inputs involving `Context`, `Protocol`, `follows`, `client-host-server`, `architecture`:
+Let's walk through what happens on a single forward/execution pass when `MCP Host-Client-Server Topology & M×N Problem` processes concrete inputs involving `align`, `center`, `strong`, `Python`, `implementation`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Protocol Architecture` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -130,10 +94,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Server Resources` [2] and `Model Context Protocol Specification: Lifecycle & Capability Negotiation` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Client Roots & Workspace Boundaries` [2] and `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **MCP Host-Client-Server Topology & M×N Problem** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Lifecycle & Capability Negotiation`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **MCP Host-Client-Server Topology & M×N Problem** shifts the effective scale or latency seen by the *immediately following* stage. In `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
@@ -151,4 +115,4 @@ Before moving to your next node in **MCP & Tooling**, anchor the three core take
 
 - **Problem Boundary:** Every design choice here addresses a measurable failure mode rather than arbitrary convention—specifically guarding against compounding drift, wasted bandwidth, or unverified assumptions as workloads grow beyond toy examples [1].
 - **Cross-Tier Continuity:** Whether you view `MCP Host-Client-Server Topology & M×N Problem` from a zero-jargon architectural map (`Overview`), a historical bottleneck lens (`Idea`), an explicit mathematical trace (`Details`), or a hardware-aware implementation checklist (`Engineering`), all four levels describe the *exact same* underlying invariant at rising resolution [3].
-- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Specification: Architecture & Design Principles` [1].
+- **Offline Provenance Check:** Every citation marker in this cell maps directly to an offline primary source excerpt stored inside your local bundle. Open the **Verified Sources** drawer anytime to compare this first-principles synthesis directly against the original wording in `Model Context Protocol Official Python SDK Documentation` [1].

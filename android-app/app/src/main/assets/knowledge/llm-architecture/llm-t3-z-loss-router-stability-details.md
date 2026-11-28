@@ -27,13 +27,13 @@ sources:
   url: https://arxiv.org/abs/2412.19437
   location: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing, Page 1
   note: 'Complementary formulation detailing structural trade-offs within Mixture of Experts. (Section: 2.1.2. DeepSeekMoE with Auxiliary-Loss-Free Load Balancing)'
-  excerpt: '**Auxiliary-Loss-Free Load Balancing.** For MoE models, an unbalanced expert load will lead to routing collapse (Shazeer et al., 2017) and diminish computational efficiency in scenarios with expert parallelism.'
+  excerpt: '**No Token-Dropping.** Due to the effective load balancing strategy, DeepSeek-V3 keeps a good load balance during its full training.'
 - ref: 3
   title: 'Dive into Deep Learning: Information Theory, Entropy, and KL Divergence'
   url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-  location: 37.1.3.3 Label Smoothing
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.3.3 Label Smoothing)'
-  excerpt: It is instructive to see how quickly the logits drift without smoothing. Consider a single example whose logits start at zero, updated by gradient descent with step size $1$.
+  location: 37.1.6 Exercises
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 37.1.6 Exercises)'
+  excerpt: In a network, the logits of all examples are computed from shared features. Which differences between wrong-class logits can therefore survive training with $\epsilon = 0$?
 ---
 
 ## Under the Hood: Step-by-Step Mechanics

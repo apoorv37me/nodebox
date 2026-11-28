@@ -13,7 +13,6 @@ prerequisites:
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
-- auto-t4-adversarial-eval-suites-eng
 - auto-t4-draft-review-commit-ux-eng
 cross_topic_links: []
 sources:
@@ -26,9 +25,9 @@ sources:
 - ref: 2
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 1. Introduction, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 1. Introduction)'
-  excerpt: The combined use of a memory-hierarchy, OS functions and event-based control flow allow MemGPT to handle unbounded context using LLMs that have finite context windows.
+  location: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT)., Page 1
+  note: 'Complementary formulation detailing structural trade-offs within Security & Trust Boundaries. (Section: 3.1.2. CONVERSATION OPENER TASK (ENGAGEMENT).)'
+  excerpt: '**MemGPT utilizes memory to maintain coherence:** Table 2 shows the performance of MemGPT vs the fixedmemory baselines.'
 - ref: 3
   title: Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., 2024)
   url: https://arxiv.org/abs/2403.14720

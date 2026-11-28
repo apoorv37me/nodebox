@@ -18,21 +18,21 @@ sources:
 - ref: 1
   title: 'nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)'
   url: https://github.com/karpathy/nanoGPT
-  location: nanoGPT
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: nanoGPT)'
-  excerpt: It is very likely you meant to use/find nanochat instead. nanoGPT (this repo) is now very old and deprecated but I will leave it up for posterity.
+  location: baselines
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Minimalist Toy GPT Initialization & Sanity Checks. (Section: baselines)'
+  excerpt: Finetuning is no different than training, we just make sure to initialize from a pretrained model and train with a smaller learning rate.
 - ref: 2
+  title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'
+  url: https://arxiv.org/abs/2305.14314
+  location: 1 Introduction, Page 1
+  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: 1 Introduction)'
+  excerpt: that are tuned by backpropagating gradients through the quantized weights. GPT-4 which declares which response is better for QLORA reduces the average memory requirements a given prompt of the the Vicuna benchmark.
+- ref: 3
   title: Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)
   url: https://arxiv.org/abs/1711.05101
   location: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS, Page 1
-  note: 'Complementary formulation detailing structural trade-offs within From-Scratch Engineering. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
+  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: B.2 ADAM WITH COSINE ANNEALING AND WARM RESTARTS)'
   excerpt: Now, having fixed this issue by means of the original weight decay regularization (Section 2) and also having introduced normalized weight decay (Section B.1), our original work on cosine annealing and warm restarts directly carries over to Adam.
-- ref: 3
-  title: 'Dive into Deep Learning: Numerical Stability and Initialization'
-  url: https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html
-  location: 4.4.2.3 Activations, Gradients, and Training across Depth
-  note: 'Empirical and operational guidance verifying overview-level behavior in practice. (Section: 4.4.2.3 Activations, Gradients, and Training across Depth)'
-  excerpt: 'Initialization is not the whole answer to depth, though. The variance argument describes the network at step $0$ only: once SGD has moved the weights, nothing keeps the per-layer factor of Equation 4.4.3 near $1$.'
 ---
 
 ## Why This Piece Exists on the Map
@@ -59,9 +59,9 @@ To orient yourself without jargon, trace a single request or training batch as i
 
 | Stage in `From-Scratch Engineering` | What Arrives | What `Minimalist Toy GPT Initialization & Sanity Checks` Changes | What Breaks If Removed |
 | :--- | :--- | :--- | :--- |
-| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `nanoGPT`, `assets`, `Update`, `improved` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
+| **1. Upstream Intake** | Raw, uncalibrated signals or requests carrying uneven scale | Establishes a predictable operating envelope around `params`, `train`, `gpt2-medium`, `gpt2-large` [1] | Downstream stages receive wild swings in magnitude or malformed structure |
 | **2. Core Transformation** | Competing candidate signals vying for limited capacity | Concentrates budget onto high-value structure while filtering redundant work [2] | Compute or context bloats while signal sharpness flattens out |
-| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `proposed`, `Stochastic`, `Gradient`, `Descent` [3] | Silent drift accumulates with no clear diagnostic trail |
+| **3. Downstream Handoff** | Conditioned outputs passed to the next layer or action step | Preserves clean error feedback and auditable boundaries around `tuned`, `backpropagating`, `gradients`, `quantized` [3] | Silent drift accumulates with no clear diagnostic trail |
 
 Look closely at the middle column. Nothing magical or opaque is happening: **Minimalist Toy GPT Initialization & Sanity Checks** does not invent new information out of thin air. Instead, it prevents the system from *destroying* or *overspending* the information it already paid to collect [1].
 
@@ -69,11 +69,11 @@ Look closely at the middle column. Nothing magical or opaque is happening: **Min
 
 ## What Happens When Teams Skip It
 
-Why couldn't engineers and researchers just keep using simpler designs? In `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)`, the primary problem framing around `nanoGPT` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
+Why couldn't engineers and researchers just keep using simpler designs? In `nanoGPT: Minimalist PyTorch GPT Implementation Notes (Karpathy, 2023)`, the primary problem framing around `baselines` highlights how quickly naive baselines hit a wall once scale or complexity increases [1]:
 
 > *When engineers scale Transformer depth, context length, or expert count without accounting for **Minimalist Toy GPT Initialization & Sanity Checks**, either HBM memory traffic scales quadratically/linearly past hardware limits or gradient norms drift across layers until high-learning-rate pretraining destabilizes.*
 
-At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [2] and `Dive into Deep Learning: Numerical Stability and Initialization` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
+At a high level—stripping away all mathematical notation—that failure boils down to **uncontrolled compounding**. Think of recording a voice memo and playing it back through a speaker into another microphone twenty times in a row. If the volume knob sits at `1.05`, by step twenty you hear deafening static; if it sits at `0.90`, by step twenty you hear dead silence. A surprising share of breakthroughs in **LLM Architecture**—referenced across `QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)` [2] and `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)` [3]—are disciplined ways of keeping that metaphorical volume knob locked right at `1.00` while still letting genuine meaning pass through untouched.
 
 ### Three Plain-English Rules of Thumb
 
@@ -81,7 +81,7 @@ Even before climbing into Tier 2 (`Idea`) and Tier 3 (`Details`), you can spot *
 
 - **What is the scarce resource being protected?** Sometimes the scarce resource is gradient sensitivity; sometimes it is GPU memory bandwidth; sometimes it is context-window clarity, user trust, or experimental iteration speed [1] [2].
 - **What stays invariant as scale doubles?** Good architecture ensures that doubling width, sequence length, tool count, or run duration does not force you to hand-retune fragile thresholds from scratch [2].
-- **How do we verify it worked without guessing?** In `Dive into Deep Learning: Numerical Stability and Initialization`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
+- **How do we verify it worked without guessing?** In `Decoupled Weight Decay Regularization / AdamW (Loshchilov & Hutter, 2017)`, reliable systems always pair structural mechanisms with observable sanity signals—bounded norms, clean protocol responses, or reproducible baseline deltas [3].
 
 ---
 

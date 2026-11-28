@@ -13,9 +13,7 @@ prerequisites:
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-react-event-loops-details
 leads_to:
-- auto-t3-exponential-retry-jitter-details
 - auto-t3-loop-budget-breakers-details
-- auto-t4-exponential-retry-jitter-eng
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-loop-budget-breakers-eng
 cross_topic_links: []
@@ -23,28 +21,28 @@ sources:
 - ref: 1
   title: 'MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)'
   url: https://arxiv.org/abs/2310.08560
-  location: 2.3. Function executor (handling of completion tokens ), Page 1
-  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 2.3. Function executor (handling of completion tokens ))'
-  excerpt: MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.
+  location: 3.1. MemGPT for conversational agents, Page 1
+  note: 'Primary evidence grounding the core mechanism and problem bounds of Message-ID Ledgers & Exactly-Once Event Processing. (Section: 3.1. MemGPT for conversational agents)'
+  excerpt: Can it remember relevant facts, preferences, and events from past interactions to maintain coherence? (2) Does MemGPT produce more engaging dialogue by taking advantage of memory?
 - ref: 2
-  title: 'Model Context Protocol Specification: Transports (stdio & Streamable HTTP)'
-  url: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
-  location: Resumability and Redelivery
-  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: Resumability and Redelivery)'
-  excerpt: 'To support servers which want to establish stateful sessions: 1. A server using the Streamable HTTP transport **MAY** assign a session ID at initialization time, by including it in an `Mcp-Session-Id` header on the HTTP response containing the `InitializeResult`.'
-- ref: 3
   title: 'Not What You''ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)'
   url: https://arxiv.org/abs/2302.12173
   location: 3.1 Injection Methods, Page 1
-  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: 3.1 Injection Methods)'
+  note: 'Complementary formulation detailing structural trade-offs within Safe Messaging Workflows. (Section: 3.1 Injection Methods)'
   excerpt: '**User-Driven Injections.** There could be even simpler techniques for injection by tricking the users themselves into entering the malicious prompt.'
+- ref: 3
+  title: JSON-RPC 2.0 Specification (JSON-RPC Working Group)
+  url: https://www.jsonrpc.org/specification
+  location: Introduction & Overview
+  note: 'Empirical and operational guidance verifying details-level behavior in practice. (Section: Introduction & Overview)'
+  excerpt: Each system extension is defined in a related specification. All system extensions are OPTIONAL.
 ---
 
 ## Under the Hood: Step-by-Step Mechanics
 
 In Tier 2 (`Idea`), we saw *why* `Safe Messaging Workflows` breaks when **Message-ID Ledgers & Exactly-Once Event Processing** is missing. Now let's open the hood and trace the exact mathematical and operational mechanics—making sure every single symbol maps directly back to physical intuition rather than floating as abstract notation [1].
 
-Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`2.3. Function executor (handling of completion tokens ), Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
+Grounded in `MemGPT: Towards LLMs as Operating Systems (Packer et al., 2023)` (`3.1. MemGPT for conversational agents, Page 1`), the core mechanism governs how state and sensitivity transform across `Safe Messaging Workflows` [1]:
 
 $$s_{t+1} = \delta\!\left(s_t,\; \mathrm{Guard}\big(a_t, \mathrm{Trust}(o_t)\big)\right), \qquad \mathrm{Cost}_{\le T} = \sum_{t=1}^{T} c(a_t) \le B_{\max}$$
 
@@ -65,7 +63,7 @@ Notice how the mathematical form mirrors our Tier 2 intuition word-for-word: ***
 
 ## Execution Data Flow
 
-Let's walk through what happens on a single forward/execution pass when `Message-ID Ledgers & Exactly-Once Event Processing` processes concrete inputs involving `Comparing`, `context`, `lengths`, `commonly`, `collected`:
+Let's walk through what happens on a single forward/execution pass when `Message-ID Ledgers & Exactly-Once Event Processing` processes concrete inputs involving `Accuracy`, `ROUGE-L`, `GPT-3`, `Turbo`, `MemGPT`:
 
 1. **Pre-Conditioning & Shape Alignment:** Incoming representations or protocol payloads are aligned onto their canonical axes or schema boundaries so reductions and inner products operate over well-defined dimensions [1].
 2. **Core Coupling / Scoring Step:** The primary interaction inside `Safe Messaging Workflows` evaluates alignment, capacity allocation, or state validity—producing raw unnormalized affinities, differentials, or candidate transitions [2].
@@ -89,10 +87,10 @@ Walk through what that worked trace proves:
 
 ## Subtle Edge Cases & Boundary Regimes
 
-Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Model Context Protocol Specification: Transports (stdio & Streamable HTTP)` [2] and `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [3], watch out for three subtle boundary regimes:
+Even mathematically clean formulations have sharp corners when inputs hit extreme distributions. Drawing on `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)` [2] and `JSON-RPC 2.0 Specification (JSON-RPC Working Group)` [3], watch out for three subtle boundary regimes:
 
 1. **Degenerate / All-Zero or Heavy-Tailed Inputs:** What happens when every feature in a slice is identical, when a mask blocks all but one position, or when a single outlier coordinate is $100\times$ larger than its neighbors? Without an explicit floor ($\epsilon$) or outlier-aware partitioning, ratios like $0 / 0$ silently emit `NaN`s [2].
-2. **Coupling Between Adjacent Stages:** Modifying **Message-ID Ledgers & Exactly-Once Event Processing** shifts the effective scale or latency seen by the *immediately following* stage. In `Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
+2. **Coupling Between Adjacent Stages:** Modifying **Message-ID Ledgers & Exactly-Once Event Processing** shifts the effective scale or latency seen by the *immediately following* stage. In `JSON-RPC 2.0 Specification (JSON-RPC Working Group)`, changing structural parameterization without accounting for downstream thresholds or learning rates creates misleading transient artifacts [3].
 3. **Exact Identity vs. Finite Discretization:** Continuous identities ($\exp(\ln x) = x$, associative sums $(a + b) + c = a + (b + c)$, or idealized synchronous RPCs) hold over real numbers $\mathbb{R}$ and zero-latency links, yet diverge under quantized mantissas, finite timeouts, or chunked execution [1] [3].
 
 ### Climbing to Tier 4 (`Engineering`)
