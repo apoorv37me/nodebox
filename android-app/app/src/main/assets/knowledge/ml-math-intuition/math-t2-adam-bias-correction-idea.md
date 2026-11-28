@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 - math-t2-weight-tying-transposes-idea
 leads_to:
+- math-t2-adamw-decoupled-decay-idea
 - math-t3-adam-bias-correction-details
+- math-t3-adamw-decoupled-decay-details
 cross_topic_links: []
 sources:
 - ref: 1

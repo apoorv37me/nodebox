@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-resource-subscriptions-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-schema-hallucination-modes-idea
+- mcp-t3-schema-hallucination-modes-details
 - mcp-t3-toolformer-self-supervision-details
 cross_topic_links: []
 sources:

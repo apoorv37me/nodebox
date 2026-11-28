@@ -10,6 +10,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-bias-load-balancing-overview
+- llm-t1-fp8-mixed-precision-overview
 - llm-t1-inference-aware-overtraining-overview
 - llm-t1-kaplan-scaling-laws-overview
 - llm-t1-kv-cache-bottleneck-overview
@@ -18,6 +19,7 @@ leads_to:
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-context-extension-overview
 - llm-t2-bias-load-balancing-idea
+- llm-t2-fp8-mixed-precision-idea
 - llm-t2-inference-aware-overtraining-idea
 - llm-t2-kaplan-scaling-laws-idea
 - llm-t2-kv-cache-bottleneck-idea

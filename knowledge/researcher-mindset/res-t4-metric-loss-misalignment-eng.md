@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t4-single-example-memorization-eng
 - res-t4-toy-problems-and-ablations-eng
-leads_to: []
+leads_to:
+- res-t4-quasi-random-search-bounds-eng
 cross_topic_links: []
 sources:
 - ref: 1

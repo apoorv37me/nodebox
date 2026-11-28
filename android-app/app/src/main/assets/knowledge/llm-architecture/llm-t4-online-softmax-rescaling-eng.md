@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-swiglu-ffn-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-swiglu-ffn-eng
-leads_to: []
+leads_to:
+- llm-t4-activation-recomputation-eng
 cross_topic_links: []
 sources:
 - ref: 1

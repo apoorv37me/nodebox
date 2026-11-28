@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-swiglu-ffn-details
 leads_to:
+- llm-t3-activation-recomputation-details
+- llm-t4-activation-recomputation-eng
 - llm-t4-online-softmax-rescaling-eng
 cross_topic_links: []
 sources:

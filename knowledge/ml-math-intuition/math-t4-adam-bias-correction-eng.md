@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-weight-tying-transposes-details
 - math-t4-softmax-and-saturation-eng
 - math-t4-weight-tying-transposes-eng
-leads_to: []
+leads_to:
+- math-t4-adamw-decoupled-decay-eng
 cross_topic_links: []
 sources:
 - ref: 1

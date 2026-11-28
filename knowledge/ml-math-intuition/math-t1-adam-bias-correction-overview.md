@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t1-weight-tying-transposes-overview
 leads_to:
+- math-t1-adamw-decoupled-decay-overview
 - math-t2-adam-bias-correction-idea
+- math-t2-adamw-decoupled-decay-idea
 cross_topic_links: []
 sources:
 - ref: 1

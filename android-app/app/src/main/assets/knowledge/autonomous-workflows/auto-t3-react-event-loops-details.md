@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-deterministic-router-first-details
+- auto-t3-draft-review-commit-ux-details
 - auto-t3-email-triage-state-machine-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-idempotent-message-dedup-details
@@ -22,6 +23,7 @@ leads_to:
 - auto-t3-tool-output-provenance-tags-details
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-deterministic-router-first-eng
+- auto-t4-draft-review-commit-ux-eng
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-generative-memory-scoring-eng
 - auto-t4-idempotent-message-dedup-eng

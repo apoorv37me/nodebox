@@ -13,6 +13,8 @@ prerequisites:
 - auto-t3-email-triage-state-machine-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-draft-review-commit-ux-details
+- auto-t4-draft-review-commit-ux-eng
 - auto-t4-rag-poisoning-defenses-eng
 cross_topic_links: []
 sources:

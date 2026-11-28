@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-single-example-memorization-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-quasi-random-search-bounds-overview
 - res-t2-metric-loss-misalignment-idea
+- res-t2-quasi-random-search-bounds-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -9,6 +9,7 @@ read_time_mins: 5
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t2-activation-recomputation-idea
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-fine-grained-experts-idea
@@ -20,6 +21,7 @@ leads_to:
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea
 - llm-t2-swiglu-ffn-idea
+- llm-t3-activation-recomputation-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-fine-grained-experts-details

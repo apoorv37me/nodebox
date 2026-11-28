@@ -9,6 +9,7 @@ read_time_mins: 5
 prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t3-activation-recomputation-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-fine-grained-experts-details
@@ -20,6 +21,7 @@ leads_to:
 - llm-t3-residual-highways-details
 - llm-t3-rope-rotary-positions-details
 - llm-t3-swiglu-ffn-details
+- llm-t4-activation-recomputation-eng
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-fine-grained-experts-eng

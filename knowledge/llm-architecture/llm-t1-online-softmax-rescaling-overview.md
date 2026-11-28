@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-swiglu-ffn-overview
 leads_to:
+- llm-t1-activation-recomputation-overview
+- llm-t2-activation-recomputation-idea
 - llm-t2-online-softmax-rescaling-idea
 cross_topic_links: []
 sources:

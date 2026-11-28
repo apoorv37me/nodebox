@@ -12,6 +12,7 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t2-bias-load-balancing-idea
+- llm-t2-fp8-mixed-precision-idea
 - llm-t2-inference-aware-overtraining-idea
 - llm-t2-kaplan-scaling-laws-idea
 - llm-t2-kv-cache-bottleneck-idea
@@ -20,6 +21,7 @@ leads_to:
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-context-extension-idea
 - llm-t3-bias-load-balancing-details
+- llm-t3-fp8-mixed-precision-details
 - llm-t3-inference-aware-overtraining-details
 - llm-t3-kaplan-scaling-laws-details
 - llm-t3-kv-cache-bottleneck-details

@@ -16,6 +16,7 @@ leads_to:
 - mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-resource-subscriptions-idea
 - mcp-t2-sampling-nested-llm-idea
+- mcp-t2-schema-hallucination-modes-idea
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-structured-logging-idea
 - mcp-t2-tool-error-self-repair-idea
@@ -28,6 +29,7 @@ leads_to:
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
+- mcp-t3-schema-hallucination-modes-details
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-structured-logging-details
 - mcp-t3-tool-error-self-repair-details

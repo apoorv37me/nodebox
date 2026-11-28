@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - math-t3-dot-products-and-variance-details
 leads_to:
+- math-t4-adamw-decoupled-decay-eng
 - math-t4-adaptive-second-moments-eng
 - math-t4-cross-entropy-coding-eng
 - math-t4-eigenvalues-conditioning-eng
