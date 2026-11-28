@@ -11,10 +11,12 @@ prerequisites:
 leads_to:
 - res-t2-analytic-zero-step-loss-idea
 - res-t2-mathiness-vs-explanation-idea
+- res-t2-one-change-at-a-time-idea
 - res-t2-silent-bugs-in-ml-idea
 - res-t2-toy-problems-and-ablations-idea
 - res-t3-analytic-zero-step-loss-details
 - res-t3-mathiness-vs-explanation-details
+- res-t3-one-change-at-a-time-details
 - res-t3-silent-bugs-in-ml-details
 - res-t3-three-pass-paper-reading-details
 - res-t3-toy-problems-and-ablations-details

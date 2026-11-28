@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-cfg-pushdown-grammars-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-spotlighting-datamarking-overview
 - auto-t2-schema-semantic-drift-idea
+- auto-t2-spotlighting-datamarking-idea
 cross_topic_links: []
 sources:
 - ref: 1

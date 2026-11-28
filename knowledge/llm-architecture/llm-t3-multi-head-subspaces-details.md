@@ -14,8 +14,10 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-causal-masking-details
+- llm-t3-rope-context-extension-details
 - llm-t4-causal-masking-eng
 - llm-t4-multi-head-subspaces-eng
+- llm-t4-rope-context-extension-eng
 cross_topic_links: []
 sources:
 - ref: 1

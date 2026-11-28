@@ -12,11 +12,13 @@ leads_to:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-stdio-transport-framing-details
+- mcp-t3-tool-error-self-repair-details
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-stdio-transport-framing-eng
+- mcp-t4-tool-error-self-repair-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:

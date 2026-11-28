@@ -11,6 +11,7 @@ prerequisites:
 - mcp-t1-tools-resources-aci-overview
 leads_to:
 - mcp-t1-tool-error-self-repair-overview
+- mcp-t2-tool-error-self-repair-idea
 - mcp-t2-tool-schema-contracts-idea
 cross_topic_links: []
 sources:

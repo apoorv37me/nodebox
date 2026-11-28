@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-tools-resources-aci-eng
-leads_to: []
+leads_to:
+- mcp-t4-tool-error-self-repair-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,11 +13,13 @@ leads_to:
 - auto-t2-generative-memory-scoring-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-reflexion-episodic-critique-idea
+- auto-t2-spotlighting-datamarking-idea
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-generative-memory-scoring-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-react-event-loops-details
 - auto-t3-reflexion-episodic-critique-details
+- auto-t3-spotlighting-datamarking-details
 cross_topic_links:
 - mcp-t2-host-client-server-bus-idea
 sources:

@@ -14,6 +14,7 @@ prerequisites:
 - math-t2-matrix-multiply-views-idea
 leads_to:
 - math-t2-svd-low-rank-geometry-idea
+- math-t2-upstream-local-gradients-idea
 - math-t3-orthogonal-projections-details
 - math-t3-svd-low-rank-geometry-details
 cross_topic_links: []

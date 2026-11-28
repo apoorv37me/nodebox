@@ -14,8 +14,10 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t2-causal-masking-idea
+- llm-t2-rope-context-extension-idea
 - llm-t3-causal-masking-details
 - llm-t3-multi-head-subspaces-details
+- llm-t3-rope-context-extension-details
 cross_topic_links:
 - math-t3-svd-low-rank-geometry-details
 sources:

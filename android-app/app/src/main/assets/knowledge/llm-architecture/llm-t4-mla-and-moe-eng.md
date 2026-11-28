@@ -12,6 +12,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-rmsnorm-mechanics-eng
+- llm-t4-rope-context-extension-eng
 cross_topic_links:
 - res-t4-three-pass-paper-reading-eng
 sources:

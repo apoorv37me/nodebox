@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-eigenvalues-conditioning-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-vector-chain-rule-details
 - math-t4-scalar-vs-numerator-jacobian-eng
+- math-t4-vector-chain-rule-eng
 cross_topic_links: []
 sources:
 - ref: 1

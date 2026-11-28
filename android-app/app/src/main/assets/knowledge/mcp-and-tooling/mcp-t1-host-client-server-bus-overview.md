@@ -17,6 +17,7 @@ leads_to:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-stdio-transport-framing-idea
+- mcp-t2-tool-error-self-repair-idea
 - mcp-t2-tools-resources-aci-idea
 cross_topic_links: []
 sources:

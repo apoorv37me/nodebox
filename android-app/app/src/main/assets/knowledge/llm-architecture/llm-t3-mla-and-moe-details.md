@@ -12,8 +12,10 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-rmsnorm-mechanics-details
+- llm-t3-rope-context-extension-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-rmsnorm-mechanics-eng
+- llm-t4-rope-context-extension-eng
 cross_topic_links:
 - math-t3-dot-products-and-variance-details
 sources:

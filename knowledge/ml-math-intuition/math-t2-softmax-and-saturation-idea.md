@@ -12,6 +12,7 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 leads_to:
 - math-t2-scalar-vs-numerator-jacobian-idea
+- math-t2-upstream-local-gradients-idea
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-softmax-and-saturation-details
 cross_topic_links:

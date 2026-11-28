@@ -10,8 +10,10 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-scalar-vs-numerator-jacobian-overview
+- math-t1-upstream-local-gradients-overview
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-softmax-and-saturation-idea
+- math-t2-upstream-local-gradients-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-tool-error-self-repair-details
+- mcp-t4-tool-error-self-repair-eng
 - mcp-t4-tool-schema-contracts-eng
 cross_topic_links: []
 sources:

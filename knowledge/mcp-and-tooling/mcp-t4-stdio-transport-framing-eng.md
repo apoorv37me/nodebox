@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 leads_to:
+- mcp-t4-resource-uri-templates-eng
 - mcp-t4-streamable-http-sse-eng
 cross_topic_links: []
 sources:

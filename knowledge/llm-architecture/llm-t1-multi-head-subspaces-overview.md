@@ -11,8 +11,10 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-causal-masking-overview
+- llm-t1-rope-context-extension-overview
 - llm-t2-causal-masking-idea
 - llm-t2-multi-head-subspaces-idea
+- llm-t2-rope-context-extension-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-spotlighting-datamarking-details
 - auto-t4-schema-semantic-drift-eng
+- auto-t4-spotlighting-datamarking-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -14,6 +14,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-causal-masking-eng
+- llm-t4-rope-context-extension-eng
 cross_topic_links: []
 sources:
 - ref: 1

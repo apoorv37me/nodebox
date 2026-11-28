@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-softmax-and-saturation-details
 - math-t4-eigenvalues-conditioning-eng
 - math-t4-softmax-and-saturation-eng
-leads_to: []
+leads_to:
+- math-t4-vector-chain-rule-eng
 cross_topic_links: []
 sources:
 - ref: 1

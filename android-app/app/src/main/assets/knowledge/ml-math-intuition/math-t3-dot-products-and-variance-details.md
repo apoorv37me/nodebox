@@ -13,11 +13,13 @@ leads_to:
 - math-t3-matrix-multiply-views-details
 - math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
+- math-t3-vector-chain-rule-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng
 - math-t4-matrix-multiply-views-eng
 - math-t4-orthogonal-projections-eng
 - math-t4-softmax-and-saturation-eng
+- math-t4-vector-chain-rule-eng
 cross_topic_links:
 - llm-t3-mla-and-moe-details
 sources:

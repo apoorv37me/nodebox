@@ -9,7 +9,8 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-tool-schema-contracts-overview
-leads_to: []
+leads_to:
+- mcp-t2-tool-error-self-repair-idea
 cross_topic_links: []
 sources:
 - ref: 1
