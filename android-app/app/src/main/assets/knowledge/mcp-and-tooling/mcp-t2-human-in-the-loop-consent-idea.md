@@ -16,7 +16,8 @@ leads_to:
 - mcp-t2-sampling-nested-llm-idea
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-sampling-nested-llm-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-periodic-memory-consolidation-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Server Tools'

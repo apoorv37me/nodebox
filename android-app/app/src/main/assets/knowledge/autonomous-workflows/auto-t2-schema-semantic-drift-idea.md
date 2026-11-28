@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-periodic-memory-consolidation-idea
 - auto-t2-spotlighting-datamarking-idea
+- auto-t3-periodic-memory-consolidation-details
 - auto-t3-schema-semantic-drift-details
 - auto-t3-spotlighting-datamarking-details
 cross_topic_links: []

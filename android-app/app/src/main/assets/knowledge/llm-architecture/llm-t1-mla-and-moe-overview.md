@@ -9,10 +9,12 @@ read_time_mins: 6
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-bias-load-balancing-overview
 - llm-t1-kv-cache-bottleneck-overview
 - llm-t1-mla-decoupled-rope-overview
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-context-extension-overview
+- llm-t2-bias-load-balancing-idea
 - llm-t2-kv-cache-bottleneck-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-mla-decoupled-rope-idea

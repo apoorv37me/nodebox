@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-mla-and-moe-eng
 - llm-t4-residual-highways-eng
 leads_to:
+- llm-t4-bias-load-balancing-eng
 - llm-t4-rope-rotary-positions-eng
 cross_topic_links: []
 sources:

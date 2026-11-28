@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-residual-highways-details
 leads_to:
+- llm-t3-bias-load-balancing-details
 - llm-t3-rope-rotary-positions-details
+- llm-t4-bias-load-balancing-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-rotary-positions-eng
 cross_topic_links: []

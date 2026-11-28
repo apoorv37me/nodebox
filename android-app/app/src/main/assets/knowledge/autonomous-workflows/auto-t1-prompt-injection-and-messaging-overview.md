@@ -11,10 +11,12 @@ prerequisites:
 leads_to:
 - auto-t1-loop-budget-breakers-overview
 - auto-t1-outbound-recipient-allowlists-overview
+- auto-t1-periodic-memory-consolidation-overview
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-schema-semantic-drift-overview
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-outbound-recipient-allowlists-idea
+- auto-t2-periodic-memory-consolidation-idea
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-schema-semantic-drift-idea

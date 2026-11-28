@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-eigenvalues-conditioning-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-kl-divergence-asymmetry-overview
 - math-t1-vector-chain-rule-overview
+- math-t2-kl-divergence-asymmetry-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-vector-chain-rule-idea
 cross_topic_links: []

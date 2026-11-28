@@ -17,6 +17,7 @@ leads_to:
 - math-t2-softmax-and-saturation-idea
 - math-t2-vector-chain-rule-idea
 - math-t2-weight-tying-transposes-idea
+- math-t3-cross-entropy-coding-details
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-logsumexp-trick-details

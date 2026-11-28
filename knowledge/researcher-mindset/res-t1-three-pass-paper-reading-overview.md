@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - res-t1-analytic-zero-step-loss-overview
+- res-t1-compute-matched-fairness-overview
 - res-t1-mathiness-vs-explanation-overview
 - res-t1-one-change-at-a-time-overview
 - res-t1-silent-bugs-in-ml-overview
@@ -16,6 +17,7 @@ leads_to:
 - res-t1-toy-problems-and-ablations-overview
 - res-t1-update-to-weight-ratios-overview
 - res-t2-analytic-zero-step-loss-idea
+- res-t2-compute-matched-fairness-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea
 - res-t2-silent-bugs-in-ml-idea

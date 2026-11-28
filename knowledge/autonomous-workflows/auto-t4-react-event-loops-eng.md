@@ -13,6 +13,7 @@ leads_to:
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-generative-memory-scoring-eng
 - auto-t4-idempotent-message-dedup-eng
+- auto-t4-observation-masking-compaction-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-reflexion-episodic-critique-eng
 - auto-t4-spotlighting-datamarking-eng

@@ -10,6 +10,7 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
 - res-t3-analytic-zero-step-loss-details
+- res-t3-compute-matched-fairness-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
 - res-t3-silent-bugs-in-ml-details
@@ -17,6 +18,7 @@ leads_to:
 - res-t3-toy-problems-and-ablations-details
 - res-t3-update-to-weight-ratios-details
 - res-t4-analytic-zero-step-loss-eng
+- res-t4-compute-matched-fairness-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
 - res-t4-silent-bugs-in-ml-eng

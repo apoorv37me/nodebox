@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-kl-divergence-asymmetry-idea
 - math-t2-vector-chain-rule-idea
+- math-t3-kl-divergence-asymmetry-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-vector-chain-rule-details
 cross_topic_links: []

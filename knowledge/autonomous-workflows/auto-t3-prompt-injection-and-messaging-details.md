@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - auto-t3-loop-budget-breakers-details
 - auto-t3-outbound-recipient-allowlists-details
+- auto-t3-periodic-memory-consolidation-details
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-schema-semantic-drift-details
 - auto-t4-loop-budget-breakers-eng

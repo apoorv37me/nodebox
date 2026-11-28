@@ -11,6 +11,7 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-host-client-server-bus-eng
 leads_to:
+- mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng

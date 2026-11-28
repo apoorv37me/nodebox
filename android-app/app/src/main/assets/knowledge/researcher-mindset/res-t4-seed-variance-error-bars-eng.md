@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-update-to-weight-ratios-details
 - res-t4-toy-problems-and-ablations-eng
 - res-t4-update-to-weight-ratios-eng
-leads_to: []
+leads_to:
+- res-t4-compute-matched-fairness-eng
 cross_topic_links: []
 sources:
 - ref: 1

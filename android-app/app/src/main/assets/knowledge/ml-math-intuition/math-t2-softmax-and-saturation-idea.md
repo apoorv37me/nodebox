@@ -12,10 +12,12 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 leads_to:
 - math-t2-kaiming-he-init-idea
+- math-t2-kl-divergence-asymmetry-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-upstream-local-gradients-idea
 - math-t3-kaiming-he-init-details
+- math-t3-kl-divergence-asymmetry-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-and-saturation-details

@@ -12,7 +12,8 @@ prerequisites:
 - math-t1-shannon-surprise-entropy-overview
 - math-t2-dot-products-and-variance-idea
 - math-t2-shannon-surprise-entropy-idea
-leads_to: []
+leads_to:
+- math-t3-cross-entropy-coding-details
 cross_topic_links: []
 sources:
 - ref: 1

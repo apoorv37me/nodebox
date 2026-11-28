@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-tools-resources-aci-eng
 leads_to:
+- mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-tool-error-self-repair-eng
 cross_topic_links: []
 sources:

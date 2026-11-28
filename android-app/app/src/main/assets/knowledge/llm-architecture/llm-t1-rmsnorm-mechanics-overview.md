@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-residual-highways-overview
 leads_to:
+- llm-t1-bias-load-balancing-overview
 - llm-t1-rope-rotary-positions-overview
+- llm-t2-bias-load-balancing-idea
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-rotary-positions-idea
 cross_topic_links: []
