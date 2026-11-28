@@ -19,6 +19,7 @@ leads_to:
 - math-t1-diagonal-preconditioning-overview
 - math-t1-eigenvalues-conditioning-overview
 - math-t1-ema-polyak-weight-averaging-overview
+- math-t1-finite-difference-gradcheck-overview
 - math-t1-gradient-norm-clipping-overview
 - math-t1-implicit-broadcasting-bugs-overview
 - math-t1-importance-sampling-ratios-overview
@@ -44,6 +45,7 @@ leads_to:
 - math-t2-dot-products-and-variance-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-ema-polyak-weight-averaging-idea
+- math-t2-finite-difference-gradcheck-idea
 - math-t2-gradient-norm-clipping-idea
 - math-t2-implicit-broadcasting-bugs-idea
 - math-t2-importance-sampling-ratios-idea

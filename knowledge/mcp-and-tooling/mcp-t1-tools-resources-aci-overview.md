@@ -18,6 +18,7 @@ leads_to:
 - mcp-t1-human-in-the-loop-consent-overview
 - mcp-t1-idempotent-local-mutations-overview
 - mcp-t1-mime-sniffer-safety-overview
+- mcp-t1-offline-airgapped-mcp-overview
 - mcp-t1-progress-tokens-overview
 - mcp-t1-prompt-templates-slash-overview
 - mcp-t1-resource-uri-templates-overview
@@ -39,6 +40,7 @@ leads_to:
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-idempotent-local-mutations-idea
 - mcp-t2-mime-sniffer-safety-idea
+- mcp-t2-offline-airgapped-mcp-idea
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea

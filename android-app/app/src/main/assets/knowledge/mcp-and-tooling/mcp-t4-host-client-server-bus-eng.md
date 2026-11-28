@@ -14,6 +14,7 @@ leads_to:
 - mcp-t4-cancellation-notifications-eng
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
+- mcp-t4-composable-mcp-chains-eng
 - mcp-t4-confused-deputy-oauth-eng
 - mcp-t4-error-code-taxonomy-eng
 - mcp-t4-git-diff-mcp-inspector-eng

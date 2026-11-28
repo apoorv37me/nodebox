@@ -24,6 +24,7 @@ leads_to:
 - auto-t1-logit-bias-distortion-overview
 - auto-t1-observation-masking-compaction-overview
 - auto-t1-parallel-readonly-fanout-overview
+- auto-t1-prompt-caching-prefixes-overview
 - auto-t1-prompt-injection-and-messaging-overview
 - auto-t1-reflexion-episodic-critique-overview
 - auto-t1-semantic-loop-detection-overview
@@ -48,6 +49,7 @@ leads_to:
 - auto-t2-logit-bias-distortion-idea
 - auto-t2-observation-masking-compaction-idea
 - auto-t2-parallel-readonly-fanout-idea
+- auto-t2-prompt-caching-prefixes-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-react-event-loops-idea
 - auto-t2-reflexion-episodic-critique-idea

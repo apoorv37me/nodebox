@@ -14,6 +14,7 @@ prerequisites:
 - res-t4-update-to-weight-ratios-eng
 leads_to:
 - res-t4-optimizer-epsilon-betas-eng
+- res-t4-question-driven-reading-eng
 cross_topic_links: []
 sources:
 - ref: 1

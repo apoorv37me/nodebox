@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-logsumexp-trick-idea
 leads_to:
+- math-t2-finite-difference-gradcheck-idea
 - math-t2-floating-point-mantissa-idea
+- math-t3-finite-difference-gradcheck-details
 - math-t3-floating-point-mantissa-details
 - math-t3-gradient-norm-clipping-details
 cross_topic_links: []

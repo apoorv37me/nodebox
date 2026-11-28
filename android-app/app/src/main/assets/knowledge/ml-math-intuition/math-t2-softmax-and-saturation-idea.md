@@ -12,6 +12,7 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 leads_to:
 - math-t2-adam-bias-correction-idea
+- math-t2-conditioning-layernorm-idea
 - math-t2-cosine-warmup-geometry-idea
 - math-t2-floating-point-mantissa-idea
 - math-t2-gumbel-top-k-sampling-idea

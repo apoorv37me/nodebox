@@ -9,7 +9,10 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-secret-env-scoping-overview
-leads_to: []
+leads_to:
+- mcp-t1-offline-airgapped-mcp-overview
+- mcp-t2-composable-mcp-chains-idea
+- mcp-t2-offline-airgapped-mcp-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -12,6 +12,7 @@ prerequisites:
 leads_to:
 - mcp-t1-composable-mcp-chains-overview
 - mcp-t1-symlink-escape-prevention-overview
+- mcp-t2-composable-mcp-chains-idea
 - mcp-t2-secret-env-scoping-idea
 - mcp-t2-symlink-escape-prevention-idea
 cross_topic_links: []

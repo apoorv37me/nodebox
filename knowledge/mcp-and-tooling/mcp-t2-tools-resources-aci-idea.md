@@ -20,6 +20,7 @@ leads_to:
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-idempotent-local-mutations-idea
 - mcp-t2-mime-sniffer-safety-idea
+- mcp-t2-offline-airgapped-mcp-idea
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
@@ -41,6 +42,7 @@ leads_to:
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-idempotent-local-mutations-details
 - mcp-t3-mime-sniffer-safety-details
+- mcp-t3-offline-airgapped-mcp-details
 - mcp-t3-progress-tokens-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details

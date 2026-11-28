@@ -11,7 +11,9 @@ prerequisites:
 - res-t1-update-to-weight-ratios-overview
 leads_to:
 - res-t1-optimizer-epsilon-betas-overview
+- res-t1-question-driven-reading-overview
 - res-t2-optimizer-epsilon-betas-idea
+- res-t2-question-driven-reading-idea
 - res-t2-scaling-small-to-large-idea
 cross_topic_links: []
 sources:

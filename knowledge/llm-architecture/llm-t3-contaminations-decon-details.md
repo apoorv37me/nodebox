@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t3-web-crawl-deduplication-details
 leads_to:
+- llm-t3-32b-serving-throughput-details
+- llm-t4-32b-serving-throughput-eng
 - llm-t4-contaminations-decon-eng
 cross_topic_links: []
 sources:

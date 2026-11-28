@@ -13,8 +13,10 @@ prerequisites:
 - auto-t2-idempotent-message-dedup-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-prompt-caching-prefixes-idea
 - auto-t2-subagent-context-isolation-idea
 - auto-t3-exponential-retry-jitter-details
+- auto-t3-prompt-caching-prefixes-details
 - auto-t3-subagent-context-isolation-details
 cross_topic_links: []
 sources:

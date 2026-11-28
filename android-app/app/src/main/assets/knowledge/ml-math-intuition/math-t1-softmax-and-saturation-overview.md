@@ -10,6 +10,7 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-adam-bias-correction-overview
+- math-t1-conditioning-layernorm-overview
 - math-t1-cosine-warmup-geometry-overview
 - math-t1-floating-point-mantissa-overview
 - math-t1-gumbel-top-k-sampling-overview
@@ -31,6 +32,7 @@ leads_to:
 - math-t1-taylor-second-order-approx-overview
 - math-t1-upstream-local-gradients-overview
 - math-t2-adam-bias-correction-idea
+- math-t2-conditioning-layernorm-idea
 - math-t2-cosine-warmup-geometry-idea
 - math-t2-floating-point-mantissa-idea
 - math-t2-gumbel-top-k-sampling-idea

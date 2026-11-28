@@ -10,8 +10,10 @@ prerequisites:
 - auto-t1-idempotent-message-dedup-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-prompt-caching-prefixes-overview
 - auto-t1-subagent-context-isolation-overview
 - auto-t2-exponential-retry-jitter-idea
+- auto-t2-prompt-caching-prefixes-idea
 - auto-t2-subagent-context-isolation-idea
 cross_topic_links: []
 sources:

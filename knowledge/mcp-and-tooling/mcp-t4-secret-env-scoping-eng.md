@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-host-client-server-bus-eng
 leads_to:
+- mcp-t4-composable-mcp-chains-eng
 - mcp-t4-symlink-escape-prevention-eng
 cross_topic_links: []
 sources:

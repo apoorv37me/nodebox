@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-web-crawl-deduplication-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-32b-serving-throughput-idea
+- llm-t3-32b-serving-throughput-details
 - llm-t3-contaminations-decon-details
 cross_topic_links: []
 sources:

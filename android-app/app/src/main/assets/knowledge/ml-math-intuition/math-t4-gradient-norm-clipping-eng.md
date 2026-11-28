@@ -13,6 +13,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 - math-t4-logsumexp-trick-eng
 leads_to:
+- math-t4-finite-difference-gradcheck-eng
 - math-t4-floating-point-mantissa-eng
 cross_topic_links: []
 sources:

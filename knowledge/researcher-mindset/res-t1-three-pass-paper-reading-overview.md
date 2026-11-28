@@ -24,6 +24,7 @@ leads_to:
 - res-t1-one-change-at-a-time-overview
 - res-t1-paper-reimplementation-traps-overview
 - res-t1-quasi-random-search-bounds-overview
+- res-t1-question-driven-reading-overview
 - res-t1-reproducing-minimal-core-overview
 - res-t1-sanity-checking-loss-reduction-overview
 - res-t1-sanity-checking-masks-overview
@@ -48,6 +49,7 @@ leads_to:
 - res-t2-one-change-at-a-time-idea
 - res-t2-paper-reimplementation-traps-idea
 - res-t2-quasi-random-search-bounds-idea
+- res-t2-question-driven-reading-idea
 - res-t2-reproducing-minimal-core-idea
 - res-t2-sanity-checking-loss-reduction-idea
 - res-t2-sanity-checking-masks-idea

@@ -11,6 +11,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-32b-serving-throughput-idea
 - llm-t2-alignment-tax-calibration-idea
 - llm-t2-attention-sinks-streaming-idea
 - llm-t2-bias-load-balancing-idea
@@ -32,6 +33,7 @@ leads_to:
 - llm-t2-speculative-draft-verify-idea
 - llm-t2-z-loss-router-stability-idea
 - llm-t2-zero-fsdp-sharding-idea
+- llm-t3-32b-serving-throughput-details
 - llm-t3-alignment-tax-calibration-details
 - llm-t3-attention-sinks-streaming-details
 - llm-t3-bias-load-balancing-details

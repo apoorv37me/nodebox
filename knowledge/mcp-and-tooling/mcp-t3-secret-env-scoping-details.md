@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t3-composable-mcp-chains-details
 - mcp-t3-symlink-escape-prevention-details
+- mcp-t4-composable-mcp-chains-eng
 - mcp-t4-secret-env-scoping-eng
 - mcp-t4-symlink-escape-prevention-eng
 cross_topic_links: []

@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-client-roots-isolation-idea
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-composable-mcp-chains-idea
 - mcp-t2-symlink-escape-prevention-idea
+- mcp-t3-composable-mcp-chains-details
 - mcp-t3-secret-env-scoping-details
 - mcp-t3-symlink-escape-prevention-details
 cross_topic_links: []

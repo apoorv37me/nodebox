@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-32b-serving-throughput-overview
 - llm-t1-alignment-tax-calibration-overview
 - llm-t1-attention-sinks-streaming-overview
 - llm-t1-bias-load-balancing-overview
@@ -30,6 +31,7 @@ leads_to:
 - llm-t1-speculative-draft-verify-overview
 - llm-t1-z-loss-router-stability-overview
 - llm-t1-zero-fsdp-sharding-overview
+- llm-t2-32b-serving-throughput-idea
 - llm-t2-alignment-tax-calibration-idea
 - llm-t2-attention-sinks-streaming-idea
 - llm-t2-bias-load-balancing-idea

@@ -38,6 +38,7 @@ leads_to:
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-client-roots-isolation-idea
+- mcp-t2-composable-mcp-chains-idea
 - mcp-t2-confused-deputy-oauth-idea
 - mcp-t2-error-code-taxonomy-idea
 - mcp-t2-git-diff-mcp-inspector-idea

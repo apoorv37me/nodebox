@@ -11,6 +11,7 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-scaled-attention-eng
 leads_to:
+- llm-t4-32b-serving-throughput-eng
 - llm-t4-alignment-tax-calibration-eng
 - llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng

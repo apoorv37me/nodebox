@@ -14,7 +14,9 @@ prerequisites:
 - res-t3-update-to-weight-ratios-details
 leads_to:
 - res-t3-optimizer-epsilon-betas-details
+- res-t3-question-driven-reading-details
 - res-t4-optimizer-epsilon-betas-eng
+- res-t4-question-driven-reading-eng
 - res-t4-scaling-small-to-large-eng
 cross_topic_links: []
 sources:

@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-web-crawl-deduplication-details
 - llm-t4-scaled-attention-eng
 - llm-t4-web-crawl-deduplication-eng
-leads_to: []
+leads_to:
+- llm-t4-32b-serving-throughput-eng
 cross_topic_links: []
 sources:
 - ref: 1

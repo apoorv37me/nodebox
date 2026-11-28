@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 - llm-t1-web-crawl-deduplication-overview
 leads_to:
+- llm-t1-32b-serving-throughput-overview
+- llm-t2-32b-serving-throughput-idea
 - llm-t2-contaminations-decon-idea
 cross_topic_links: []
 sources:

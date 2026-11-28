@@ -20,6 +20,7 @@ leads_to:
 - mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-idempotent-local-mutations-eng
 - mcp-t4-mime-sniffer-safety-eng
+- mcp-t4-offline-airgapped-mcp-eng
 - mcp-t4-progress-tokens-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng
