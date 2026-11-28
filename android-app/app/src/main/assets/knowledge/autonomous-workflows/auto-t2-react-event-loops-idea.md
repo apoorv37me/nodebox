@@ -23,6 +23,7 @@ leads_to:
 - auto-t2-observation-masking-compaction-idea
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-reflexion-episodic-critique-idea
+- auto-t2-semantic-loop-detection-idea
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
 - auto-t2-tool-output-provenance-tags-idea
@@ -41,6 +42,7 @@ leads_to:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-react-event-loops-details
 - auto-t3-reflexion-episodic-critique-details
+- auto-t3-semantic-loop-detection-details
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
 - auto-t3-tool-output-provenance-tags-details

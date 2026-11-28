@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-lora-low-rank-adapters-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-reward-bradley-terry-overview
 - llm-t2-qlora-nf4-quantization-idea
+- llm-t2-reward-bradley-terry-idea
 cross_topic_links: []
 sources:
 - ref: 1

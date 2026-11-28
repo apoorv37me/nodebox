@@ -22,6 +22,7 @@ leads_to:
 - mcp-t3-resource-uri-templates-details
 - mcp-t3-sqlite-readonly-mcp-server-details
 - mcp-t3-symlink-escape-prevention-details
+- mcp-t3-timeout-backpressure-details
 - mcp-t3-tool-description-token-budget-details
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-toolformer-self-supervision-details
@@ -36,6 +37,7 @@ leads_to:
 - mcp-t4-resource-uri-templates-eng
 - mcp-t4-sqlite-readonly-mcp-server-eng
 - mcp-t4-symlink-escape-prevention-eng
+- mcp-t4-timeout-backpressure-eng
 - mcp-t4-tool-description-token-budget-eng
 - mcp-t4-tool-schema-contracts-eng
 - mcp-t4-toolformer-self-supervision-eng

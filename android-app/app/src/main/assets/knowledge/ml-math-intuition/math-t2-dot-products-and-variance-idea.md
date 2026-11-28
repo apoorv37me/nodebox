@@ -33,6 +33,7 @@ leads_to:
 - math-t3-catastrophic-cancellation-details
 - math-t3-cosine-similarity-temperature-details
 - math-t3-cross-entropy-coding-details
+- math-t3-diagonal-preconditioning-details
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-gradient-norm-clipping-details

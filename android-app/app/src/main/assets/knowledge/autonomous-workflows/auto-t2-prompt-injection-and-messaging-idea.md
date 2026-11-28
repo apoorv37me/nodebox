@@ -11,6 +11,7 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-canary-tokens-tripwires-idea
 - auto-t2-cron-vs-reactive-triggers-idea
 - auto-t2-dead-letter-audit-trails-idea
 - auto-t2-event-queue-backpressure-idea
@@ -25,6 +26,7 @@ leads_to:
 - auto-t2-rag-poisoning-defenses-idea
 - auto-t2-schema-semantic-drift-idea
 - auto-t2-subagent-context-isolation-idea
+- auto-t3-canary-tokens-tripwires-details
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details

@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-sqlite-readonly-mcp-server-idea
 leads_to:
+- mcp-t2-timeout-backpressure-idea
 - mcp-t3-git-diff-mcp-inspector-details
+- mcp-t3-timeout-backpressure-details
 cross_topic_links: []
 sources:
 - ref: 1

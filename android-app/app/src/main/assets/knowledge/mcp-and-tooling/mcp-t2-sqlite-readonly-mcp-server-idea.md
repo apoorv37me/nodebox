@@ -16,7 +16,8 @@ leads_to:
 - mcp-t2-git-diff-mcp-inspector-idea
 - mcp-t3-git-diff-mcp-inspector-details
 - mcp-t3-sqlite-readonly-mcp-server-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-canary-tokens-tripwires-details
 sources:
 - ref: 1
   title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (Dao et al., 2022)'

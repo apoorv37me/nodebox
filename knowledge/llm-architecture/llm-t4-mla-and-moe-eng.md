@@ -21,6 +21,7 @@ leads_to:
 - llm-t4-mla-decoupled-rope-eng
 - llm-t4-nanogpt-from-scratch-eng
 - llm-t4-online-softmax-rescaling-eng
+- llm-t4-reward-bradley-terry-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-context-extension-eng
 - llm-t4-z-loss-router-stability-eng

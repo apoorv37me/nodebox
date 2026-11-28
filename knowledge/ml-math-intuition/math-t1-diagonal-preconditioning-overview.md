@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-taylor-second-order-approx-overview
 leads_to:
+- math-t1-rotational-orthogonal-matrices-overview
 - math-t2-diagonal-preconditioning-idea
+- math-t2-rotational-orthogonal-matrices-idea
 cross_topic_links: []
 sources:
 - ref: 1

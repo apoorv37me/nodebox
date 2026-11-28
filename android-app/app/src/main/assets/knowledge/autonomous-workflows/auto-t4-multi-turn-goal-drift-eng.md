@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-temporal-fact-invalidation-details
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-temporal-fact-invalidation-eng
-leads_to: []
+leads_to:
+- auto-t4-semantic-loop-detection-eng
 cross_topic_links: []
 sources:
 - ref: 1

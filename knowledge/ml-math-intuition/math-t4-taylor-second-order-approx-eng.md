@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-taylor-second-order-approx-details
 - math-t4-mle-to-nll-equivalence-eng
 - math-t4-softmax-and-saturation-eng
-leads_to: []
+leads_to:
+- math-t4-diagonal-preconditioning-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -20,6 +20,7 @@ leads_to:
 - math-t3-kaiming-he-init-details
 - math-t3-kl-divergence-asymmetry-details
 - math-t3-momentum-exponential-averaging-details
+- math-t3-rotational-orthogonal-matrices-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-ce-fused-gradient-details
@@ -34,6 +35,7 @@ leads_to:
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-momentum-exponential-averaging-eng
+- math-t4-rotational-orthogonal-matrices-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
 - math-t4-softmax-and-saturation-eng

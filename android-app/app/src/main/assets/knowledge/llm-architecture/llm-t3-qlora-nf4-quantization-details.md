@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-lora-low-rank-adapters-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-reward-bradley-terry-details
 - llm-t4-qlora-nf4-quantization-eng
+- llm-t4-reward-bradley-terry-eng
 cross_topic_links: []
 sources:
 - ref: 1

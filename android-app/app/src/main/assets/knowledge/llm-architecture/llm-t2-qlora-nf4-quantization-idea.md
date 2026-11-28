@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-lora-low-rank-adapters-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-reward-bradley-terry-idea
 - llm-t3-qlora-nf4-quantization-details
-cross_topic_links: []
+- llm-t3-reward-bradley-terry-details
+cross_topic_links:
+- math-t3-rotational-orthogonal-matrices-details
 sources:
 - ref: 1
   title: 'QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)'

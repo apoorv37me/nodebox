@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t4-reproducing-minimal-core-eng
 - res-t4-toy-problems-and-ablations-eng
-leads_to: []
+leads_to:
+- res-t4-sanity-checking-masks-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -23,6 +23,7 @@ leads_to:
 - auto-t4-observation-masking-compaction-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-reflexion-episodic-critique-eng
+- auto-t4-semantic-loop-detection-eng
 - auto-t4-spotlighting-datamarking-eng
 - auto-t4-temporal-fact-invalidation-eng
 - auto-t4-tool-output-provenance-tags-eng

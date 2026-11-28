@@ -15,6 +15,7 @@ leads_to:
 - math-t3-catastrophic-cancellation-details
 - math-t3-cosine-similarity-temperature-details
 - math-t3-cross-entropy-coding-details
+- math-t3-diagonal-preconditioning-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-gradient-norm-clipping-details
 - math-t3-importance-sampling-ratios-details
@@ -32,6 +33,7 @@ leads_to:
 - math-t4-catastrophic-cancellation-eng
 - math-t4-cosine-similarity-temperature-eng
 - math-t4-cross-entropy-coding-eng
+- math-t4-diagonal-preconditioning-eng
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng
 - math-t4-gradient-norm-clipping-eng

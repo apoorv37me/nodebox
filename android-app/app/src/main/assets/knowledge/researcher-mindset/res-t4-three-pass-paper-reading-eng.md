@@ -21,6 +21,7 @@ leads_to:
 - res-t4-one-change-at-a-time-eng
 - res-t4-quasi-random-search-bounds-eng
 - res-t4-reproducing-minimal-core-eng
+- res-t4-sanity-checking-masks-eng
 - res-t4-scaling-small-to-large-eng
 - res-t4-silent-bugs-in-ml-eng
 - res-t4-single-example-memorization-eng

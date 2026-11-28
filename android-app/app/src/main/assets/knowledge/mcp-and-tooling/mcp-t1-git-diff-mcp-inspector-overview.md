@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-sqlite-readonly-mcp-server-overview
 leads_to:
+- mcp-t1-timeout-backpressure-overview
 - mcp-t2-git-diff-mcp-inspector-idea
+- mcp-t2-timeout-backpressure-idea
 cross_topic_links: []
 sources:
 - ref: 1

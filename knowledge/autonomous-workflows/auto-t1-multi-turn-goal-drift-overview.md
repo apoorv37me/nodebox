@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-prompt-injection-and-messaging-overview
 - auto-t1-temporal-fact-invalidation-overview
 leads_to:
+- auto-t1-semantic-loop-detection-overview
 - auto-t2-multi-turn-goal-drift-idea
+- auto-t2-semantic-loop-detection-idea
 cross_topic_links: []
 sources:
 - ref: 1

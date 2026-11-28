@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-temporal-fact-invalidation-idea
 leads_to:
+- auto-t2-semantic-loop-detection-idea
 - auto-t3-multi-turn-goal-drift-details
+- auto-t3-semantic-loop-detection-details
 cross_topic_links: []
 sources:
 - ref: 1

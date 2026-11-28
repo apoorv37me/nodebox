@@ -14,6 +14,7 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 leads_to:
 - math-t2-diagonal-preconditioning-idea
+- math-t3-diagonal-preconditioning-details
 - math-t3-taylor-second-order-approx-details
 cross_topic_links: []
 sources:

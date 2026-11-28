@@ -11,6 +11,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-canary-tokens-tripwires-details
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details

@@ -19,6 +19,7 @@ leads_to:
 - llm-t1-mla-decoupled-rope-overview
 - llm-t1-nanogpt-from-scratch-overview
 - llm-t1-online-softmax-rescaling-overview
+- llm-t1-reward-bradley-terry-overview
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-context-extension-overview
 - llm-t1-z-loss-router-stability-overview
@@ -34,6 +35,7 @@ leads_to:
 - llm-t2-mla-decoupled-rope-idea
 - llm-t2-nanogpt-from-scratch-idea
 - llm-t2-online-softmax-rescaling-idea
+- llm-t2-reward-bradley-terry-idea
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-context-extension-idea
 - llm-t2-z-loss-router-stability-idea

@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-reproducing-minimal-core-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-sanity-checking-masks-overview
 - res-t2-regularization-last-discipline-idea
+- res-t2-sanity-checking-masks-idea
 cross_topic_links: []
 sources:
 - ref: 1

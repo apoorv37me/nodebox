@@ -15,6 +15,7 @@ leads_to:
 - math-t4-catastrophic-cancellation-eng
 - math-t4-cosine-similarity-temperature-eng
 - math-t4-cross-entropy-coding-eng
+- math-t4-diagonal-preconditioning-eng
 - math-t4-eigenvalues-conditioning-eng
 - math-t4-gradient-norm-clipping-eng
 - math-t4-importance-sampling-ratios-eng
