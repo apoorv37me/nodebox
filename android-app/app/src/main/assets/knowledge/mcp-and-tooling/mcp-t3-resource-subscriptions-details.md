@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-resource-uri-templates-details
 leads_to:
+- mcp-t3-prompt-templates-slash-details
+- mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-subscriptions-eng
 cross_topic_links:
 - auto-t2-email-triage-state-machine-idea

@@ -11,8 +11,10 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t2-dot-products-and-variance-idea
 leads_to:
+- math-t2-kaiming-he-init-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-upstream-local-gradients-idea
+- math-t3-kaiming-he-init-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-softmax-and-saturation-details
 - math-t3-upstream-local-gradients-details

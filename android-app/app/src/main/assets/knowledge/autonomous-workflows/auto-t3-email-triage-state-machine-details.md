@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-react-event-loops-details
-leads_to: []
+leads_to:
+- auto-t3-outbound-recipient-allowlists-details
+- auto-t4-email-triage-state-machine-eng
+- auto-t4-outbound-recipient-allowlists-eng
 cross_topic_links:
 - mcp-t2-tool-error-self-repair-idea
 sources:

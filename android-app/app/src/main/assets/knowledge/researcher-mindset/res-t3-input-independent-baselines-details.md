@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-analytic-zero-step-loss-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-single-example-memorization-details
 - res-t4-input-independent-baselines-eng
+- res-t4-single-example-memorization-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-resource-uri-templates-idea
 leads_to:
+- mcp-t2-prompt-templates-slash-idea
+- mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-subscriptions-details
 cross_topic_links: []
 sources:

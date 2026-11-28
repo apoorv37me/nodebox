@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-rope-context-extension-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-kv-cache-bottleneck-idea
+- llm-t3-kv-cache-bottleneck-details
 - llm-t3-swiglu-ffn-details
 cross_topic_links: []
 sources:

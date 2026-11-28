@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-resource-uri-templates-details
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-resource-uri-templates-eng
-leads_to: []
+leads_to:
+- mcp-t4-prompt-templates-slash-eng
 cross_topic_links: []
 sources:
 - ref: 1

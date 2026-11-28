@@ -14,7 +14,8 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-rope-rotary-positions-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-single-example-memorization-details
 sources:
 - ref: 1
   title: 'RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)'

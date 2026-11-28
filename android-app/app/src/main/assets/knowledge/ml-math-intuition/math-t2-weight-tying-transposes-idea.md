@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-upstream-local-gradients-idea
 leads_to:
+- math-t2-kaiming-he-init-idea
+- math-t3-kaiming-he-init-details
 - math-t3-weight-tying-transposes-details
 cross_topic_links:
 - llm-t3-swiglu-ffn-details

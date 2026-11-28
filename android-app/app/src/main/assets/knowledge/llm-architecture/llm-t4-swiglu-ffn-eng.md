@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-swiglu-ffn-details
 - llm-t4-rope-context-extension-eng
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-kv-cache-bottleneck-eng
 cross_topic_links: []
 sources:
 - ref: 1

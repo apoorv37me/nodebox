@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-outbound-recipient-allowlists-overview
 - auto-t2-email-triage-state-machine-idea
+- auto-t2-outbound-recipient-allowlists-idea
 cross_topic_links: []
 sources:
 - ref: 1

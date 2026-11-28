@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-outbound-recipient-allowlists-idea
 - auto-t3-email-triage-state-machine-details
+- auto-t3-outbound-recipient-allowlists-details
 cross_topic_links:
 - mcp-t3-resource-subscriptions-details
 sources:

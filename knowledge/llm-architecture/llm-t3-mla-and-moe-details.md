@@ -11,8 +11,10 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-kv-cache-bottleneck-details
 - llm-t3-rmsnorm-mechanics-details
 - llm-t3-rope-context-extension-details
+- llm-t4-kv-cache-bottleneck-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-context-extension-eng

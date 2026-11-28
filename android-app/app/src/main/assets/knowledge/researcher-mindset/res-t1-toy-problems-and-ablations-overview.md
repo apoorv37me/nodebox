@@ -10,8 +10,10 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t1-exploration-vs-exploitation-overview
+- res-t1-gradient-flow-histograms-overview
 - res-t1-input-independent-baselines-overview
 - res-t2-exploration-vs-exploitation-idea
+- res-t2-gradient-flow-histograms-idea
 - res-t2-input-independent-baselines-idea
 - res-t2-toy-problems-and-ablations-idea
 cross_topic_links: []

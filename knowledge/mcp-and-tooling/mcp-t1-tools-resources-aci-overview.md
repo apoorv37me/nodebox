@@ -9,8 +9,10 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-prompt-templates-slash-overview
 - mcp-t1-resource-uri-templates-overview
 - mcp-t1-tool-schema-contracts-overview
+- mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t2-tools-resources-aci-idea

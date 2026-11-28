@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-upstream-local-gradients-overview
 leads_to:
+- math-t1-kaiming-he-init-overview
+- math-t2-kaiming-he-init-idea
 - math-t2-weight-tying-transposes-idea
 cross_topic_links: []
 sources:
