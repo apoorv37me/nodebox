@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-reading-tables-before-prose-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-regularization-last-discipline-overview
 - res-t1-synthetic-probe-tasks-overview
+- res-t2-regularization-last-discipline-idea
 - res-t2-reproducing-minimal-core-idea
 - res-t2-synthetic-probe-tasks-idea
 cross_topic_links: []

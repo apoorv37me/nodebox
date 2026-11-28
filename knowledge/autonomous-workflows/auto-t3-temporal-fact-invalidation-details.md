@@ -14,7 +14,9 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-event-queue-backpressure-details
+- auto-t3-multi-turn-goal-drift-details
 - auto-t4-event-queue-backpressure-eng
+- auto-t4-multi-turn-goal-drift-eng
 - auto-t4-temporal-fact-invalidation-eng
 cross_topic_links: []
 sources:

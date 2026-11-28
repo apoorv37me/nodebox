@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-multi-token-prediction-overview
 leads_to:
+- llm-t1-qlora-nf4-quantization-overview
 - llm-t2-lora-low-rank-adapters-idea
+- llm-t2-qlora-nf4-quantization-idea
 cross_topic_links: []
 sources:
 - ref: 1

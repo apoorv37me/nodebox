@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
 - mcp-t2-cursor-pagination-idea
+- mcp-t2-sqlite-readonly-mcp-server-idea
 - mcp-t3-aci-linter-gated-edits-details
 - mcp-t3-cursor-pagination-details
+- mcp-t3-sqlite-readonly-mcp-server-details
 cross_topic_links: []
 sources:
 - ref: 1

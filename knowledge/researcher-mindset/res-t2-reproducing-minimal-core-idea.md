@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-reading-tables-before-prose-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-regularization-last-discipline-idea
 - res-t2-synthetic-probe-tasks-idea
+- res-t3-regularization-last-discipline-details
 - res-t3-reproducing-minimal-core-details
 - res-t3-synthetic-probe-tasks-details
 cross_topic_links: []

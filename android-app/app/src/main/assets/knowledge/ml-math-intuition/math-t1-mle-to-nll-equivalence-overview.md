@@ -11,8 +11,10 @@ prerequisites:
 - math-t1-kl-divergence-asymmetry-overview
 leads_to:
 - math-t1-softmax-ce-fused-gradient-overview
+- math-t1-taylor-second-order-approx-overview
 - math-t2-mle-to-nll-equivalence-idea
 - math-t2-softmax-ce-fused-gradient-idea
+- math-t2-taylor-second-order-approx-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -20,6 +20,7 @@ leads_to:
 - llm-t1-mu-parametrization-init-overview
 - llm-t1-multi-head-subspaces-overview
 - llm-t1-multi-token-prediction-overview
+- llm-t1-qlora-nf4-quantization-overview
 - llm-t1-residual-highways-overview
 - llm-t1-rope-rotary-positions-overview
 - llm-t1-sft-instruction-masking-overview
@@ -37,6 +38,7 @@ leads_to:
 - llm-t2-mu-parametrization-init-idea
 - llm-t2-multi-head-subspaces-idea
 - llm-t2-multi-token-prediction-idea
+- llm-t2-qlora-nf4-quantization-idea
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea
 - llm-t2-sft-instruction-masking-idea

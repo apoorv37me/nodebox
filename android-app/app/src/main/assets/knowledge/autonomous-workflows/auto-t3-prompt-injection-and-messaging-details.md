@@ -16,6 +16,7 @@ leads_to:
 - auto-t3-event-queue-backpressure-details
 - auto-t3-json-repair-vs-constrained-details
 - auto-t3-loop-budget-breakers-details
+- auto-t3-multi-turn-goal-drift-details
 - auto-t3-outbound-recipient-allowlists-details
 - auto-t3-periodic-memory-consolidation-details
 - auto-t3-pii-redaction-boundaries-details
@@ -29,6 +30,7 @@ leads_to:
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
+- auto-t4-multi-turn-goal-drift-eng
 - auto-t4-outbound-recipient-allowlists-eng
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-pii-redaction-boundaries-eng

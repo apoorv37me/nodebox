@@ -14,6 +14,7 @@ prerequisites:
 - auto-t4-react-event-loops-eng
 leads_to:
 - auto-t4-event-queue-backpressure-eng
+- auto-t4-multi-turn-goal-drift-eng
 cross_topic_links: []
 sources:
 - ref: 1

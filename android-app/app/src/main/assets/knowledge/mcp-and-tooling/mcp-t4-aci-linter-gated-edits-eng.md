@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-host-client-server-bus-eng
 leads_to:
 - mcp-t4-cursor-pagination-eng
+- mcp-t4-sqlite-readonly-mcp-server-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -14,6 +14,7 @@ leads_to:
 - mcp-t1-sqlite-readonly-mcp-server-overview
 - mcp-t2-aci-linter-gated-edits-idea
 - mcp-t2-cursor-pagination-idea
+- mcp-t2-sqlite-readonly-mcp-server-idea
 cross_topic_links: []
 sources:
 - ref: 1

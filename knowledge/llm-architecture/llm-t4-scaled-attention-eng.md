@@ -21,6 +21,7 @@ leads_to:
 - llm-t4-mu-parametrization-init-eng
 - llm-t4-multi-head-subspaces-eng
 - llm-t4-multi-token-prediction-eng
+- llm-t4-qlora-nf4-quantization-eng
 - llm-t4-residual-highways-eng
 - llm-t4-rope-rotary-positions-eng
 - llm-t4-sft-instruction-masking-eng

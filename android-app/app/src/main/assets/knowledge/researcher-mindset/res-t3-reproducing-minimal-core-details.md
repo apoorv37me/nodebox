@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-reading-tables-before-prose-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-regularization-last-discipline-details
 - res-t3-synthetic-probe-tasks-details
+- res-t4-regularization-last-discipline-eng
 - res-t4-reproducing-minimal-core-eng
 - res-t4-synthetic-probe-tasks-eng
 cross_topic_links: []

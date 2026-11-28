@@ -23,6 +23,7 @@ leads_to:
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-ce-fused-gradient-idea
+- math-t2-taylor-second-order-approx-idea
 - math-t2-upstream-local-gradients-idea
 - math-t3-adam-bias-correction-details
 - math-t3-cosine-warmup-geometry-details
@@ -37,6 +38,7 @@ leads_to:
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-and-saturation-details
 - math-t3-softmax-ce-fused-gradient-details
+- math-t3-taylor-second-order-approx-details
 - math-t3-upstream-local-gradients-details
 cross_topic_links:
 - llm-t2-why-sqrt-dk

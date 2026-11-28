@@ -20,6 +20,7 @@ leads_to:
 - mcp-t4-progress-tokens-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng
+- mcp-t4-sqlite-readonly-mcp-server-eng
 - mcp-t4-symlink-escape-prevention-eng
 - mcp-t4-tool-description-token-budget-eng
 - mcp-t4-tool-schema-contracts-eng

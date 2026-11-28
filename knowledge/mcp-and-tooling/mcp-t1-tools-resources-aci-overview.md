@@ -32,6 +32,7 @@ leads_to:
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
+- mcp-t2-sqlite-readonly-mcp-server-idea
 - mcp-t2-symlink-escape-prevention-idea
 - mcp-t2-tool-description-token-budget-idea
 - mcp-t2-tool-schema-contracts-idea

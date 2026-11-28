@@ -11,7 +11,9 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-event-queue-backpressure-overview
+- auto-t1-multi-turn-goal-drift-overview
 - auto-t2-event-queue-backpressure-idea
+- auto-t2-multi-turn-goal-drift-idea
 - auto-t2-temporal-fact-invalidation-idea
 cross_topic_links: []
 sources:

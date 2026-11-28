@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-multi-token-prediction-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-multi-token-prediction-eng
-leads_to: []
+leads_to:
+- llm-t4-qlora-nf4-quantization-eng
 cross_topic_links: []
 sources:
 - ref: 1

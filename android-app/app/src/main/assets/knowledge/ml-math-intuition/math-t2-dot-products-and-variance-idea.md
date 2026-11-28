@@ -15,6 +15,7 @@ leads_to:
 - math-t2-catastrophic-cancellation-idea
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-cross-entropy-coding-idea
+- math-t2-diagonal-preconditioning-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-gradient-norm-clipping-idea
 - math-t2-importance-sampling-ratios-idea

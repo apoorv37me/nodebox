@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-multi-token-prediction-details
 leads_to:
+- llm-t3-qlora-nf4-quantization-details
 - llm-t4-lora-low-rank-adapters-eng
+- llm-t4-qlora-nf4-quantization-eng
 cross_topic_links: []
 sources:
 - ref: 1
