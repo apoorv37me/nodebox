@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-critical-batch-size-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-alignment-tax-calibration-idea
+- llm-t3-alignment-tax-calibration-details
 - llm-t3-catastrophic-forgetting-replay-details
 cross_topic_links: []
 sources:

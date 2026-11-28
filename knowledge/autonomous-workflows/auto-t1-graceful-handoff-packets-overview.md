@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-deterministic-replay-mocks-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-schema-version-migrations-overview
 - auto-t2-graceful-handoff-packets-idea
+- auto-t2-schema-version-migrations-idea
 cross_topic_links: []
 sources:
 - ref: 1

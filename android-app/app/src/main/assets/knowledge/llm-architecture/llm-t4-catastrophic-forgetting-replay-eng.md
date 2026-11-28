@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-critical-batch-size-eng
 - llm-t4-scaled-attention-eng
-leads_to: []
+leads_to:
+- llm-t4-alignment-tax-calibration-eng
 cross_topic_links: []
 sources:
 - ref: 1

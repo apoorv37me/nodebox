@@ -10,6 +10,8 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-version-skew-fallbacks-overview
 leads_to:
+- mcp-t1-annotated-audience-content-overview
+- mcp-t2-annotated-audience-content-idea
 - mcp-t2-ping-liveness-heartbeats-idea
 cross_topic_links: []
 sources:

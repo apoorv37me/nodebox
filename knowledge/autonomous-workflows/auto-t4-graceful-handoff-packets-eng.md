@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-react-event-loops-details
 - auto-t4-deterministic-replay-mocks-eng
 - auto-t4-react-event-loops-eng
-leads_to: []
+leads_to:
+- auto-t4-schema-version-migrations-eng
 cross_topic_links: []
 sources:
 - ref: 1

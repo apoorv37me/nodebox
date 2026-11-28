@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
 - mcp-t1-aci-windowed-viewing-overview
+- mcp-t1-annotated-audience-content-overview
 - mcp-t1-argument-autocompletion-overview
 - mcp-t1-cursor-pagination-overview
 - mcp-t1-deterministic-unit-mocking-overview
@@ -30,6 +31,7 @@ leads_to:
 - mcp-t1-toolformer-self-supervision-overview
 - mcp-t1-version-skew-fallbacks-overview
 - mcp-t2-aci-windowed-viewing-idea
+- mcp-t2-annotated-audience-content-idea
 - mcp-t2-argument-autocompletion-idea
 - mcp-t2-cursor-pagination-idea
 - mcp-t2-deterministic-unit-mocking-idea

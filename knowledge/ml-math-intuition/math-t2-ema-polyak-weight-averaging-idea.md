@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-snr-gradient-steps-idea
 leads_to:
+- math-t2-simplex-geometry-dirichlet-idea
 - math-t3-ema-polyak-weight-averaging-details
+- math-t3-simplex-geometry-dirichlet-details
 cross_topic_links: []
 sources:
 - ref: 1

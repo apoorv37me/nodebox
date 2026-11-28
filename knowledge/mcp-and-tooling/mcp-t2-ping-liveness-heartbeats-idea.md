@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-version-skew-fallbacks-idea
 leads_to:
+- mcp-t2-annotated-audience-content-idea
+- mcp-t3-annotated-audience-content-details
 - mcp-t3-ping-liveness-heartbeats-details
 cross_topic_links: []
 sources:

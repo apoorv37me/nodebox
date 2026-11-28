@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-deterministic-replay-mocks-details
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-schema-version-migrations-details
 - auto-t4-graceful-handoff-packets-eng
+- auto-t4-schema-version-migrations-eng
 cross_topic_links: []
 sources:
 - ref: 1

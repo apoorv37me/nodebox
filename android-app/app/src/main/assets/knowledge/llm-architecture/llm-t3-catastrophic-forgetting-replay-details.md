@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-critical-batch-size-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-alignment-tax-calibration-details
+- llm-t4-alignment-tax-calibration-eng
 - llm-t4-catastrophic-forgetting-replay-eng
 cross_topic_links: []
 sources:

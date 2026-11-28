@@ -30,6 +30,7 @@ leads_to:
 - auto-t2-privilege-separation-dual-llm-idea
 - auto-t2-rag-poisoning-defenses-idea
 - auto-t2-schema-semantic-drift-idea
+- auto-t2-schema-version-migrations-idea
 - auto-t2-subagent-context-isolation-idea
 - auto-t3-canary-tokens-tripwires-details
 - auto-t3-capability-tokens-least-priv-details
@@ -51,6 +52,7 @@ leads_to:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-rag-poisoning-defenses-details
 - auto-t3-schema-semantic-drift-details
+- auto-t3-schema-version-migrations-details
 - auto-t3-subagent-context-isolation-details
 cross_topic_links: []
 sources:

@@ -23,6 +23,7 @@ leads_to:
 - res-t2-negative-results-lab-notebook-idea
 - res-t2-optimizer-epsilon-betas-idea
 - res-t2-pareto-frontiers-not-scalars-idea
+- res-t2-post-mortem-experiment-reviews-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-reference-equivalence-tests-idea
 - res-t2-regularization-last-discipline-idea
@@ -43,6 +44,7 @@ leads_to:
 - res-t3-negative-results-lab-notebook-details
 - res-t3-optimizer-epsilon-betas-details
 - res-t3-pareto-frontiers-not-scalars-details
+- res-t3-post-mortem-experiment-reviews-details
 - res-t3-reading-tables-before-prose-details
 - res-t3-reference-equivalence-tests-details
 - res-t3-regularization-last-discipline-details

@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-composable-mcp-chains-overview
 - mcp-t1-symlink-escape-prevention-overview
 - mcp-t2-secret-env-scoping-idea
 - mcp-t2-symlink-escape-prevention-idea

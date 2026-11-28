@@ -12,6 +12,7 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t3-aci-windowed-viewing-details
+- mcp-t3-annotated-audience-content-details
 - mcp-t3-argument-autocompletion-details
 - mcp-t3-cursor-pagination-details
 - mcp-t3-deterministic-unit-mocking-details
@@ -32,6 +33,7 @@ leads_to:
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t3-version-skew-fallbacks-details
 - mcp-t4-aci-windowed-viewing-eng
+- mcp-t4-annotated-audience-content-eng
 - mcp-t4-argument-autocompletion-eng
 - mcp-t4-cursor-pagination-eng
 - mcp-t4-deterministic-unit-mocking-eng

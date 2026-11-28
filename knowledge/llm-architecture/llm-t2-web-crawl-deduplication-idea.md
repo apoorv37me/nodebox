@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-mqa-gqa-sharing-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-contaminations-decon-idea
 - llm-t2-heuristic-quality-filters-idea
+- llm-t3-contaminations-decon-details
 - llm-t3-heuristic-quality-filters-details
 - llm-t3-web-crawl-deduplication-details
 cross_topic_links:

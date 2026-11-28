@@ -12,6 +12,7 @@ prerequisites:
 - mcp-t4-host-client-server-bus-eng
 leads_to:
 - mcp-t4-aci-windowed-viewing-eng
+- mcp-t4-annotated-audience-content-eng
 - mcp-t4-argument-autocompletion-eng
 - mcp-t4-cursor-pagination-eng
 - mcp-t4-deterministic-unit-mocking-eng

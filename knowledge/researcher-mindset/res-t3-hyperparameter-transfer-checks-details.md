@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-reference-equivalence-tests-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-post-mortem-experiment-reviews-details
 - res-t4-hyperparameter-transfer-checks-eng
+- res-t4-post-mortem-experiment-reviews-eng
 cross_topic_links: []
 sources:
 - ref: 1

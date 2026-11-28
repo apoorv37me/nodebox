@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-critical-batch-size-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-alignment-tax-calibration-overview
+- llm-t2-alignment-tax-calibration-idea
 - llm-t2-catastrophic-forgetting-replay-idea
 cross_topic_links: []
 sources:

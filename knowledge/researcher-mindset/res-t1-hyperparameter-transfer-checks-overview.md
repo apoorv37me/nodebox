@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-reference-equivalence-tests-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-post-mortem-experiment-reviews-overview
 - res-t2-hyperparameter-transfer-checks-idea
+- res-t2-post-mortem-experiment-reviews-idea
 cross_topic_links: []
 sources:
 - ref: 1

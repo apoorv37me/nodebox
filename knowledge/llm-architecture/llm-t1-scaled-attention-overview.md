@@ -14,6 +14,7 @@ leads_to:
 - llm-t1-catastrophic-forgetting-replay-overview
 - llm-t1-chinchilla-compute-optimal-overview
 - llm-t1-cold-start-reasoning-sft-overview
+- llm-t1-contaminations-decon-overview
 - llm-t1-domain-annealing-overview
 - llm-t1-dpo-implicit-reward-overview
 - llm-t1-fine-grained-experts-overview
@@ -38,6 +39,7 @@ leads_to:
 - llm-t2-catastrophic-forgetting-replay-idea
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-cold-start-reasoning-sft-idea
+- llm-t2-contaminations-decon-idea
 - llm-t2-domain-annealing-idea
 - llm-t2-dpo-implicit-reward-idea
 - llm-t2-fine-grained-experts-idea
