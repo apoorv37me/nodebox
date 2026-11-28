@@ -25,6 +25,7 @@ leads_to:
 - res-t2-regularization-last-discipline-idea
 - res-t2-seed-variance-error-bars-idea
 - res-t2-synthetic-probe-tasks-idea
+- res-t2-tokenizer-boundary-artifacts-idea
 - res-t3-autograd-in-place-pitfalls-details
 - res-t3-confounded-multi-trick-bundles-details
 - res-t3-error-taxonomy-bucketing-details
@@ -39,6 +40,7 @@ leads_to:
 - res-t3-regularization-last-discipline-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details
+- res-t3-tokenizer-boundary-artifacts-details
 - res-t3-toy-problems-and-ablations-details
 cross_topic_links: []
 sources:

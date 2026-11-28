@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-input-independent-baselines-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-checkpoint-divergence-restarts-overview
 - res-t1-nan-inf-anomaly-hunting-overview
+- res-t2-checkpoint-divergence-restarts-idea
 - res-t2-loss-curve-forensics-idea
 - res-t2-nan-inf-anomaly-hunting-idea
 cross_topic_links: []

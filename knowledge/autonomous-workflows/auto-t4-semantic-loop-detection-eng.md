@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-semantic-loop-detection-details
 - auto-t4-multi-turn-goal-drift-eng
 - auto-t4-react-event-loops-eng
-leads_to: []
+leads_to:
+- auto-t4-canary-tokens-tripwires-eng
 cross_topic_links: []
 sources:
 - ref: 1

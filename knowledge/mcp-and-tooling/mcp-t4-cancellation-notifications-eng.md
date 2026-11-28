@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-resource-uri-templates-eng
 leads_to:
 - mcp-t4-progress-tokens-eng
+- mcp-t4-tool-poisoning-descriptions-eng
 cross_topic_links: []
 sources:
 - ref: 1

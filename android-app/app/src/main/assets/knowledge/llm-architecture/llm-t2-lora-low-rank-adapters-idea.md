@@ -16,7 +16,8 @@ leads_to:
 - llm-t2-qlora-nf4-quantization-idea
 - llm-t3-lora-low-rank-adapters-details
 - llm-t3-qlora-nf4-quantization-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-tokenizer-boundary-artifacts-details
 sources:
 - ref: 1
   title: 'LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)'

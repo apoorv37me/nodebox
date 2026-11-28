@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - res-t3-analytic-zero-step-loss-details
 - res-t3-batch-size-lr-coupling-details
+- res-t3-checkpoint-divergence-restarts-details
 - res-t3-cherry-picked-qualitative-details
 - res-t3-compute-bottleneck-profiling-details
 - res-t3-compute-matched-fairness-details
@@ -29,6 +30,7 @@ leads_to:
 - res-t3-update-to-weight-ratios-details
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-batch-size-lr-coupling-eng
+- res-t4-checkpoint-divergence-restarts-eng
 - res-t4-cherry-picked-qualitative-eng
 - res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng

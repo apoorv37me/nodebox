@@ -11,8 +11,10 @@ prerequisites:
 - mcp-t1-resource-uri-templates-overview
 leads_to:
 - mcp-t1-progress-tokens-overview
+- mcp-t1-tool-poisoning-descriptions-overview
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-progress-tokens-idea
+- mcp-t2-tool-poisoning-descriptions-idea
 cross_topic_links: []
 sources:
 - ref: 1

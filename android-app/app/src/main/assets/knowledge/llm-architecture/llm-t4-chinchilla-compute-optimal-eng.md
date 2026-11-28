@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-rope-context-extension-eng
 - llm-t4-scaled-attention-eng
 leads_to:
+- llm-t4-dpo-implicit-reward-eng
 - llm-t4-inference-aware-overtraining-eng
 cross_topic_links: []
 sources:

@@ -26,6 +26,7 @@ leads_to:
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-structured-logging-details
 - mcp-t3-tool-error-self-repair-details
+- mcp-t3-tool-poisoning-descriptions-details
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-aci-linter-gated-edits-eng
 - mcp-t4-binary-blob-chunking-eng
@@ -45,6 +46,7 @@ leads_to:
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-structured-logging-eng
 - mcp-t4-tool-error-self-repair-eng
+- mcp-t4-tool-poisoning-descriptions-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:

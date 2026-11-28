@@ -25,6 +25,7 @@ leads_to:
 - res-t3-regularization-last-discipline-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details
+- res-t3-tokenizer-boundary-artifacts-details
 - res-t4-autograd-in-place-pitfalls-eng
 - res-t4-confounded-multi-trick-bundles-eng
 - res-t4-error-taxonomy-bucketing-eng
@@ -39,6 +40,7 @@ leads_to:
 - res-t4-regularization-last-discipline-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-synthetic-probe-tasks-eng
+- res-t4-tokenizer-boundary-artifacts-eng
 - res-t4-toy-problems-and-ablations-eng
 cross_topic_links:
 - llm-t4-scaled-attention-eng

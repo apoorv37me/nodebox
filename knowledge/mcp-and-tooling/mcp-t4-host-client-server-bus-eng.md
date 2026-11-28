@@ -26,6 +26,7 @@ leads_to:
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-structured-logging-eng
 - mcp-t4-tool-error-self-repair-eng
+- mcp-t4-tool-poisoning-descriptions-eng
 - mcp-t4-tools-resources-aci-eng
 cross_topic_links: []
 sources:

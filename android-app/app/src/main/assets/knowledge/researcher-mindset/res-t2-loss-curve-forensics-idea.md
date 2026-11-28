@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-input-independent-baselines-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-checkpoint-divergence-restarts-idea
 - res-t2-nan-inf-anomaly-hunting-idea
+- res-t3-checkpoint-divergence-restarts-details
 - res-t3-loss-curve-forensics-details
 - res-t3-nan-inf-anomaly-hunting-details
 cross_topic_links: []

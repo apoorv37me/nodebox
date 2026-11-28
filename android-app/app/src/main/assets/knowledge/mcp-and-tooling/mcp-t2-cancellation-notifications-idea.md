@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t2-resource-uri-templates-idea
 leads_to:
 - mcp-t2-progress-tokens-idea
+- mcp-t2-tool-poisoning-descriptions-idea
 - mcp-t3-cancellation-notifications-details
 - mcp-t3-progress-tokens-details
+- mcp-t3-tool-poisoning-descriptions-details
 cross_topic_links:
 - auto-t3-tool-output-provenance-tags-details
 sources:

@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-regularization-last-discipline-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-tokenizer-boundary-artifacts-overview
 - res-t2-sanity-checking-masks-idea
+- res-t2-tokenizer-boundary-artifacts-idea
 cross_topic_links: []
 sources:
 - ref: 1

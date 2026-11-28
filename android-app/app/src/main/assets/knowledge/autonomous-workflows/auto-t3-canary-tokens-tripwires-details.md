@@ -12,7 +12,8 @@ prerequisites:
 - auto-t2-semantic-loop-detection-idea
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-semantic-loop-detection-details
-leads_to: []
+leads_to:
+- auto-t4-canary-tokens-tripwires-eng
 cross_topic_links:
 - mcp-t2-sqlite-readonly-mcp-server-idea
 sources:

@@ -26,6 +26,7 @@ leads_to:
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-structured-logging-idea
 - mcp-t2-tool-error-self-repair-idea
+- mcp-t2-tool-poisoning-descriptions-idea
 - mcp-t2-tools-resources-aci-idea
 - mcp-t3-aci-linter-gated-edits-details
 - mcp-t3-binary-blob-chunking-details
@@ -45,6 +46,7 @@ leads_to:
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-structured-logging-details
 - mcp-t3-tool-error-self-repair-details
+- mcp-t3-tool-poisoning-descriptions-details
 - mcp-t3-tools-resources-aci-details
 cross_topic_links:
 - auto-t2-react-event-loops-idea

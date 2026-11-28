@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-attachment-parser-sandboxes-overview
 - auto-t1-plan-act-verify-separation-overview
+- auto-t2-attachment-parser-sandboxes-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-plan-act-verify-separation-idea
 cross_topic_links: []

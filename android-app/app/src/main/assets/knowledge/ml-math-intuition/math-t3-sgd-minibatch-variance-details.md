@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-upstream-local-gradients-details
 leads_to:
+- math-t3-block-matrix-partitioning-details
 - math-t3-momentum-exponential-averaging-details
+- math-t4-block-matrix-partitioning-eng
 - math-t4-momentum-exponential-averaging-eng
 - math-t4-sgd-minibatch-variance-eng
 cross_topic_links: []

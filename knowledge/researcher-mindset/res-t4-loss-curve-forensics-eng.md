@@ -13,6 +13,7 @@ prerequisites:
 - res-t4-input-independent-baselines-eng
 - res-t4-three-pass-paper-reading-eng
 leads_to:
+- res-t4-checkpoint-divergence-restarts-eng
 - res-t4-nan-inf-anomaly-hunting-eng
 cross_topic_links: []
 sources:

@@ -12,6 +12,7 @@ leads_to:
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-adaptive-second-moments-idea
 - math-t2-bayes-prior-regularization-idea
+- math-t2-block-matrix-partitioning-idea
 - math-t2-catastrophic-cancellation-idea
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-cross-entropy-coding-idea
@@ -30,6 +31,7 @@ leads_to:
 - math-t3-adamw-decoupled-decay-details
 - math-t3-adaptive-second-moments-details
 - math-t3-bayes-prior-regularization-details
+- math-t3-block-matrix-partitioning-details
 - math-t3-catastrophic-cancellation-details
 - math-t3-cosine-similarity-temperature-details
 - math-t3-cross-entropy-coding-details

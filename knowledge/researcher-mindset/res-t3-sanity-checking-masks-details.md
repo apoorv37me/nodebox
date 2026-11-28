@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-regularization-last-discipline-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-tokenizer-boundary-artifacts-details
 - res-t4-sanity-checking-masks-eng
+- res-t4-tokenizer-boundary-artifacts-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,6 +10,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t4-abstention-uncertainty-routing-eng
+- auto-t4-attachment-parser-sandboxes-eng
 - auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-checkpoint-saga-rollbacks-eng

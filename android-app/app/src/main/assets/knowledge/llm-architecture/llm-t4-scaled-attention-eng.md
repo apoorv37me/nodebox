@@ -14,6 +14,7 @@ leads_to:
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-domain-annealing-eng
+- llm-t4-dpo-implicit-reward-eng
 - llm-t4-fine-grained-experts-eng
 - llm-t4-flashattention-tiling-eng
 - llm-t4-mla-and-moe-eng

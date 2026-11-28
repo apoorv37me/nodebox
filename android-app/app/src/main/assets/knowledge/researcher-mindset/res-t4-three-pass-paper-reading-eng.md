@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - res-t4-analytic-zero-step-loss-eng
 - res-t4-batch-size-lr-coupling-eng
+- res-t4-checkpoint-divergence-restarts-eng
 - res-t4-cherry-picked-qualitative-eng
 - res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng

@@ -10,6 +10,7 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t2-abstention-uncertainty-routing-idea
+- auto-t2-attachment-parser-sandboxes-idea
 - auto-t2-calendar-conflict-invariants-idea
 - auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-checkpoint-saga-rollbacks-idea
@@ -28,6 +29,7 @@ leads_to:
 - auto-t2-temporal-fact-invalidation-idea
 - auto-t2-tool-output-provenance-tags-idea
 - auto-t3-abstention-uncertainty-routing-details
+- auto-t3-attachment-parser-sandboxes-details
 - auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-checkpoint-saga-rollbacks-details

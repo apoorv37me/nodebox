@@ -13,8 +13,10 @@ prerequisites:
 - llm-t2-rope-context-extension-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-dpo-implicit-reward-idea
 - llm-t2-inference-aware-overtraining-idea
 - llm-t3-chinchilla-compute-optimal-details
+- llm-t3-dpo-implicit-reward-details
 - llm-t3-inference-aware-overtraining-details
 cross_topic_links:
 - res-t3-eval-train-mode-bugs-details

@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-upstream-local-gradients-overview
 leads_to:
+- math-t1-block-matrix-partitioning-overview
 - math-t1-momentum-exponential-averaging-overview
+- math-t2-block-matrix-partitioning-idea
 - math-t2-momentum-exponential-averaging-idea
 - math-t2-sgd-minibatch-variance-idea
 cross_topic_links: []

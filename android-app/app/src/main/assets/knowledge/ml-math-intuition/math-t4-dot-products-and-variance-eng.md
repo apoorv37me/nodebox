@@ -12,6 +12,7 @@ leads_to:
 - math-t4-adamw-decoupled-decay-eng
 - math-t4-adaptive-second-moments-eng
 - math-t4-bayes-prior-regularization-eng
+- math-t4-block-matrix-partitioning-eng
 - math-t4-catastrophic-cancellation-eng
 - math-t4-cosine-similarity-temperature-eng
 - math-t4-cross-entropy-coding-eng

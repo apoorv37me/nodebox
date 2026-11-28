@@ -14,6 +14,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
 - auto-t3-canary-tokens-tripwires-details
+- auto-t4-canary-tokens-tripwires-eng
 - auto-t4-semantic-loop-detection-eng
 cross_topic_links: []
 sources:

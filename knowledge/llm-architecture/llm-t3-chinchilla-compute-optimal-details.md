@@ -13,8 +13,10 @@ prerequisites:
 - llm-t3-rope-context-extension-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-dpo-implicit-reward-details
 - llm-t3-inference-aware-overtraining-details
 - llm-t4-chinchilla-compute-optimal-eng
+- llm-t4-dpo-implicit-reward-eng
 - llm-t4-inference-aware-overtraining-eng
 cross_topic_links: []
 sources:
