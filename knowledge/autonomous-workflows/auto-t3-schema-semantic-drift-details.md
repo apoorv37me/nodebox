@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - auto-t3-periodic-memory-consolidation-details
 - auto-t3-spotlighting-datamarking-details
+- auto-t4-periodic-memory-consolidation-eng
 - auto-t4-schema-semantic-drift-eng
 - auto-t4-spotlighting-datamarking-eng
 cross_topic_links: []

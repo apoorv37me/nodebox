@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-aci-linter-gated-edits-idea
+- mcp-t3-aci-linter-gated-edits-details
 - mcp-t3-aci-windowed-viewing-details
 cross_topic_links: []
 sources:

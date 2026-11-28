@@ -13,6 +13,7 @@ leads_to:
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-logsumexp-trick-idea
 - math-t2-matrix-multiply-views-idea
+- math-t2-mle-to-nll-equivalence-idea
 - math-t2-orthogonal-projections-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-vector-chain-rule-idea
@@ -22,6 +23,7 @@ leads_to:
 - math-t3-eigenvalues-conditioning-details
 - math-t3-logsumexp-trick-details
 - math-t3-matrix-multiply-views-details
+- math-t3-mle-to-nll-equivalence-details
 - math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
 - math-t3-vector-chain-rule-details

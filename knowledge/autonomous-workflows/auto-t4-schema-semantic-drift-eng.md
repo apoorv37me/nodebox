@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
+- auto-t4-periodic-memory-consolidation-eng
 - auto-t4-spotlighting-datamarking-eng
 cross_topic_links: []
 sources:

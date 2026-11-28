@@ -16,7 +16,8 @@ leads_to:
 - llm-t2-fine-grained-experts-idea
 - llm-t3-fine-grained-experts-details
 - llm-t3-mla-decoupled-rope-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-reading-tables-before-prose-details
 sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'

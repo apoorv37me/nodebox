@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-aci-linter-gated-edits-details
+- mcp-t4-aci-linter-gated-edits-eng
 - mcp-t4-aci-windowed-viewing-eng
 cross_topic_links:
 - auto-t2-periodic-memory-consolidation-idea

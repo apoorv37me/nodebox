@@ -1,66 +1,66 @@
 {
   "schema_version": 1,
-  "total_nodes": 315,
-  "total_edges": 1128,
+  "total_nodes": 340,
+  "total_edges": 1235,
   "topics": [
     {
       "topic_slug": "llm-architecture",
       "title": "LLM Architecture",
       "subtitle": "Toy transformers, scaling laws, DeepSeek MLA/MoE, data decanting, and 32B post-training",
-      "total_nodes": 64,
+      "total_nodes": 68,
       "tier_counts": {
-        "1": 16,
-        "2": 16,
-        "3": 16,
-        "4": 16
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17
       }
     },
     {
       "topic_slug": "mcp-and-tooling",
       "title": "MCP & Tooling",
       "subtitle": "Model Context Protocol specs, JSON-RPC client/server design, and safe local tool interfaces",
-      "total_nodes": 64,
+      "total_nodes": 68,
       "tier_counts": {
-        "1": 16,
-        "2": 16,
-        "3": 16,
-        "4": 16
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17
       }
     },
     {
       "topic_slug": "ml-math-intuition",
       "title": "ML Math Intuition",
       "subtitle": "Motivation-first linear algebra, matrix calculus, information theory, and optimization stability",
-      "total_nodes": 64,
+      "total_nodes": 68,
       "tier_counts": {
-        "1": 16,
-        "2": 16,
-        "3": 16,
-        "4": 16
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17
       }
     },
     {
       "topic_slug": "autonomous-workflows",
       "title": "Autonomous Workflows",
       "subtitle": "Event-driven agents, FSM structured outputs, OS-style memory tiers, and prompt-injection guardrails",
-      "total_nodes": 63,
+      "total_nodes": 68,
       "tier_counts": {
-        "1": 16,
-        "2": 16,
-        "3": 16,
-        "4": 15
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17
       }
     },
     {
       "topic_slug": "researcher-mindset",
       "title": "Researcher Mindset",
       "subtitle": "Empirical-first debugging, three-pass paper reading, toy ablations, and scaling hygiene",
-      "total_nodes": 60,
+      "total_nodes": 68,
       "tier_counts": {
-        "1": 15,
-        "2": 15,
-        "3": 15,
-        "4": 15
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17
       }
     }
   ],
@@ -84,6 +84,7 @@
         "auto-t1-prompt-injection-and-messaging-overview",
         "auto-t1-reflexion-episodic-critique-overview",
         "auto-t1-spotlighting-datamarking-overview",
+        "auto-t1-temporal-fact-invalidation-overview",
         "auto-t2-cfg-pushdown-grammars-idea",
         "auto-t2-email-triage-state-machine-idea",
         "auto-t2-generative-memory-scoring-idea",
@@ -92,7 +93,8 @@
         "auto-t2-prompt-injection-and-messaging-idea",
         "auto-t2-react-event-loops-idea",
         "auto-t2-reflexion-episodic-critique-idea",
-        "auto-t2-spotlighting-datamarking-idea"
+        "auto-t2-spotlighting-datamarking-idea",
+        "auto-t2-temporal-fact-invalidation-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -124,6 +126,7 @@
         "llm-t1-mla-and-moe-overview",
         "llm-t1-mqa-gqa-sharing-overview",
         "llm-t1-multi-head-subspaces-overview",
+        "llm-t1-multi-token-prediction-overview",
         "llm-t1-residual-highways-overview",
         "llm-t1-rope-rotary-positions-overview",
         "llm-t1-swiglu-ffn-overview",
@@ -132,6 +135,7 @@
         "llm-t2-mla-and-moe-idea",
         "llm-t2-mqa-gqa-sharing-idea",
         "llm-t2-multi-head-subspaces-idea",
+        "llm-t2-multi-token-prediction-idea",
         "llm-t2-residual-highways-idea",
         "llm-t2-rope-rotary-positions-idea",
         "llm-t2-swiglu-ffn-idea",
@@ -162,6 +166,7 @@
       "word_count": 1086,
       "prerequisites": [],
       "leads_to": [
+        "mcp-t1-aci-linter-gated-edits-overview",
         "mcp-t1-capability-feature-flags-overview",
         "mcp-t1-client-roots-isolation-overview",
         "mcp-t1-jsonrpc-envelope-rules-overview",
@@ -170,6 +175,7 @@
         "mcp-t1-stdio-transport-framing-overview",
         "mcp-t1-tool-error-self-repair-overview",
         "mcp-t1-tools-resources-aci-overview",
+        "mcp-t2-aci-linter-gated-edits-idea",
         "mcp-t2-capability-feature-flags-idea",
         "mcp-t2-client-roots-isolation-idea",
         "mcp-t2-host-client-server-bus-idea",
@@ -209,6 +215,7 @@
         "math-t1-eigenvalues-conditioning-overview",
         "math-t1-logsumexp-trick-overview",
         "math-t1-matrix-multiply-views-overview",
+        "math-t1-mle-to-nll-equivalence-overview",
         "math-t1-orthogonal-projections-overview",
         "math-t1-softmax-and-saturation-overview",
         "math-t1-vector-chain-rule-overview",
@@ -218,6 +225,7 @@
         "math-t2-eigenvalues-conditioning-idea",
         "math-t2-logsumexp-trick-idea",
         "math-t2-matrix-multiply-views-idea",
+        "math-t2-mle-to-nll-equivalence-idea",
         "math-t2-orthogonal-projections-idea",
         "math-t2-softmax-and-saturation-idea",
         "math-t2-vector-chain-rule-idea",
@@ -252,6 +260,7 @@
         "res-t1-compute-matched-fairness-overview",
         "res-t1-mathiness-vs-explanation-overview",
         "res-t1-one-change-at-a-time-overview",
+        "res-t1-reproducing-minimal-core-overview",
         "res-t1-silent-bugs-in-ml-overview",
         "res-t1-single-example-memorization-overview",
         "res-t1-toy-problems-and-ablations-overview",
@@ -260,6 +269,7 @@
         "res-t2-compute-matched-fairness-idea",
         "res-t2-mathiness-vs-explanation-idea",
         "res-t2-one-change-at-a-time-idea",
+        "res-t2-reproducing-minimal-core-idea",
         "res-t2-silent-bugs-in-ml-idea",
         "res-t2-single-example-memorization-idea",
         "res-t2-three-pass-paper-reading-idea",
@@ -373,6 +383,7 @@
         "auto-t2-prompt-injection-and-messaging-idea",
         "auto-t2-reflexion-episodic-critique-idea",
         "auto-t2-spotlighting-datamarking-idea",
+        "auto-t2-temporal-fact-invalidation-idea",
         "auto-t3-cfg-pushdown-grammars-details",
         "auto-t3-email-triage-state-machine-details",
         "auto-t3-generative-memory-scoring-details",
@@ -381,7 +392,8 @@
         "auto-t3-prompt-injection-and-messaging-details",
         "auto-t3-react-event-loops-details",
         "auto-t3-reflexion-episodic-critique-details",
-        "auto-t3-spotlighting-datamarking-details"
+        "auto-t3-spotlighting-datamarking-details",
+        "auto-t3-temporal-fact-invalidation-details"
       ],
       "cross_topic_links": [
         "mcp-t2-host-client-server-bus-idea"
@@ -489,6 +501,7 @@
         "llm-t2-mla-and-moe-idea",
         "llm-t2-mqa-gqa-sharing-idea",
         "llm-t2-multi-head-subspaces-idea",
+        "llm-t2-multi-token-prediction-idea",
         "llm-t2-residual-highways-idea",
         "llm-t2-rope-rotary-positions-idea",
         "llm-t2-swiglu-ffn-idea",
@@ -497,6 +510,7 @@
         "llm-t3-mla-and-moe-details",
         "llm-t3-mqa-gqa-sharing-details",
         "llm-t3-multi-head-subspaces-details",
+        "llm-t3-multi-token-prediction-details",
         "llm-t3-residual-highways-details",
         "llm-t3-rope-rotary-positions-details",
         "llm-t3-scaled-attention-details",
@@ -604,6 +618,7 @@
         "mcp-t1-host-client-server-bus-overview"
       ],
       "leads_to": [
+        "mcp-t2-aci-linter-gated-edits-idea",
         "mcp-t2-capability-feature-flags-idea",
         "mcp-t2-client-roots-isolation-idea",
         "mcp-t2-jsonrpc-envelope-rules-idea",
@@ -612,6 +627,7 @@
         "mcp-t2-stdio-transport-framing-idea",
         "mcp-t2-tool-error-self-repair-idea",
         "mcp-t2-tools-resources-aci-idea",
+        "mcp-t3-aci-linter-gated-edits-details",
         "mcp-t3-capability-feature-flags-details",
         "mcp-t3-client-roots-isolation-details",
         "mcp-t3-host-client-server-bus-details",
@@ -727,6 +743,7 @@
         "math-t2-eigenvalues-conditioning-idea",
         "math-t2-logsumexp-trick-idea",
         "math-t2-matrix-multiply-views-idea",
+        "math-t2-mle-to-nll-equivalence-idea",
         "math-t2-orthogonal-projections-idea",
         "math-t2-softmax-and-saturation-idea",
         "math-t2-vector-chain-rule-idea",
@@ -736,6 +753,7 @@
         "math-t3-eigenvalues-conditioning-details",
         "math-t3-logsumexp-trick-details",
         "math-t3-matrix-multiply-views-details",
+        "math-t3-mle-to-nll-equivalence-details",
         "math-t3-orthogonal-projections-details",
         "math-t3-softmax-and-saturation-details",
         "math-t3-vector-chain-rule-details",
@@ -806,10 +824,12 @@
         "res-t1-exploration-vs-exploitation-overview",
         "res-t1-gradient-flow-histograms-overview",
         "res-t1-input-independent-baselines-overview",
+        "res-t1-reading-tables-before-prose-overview",
         "res-t1-seed-variance-error-bars-overview",
         "res-t2-exploration-vs-exploitation-idea",
         "res-t2-gradient-flow-histograms-idea",
         "res-t2-input-independent-baselines-idea",
+        "res-t2-reading-tables-before-prose-idea",
         "res-t2-seed-variance-error-bars-idea",
         "res-t2-toy-problems-and-ablations-idea"
       ],
@@ -844,6 +864,7 @@
         "res-t2-compute-matched-fairness-idea",
         "res-t2-mathiness-vs-explanation-idea",
         "res-t2-one-change-at-a-time-idea",
+        "res-t2-reproducing-minimal-core-idea",
         "res-t2-silent-bugs-in-ml-idea",
         "res-t2-single-example-memorization-idea",
         "res-t2-toy-problems-and-ablations-idea",
@@ -852,6 +873,7 @@
         "res-t3-compute-matched-fairness-details",
         "res-t3-mathiness-vs-explanation-details",
         "res-t3-one-change-at-a-time-details",
+        "res-t3-reproducing-minimal-core-details",
         "res-t3-silent-bugs-in-ml-details",
         "res-t3-single-example-memorization-details",
         "res-t3-three-pass-paper-reading-details",
@@ -1034,6 +1056,7 @@
         "auto-t3-prompt-injection-and-messaging-details",
         "auto-t3-reflexion-episodic-critique-details",
         "auto-t3-spotlighting-datamarking-details",
+        "auto-t3-temporal-fact-invalidation-details",
         "auto-t4-cfg-pushdown-grammars-eng",
         "auto-t4-email-triage-state-machine-eng",
         "auto-t4-generative-memory-scoring-eng",
@@ -1042,7 +1065,8 @@
         "auto-t4-prompt-injection-and-messaging-eng",
         "auto-t4-react-event-loops-eng",
         "auto-t4-reflexion-episodic-critique-eng",
-        "auto-t4-spotlighting-datamarking-eng"
+        "auto-t4-spotlighting-datamarking-eng",
+        "auto-t4-temporal-fact-invalidation-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -1217,6 +1241,7 @@
         "llm-t3-mla-and-moe-details",
         "llm-t3-mqa-gqa-sharing-details",
         "llm-t3-multi-head-subspaces-details",
+        "llm-t3-multi-token-prediction-details",
         "llm-t3-residual-highways-details",
         "llm-t3-rope-rotary-positions-details",
         "llm-t3-swiglu-ffn-details",
@@ -1225,6 +1250,7 @@
         "llm-t4-mla-and-moe-eng",
         "llm-t4-mqa-gqa-sharing-eng",
         "llm-t4-multi-head-subspaces-eng",
+        "llm-t4-multi-token-prediction-eng",
         "llm-t4-residual-highways-eng",
         "llm-t4-rope-rotary-positions-eng",
         "llm-t4-scaled-attention-eng",
@@ -1398,6 +1424,7 @@
         "mcp-t2-host-client-server-bus-idea"
       ],
       "leads_to": [
+        "mcp-t3-aci-linter-gated-edits-details",
         "mcp-t3-capability-feature-flags-details",
         "mcp-t3-client-roots-isolation-details",
         "mcp-t3-jsonrpc-envelope-rules-details",
@@ -1406,6 +1433,7 @@
         "mcp-t3-stdio-transport-framing-details",
         "mcp-t3-tool-error-self-repair-details",
         "mcp-t3-tools-resources-aci-details",
+        "mcp-t4-aci-linter-gated-edits-eng",
         "mcp-t4-capability-feature-flags-eng",
         "mcp-t4-client-roots-isolation-eng",
         "mcp-t4-host-client-server-bus-eng",
@@ -1590,6 +1618,7 @@
         "math-t3-eigenvalues-conditioning-details",
         "math-t3-logsumexp-trick-details",
         "math-t3-matrix-multiply-views-details",
+        "math-t3-mle-to-nll-equivalence-details",
         "math-t3-orthogonal-projections-details",
         "math-t3-softmax-and-saturation-details",
         "math-t3-vector-chain-rule-details",
@@ -1599,6 +1628,7 @@
         "math-t4-eigenvalues-conditioning-eng",
         "math-t4-logsumexp-trick-eng",
         "math-t4-matrix-multiply-views-eng",
+        "math-t4-mle-to-nll-equivalence-eng",
         "math-t4-orthogonal-projections-eng",
         "math-t4-softmax-and-saturation-eng",
         "math-t4-vector-chain-rule-eng",
@@ -1738,10 +1768,12 @@
         "res-t2-exploration-vs-exploitation-idea",
         "res-t2-gradient-flow-histograms-idea",
         "res-t2-input-independent-baselines-idea",
+        "res-t2-reading-tables-before-prose-idea",
         "res-t2-seed-variance-error-bars-idea",
         "res-t3-exploration-vs-exploitation-details",
         "res-t3-gradient-flow-histograms-details",
         "res-t3-input-independent-baselines-details",
+        "res-t3-reading-tables-before-prose-details",
         "res-t3-seed-variance-error-bars-details",
         "res-t3-toy-problems-and-ablations-details"
       ],
@@ -1776,6 +1808,7 @@
         "res-t3-compute-matched-fairness-details",
         "res-t3-mathiness-vs-explanation-details",
         "res-t3-one-change-at-a-time-details",
+        "res-t3-reproducing-minimal-core-details",
         "res-t3-silent-bugs-in-ml-details",
         "res-t3-single-example-memorization-details",
         "res-t3-toy-problems-and-ablations-details",
@@ -1784,6 +1817,7 @@
         "res-t4-compute-matched-fairness-eng",
         "res-t4-mathiness-vs-explanation-eng",
         "res-t4-one-change-at-a-time-eng",
+        "res-t4-reproducing-minimal-core-eng",
         "res-t4-silent-bugs-in-ml-eng",
         "res-t4-single-example-memorization-eng",
         "res-t4-three-pass-paper-reading-eng",
@@ -1991,6 +2025,7 @@
         "auto-t3-schema-semantic-drift-details",
         "auto-t4-loop-budget-breakers-eng",
         "auto-t4-outbound-recipient-allowlists-eng",
+        "auto-t4-periodic-memory-consolidation-eng",
         "auto-t4-privilege-separation-dual-llm-eng",
         "auto-t4-prompt-injection-and-messaging-eng",
         "auto-t4-schema-semantic-drift-eng"
@@ -2064,7 +2099,8 @@
         "auto-t4-observation-masking-compaction-eng",
         "auto-t4-prompt-injection-and-messaging-eng",
         "auto-t4-reflexion-episodic-critique-eng",
-        "auto-t4-spotlighting-datamarking-eng"
+        "auto-t4-spotlighting-datamarking-eng",
+        "auto-t4-temporal-fact-invalidation-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -2345,6 +2381,7 @@
         "llm-t4-mla-and-moe-eng",
         "llm-t4-mqa-gqa-sharing-eng",
         "llm-t4-multi-head-subspaces-eng",
+        "llm-t4-multi-token-prediction-eng",
         "llm-t4-residual-highways-eng",
         "llm-t4-rope-rotary-positions-eng",
         "llm-t4-swiglu-ffn-eng"
@@ -2621,6 +2658,7 @@
         "mcp-t3-host-client-server-bus-details"
       ],
       "leads_to": [
+        "mcp-t4-aci-linter-gated-edits-eng",
         "mcp-t4-capability-feature-flags-eng",
         "mcp-t4-client-roots-isolation-eng",
         "mcp-t4-jsonrpc-envelope-rules-eng",
@@ -2904,6 +2942,7 @@
         "math-t4-eigenvalues-conditioning-eng",
         "math-t4-logsumexp-trick-eng",
         "math-t4-matrix-multiply-views-eng",
+        "math-t4-mle-to-nll-equivalence-eng",
         "math-t4-orthogonal-projections-eng",
         "math-t4-softmax-and-saturation-eng",
         "math-t4-vector-chain-rule-eng",
@@ -3141,10 +3180,12 @@
         "res-t3-exploration-vs-exploitation-details",
         "res-t3-gradient-flow-histograms-details",
         "res-t3-input-independent-baselines-details",
+        "res-t3-reading-tables-before-prose-details",
         "res-t3-seed-variance-error-bars-details",
         "res-t4-exploration-vs-exploitation-eng",
         "res-t4-gradient-flow-histograms-eng",
         "res-t4-input-independent-baselines-eng",
+        "res-t4-reading-tables-before-prose-eng",
         "res-t4-seed-variance-error-bars-eng",
         "res-t4-toy-problems-and-ablations-eng"
       ],
@@ -3182,6 +3223,7 @@
         "res-t4-compute-matched-fairness-eng",
         "res-t4-mathiness-vs-explanation-eng",
         "res-t4-one-change-at-a-time-eng",
+        "res-t4-reproducing-minimal-core-eng",
         "res-t4-silent-bugs-in-ml-eng",
         "res-t4-single-example-memorization-eng",
         "res-t4-toy-problems-and-ablations-eng",
@@ -3493,6 +3535,7 @@
       "leads_to": [
         "auto-t4-loop-budget-breakers-eng",
         "auto-t4-outbound-recipient-allowlists-eng",
+        "auto-t4-periodic-memory-consolidation-eng",
         "auto-t4-privilege-separation-dual-llm-eng",
         "auto-t4-schema-semantic-drift-eng"
       ],
@@ -4613,8 +4656,10 @@
       ],
       "leads_to": [
         "res-t1-one-change-at-a-time-overview",
+        "res-t1-reading-tables-before-prose-overview",
         "res-t2-exploration-vs-exploitation-idea",
-        "res-t2-one-change-at-a-time-idea"
+        "res-t2-one-change-at-a-time-idea",
+        "res-t2-reading-tables-before-prose-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -4885,6 +4930,7 @@
         "res-t4-exploration-vs-exploitation-eng",
         "res-t4-gradient-flow-histograms-eng",
         "res-t4-input-independent-baselines-eng",
+        "res-t4-reading-tables-before-prose-eng",
         "res-t4-seed-variance-error-bars-eng"
       ],
       "cross_topic_links": [],
@@ -4977,7 +5023,9 @@
         "auto-t1-schema-semantic-drift-overview"
       ],
       "leads_to": [
-        "auto-t2-periodic-memory-consolidation-idea"
+        "auto-t1-temporal-fact-invalidation-overview",
+        "auto-t2-periodic-memory-consolidation-idea",
+        "auto-t2-temporal-fact-invalidation-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -4986,10 +5034,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 840.0
       }
     },
@@ -5016,10 +5064,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 840.0
       }
     },
@@ -5348,7 +5396,9 @@
         "llm-t1-rmsnorm-mechanics-overview"
       ],
       "leads_to": [
-        "llm-t2-bias-load-balancing-idea"
+        "llm-t1-multi-token-prediction-overview",
+        "llm-t2-bias-load-balancing-idea",
+        "llm-t2-multi-token-prediction-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -5747,6 +5797,8 @@
         "mcp-t1-tools-resources-aci-overview"
       ],
       "leads_to": [
+        "mcp-t1-aci-linter-gated-edits-overview",
+        "mcp-t2-aci-linter-gated-edits-idea",
         "mcp-t2-aci-windowed-viewing-idea"
       ],
       "cross_topic_links": [],
@@ -5756,10 +5808,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 840.0
       }
     },
@@ -5786,10 +5838,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 840.0
       }
     },
@@ -6146,7 +6198,9 @@
         "math-t1-softmax-and-saturation-overview"
       ],
       "leads_to": [
-        "math-t2-kl-divergence-asymmetry-idea"
+        "math-t1-mle-to-nll-equivalence-overview",
+        "math-t2-kl-divergence-asymmetry-idea",
+        "math-t2-mle-to-nll-equivalence-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -6525,9 +6579,9 @@
         "tier_band": 1,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 3,
-        "x_norm": 0.1667,
-        "x_dp": -260.0,
+        "row_count": 4,
+        "x_norm": 0.125,
+        "x_dp": -390.0,
         "y_dp": 840.0
       }
     },
@@ -6554,10 +6608,42 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
+        "col_index": 3,
+        "row_count": 4,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
+        "y_dp": 840.0
+      }
+    },
+    {
+      "id": "res-t1-reading-tables-before-prose-overview",
+      "title": "Auditing Ablation Tables, Captions & Missing Baselines First: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1123,
+      "prerequisites": [
+        "res-t1-exploration-vs-exploitation-overview",
+        "res-t1-toy-problems-and-ablations-overview"
+      ],
+      "leads_to": [
+        "res-t1-reproducing-minimal-core-overview",
+        "res-t2-reading-tables-before-prose-idea",
+        "res-t2-reproducing-minimal-core-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-reading-tables-before-prose-overview.md",
+      "topo_order": 185,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
         "col_index": 2,
-        "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "row_count": 4,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 840.0
       }
     },
@@ -6582,14 +6668,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t1-seed-variance-error-bars-overview.md",
-      "topo_order": 185,
+      "topo_order": 186,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 4,
+        "x_norm": 0.375,
+        "x_dp": -130.0,
         "y_dp": 840.0
       }
     },
@@ -6617,7 +6703,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-single-example-memorization-idea.md",
-      "topo_order": 186,
+      "topo_order": 187,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -6646,13 +6732,15 @@
       ],
       "leads_to": [
         "res-t2-one-change-at-a-time-idea",
+        "res-t2-reading-tables-before-prose-idea",
         "res-t3-exploration-vs-exploitation-details",
-        "res-t3-one-change-at-a-time-details"
+        "res-t3-one-change-at-a-time-details",
+        "res-t3-reading-tables-before-prose-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-exploration-vs-exploitation-idea.md",
-      "topo_order": 187,
+      "topo_order": 188,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -6687,7 +6775,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-update-to-weight-ratios-idea.md",
-      "topo_order": 188,
+      "topo_order": 189,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -6720,7 +6808,7 @@
       ],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-degradation-paradox-resnet-details.md",
-      "topo_order": 189,
+      "topo_order": 190,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6755,7 +6843,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-input-independent-baselines-details.md",
-      "topo_order": 190,
+      "topo_order": 191,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6792,7 +6880,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-mathiness-vs-explanation-details.md",
-      "topo_order": 191,
+      "topo_order": 192,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6826,7 +6914,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-analytic-zero-step-loss-eng.md",
-      "topo_order": 192,
+      "topo_order": 193,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6857,7 +6945,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-inspect-data-with-eyes-eng.md",
-      "topo_order": 193,
+      "topo_order": 194,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6887,14 +6975,44 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t1-observation-masking-compaction-overview.md",
-      "topo_order": 194,
+      "topo_order": 195,
       "layout": {
         "tier_band": 1,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "auto-t1-temporal-fact-invalidation-overview",
+      "title": "Bi-Temporal Memory & Superseding Stale User Facts: The 30,000-ft Map",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1114,
+      "prerequisites": [
+        "auto-t1-periodic-memory-consolidation-overview",
+        "auto-t1-react-event-loops-overview"
+      ],
+      "leads_to": [
+        "auto-t2-temporal-fact-invalidation-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t1-temporal-fact-invalidation-overview.md",
+      "topo_order": 196,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 990.0
       }
     },
@@ -6920,7 +7038,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-outbound-recipient-allowlists-idea.md",
-      "topo_order": 195,
+      "topo_order": 197,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -6955,7 +7073,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-loop-budget-breakers-idea.md",
-      "topo_order": 196,
+      "topo_order": 198,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -6983,21 +7101,23 @@
         "auto-t2-schema-semantic-drift-idea"
       ],
       "leads_to": [
-        "auto-t3-periodic-memory-consolidation-details"
+        "auto-t2-temporal-fact-invalidation-idea",
+        "auto-t3-periodic-memory-consolidation-details",
+        "auto-t3-temporal-fact-invalidation-details"
       ],
       "cross_topic_links": [
         "mcp-t3-aci-windowed-viewing-details"
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-periodic-memory-consolidation-idea.md",
-      "topo_order": 197,
+      "topo_order": 199,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 2000.0
       }
     },
@@ -7023,14 +7143,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-spotlighting-datamarking-idea.md",
-      "topo_order": 198,
+      "topo_order": 200,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 2000.0
       }
     },
@@ -7060,7 +7180,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-email-triage-state-machine-details.md",
-      "topo_order": 199,
+      "topo_order": 201,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7095,7 +7215,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-idempotent-message-dedup-details.md",
-      "topo_order": 200,
+      "topo_order": 202,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7125,13 +7245,14 @@
       "leads_to": [
         "auto-t3-periodic-memory-consolidation-details",
         "auto-t3-spotlighting-datamarking-details",
+        "auto-t4-periodic-memory-consolidation-eng",
         "auto-t4-schema-semantic-drift-eng",
         "auto-t4-spotlighting-datamarking-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-schema-semantic-drift-details.md",
-      "topo_order": 201,
+      "topo_order": 203,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7160,7 +7281,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-fsm-guided-decoding-eng.md",
-      "topo_order": 202,
+      "topo_order": 204,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7193,7 +7314,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-privilege-separation-dual-llm-eng.md",
-      "topo_order": 203,
+      "topo_order": 205,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7227,7 +7348,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-cfg-pushdown-grammars-eng.md",
-      "topo_order": 204,
+      "topo_order": 206,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7257,14 +7378,44 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t1-fine-grained-experts-overview.md",
-      "topo_order": 205,
+      "topo_order": 207,
       "layout": {
         "tier_band": 1,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "llm-t1-multi-token-prediction-overview",
+      "title": "Multi-Token Prediction (MTP) Training Heads: The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1072,
+      "prerequisites": [
+        "llm-t1-bias-load-balancing-overview",
+        "llm-t1-scaled-attention-overview"
+      ],
+      "leads_to": [
+        "llm-t2-multi-token-prediction-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-multi-token-prediction-overview.md",
+      "topo_order": 208,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 990.0
       }
     },
@@ -7289,10 +7440,12 @@
         "llm-t3-fine-grained-experts-details",
         "llm-t3-mla-decoupled-rope-details"
       ],
-      "cross_topic_links": [],
+      "cross_topic_links": [
+        "res-t3-reading-tables-before-prose-details"
+      ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-mla-decoupled-rope-idea.md",
-      "topo_order": 206,
+      "topo_order": 209,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7320,12 +7473,14 @@
         "llm-t2-rmsnorm-mechanics-idea"
       ],
       "leads_to": [
-        "llm-t3-bias-load-balancing-details"
+        "llm-t2-multi-token-prediction-idea",
+        "llm-t3-bias-load-balancing-details",
+        "llm-t3-multi-token-prediction-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-bias-load-balancing-idea.md",
-      "topo_order": 207,
+      "topo_order": 210,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7360,7 +7515,7 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-rope-rotary-positions-idea.md",
-      "topo_order": 208,
+      "topo_order": 211,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7393,7 +7548,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-kv-cache-bottleneck-idea.md",
-      "topo_order": 209,
+      "topo_order": 212,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7428,7 +7583,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-mqa-gqa-sharing-details.md",
-      "topo_order": 210,
+      "topo_order": 213,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7465,7 +7620,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-rmsnorm-mechanics-details.md",
-      "topo_order": 211,
+      "topo_order": 214,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7502,7 +7657,7 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-swiglu-ffn-details.md",
-      "topo_order": 212,
+      "topo_order": 215,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7536,7 +7691,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-residual-highways-eng.md",
-      "topo_order": 213,
+      "topo_order": 216,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7565,7 +7720,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-causal-masking-eng.md",
-      "topo_order": 214,
+      "topo_order": 217,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7598,7 +7753,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rope-context-extension-eng.md",
-      "topo_order": 215,
+      "topo_order": 218,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7628,14 +7783,44 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t1-sampling-nested-llm-overview.md",
-      "topo_order": 216,
+      "topo_order": 219,
       "layout": {
         "tier_band": 1,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "mcp-t1-aci-linter-gated-edits-overview",
+      "title": "Syntax-Gated Edit Rejections & Immediate Guardrails: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1104,
+      "prerequisites": [
+        "mcp-t1-aci-windowed-viewing-overview",
+        "mcp-t1-host-client-server-bus-overview"
+      ],
+      "leads_to": [
+        "mcp-t2-aci-linter-gated-edits-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-aci-linter-gated-edits-overview.md",
+      "topo_order": 220,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 990.0
       }
     },
@@ -7665,7 +7850,7 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-human-in-the-loop-consent-idea.md",
-      "topo_order": 217,
+      "topo_order": 221,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7693,19 +7878,21 @@
         "mcp-t2-tools-resources-aci-idea"
       ],
       "leads_to": [
+        "mcp-t2-aci-linter-gated-edits-idea",
+        "mcp-t3-aci-linter-gated-edits-details",
         "mcp-t3-aci-windowed-viewing-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-aci-windowed-viewing-idea.md",
-      "topo_order": 218,
+      "topo_order": 222,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 2000.0
       }
     },
@@ -7733,14 +7920,14 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-tool-error-self-repair-idea.md",
-      "topo_order": 219,
+      "topo_order": 223,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 2000.0
       }
     },
@@ -7766,7 +7953,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-prompt-templates-slash-idea.md",
-      "topo_order": 220,
+      "topo_order": 224,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -7801,7 +7988,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-client-roots-isolation-details.md",
-      "topo_order": 221,
+      "topo_order": 225,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7838,7 +8025,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-tool-schema-contracts-details.md",
-      "topo_order": 222,
+      "topo_order": 226,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7875,7 +8062,7 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-resource-subscriptions-details.md",
-      "topo_order": 223,
+      "topo_order": 227,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7909,7 +8096,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-capability-feature-flags-eng.md",
-      "topo_order": 224,
+      "topo_order": 228,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7942,7 +8129,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-resource-uri-templates-eng.md",
-      "topo_order": 225,
+      "topo_order": 229,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7971,7 +8158,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-streamable-http-sse-eng.md",
-      "topo_order": 226,
+      "topo_order": 230,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8001,14 +8188,44 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t1-cross-entropy-coding-overview.md",
-      "topo_order": 227,
+      "topo_order": 231,
       "layout": {
         "tier_band": 1,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "math-t1-mle-to-nll-equivalence-overview",
+      "title": "Why Maximum Likelihood Reduces to Minimizing NLL: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1127,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview",
+        "math-t1-kl-divergence-asymmetry-overview"
+      ],
+      "leads_to": [
+        "math-t2-mle-to-nll-equivalence-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-mle-to-nll-equivalence-overview.md",
+      "topo_order": 232,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 990.0
       }
     },
@@ -8036,7 +8253,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-shannon-surprise-entropy-idea.md",
-      "topo_order": 228,
+      "topo_order": 233,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -8064,14 +8281,16 @@
         "math-t2-softmax-and-saturation-idea"
       ],
       "leads_to": [
-        "math-t3-kl-divergence-asymmetry-details"
+        "math-t2-mle-to-nll-equivalence-idea",
+        "math-t3-kl-divergence-asymmetry-details",
+        "math-t3-mle-to-nll-equivalence-details"
       ],
       "cross_topic_links": [
         "llm-t3-bias-load-balancing-details"
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-kl-divergence-asymmetry-idea.md",
-      "topo_order": 229,
+      "topo_order": 234,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -8104,7 +8323,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-vector-chain-rule-idea.md",
-      "topo_order": 230,
+      "topo_order": 235,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -8137,7 +8356,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-kaiming-he-init-idea.md",
-      "topo_order": 231,
+      "topo_order": 236,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -8172,7 +8391,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-logsumexp-trick-details.md",
-      "topo_order": 232,
+      "topo_order": 237,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8209,7 +8428,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-scalar-vs-numerator-jacobian-details.md",
-      "topo_order": 233,
+      "topo_order": 238,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8246,7 +8465,7 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-weight-tying-transposes-details.md",
-      "topo_order": 234,
+      "topo_order": 239,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8280,7 +8499,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-eigenvalues-conditioning-eng.md",
-      "topo_order": 235,
+      "topo_order": 240,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8309,7 +8528,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-svd-low-rank-geometry-eng.md",
-      "topo_order": 236,
+      "topo_order": 241,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8342,7 +8561,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-upstream-local-gradients-eng.md",
-      "topo_order": 237,
+      "topo_order": 242,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8351,6 +8570,36 @@
         "x_norm": 0.8333,
         "x_dp": 260.0,
         "y_dp": 4020.0
+      }
+    },
+    {
+      "id": "res-t1-reproducing-minimal-core-overview",
+      "title": "Stripping 2,000-Line Repos Down to a 150-Line Reproducer: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1110,
+      "prerequisites": [
+        "res-t1-reading-tables-before-prose-overview",
+        "res-t1-three-pass-paper-reading-overview"
+      ],
+      "leads_to": [
+        "res-t2-reproducing-minimal-core-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-reproducing-minimal-core-overview.md",
+      "topo_order": 243,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 990.0
       }
     },
     {
@@ -8372,14 +8621,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t1-compute-matched-fairness-overview.md",
-      "topo_order": 238,
+      "topo_order": 244,
       "layout": {
         "tier_band": 1,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 990.0
       }
     },
@@ -8405,14 +8654,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-gradient-flow-histograms-idea.md",
-      "topo_order": 239,
+      "topo_order": 245,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 3,
-        "x_norm": 0.1667,
-        "x_dp": -260.0,
+        "row_count": 4,
+        "x_norm": 0.125,
+        "x_dp": -390.0,
         "y_dp": 2000.0
       }
     },
@@ -8438,14 +8687,49 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-one-change-at-a-time-idea.md",
-      "topo_order": 240,
+      "topo_order": 246,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 3,
+        "row_count": 4,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
+        "y_dp": 2000.0
+      }
+    },
+    {
+      "id": "res-t2-reading-tables-before-prose-idea",
+      "title": "Auditing Ablation Tables, Captions & Missing Baselines First: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 952,
+      "prerequisites": [
+        "res-t1-exploration-vs-exploitation-overview",
+        "res-t1-reading-tables-before-prose-overview",
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t2-exploration-vs-exploitation-idea",
+        "res-t2-toy-problems-and-ablations-idea"
+      ],
+      "leads_to": [
+        "res-t2-reproducing-minimal-core-idea",
+        "res-t3-reading-tables-before-prose-details",
+        "res-t3-reproducing-minimal-core-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-reading-tables-before-prose-idea.md",
+      "topo_order": 247,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 2,
-        "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "row_count": 4,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 2000.0
       }
     },
@@ -8473,14 +8757,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-seed-variance-error-bars-idea.md",
-      "topo_order": 241,
+      "topo_order": 248,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 4,
+        "x_norm": 0.375,
+        "x_dp": -130.0,
         "y_dp": 2000.0
       }
     },
@@ -8510,7 +8794,7 @@
       ],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-single-example-memorization-details.md",
-      "topo_order": 242,
+      "topo_order": 249,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8539,13 +8823,15 @@
       ],
       "leads_to": [
         "res-t3-one-change-at-a-time-details",
+        "res-t3-reading-tables-before-prose-details",
         "res-t4-exploration-vs-exploitation-eng",
-        "res-t4-one-change-at-a-time-eng"
+        "res-t4-one-change-at-a-time-eng",
+        "res-t4-reading-tables-before-prose-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-exploration-vs-exploitation-details.md",
-      "topo_order": 243,
+      "topo_order": 250,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8580,7 +8866,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-update-to-weight-ratios-details.md",
-      "topo_order": 244,
+      "topo_order": 251,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -8609,7 +8895,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-degradation-paradox-resnet-eng.md",
-      "topo_order": 245,
+      "topo_order": 252,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8642,7 +8928,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-input-independent-baselines-eng.md",
-      "topo_order": 246,
+      "topo_order": 253,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8676,7 +8962,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-mathiness-vs-explanation-eng.md",
-      "topo_order": 247,
+      "topo_order": 254,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -8709,14 +8995,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-observation-masking-compaction-idea.md",
-      "topo_order": 248,
+      "topo_order": 255,
       "layout": {
         "tier_band": 2,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "auto-t2-temporal-fact-invalidation-idea",
+      "title": "Bi-Temporal Memory & Superseding Stale User Facts: Core Intuition & Why It Exists",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 948,
+      "prerequisites": [
+        "auto-t1-periodic-memory-consolidation-overview",
+        "auto-t1-react-event-loops-overview",
+        "auto-t1-temporal-fact-invalidation-overview",
+        "auto-t2-periodic-memory-consolidation-idea",
+        "auto-t2-react-event-loops-idea"
+      ],
+      "leads_to": [
+        "auto-t3-temporal-fact-invalidation-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t2-temporal-fact-invalidation-idea.md",
+      "topo_order": 256,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 2150.0
       }
     },
@@ -8742,7 +9061,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-outbound-recipient-allowlists-details.md",
-      "topo_order": 249,
+      "topo_order": 257,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -8777,7 +9096,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-loop-budget-breakers-details.md",
-      "topo_order": 250,
+      "topo_order": 258,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -8804,20 +9123,24 @@
         "auto-t3-prompt-injection-and-messaging-details",
         "auto-t3-schema-semantic-drift-details"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "auto-t3-temporal-fact-invalidation-details",
+        "auto-t4-periodic-memory-consolidation-eng",
+        "auto-t4-temporal-fact-invalidation-eng"
+      ],
       "cross_topic_links": [
         "mcp-t2-human-in-the-loop-consent-idea"
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-periodic-memory-consolidation-details.md",
-      "topo_order": 251,
+      "topo_order": 259,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 3160.0
       }
     },
@@ -8843,14 +9166,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-spotlighting-datamarking-details.md",
-      "topo_order": 252,
+      "topo_order": 260,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 3160.0
       }
     },
@@ -8876,7 +9199,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-email-triage-state-machine-eng.md",
-      "topo_order": 253,
+      "topo_order": 261,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8909,7 +9232,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-idempotent-message-dedup-eng.md",
-      "topo_order": 254,
+      "topo_order": 262,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8937,12 +9260,13 @@
         "auto-t4-prompt-injection-and-messaging-eng"
       ],
       "leads_to": [
+        "auto-t4-periodic-memory-consolidation-eng",
         "auto-t4-spotlighting-datamarking-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-schema-semantic-drift-eng.md",
-      "topo_order": 255,
+      "topo_order": 263,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8977,14 +9301,47 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-fine-grained-experts-idea.md",
-      "topo_order": 256,
+      "topo_order": 264,
       "layout": {
         "tier_band": 2,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "llm-t2-multi-token-prediction-idea",
+      "title": "Multi-Token Prediction (MTP) Training Heads: Core Intuition & Why It Exists",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 1068,
+      "prerequisites": [
+        "llm-t1-bias-load-balancing-overview",
+        "llm-t1-multi-token-prediction-overview",
+        "llm-t1-scaled-attention-overview",
+        "llm-t2-bias-load-balancing-idea",
+        "llm-t2-why-sqrt-dk"
+      ],
+      "leads_to": [
+        "llm-t3-multi-token-prediction-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-multi-token-prediction-idea.md",
+      "topo_order": 265,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 2150.0
       }
     },
@@ -9012,7 +9369,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-mla-decoupled-rope-details.md",
-      "topo_order": 257,
+      "topo_order": 266,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9040,14 +9397,16 @@
         "llm-t3-rmsnorm-mechanics-details"
       ],
       "leads_to": [
-        "llm-t4-bias-load-balancing-eng"
+        "llm-t3-multi-token-prediction-details",
+        "llm-t4-bias-load-balancing-eng",
+        "llm-t4-multi-token-prediction-eng"
       ],
       "cross_topic_links": [
         "math-t2-kl-divergence-asymmetry-idea"
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-bias-load-balancing-details.md",
-      "topo_order": 258,
+      "topo_order": 267,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9080,7 +9439,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-rope-rotary-positions-details.md",
-      "topo_order": 259,
+      "topo_order": 268,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9113,7 +9472,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-kv-cache-bottleneck-details.md",
-      "topo_order": 260,
+      "topo_order": 269,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9146,7 +9505,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-mqa-gqa-sharing-eng.md",
-      "topo_order": 261,
+      "topo_order": 270,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9180,7 +9539,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rmsnorm-mechanics-eng.md",
-      "topo_order": 262,
+      "topo_order": 271,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9213,7 +9572,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-swiglu-ffn-eng.md",
-      "topo_order": 263,
+      "topo_order": 272,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9246,14 +9605,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-sampling-nested-llm-idea.md",
-      "topo_order": 264,
+      "topo_order": 273,
       "layout": {
         "tier_band": 2,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "mcp-t2-aci-linter-gated-edits-idea",
+      "title": "Syntax-Gated Edit Rejections & Immediate Guardrails: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 946,
+      "prerequisites": [
+        "mcp-t1-aci-linter-gated-edits-overview",
+        "mcp-t1-aci-windowed-viewing-overview",
+        "mcp-t1-host-client-server-bus-overview",
+        "mcp-t2-aci-windowed-viewing-idea",
+        "mcp-t2-host-client-server-bus-idea"
+      ],
+      "leads_to": [
+        "mcp-t3-aci-linter-gated-edits-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-aci-linter-gated-edits-idea.md",
+      "topo_order": 274,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 2150.0
       }
     },
@@ -9281,7 +9673,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-human-in-the-loop-consent-details.md",
-      "topo_order": 265,
+      "topo_order": 275,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9309,6 +9701,8 @@
         "mcp-t3-tools-resources-aci-details"
       ],
       "leads_to": [
+        "mcp-t3-aci-linter-gated-edits-details",
+        "mcp-t4-aci-linter-gated-edits-eng",
         "mcp-t4-aci-windowed-viewing-eng"
       ],
       "cross_topic_links": [
@@ -9316,14 +9710,14 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-aci-windowed-viewing-details.md",
-      "topo_order": 266,
+      "topo_order": 276,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 3160.0
       }
     },
@@ -9349,14 +9743,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-tool-error-self-repair-details.md",
-      "topo_order": 267,
+      "topo_order": 277,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 3160.0
       }
     },
@@ -9382,7 +9776,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-prompt-templates-slash-details.md",
-      "topo_order": 268,
+      "topo_order": 278,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9415,7 +9809,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-client-roots-isolation-eng.md",
-      "topo_order": 269,
+      "topo_order": 279,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9449,7 +9843,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-tool-schema-contracts-eng.md",
-      "topo_order": 270,
+      "topo_order": 280,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9482,7 +9876,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-resource-subscriptions-eng.md",
-      "topo_order": 271,
+      "topo_order": 281,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9515,14 +9909,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-cross-entropy-coding-idea.md",
-      "topo_order": 272,
+      "topo_order": 282,
       "layout": {
         "tier_band": 2,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "math-t2-mle-to-nll-equivalence-idea",
+      "title": "Why Maximum Likelihood Reduces to Minimizing NLL: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 946,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview",
+        "math-t1-kl-divergence-asymmetry-overview",
+        "math-t1-mle-to-nll-equivalence-overview",
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-kl-divergence-asymmetry-idea"
+      ],
+      "leads_to": [
+        "math-t3-mle-to-nll-equivalence-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-mle-to-nll-equivalence-idea.md",
+      "topo_order": 283,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 2150.0
       }
     },
@@ -9550,7 +9977,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-shannon-surprise-entropy-details.md",
-      "topo_order": 273,
+      "topo_order": 284,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9578,14 +10005,16 @@
         "math-t3-softmax-and-saturation-details"
       ],
       "leads_to": [
-        "math-t4-kl-divergence-asymmetry-eng"
+        "math-t3-mle-to-nll-equivalence-details",
+        "math-t4-kl-divergence-asymmetry-eng",
+        "math-t4-mle-to-nll-equivalence-eng"
       ],
       "cross_topic_links": [
         "llm-t2-fine-grained-experts-idea"
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-kl-divergence-asymmetry-details.md",
-      "topo_order": 274,
+      "topo_order": 285,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9618,7 +10047,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-vector-chain-rule-details.md",
-      "topo_order": 275,
+      "topo_order": 286,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9651,7 +10080,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-kaiming-he-init-details.md",
-      "topo_order": 276,
+      "topo_order": 287,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -9684,7 +10113,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-logsumexp-trick-eng.md",
-      "topo_order": 277,
+      "topo_order": 288,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9718,7 +10147,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-scalar-vs-numerator-jacobian-eng.md",
-      "topo_order": 278,
+      "topo_order": 289,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9751,7 +10180,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-weight-tying-transposes-eng.md",
-      "topo_order": 279,
+      "topo_order": 290,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9760,6 +10189,39 @@
         "x_norm": 0.8333,
         "x_dp": 260.0,
         "y_dp": 4170.0
+      }
+    },
+    {
+      "id": "res-t2-reproducing-minimal-core-idea",
+      "title": "Stripping 2,000-Line Repos Down to a 150-Line Reproducer: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 950,
+      "prerequisites": [
+        "res-t1-reading-tables-before-prose-overview",
+        "res-t1-reproducing-minimal-core-overview",
+        "res-t1-three-pass-paper-reading-overview",
+        "res-t2-reading-tables-before-prose-idea",
+        "res-t2-three-pass-paper-reading-idea"
+      ],
+      "leads_to": [
+        "res-t3-reproducing-minimal-core-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-reproducing-minimal-core-idea.md",
+      "topo_order": 291,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 2150.0
       }
     },
     {
@@ -9784,14 +10246,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-compute-matched-fairness-idea.md",
-      "topo_order": 280,
+      "topo_order": 292,
       "layout": {
         "tier_band": 2,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 2150.0
       }
     },
@@ -9817,14 +10279,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-gradient-flow-histograms-details.md",
-      "topo_order": 281,
+      "topo_order": 293,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 3,
-        "x_norm": 0.1667,
-        "x_dp": -260.0,
+        "row_count": 4,
+        "x_norm": 0.125,
+        "x_dp": -390.0,
         "y_dp": 3160.0
       }
     },
@@ -9850,14 +10312,51 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-one-change-at-a-time-details.md",
-      "topo_order": 282,
+      "topo_order": 294,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 3,
+        "row_count": 4,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
+        "y_dp": 3160.0
+      }
+    },
+    {
+      "id": "res-t3-reading-tables-before-prose-details",
+      "title": "Auditing Ablation Tables, Captions & Missing Baselines First: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1086,
+      "prerequisites": [
+        "res-t2-exploration-vs-exploitation-idea",
+        "res-t2-reading-tables-before-prose-idea",
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t3-exploration-vs-exploitation-details",
+        "res-t3-toy-problems-and-ablations-details"
+      ],
+      "leads_to": [
+        "res-t3-reproducing-minimal-core-details",
+        "res-t4-reading-tables-before-prose-eng",
+        "res-t4-reproducing-minimal-core-eng"
+      ],
+      "cross_topic_links": [
+        "llm-t2-mla-decoupled-rope-idea"
+      ],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-reading-tables-before-prose-details.md",
+      "topo_order": 295,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 2,
-        "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "row_count": 4,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 3160.0
       }
     },
@@ -9885,14 +10384,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-seed-variance-error-bars-details.md",
-      "topo_order": 283,
+      "topo_order": 296,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 4,
+        "x_norm": 0.375,
+        "x_dp": -130.0,
         "y_dp": 3160.0
       }
     },
@@ -9918,7 +10417,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-single-example-memorization-eng.md",
-      "topo_order": 284,
+      "topo_order": 297,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9946,12 +10445,13 @@
         "res-t4-toy-problems-and-ablations-eng"
       ],
       "leads_to": [
-        "res-t4-one-change-at-a-time-eng"
+        "res-t4-one-change-at-a-time-eng",
+        "res-t4-reading-tables-before-prose-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-exploration-vs-exploitation-eng.md",
-      "topo_order": 285,
+      "topo_order": 298,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -9984,7 +10484,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-update-to-weight-ratios-eng.md",
-      "topo_order": 286,
+      "topo_order": 299,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -10017,14 +10517,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-observation-masking-compaction-details.md",
-      "topo_order": 287,
+      "topo_order": 300,
       "layout": {
         "tier_band": 3,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3310.0
+      }
+    },
+    {
+      "id": "auto-t3-temporal-fact-invalidation-details",
+      "title": "Bi-Temporal Memory & Superseding Stale User Facts: Mechanics, Math & Worked Trace",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1044,
+      "prerequisites": [
+        "auto-t2-periodic-memory-consolidation-idea",
+        "auto-t2-react-event-loops-idea",
+        "auto-t2-temporal-fact-invalidation-idea",
+        "auto-t3-periodic-memory-consolidation-details",
+        "auto-t3-react-event-loops-details"
+      ],
+      "leads_to": [
+        "auto-t4-temporal-fact-invalidation-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t3-temporal-fact-invalidation-details.md",
+      "topo_order": 301,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 3310.0
       }
     },
@@ -10048,14 +10581,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-outbound-recipient-allowlists-eng.md",
-      "topo_order": 288,
+      "topo_order": 302,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 3,
-        "x_norm": 0.1667,
-        "x_dp": -260.0,
+        "row_count": 4,
+        "x_norm": 0.125,
+        "x_dp": -390.0,
         "y_dp": 4320.0
       }
     },
@@ -10081,14 +10614,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-loop-budget-breakers-eng.md",
-      "topo_order": 289,
+      "topo_order": 303,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 4,
+        "x_norm": 0.375,
+        "x_dp": -130.0,
+        "y_dp": 4320.0
+      }
+    },
+    {
+      "id": "auto-t4-periodic-memory-consolidation-eng",
+      "title": "Synthesizing Raw Event Logs into High-Level Reflections: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 994,
+      "prerequisites": [
+        "auto-t3-periodic-memory-consolidation-details",
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t3-schema-semantic-drift-details",
+        "auto-t4-prompt-injection-and-messaging-eng",
+        "auto-t4-schema-semantic-drift-eng"
+      ],
+      "leads_to": [
+        "auto-t4-temporal-fact-invalidation-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-periodic-memory-consolidation-eng.md",
+      "topo_order": 304,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 2,
+        "row_count": 4,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 4320.0
       }
     },
@@ -10112,14 +10678,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-spotlighting-datamarking-eng.md",
-      "topo_order": 290,
+      "topo_order": 305,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 2,
-        "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "col_index": 3,
+        "row_count": 4,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 4320.0
       }
     },
@@ -10145,14 +10711,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-fine-grained-experts-details.md",
-      "topo_order": 291,
+      "topo_order": 306,
       "layout": {
         "tier_band": 3,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3310.0
+      }
+    },
+    {
+      "id": "llm-t3-multi-token-prediction-details",
+      "title": "Multi-Token Prediction (MTP) Training Heads: Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1019,
+      "prerequisites": [
+        "llm-t2-bias-load-balancing-idea",
+        "llm-t2-multi-token-prediction-idea",
+        "llm-t2-why-sqrt-dk",
+        "llm-t3-bias-load-balancing-details",
+        "llm-t3-scaled-attention-details"
+      ],
+      "leads_to": [
+        "llm-t4-multi-token-prediction-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-multi-token-prediction-details.md",
+      "topo_order": 307,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 3310.0
       }
     },
@@ -10178,7 +10777,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-mla-decoupled-rope-eng.md",
-      "topo_order": 292,
+      "topo_order": 308,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10205,11 +10804,13 @@
         "llm-t4-mla-and-moe-eng",
         "llm-t4-rmsnorm-mechanics-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "llm-t4-multi-token-prediction-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-bias-load-balancing-eng.md",
-      "topo_order": 293,
+      "topo_order": 309,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10240,7 +10841,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rope-rotary-positions-eng.md",
-      "topo_order": 294,
+      "topo_order": 310,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10271,7 +10872,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-kv-cache-bottleneck-eng.md",
-      "topo_order": 295,
+      "topo_order": 311,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10304,14 +10905,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-sampling-nested-llm-details.md",
-      "topo_order": 296,
+      "topo_order": 312,
       "layout": {
         "tier_band": 3,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3310.0
+      }
+    },
+    {
+      "id": "mcp-t3-aci-linter-gated-edits-details",
+      "title": "Syntax-Gated Edit Rejections & Immediate Guardrails: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1050,
+      "prerequisites": [
+        "mcp-t2-aci-linter-gated-edits-idea",
+        "mcp-t2-aci-windowed-viewing-idea",
+        "mcp-t2-host-client-server-bus-idea",
+        "mcp-t3-aci-windowed-viewing-details",
+        "mcp-t3-host-client-server-bus-details"
+      ],
+      "leads_to": [
+        "mcp-t4-aci-linter-gated-edits-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-aci-linter-gated-edits-details.md",
+      "topo_order": 313,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 3310.0
       }
     },
@@ -10337,7 +10971,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-human-in-the-loop-consent-eng.md",
-      "topo_order": 297,
+      "topo_order": 314,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10364,18 +10998,20 @@
         "mcp-t4-tool-schema-contracts-eng",
         "mcp-t4-tools-resources-aci-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "mcp-t4-aci-linter-gated-edits-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-aci-windowed-viewing-eng.md",
-      "topo_order": 298,
+      "topo_order": 315,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 3,
+        "col_index": 2,
         "row_count": 4,
-        "x_norm": 0.875,
-        "x_dp": 390.0,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 4320.0
       }
     },
@@ -10399,14 +11035,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-tool-error-self-repair-eng.md",
-      "topo_order": 299,
+      "topo_order": 316,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 2,
+        "col_index": 3,
         "row_count": 4,
-        "x_norm": 0.625,
-        "x_dp": 130.0,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
         "y_dp": 4320.0
       }
     },
@@ -10430,7 +11066,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-prompt-templates-slash-eng.md",
-      "topo_order": 300,
+      "topo_order": 317,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10463,14 +11099,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-cross-entropy-coding-details.md",
-      "topo_order": 301,
+      "topo_order": 318,
       "layout": {
         "tier_band": 3,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 3310.0
+      }
+    },
+    {
+      "id": "math-t3-mle-to-nll-equivalence-details",
+      "title": "Why Maximum Likelihood Reduces to Minimizing NLL: Mechanics, Math & Worked Trace",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1084,
+      "prerequisites": [
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-kl-divergence-asymmetry-idea",
+        "math-t2-mle-to-nll-equivalence-idea",
+        "math-t3-dot-products-and-variance-details",
+        "math-t3-kl-divergence-asymmetry-details"
+      ],
+      "leads_to": [
+        "math-t4-mle-to-nll-equivalence-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t3-mle-to-nll-equivalence-details.md",
+      "topo_order": 319,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 3310.0
       }
     },
@@ -10496,7 +11165,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-shannon-surprise-entropy-eng.md",
-      "topo_order": 302,
+      "topo_order": 320,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10523,11 +11192,13 @@
         "math-t4-scalar-vs-numerator-jacobian-eng",
         "math-t4-softmax-and-saturation-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "math-t4-mle-to-nll-equivalence-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-kl-divergence-asymmetry-eng.md",
-      "topo_order": 303,
+      "topo_order": 321,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10558,7 +11229,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-vector-chain-rule-eng.md",
-      "topo_order": 304,
+      "topo_order": 322,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10589,7 +11260,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-kaiming-he-init-eng.md",
-      "topo_order": 305,
+      "topo_order": 323,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -10598,6 +11269,39 @@
         "x_norm": 0.875,
         "x_dp": 390.0,
         "y_dp": 4320.0
+      }
+    },
+    {
+      "id": "res-t3-reproducing-minimal-core-details",
+      "title": "Stripping 2,000-Line Repos Down to a 150-Line Reproducer: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1081,
+      "prerequisites": [
+        "res-t2-reading-tables-before-prose-idea",
+        "res-t2-reproducing-minimal-core-idea",
+        "res-t2-three-pass-paper-reading-idea",
+        "res-t3-reading-tables-before-prose-details",
+        "res-t3-three-pass-paper-reading-details"
+      ],
+      "leads_to": [
+        "res-t4-reproducing-minimal-core-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-reproducing-minimal-core-details.md",
+      "topo_order": 324,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 3310.0
       }
     },
     {
@@ -10622,14 +11326,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-compute-matched-fairness-details.md",
-      "topo_order": 306,
+      "topo_order": 325,
       "layout": {
         "tier_band": 3,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 3310.0
       }
     },
@@ -10653,14 +11357,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-gradient-flow-histograms-eng.md",
-      "topo_order": 307,
+      "topo_order": 326,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 3,
-        "x_norm": 0.1667,
-        "x_dp": -260.0,
+        "row_count": 4,
+        "x_norm": 0.125,
+        "x_dp": -390.0,
         "y_dp": 4320.0
       }
     },
@@ -10684,14 +11388,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-one-change-at-a-time-eng.md",
-      "topo_order": 308,
+      "topo_order": 327,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 3,
+        "row_count": 4,
+        "x_norm": 0.875,
+        "x_dp": 390.0,
+        "y_dp": 4320.0
+      }
+    },
+    {
+      "id": "res-t4-reading-tables-before-prose-eng",
+      "title": "Auditing Ablation Tables, Captions & Missing Baselines First: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1015,
+      "prerequisites": [
+        "res-t3-exploration-vs-exploitation-details",
+        "res-t3-reading-tables-before-prose-details",
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t4-exploration-vs-exploitation-eng",
+        "res-t4-toy-problems-and-ablations-eng"
+      ],
+      "leads_to": [
+        "res-t4-reproducing-minimal-core-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-reading-tables-before-prose-eng.md",
+      "topo_order": 328,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 2,
-        "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "row_count": 4,
+        "x_norm": 0.625,
+        "x_dp": 130.0,
         "y_dp": 4320.0
       }
     },
@@ -10717,14 +11454,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-seed-variance-error-bars-eng.md",
-      "topo_order": 309,
+      "topo_order": 329,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 4,
+        "x_norm": 0.375,
+        "x_dp": -130.0,
         "y_dp": 4320.0
       }
     },
@@ -10748,14 +11485,45 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-observation-masking-compaction-eng.md",
-      "topo_order": 310,
+      "topo_order": 330,
       "layout": {
         "tier_band": 4,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "auto-t4-temporal-fact-invalidation-eng",
+      "title": "Bi-Temporal Memory & Superseding Stale User Facts: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 991,
+      "prerequisites": [
+        "auto-t3-periodic-memory-consolidation-details",
+        "auto-t3-react-event-loops-details",
+        "auto-t3-temporal-fact-invalidation-details",
+        "auto-t4-periodic-memory-consolidation-eng",
+        "auto-t4-react-event-loops-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-temporal-fact-invalidation-eng.md",
+      "topo_order": 331,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 4470.0
       }
     },
@@ -10779,14 +11547,45 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-fine-grained-experts-eng.md",
-      "topo_order": 311,
+      "topo_order": 332,
       "layout": {
         "tier_band": 4,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "llm-t4-multi-token-prediction-eng",
+      "title": "Multi-Token Prediction (MTP) Training Heads: Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 5,
+      "word_count": 960,
+      "prerequisites": [
+        "llm-t3-bias-load-balancing-details",
+        "llm-t3-multi-token-prediction-details",
+        "llm-t3-scaled-attention-details",
+        "llm-t4-bias-load-balancing-eng",
+        "llm-t4-scaled-attention-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-multi-token-prediction-eng.md",
+      "topo_order": 333,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 4470.0
       }
     },
@@ -10810,14 +11609,45 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-sampling-nested-llm-eng.md",
-      "topo_order": 312,
+      "topo_order": 334,
       "layout": {
         "tier_band": 4,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "mcp-t4-aci-linter-gated-edits-eng",
+      "title": "Syntax-Gated Edit Rejections & Immediate Guardrails: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 999,
+      "prerequisites": [
+        "mcp-t3-aci-linter-gated-edits-details",
+        "mcp-t3-aci-windowed-viewing-details",
+        "mcp-t3-host-client-server-bus-details",
+        "mcp-t4-aci-windowed-viewing-eng",
+        "mcp-t4-host-client-server-bus-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-aci-linter-gated-edits-eng.md",
+      "topo_order": 335,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 4470.0
       }
     },
@@ -10841,14 +11671,76 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-cross-entropy-coding-eng.md",
-      "topo_order": 313,
+      "topo_order": 336,
       "layout": {
         "tier_band": 4,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "math-t4-mle-to-nll-equivalence-eng",
+      "title": "Why Maximum Likelihood Reduces to Minimizing NLL: Production Systems & Edge Cases",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1013,
+      "prerequisites": [
+        "math-t3-dot-products-and-variance-details",
+        "math-t3-kl-divergence-asymmetry-details",
+        "math-t3-mle-to-nll-equivalence-details",
+        "math-t4-dot-products-and-variance-eng",
+        "math-t4-kl-divergence-asymmetry-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t4-mle-to-nll-equivalence-eng.md",
+      "topo_order": 337,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "res-t4-reproducing-minimal-core-eng",
+      "title": "Stripping 2,000-Line Repos Down to a 150-Line Reproducer: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1020,
+      "prerequisites": [
+        "res-t3-reading-tables-before-prose-details",
+        "res-t3-reproducing-minimal-core-details",
+        "res-t3-three-pass-paper-reading-details",
+        "res-t4-reading-tables-before-prose-eng",
+        "res-t4-three-pass-paper-reading-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-reproducing-minimal-core-eng.md",
+      "topo_order": 338,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 1,
+        "row_count": 2,
+        "x_norm": 0.75,
+        "x_dp": 130.0,
         "y_dp": 4470.0
       }
     },
@@ -10872,14 +11764,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-compute-matched-fairness-eng.md",
-      "topo_order": 314,
+      "topo_order": 339,
       "layout": {
         "tier_band": 4,
         "sub_rank": 6,
         "col_index": 0,
-        "row_count": 1,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "row_count": 2,
+        "x_norm": 0.25,
+        "x_dp": -130.0,
         "y_dp": 4470.0
       }
     }

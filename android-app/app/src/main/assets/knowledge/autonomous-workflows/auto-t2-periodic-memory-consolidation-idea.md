@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t2-schema-semantic-drift-idea
 leads_to:
+- auto-t2-temporal-fact-invalidation-idea
 - auto-t3-periodic-memory-consolidation-details
+- auto-t3-temporal-fact-invalidation-details
 cross_topic_links:
 - mcp-t3-aci-windowed-viewing-details
 sources:

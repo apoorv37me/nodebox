@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-mle-to-nll-equivalence-idea
 - math-t3-kl-divergence-asymmetry-details
+- math-t3-mle-to-nll-equivalence-details
 cross_topic_links:
 - llm-t3-bias-load-balancing-details
 sources:

@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-scalar-vs-numerator-jacobian-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-mle-to-nll-equivalence-overview
 - math-t2-kl-divergence-asymmetry-idea
+- math-t2-mle-to-nll-equivalence-idea
 cross_topic_links: []
 sources:
 - ref: 1

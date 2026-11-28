@@ -13,6 +13,7 @@ leads_to:
 - res-t3-compute-matched-fairness-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
+- res-t3-reproducing-minimal-core-details
 - res-t3-silent-bugs-in-ml-details
 - res-t3-single-example-memorization-details
 - res-t3-toy-problems-and-ablations-details
@@ -21,6 +22,7 @@ leads_to:
 - res-t4-compute-matched-fairness-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
+- res-t4-reproducing-minimal-core-eng
 - res-t4-silent-bugs-in-ml-eng
 - res-t4-single-example-memorization-eng
 - res-t4-three-pass-paper-reading-eng

@@ -14,6 +14,7 @@ leads_to:
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng
 - llm-t4-multi-head-subspaces-eng
+- llm-t4-multi-token-prediction-eng
 - llm-t4-residual-highways-eng
 - llm-t4-rope-rotary-positions-eng
 - llm-t4-swiglu-ffn-eng

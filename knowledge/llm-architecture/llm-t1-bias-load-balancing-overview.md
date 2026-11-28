@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-rmsnorm-mechanics-overview
 leads_to:
+- llm-t1-multi-token-prediction-overview
 - llm-t2-bias-load-balancing-idea
+- llm-t2-multi-token-prediction-idea
 cross_topic_links: []
 sources:
 - ref: 1

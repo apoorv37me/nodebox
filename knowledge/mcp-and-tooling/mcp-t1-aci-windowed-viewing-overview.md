@@ -10,6 +10,8 @@ prerequisites:
 - mcp-t1-tool-schema-contracts-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-aci-linter-gated-edits-overview
+- mcp-t2-aci-linter-gated-edits-idea
 - mcp-t2-aci-windowed-viewing-idea
 cross_topic_links: []
 sources:

@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-rmsnorm-mechanics-details
 leads_to:
+- llm-t3-multi-token-prediction-details
 - llm-t4-bias-load-balancing-eng
+- llm-t4-multi-token-prediction-eng
 cross_topic_links:
 - math-t2-kl-divergence-asymmetry-idea
 sources:

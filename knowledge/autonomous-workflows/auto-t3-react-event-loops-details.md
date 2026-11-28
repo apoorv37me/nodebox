@@ -17,6 +17,7 @@ leads_to:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-reflexion-episodic-critique-details
 - auto-t3-spotlighting-datamarking-details
+- auto-t3-temporal-fact-invalidation-details
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-generative-memory-scoring-eng
@@ -26,6 +27,7 @@ leads_to:
 - auto-t4-react-event-loops-eng
 - auto-t4-reflexion-episodic-critique-eng
 - auto-t4-spotlighting-datamarking-eng
+- auto-t4-temporal-fact-invalidation-eng
 cross_topic_links: []
 sources:
 - ref: 1

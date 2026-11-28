@@ -14,10 +14,12 @@ leads_to:
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details
+- res-t3-reading-tables-before-prose-details
 - res-t3-seed-variance-error-bars-details
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-gradient-flow-histograms-eng
 - res-t4-input-independent-baselines-eng
+- res-t4-reading-tables-before-prose-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-toy-problems-and-ablations-eng
 cross_topic_links:

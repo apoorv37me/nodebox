@@ -14,6 +14,7 @@ leads_to:
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
 - llm-t3-multi-head-subspaces-details
+- llm-t3-multi-token-prediction-details
 - llm-t3-residual-highways-details
 - llm-t3-rope-rotary-positions-details
 - llm-t3-swiglu-ffn-details
@@ -22,6 +23,7 @@ leads_to:
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng
 - llm-t4-multi-head-subspaces-eng
+- llm-t4-multi-token-prediction-eng
 - llm-t4-residual-highways-eng
 - llm-t4-rope-rotary-positions-eng
 - llm-t4-scaled-attention-eng

@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-rmsnorm-mechanics-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-rmsnorm-mechanics-eng
-leads_to: []
+leads_to:
+- llm-t4-multi-token-prediction-eng
 cross_topic_links: []
 sources:
 - ref: 1

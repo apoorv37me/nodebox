@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-schema-semantic-drift-idea
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-schema-semantic-drift-details
-leads_to: []
+leads_to:
+- auto-t3-temporal-fact-invalidation-details
+- auto-t4-periodic-memory-consolidation-eng
+- auto-t4-temporal-fact-invalidation-eng
 cross_topic_links:
 - mcp-t2-human-in-the-loop-consent-idea
 sources:
