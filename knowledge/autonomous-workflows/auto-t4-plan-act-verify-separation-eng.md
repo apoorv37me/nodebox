@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-deterministic-router-first-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
+- auto-t4-hybrid-episodic-recall-eng
 - auto-t4-tool-output-provenance-tags-eng
 cross_topic_links: []
 sources:

@@ -15,6 +15,7 @@ leads_to:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-confused-deputy-oauth-details
+- mcp-t3-error-code-taxonomy-details
 - mcp-t3-git-diff-mcp-inspector-details
 - mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
@@ -35,6 +36,7 @@ leads_to:
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-confused-deputy-oauth-eng
+- mcp-t4-error-code-taxonomy-eng
 - mcp-t4-git-diff-mcp-inspector-eng
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-jsonrpc-batching-concurrency-eng

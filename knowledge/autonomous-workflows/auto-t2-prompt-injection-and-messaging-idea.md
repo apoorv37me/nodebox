@@ -15,6 +15,7 @@ leads_to:
 - auto-t2-cron-vs-reactive-triggers-idea
 - auto-t2-dead-letter-audit-trails-idea
 - auto-t2-event-queue-backpressure-idea
+- auto-t2-hybrid-episodic-recall-idea
 - auto-t2-json-repair-vs-constrained-idea
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-multi-turn-goal-drift-idea
@@ -31,6 +32,7 @@ leads_to:
 - auto-t3-cron-vs-reactive-triggers-details
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details
+- auto-t3-hybrid-episodic-recall-details
 - auto-t3-json-repair-vs-constrained-details
 - auto-t3-loop-budget-breakers-details
 - auto-t3-multi-turn-goal-drift-details

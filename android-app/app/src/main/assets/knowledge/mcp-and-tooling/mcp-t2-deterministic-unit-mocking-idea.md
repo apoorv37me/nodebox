@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-progress-tokens-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-error-code-taxonomy-idea
 - mcp-t3-deterministic-unit-mocking-details
+- mcp-t3-error-code-taxonomy-details
 cross_topic_links: []
 sources:
 - ref: 1

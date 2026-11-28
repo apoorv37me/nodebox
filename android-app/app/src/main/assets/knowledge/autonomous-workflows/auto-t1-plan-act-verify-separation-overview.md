@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-deterministic-router-first-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-hybrid-episodic-recall-overview
 - auto-t1-tool-output-provenance-tags-overview
+- auto-t2-hybrid-episodic-recall-idea
 - auto-t2-plan-act-verify-separation-idea
 - auto-t2-tool-output-provenance-tags-idea
 cross_topic_links: []

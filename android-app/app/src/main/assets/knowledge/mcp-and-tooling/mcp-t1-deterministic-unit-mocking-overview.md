@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-progress-tokens-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-error-code-taxonomy-overview
 - mcp-t2-deterministic-unit-mocking-idea
+- mcp-t2-error-code-taxonomy-idea
 cross_topic_links: []
 sources:
 - ref: 1

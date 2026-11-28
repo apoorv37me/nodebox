@@ -14,7 +14,8 @@ prerequisites:
 - mcp-t2-rug-pull-dynamic-lists-idea
 leads_to:
 - mcp-t3-confused-deputy-oauth-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-parallel-readonly-fanout-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Architecture & Design Principles'

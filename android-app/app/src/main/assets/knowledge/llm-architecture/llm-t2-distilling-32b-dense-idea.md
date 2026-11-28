@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-inference-aware-overtraining-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-rejection-sampling-posttrain-idea
 - llm-t3-distilling-32b-dense-details
-cross_topic_links: []
+- llm-t3-rejection-sampling-posttrain-details
+cross_topic_links:
+- math-t3-calibration-brier-ece-details
 sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'

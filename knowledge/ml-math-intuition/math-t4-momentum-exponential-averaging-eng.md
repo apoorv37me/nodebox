@@ -14,6 +14,7 @@ prerequisites:
 - math-t4-softmax-and-saturation-eng
 leads_to:
 - math-t4-adaptive-second-moments-eng
+- math-t4-saddle-points-high-dim-eng
 cross_topic_links: []
 sources:
 - ref: 1

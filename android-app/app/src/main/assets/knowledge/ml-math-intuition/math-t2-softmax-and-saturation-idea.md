@@ -39,6 +39,7 @@ leads_to:
 - math-t3-momentum-exponential-averaging-details
 - math-t3-rank-one-outer-updates-details
 - math-t3-rotational-orthogonal-matrices-details
+- math-t3-saddle-points-high-dim-details
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-shannon-surprise-entropy-details
 - math-t3-softmax-and-saturation-details

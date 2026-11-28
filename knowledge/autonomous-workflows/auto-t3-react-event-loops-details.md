@@ -22,6 +22,7 @@ leads_to:
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-logit-bias-distortion-details
 - auto-t3-observation-masking-compaction-details
+- auto-t3-parallel-readonly-fanout-details
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-reflexion-episodic-critique-details
 - auto-t3-semantic-loop-detection-details

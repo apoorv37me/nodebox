@@ -14,8 +14,10 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 leads_to:
 - res-t3-eval-train-mode-bugs-details
+- res-t3-pareto-frontiers-not-scalars-details
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-nan-inf-anomaly-hunting-eng
+- res-t4-pareto-frontiers-not-scalars-eng
 cross_topic_links: []
 sources:
 - ref: 1

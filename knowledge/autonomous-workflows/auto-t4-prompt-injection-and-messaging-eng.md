@@ -15,6 +15,7 @@ leads_to:
 - auto-t4-cron-vs-reactive-triggers-eng
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
+- auto-t4-hybrid-episodic-recall-eng
 - auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-multi-turn-goal-drift-eng

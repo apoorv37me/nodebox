@@ -12,6 +12,7 @@ leads_to:
 - math-t1-adaptive-second-moments-overview
 - math-t1-bayes-prior-regularization-overview
 - math-t1-block-matrix-partitioning-overview
+- math-t1-calibration-brier-ece-overview
 - math-t1-catastrophic-cancellation-overview
 - math-t1-cosine-similarity-temperature-overview
 - math-t1-cross-entropy-coding-overview
@@ -32,6 +33,7 @@ leads_to:
 - math-t2-adaptive-second-moments-idea
 - math-t2-bayes-prior-regularization-idea
 - math-t2-block-matrix-partitioning-idea
+- math-t2-calibration-brier-ece-idea
 - math-t2-catastrophic-cancellation-idea
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-cross-entropy-coding-idea

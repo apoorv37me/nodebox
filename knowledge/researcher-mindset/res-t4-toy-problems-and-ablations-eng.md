@@ -22,6 +22,7 @@ leads_to:
 - res-t4-nan-inf-anomaly-hunting-eng
 - res-t4-negative-results-lab-notebook-eng
 - res-t4-optimizer-epsilon-betas-eng
+- res-t4-pareto-frontiers-not-scalars-eng
 - res-t4-reading-tables-before-prose-eng
 - res-t4-regularization-last-discipline-eng
 - res-t4-seed-variance-error-bars-eng

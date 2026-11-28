@@ -12,7 +12,10 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t2-momentum-exponential-averaging-idea
 - math-t2-softmax-and-saturation-idea
-leads_to: []
+leads_to:
+- math-t2-calibration-brier-ece-idea
+- math-t3-calibration-brier-ece-details
+- math-t3-saddle-points-high-dim-details
 cross_topic_links: []
 sources:
 - ref: 1

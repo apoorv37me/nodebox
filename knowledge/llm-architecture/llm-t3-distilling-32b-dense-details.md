@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-inference-aware-overtraining-details
 - llm-t3-mla-and-moe-details
 leads_to:
+- llm-t3-rejection-sampling-posttrain-details
 - llm-t4-distilling-32b-dense-eng
+- llm-t4-rejection-sampling-posttrain-eng
 cross_topic_links: []
 sources:
 - ref: 1

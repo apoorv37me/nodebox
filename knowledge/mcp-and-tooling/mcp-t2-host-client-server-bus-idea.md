@@ -15,6 +15,7 @@ leads_to:
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-client-roots-isolation-idea
 - mcp-t2-confused-deputy-oauth-idea
+- mcp-t2-error-code-taxonomy-idea
 - mcp-t2-git-diff-mcp-inspector-idea
 - mcp-t2-jsonrpc-batching-concurrency-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
@@ -35,6 +36,7 @@ leads_to:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-confused-deputy-oauth-details
+- mcp-t3-error-code-taxonomy-details
 - mcp-t3-git-diff-mcp-inspector-details
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-jsonrpc-batching-concurrency-details

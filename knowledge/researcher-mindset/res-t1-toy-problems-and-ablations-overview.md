@@ -20,6 +20,7 @@ leads_to:
 - res-t1-nan-inf-anomaly-hunting-overview
 - res-t1-negative-results-lab-notebook-overview
 - res-t1-optimizer-epsilon-betas-overview
+- res-t1-pareto-frontiers-not-scalars-overview
 - res-t1-reading-tables-before-prose-overview
 - res-t1-regularization-last-discipline-overview
 - res-t1-seed-variance-error-bars-overview
@@ -36,6 +37,7 @@ leads_to:
 - res-t2-nan-inf-anomaly-hunting-idea
 - res-t2-negative-results-lab-notebook-idea
 - res-t2-optimizer-epsilon-betas-idea
+- res-t2-pareto-frontiers-not-scalars-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-regularization-last-discipline-idea
 - res-t2-seed-variance-error-bars-idea

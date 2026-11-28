@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-momentum-exponential-averaging-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-calibration-brier-ece-overview
+- math-t2-calibration-brier-ece-idea
 - math-t2-saddle-points-high-dim-idea
 cross_topic_links: []
 sources:

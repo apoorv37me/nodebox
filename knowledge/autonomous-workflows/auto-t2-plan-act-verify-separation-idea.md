@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-deterministic-router-first-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-hybrid-episodic-recall-idea
 - auto-t2-tool-output-provenance-tags-idea
+- auto-t3-hybrid-episodic-recall-details
 - auto-t3-plan-act-verify-separation-details
 - auto-t3-tool-output-provenance-tags-details
 cross_topic_links: []

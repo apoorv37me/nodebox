@@ -14,8 +14,10 @@ prerequisites:
 - math-t3-softmax-and-saturation-details
 leads_to:
 - math-t3-adaptive-second-moments-details
+- math-t3-saddle-points-high-dim-details
 - math-t4-adaptive-second-moments-eng
 - math-t4-momentum-exponential-averaging-eng
+- math-t4-saddle-points-high-dim-eng
 cross_topic_links: []
 sources:
 - ref: 1

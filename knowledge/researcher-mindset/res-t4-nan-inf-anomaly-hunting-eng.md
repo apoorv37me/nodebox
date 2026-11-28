@@ -14,6 +14,7 @@ prerequisites:
 - res-t4-toy-problems-and-ablations-eng
 leads_to:
 - res-t4-eval-train-mode-bugs-eng
+- res-t4-pareto-frontiers-not-scalars-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -22,6 +22,7 @@ leads_to:
 - math-t4-momentum-exponential-averaging-eng
 - math-t4-rank-one-outer-updates-eng
 - math-t4-rotational-orthogonal-matrices-eng
+- math-t4-saddle-points-high-dim-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-shannon-surprise-entropy-eng
 - math-t4-softmax-ce-fused-gradient-eng

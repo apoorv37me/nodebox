@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-inference-aware-overtraining-overview
 - llm-t1-mla-and-moe-overview
 leads_to:
+- llm-t1-rejection-sampling-posttrain-overview
 - llm-t2-distilling-32b-dense-idea
+- llm-t2-rejection-sampling-posttrain-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -17,6 +17,7 @@ leads_to:
 - math-t2-saddle-points-high-dim-idea
 - math-t3-adaptive-second-moments-details
 - math-t3-momentum-exponential-averaging-details
+- math-t3-saddle-points-high-dim-details
 cross_topic_links: []
 sources:
 - ref: 1
