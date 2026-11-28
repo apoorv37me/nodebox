@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-schema-hallucination-modes-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-ping-liveness-heartbeats-details
+- mcp-t4-ping-liveness-heartbeats-eng
 - mcp-t4-version-skew-fallbacks-eng
 cross_topic_links:
 - auto-t2-deterministic-replay-mocks-idea

@@ -19,6 +19,7 @@ leads_to:
 - res-t2-distribution-shift-slices-idea
 - res-t2-eval-train-mode-bugs-idea
 - res-t2-floating-point-determinism-idea
+- res-t2-hyperparameter-transfer-checks-idea
 - res-t2-loss-curve-forensics-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea
@@ -42,6 +43,7 @@ leads_to:
 - res-t3-distribution-shift-slices-details
 - res-t3-eval-train-mode-bugs-details
 - res-t3-floating-point-determinism-details
+- res-t3-hyperparameter-transfer-checks-details
 - res-t3-loss-curve-forensics-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details

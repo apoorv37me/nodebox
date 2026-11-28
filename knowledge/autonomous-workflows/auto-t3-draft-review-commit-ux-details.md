@@ -16,6 +16,7 @@ leads_to:
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-deterministic-replay-mocks-details
 - auto-t4-dead-letter-audit-trails-eng
+- auto-t4-deterministic-replay-mocks-eng
 - auto-t4-draft-review-commit-ux-eng
 cross_topic_links: []
 sources:

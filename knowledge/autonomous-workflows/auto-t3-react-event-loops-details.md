@@ -20,6 +20,7 @@ leads_to:
 - auto-t3-email-triage-state-machine-details
 - auto-t3-exponential-retry-jitter-details
 - auto-t3-generative-memory-scoring-details
+- auto-t3-graceful-handoff-packets-details
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-logit-bias-distortion-details
 - auto-t3-observation-masking-compaction-details
@@ -43,6 +44,7 @@ leads_to:
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-exponential-retry-jitter-eng
 - auto-t4-generative-memory-scoring-eng
+- auto-t4-graceful-handoff-packets-eng
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-logit-bias-distortion-eng
 - auto-t4-observation-masking-compaction-eng

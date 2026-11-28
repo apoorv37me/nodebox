@@ -14,6 +14,7 @@ prerequisites:
 - res-t4-three-pass-paper-reading-eng
 leads_to:
 - res-t4-negative-results-lab-notebook-eng
+- res-t4-reference-equivalence-tests-eng
 cross_topic_links: []
 sources:
 - ref: 1

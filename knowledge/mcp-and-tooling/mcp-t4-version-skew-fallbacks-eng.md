@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t3-version-skew-fallbacks-details
 - mcp-t4-schema-hallucination-modes-eng
 - mcp-t4-tools-resources-aci-eng
-leads_to: []
+leads_to:
+- mcp-t4-ping-liveness-heartbeats-eng
 cross_topic_links: []
 sources:
 - ref: 1

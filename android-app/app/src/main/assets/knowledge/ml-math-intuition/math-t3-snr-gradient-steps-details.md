@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-adamw-decoupled-decay-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-ema-polyak-weight-averaging-details
+- math-t4-ema-polyak-weight-averaging-eng
 - math-t4-snr-gradient-steps-eng
 cross_topic_links:
 - llm-t2-fused-cross-entropy-idea

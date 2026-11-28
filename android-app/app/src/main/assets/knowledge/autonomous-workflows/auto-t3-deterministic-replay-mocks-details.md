@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-prompt-injection-and-messaging-idea
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-prompt-injection-and-messaging-details
-leads_to: []
+leads_to:
+- auto-t3-graceful-handoff-packets-details
+- auto-t4-deterministic-replay-mocks-eng
+- auto-t4-graceful-handoff-packets-eng
 cross_topic_links:
 - mcp-t2-mime-sniffer-safety-idea
 sources:

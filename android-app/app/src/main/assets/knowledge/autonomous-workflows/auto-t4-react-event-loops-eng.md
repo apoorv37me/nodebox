@@ -20,6 +20,7 @@ leads_to:
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-exponential-retry-jitter-eng
 - auto-t4-generative-memory-scoring-eng
+- auto-t4-graceful-handoff-packets-eng
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-logit-bias-distortion-eng
 - auto-t4-observation-masking-compaction-eng

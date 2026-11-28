@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-activation-recomputation-overview
 - llm-t1-mla-and-moe-overview
 leads_to:
+- llm-t1-catastrophic-forgetting-replay-overview
+- llm-t2-catastrophic-forgetting-replay-idea
 - llm-t2-critical-batch-size-idea
 cross_topic_links: []
 sources:

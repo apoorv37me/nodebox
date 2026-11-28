@@ -11,8 +11,10 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t1-negative-results-lab-notebook-overview
+- res-t1-reference-equivalence-tests-overview
 - res-t2-negative-results-lab-notebook-idea
 - res-t2-quasi-random-search-bounds-idea
+- res-t2-reference-equivalence-tests-idea
 cross_topic_links: []
 sources:
 - ref: 1

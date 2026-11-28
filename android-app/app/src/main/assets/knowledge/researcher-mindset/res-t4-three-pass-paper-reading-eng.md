@@ -19,6 +19,7 @@ leads_to:
 - res-t4-distribution-shift-slices-eng
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-floating-point-determinism-eng
+- res-t4-hyperparameter-transfer-checks-eng
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng

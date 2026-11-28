@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t4-activation-recomputation-eng
 - llm-t4-mla-and-moe-eng
-leads_to: []
+leads_to:
+- llm-t4-catastrophic-forgetting-replay-eng
 cross_topic_links: []
 sources:
 - ref: 1

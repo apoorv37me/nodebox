@@ -16,7 +16,8 @@ leads_to:
 - llm-t2-fused-cross-entropy-idea
 - llm-t3-attention-sinks-streaming-details
 - llm-t3-fused-cross-entropy-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-reference-equivalence-tests-details
 sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)

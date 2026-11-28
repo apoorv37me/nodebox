@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-draft-review-commit-ux-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-graceful-handoff-packets-idea
 - auto-t3-deterministic-replay-mocks-details
+- auto-t3-graceful-handoff-packets-details
 cross_topic_links:
 - mcp-t3-version-skew-fallbacks-details
 sources:

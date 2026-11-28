@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-activation-recomputation-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-catastrophic-forgetting-replay-idea
+- llm-t3-catastrophic-forgetting-replay-details
 - llm-t3-critical-batch-size-details
 cross_topic_links: []
 sources:

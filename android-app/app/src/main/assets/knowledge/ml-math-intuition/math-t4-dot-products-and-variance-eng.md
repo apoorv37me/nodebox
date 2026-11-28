@@ -19,6 +19,7 @@ leads_to:
 - math-t4-cross-entropy-coding-eng
 - math-t4-diagonal-preconditioning-eng
 - math-t4-eigenvalues-conditioning-eng
+- math-t4-ema-polyak-weight-averaging-eng
 - math-t4-gradient-norm-clipping-eng
 - math-t4-implicit-broadcasting-bugs-eng
 - math-t4-importance-sampling-ratios-eng

@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-activation-recomputation-details
 - llm-t3-mla-and-moe-details
 leads_to:
+- llm-t3-catastrophic-forgetting-replay-details
+- llm-t4-catastrophic-forgetting-replay-eng
 - llm-t4-critical-batch-size-eng
 cross_topic_links:
 - math-t2-snr-gradient-steps-idea

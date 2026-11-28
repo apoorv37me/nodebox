@@ -24,6 +24,7 @@ leads_to:
 - res-t3-optimizer-epsilon-betas-details
 - res-t3-pareto-frontiers-not-scalars-details
 - res-t3-reading-tables-before-prose-details
+- res-t3-reference-equivalence-tests-details
 - res-t3-regularization-last-discipline-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-simplicity-bias-occams-razor-details
@@ -43,6 +44,7 @@ leads_to:
 - res-t4-optimizer-epsilon-betas-eng
 - res-t4-pareto-frontiers-not-scalars-eng
 - res-t4-reading-tables-before-prose-eng
+- res-t4-reference-equivalence-tests-eng
 - res-t4-regularization-last-discipline-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-simplicity-bias-occams-razor-eng

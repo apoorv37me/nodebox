@@ -12,6 +12,7 @@ leads_to:
 - llm-t3-activation-recomputation-details
 - llm-t3-all-to-all-ep-comm-details
 - llm-t3-byte-bpe-tokenization-details
+- llm-t3-catastrophic-forgetting-replay-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-cold-start-reasoning-sft-details
 - llm-t3-domain-annealing-details
@@ -35,6 +36,7 @@ leads_to:
 - llm-t4-activation-recomputation-eng
 - llm-t4-all-to-all-ep-comm-eng
 - llm-t4-byte-bpe-tokenization-eng
+- llm-t4-catastrophic-forgetting-replay-eng
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-cold-start-reasoning-sft-eng
 - llm-t4-domain-annealing-eng

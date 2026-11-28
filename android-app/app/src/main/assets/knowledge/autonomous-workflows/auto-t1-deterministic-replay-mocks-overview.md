@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-draft-review-commit-ux-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-graceful-handoff-packets-overview
 - auto-t2-deterministic-replay-mocks-idea
+- auto-t2-graceful-handoff-packets-idea
 cross_topic_links: []
 sources:
 - ref: 1

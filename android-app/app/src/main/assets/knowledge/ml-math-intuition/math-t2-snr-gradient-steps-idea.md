@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-ema-polyak-weight-averaging-idea
+- math-t3-ema-polyak-weight-averaging-details
 - math-t3-snr-gradient-steps-details
 cross_topic_links:
 - llm-t3-critical-batch-size-details

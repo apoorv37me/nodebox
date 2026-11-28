@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-adamw-decoupled-decay-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-ema-polyak-weight-averaging-overview
+- math-t2-ema-polyak-weight-averaging-idea
 - math-t2-snr-gradient-steps-idea
 cross_topic_links: []
 sources:

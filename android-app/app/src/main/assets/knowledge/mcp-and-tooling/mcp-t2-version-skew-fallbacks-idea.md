@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-schema-hallucination-modes-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-ping-liveness-heartbeats-idea
+- mcp-t3-ping-liveness-heartbeats-details
 - mcp-t3-version-skew-fallbacks-details
 cross_topic_links: []
 sources:

@@ -20,6 +20,7 @@ leads_to:
 - mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-multi-server-namespacing-details
+- mcp-t3-ping-liveness-heartbeats-details
 - mcp-t3-rate-limiting-local-apis-details
 - mcp-t3-resource-subscriptions-details
 - mcp-t3-sampling-nested-llm-details
@@ -44,6 +45,7 @@ leads_to:
 - mcp-t4-jsonrpc-batching-concurrency-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-multi-server-namespacing-eng
+- mcp-t4-ping-liveness-heartbeats-eng
 - mcp-t4-rate-limiting-local-apis-eng
 - mcp-t4-resource-subscriptions-eng
 - mcp-t4-sampling-nested-llm-eng

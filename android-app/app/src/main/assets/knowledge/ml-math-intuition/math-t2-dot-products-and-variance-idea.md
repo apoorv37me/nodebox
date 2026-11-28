@@ -19,6 +19,7 @@ leads_to:
 - math-t2-cross-entropy-coding-idea
 - math-t2-diagonal-preconditioning-idea
 - math-t2-eigenvalues-conditioning-idea
+- math-t2-ema-polyak-weight-averaging-idea
 - math-t2-gradient-norm-clipping-idea
 - math-t2-implicit-broadcasting-bugs-idea
 - math-t2-importance-sampling-ratios-idea
@@ -43,6 +44,7 @@ leads_to:
 - math-t3-diagonal-preconditioning-details
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
+- math-t3-ema-polyak-weight-averaging-details
 - math-t3-gradient-norm-clipping-details
 - math-t3-implicit-broadcasting-bugs-details
 - math-t3-importance-sampling-ratios-details
