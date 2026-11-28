@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - res-t1-analytic-zero-step-loss-overview
+- res-t1-backward-from-bottleneck-overview
 - res-t1-batch-size-lr-coupling-overview
 - res-t1-checkpoint-divergence-restarts-overview
 - res-t1-cherry-picked-qualitative-overview
@@ -30,6 +31,7 @@ leads_to:
 - res-t1-toy-problems-and-ablations-overview
 - res-t1-update-to-weight-ratios-overview
 - res-t2-analytic-zero-step-loss-idea
+- res-t2-backward-from-bottleneck-idea
 - res-t2-batch-size-lr-coupling-idea
 - res-t2-checkpoint-divergence-restarts-idea
 - res-t2-cherry-picked-qualitative-idea

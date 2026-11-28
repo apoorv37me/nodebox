@@ -10,6 +10,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t3-abstention-uncertainty-routing-details
+- auto-t3-adversarial-eval-suites-details
 - auto-t3-attachment-parser-sandboxes-details
 - auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
@@ -31,6 +32,7 @@ leads_to:
 - auto-t3-tool-output-provenance-tags-details
 - auto-t3-working-memory-scratchpads-details
 - auto-t4-abstention-uncertainty-routing-eng
+- auto-t4-adversarial-eval-suites-eng
 - auto-t4-attachment-parser-sandboxes-eng
 - auto-t4-calendar-conflict-invariants-eng
 - auto-t4-cfg-pushdown-grammars-eng

@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-single-example-memorization-details
 - res-t3-toy-problems-and-ablations-details
 leads_to:
+- res-t3-backward-from-bottleneck-details
 - res-t3-quasi-random-search-bounds-details
+- res-t4-backward-from-bottleneck-eng
 - res-t4-metric-loss-misalignment-eng
 - res-t4-quasi-random-search-bounds-eng
 cross_topic_links: []

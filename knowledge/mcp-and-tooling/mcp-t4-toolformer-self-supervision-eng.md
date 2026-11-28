@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-tools-resources-aci-eng
 leads_to:
 - mcp-t4-schema-hallucination-modes-eng
+- mcp-t4-search-before-read-pattern-eng
 cross_topic_links: []
 sources:
 - ref: 1

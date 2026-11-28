@@ -14,7 +14,9 @@ prerequisites:
 - llm-t3-swiglu-ffn-details
 leads_to:
 - llm-t3-activation-recomputation-details
+- llm-t3-kv-cache-quantization-details
 - llm-t4-activation-recomputation-eng
+- llm-t4-kv-cache-quantization-eng
 - llm-t4-online-softmax-rescaling-eng
 cross_topic_links: []
 sources:

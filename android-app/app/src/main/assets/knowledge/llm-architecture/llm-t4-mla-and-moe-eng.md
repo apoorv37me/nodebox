@@ -11,6 +11,7 @@ prerequisites:
 - llm-t3-scaled-attention-details
 - llm-t4-scaled-attention-eng
 leads_to:
+- llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng
 - llm-t4-distilling-32b-dense-eng
 - llm-t4-fp8-mixed-precision-eng

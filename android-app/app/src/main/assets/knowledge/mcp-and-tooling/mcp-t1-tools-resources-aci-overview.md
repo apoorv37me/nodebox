@@ -16,6 +16,7 @@ leads_to:
 - mcp-t1-graceful-shutdown-sigterm-overview
 - mcp-t1-human-in-the-loop-consent-overview
 - mcp-t1-idempotent-local-mutations-overview
+- mcp-t1-mime-sniffer-safety-overview
 - mcp-t1-progress-tokens-overview
 - mcp-t1-prompt-templates-slash-overview
 - mcp-t1-resource-uri-templates-overview

@@ -25,6 +25,7 @@ leads_to:
 - math-t1-matrix-multiply-views-overview
 - math-t1-mle-to-nll-equivalence-overview
 - math-t1-orthogonal-projections-overview
+- math-t1-perplexity-branching-factor-overview
 - math-t1-sgd-minibatch-variance-overview
 - math-t1-softmax-and-saturation-overview
 - math-t1-vector-chain-rule-overview
@@ -47,6 +48,7 @@ leads_to:
 - math-t2-matrix-multiply-views-idea
 - math-t2-mle-to-nll-equivalence-idea
 - math-t2-orthogonal-projections-idea
+- math-t2-perplexity-branching-factor-idea
 - math-t2-sgd-minibatch-variance-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-vector-chain-rule-idea

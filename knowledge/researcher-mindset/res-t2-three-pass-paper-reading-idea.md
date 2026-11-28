@@ -10,6 +10,7 @@ prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
 - res-t2-analytic-zero-step-loss-idea
+- res-t2-backward-from-bottleneck-idea
 - res-t2-batch-size-lr-coupling-idea
 - res-t2-checkpoint-divergence-restarts-idea
 - res-t2-cherry-picked-qualitative-idea
@@ -31,6 +32,7 @@ leads_to:
 - res-t2-toy-problems-and-ablations-idea
 - res-t2-update-to-weight-ratios-idea
 - res-t3-analytic-zero-step-loss-details
+- res-t3-backward-from-bottleneck-details
 - res-t3-batch-size-lr-coupling-details
 - res-t3-checkpoint-divergence-restarts-details
 - res-t3-cherry-picked-qualitative-details

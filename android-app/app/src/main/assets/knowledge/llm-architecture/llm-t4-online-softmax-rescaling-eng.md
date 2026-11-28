@@ -14,6 +14,7 @@ prerequisites:
 - llm-t4-swiglu-ffn-eng
 leads_to:
 - llm-t4-activation-recomputation-eng
+- llm-t4-kv-cache-quantization-eng
 cross_topic_links: []
 sources:
 - ref: 1

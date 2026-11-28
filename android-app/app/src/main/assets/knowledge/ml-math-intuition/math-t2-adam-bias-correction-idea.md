@@ -14,8 +14,10 @@ prerequisites:
 - math-t2-weight-tying-transposes-idea
 leads_to:
 - math-t2-adamw-decoupled-decay-idea
+- math-t2-perplexity-branching-factor-idea
 - math-t3-adam-bias-correction-details
 - math-t3-adamw-decoupled-decay-details
+- math-t3-perplexity-branching-factor-details
 cross_topic_links: []
 sources:
 - ref: 1

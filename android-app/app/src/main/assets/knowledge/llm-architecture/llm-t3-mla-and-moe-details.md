@@ -11,6 +11,7 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-attention-sinks-streaming-details
 - llm-t3-bias-load-balancing-details
 - llm-t3-distilling-32b-dense-details
 - llm-t3-fp8-mixed-precision-details
@@ -29,6 +30,7 @@ leads_to:
 - llm-t3-speculative-draft-verify-details
 - llm-t3-z-loss-router-stability-details
 - llm-t3-zero-fsdp-sharding-details
+- llm-t4-attention-sinks-streaming-eng
 - llm-t4-bias-load-balancing-eng
 - llm-t4-distilling-32b-dense-eng
 - llm-t4-fp8-mixed-precision-eng

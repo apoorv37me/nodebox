@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-email-triage-state-machine-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-adversarial-eval-suites-overview
 - auto-t1-draft-review-commit-ux-overview
+- auto-t2-adversarial-eval-suites-idea
 - auto-t2-draft-review-commit-ux-idea
 - auto-t2-rag-poisoning-defenses-idea
 cross_topic_links: []

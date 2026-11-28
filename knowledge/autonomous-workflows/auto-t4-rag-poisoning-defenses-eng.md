@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-email-triage-state-machine-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
+- auto-t4-adversarial-eval-suites-eng
 - auto-t4-draft-review-commit-ux-eng
 cross_topic_links: []
 sources:

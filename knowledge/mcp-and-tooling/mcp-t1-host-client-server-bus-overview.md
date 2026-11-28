@@ -23,6 +23,7 @@ leads_to:
 - mcp-t1-sampling-nested-llm-overview
 - mcp-t1-schema-hallucination-modes-overview
 - mcp-t1-schema-strict-additionalprops-overview
+- mcp-t1-search-before-read-pattern-overview
 - mcp-t1-secret-env-scoping-overview
 - mcp-t1-stdio-transport-framing-overview
 - mcp-t1-structured-logging-overview
@@ -45,6 +46,7 @@ leads_to:
 - mcp-t2-sampling-nested-llm-idea
 - mcp-t2-schema-hallucination-modes-idea
 - mcp-t2-schema-strict-additionalprops-idea
+- mcp-t2-search-before-read-pattern-idea
 - mcp-t2-secret-env-scoping-idea
 - mcp-t2-stdio-transport-framing-idea
 - mcp-t2-structured-logging-idea

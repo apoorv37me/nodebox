@@ -14,6 +14,7 @@ prerequisites:
 - math-t4-weight-tying-transposes-eng
 leads_to:
 - math-t4-adamw-decoupled-decay-eng
+- math-t4-perplexity-branching-factor-eng
 cross_topic_links: []
 sources:
 - ref: 1

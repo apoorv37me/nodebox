@@ -10,6 +10,7 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t4-analytic-zero-step-loss-eng
+- res-t4-backward-from-bottleneck-eng
 - res-t4-batch-size-lr-coupling-eng
 - res-t4-checkpoint-divergence-restarts-eng
 - res-t4-cherry-picked-qualitative-eng

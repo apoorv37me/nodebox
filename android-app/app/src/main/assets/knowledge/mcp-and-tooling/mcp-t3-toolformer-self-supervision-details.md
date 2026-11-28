@@ -14,7 +14,9 @@ prerequisites:
 - mcp-t3-tools-resources-aci-details
 leads_to:
 - mcp-t3-schema-hallucination-modes-details
+- mcp-t3-search-before-read-pattern-details
 - mcp-t4-schema-hallucination-modes-eng
+- mcp-t4-search-before-read-pattern-eng
 - mcp-t4-toolformer-self-supervision-eng
 cross_topic_links: []
 sources:

@@ -18,6 +18,7 @@ leads_to:
 - llm-t2-dpo-implicit-reward-idea
 - llm-t2-fine-grained-experts-idea
 - llm-t2-flashattention-tiling-idea
+- llm-t2-kv-cache-quantization-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-mqa-gqa-sharing-idea
 - llm-t2-mu-parametrization-init-idea
@@ -39,6 +40,7 @@ leads_to:
 - llm-t3-dpo-implicit-reward-details
 - llm-t3-fine-grained-experts-details
 - llm-t3-flashattention-tiling-details
+- llm-t3-kv-cache-quantization-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
 - llm-t3-mu-parametrization-init-details

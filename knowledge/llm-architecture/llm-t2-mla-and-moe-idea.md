@@ -11,6 +11,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-attention-sinks-streaming-idea
 - llm-t2-bias-load-balancing-idea
 - llm-t2-distilling-32b-dense-idea
 - llm-t2-fp8-mixed-precision-idea
@@ -29,6 +30,7 @@ leads_to:
 - llm-t2-speculative-draft-verify-idea
 - llm-t2-z-loss-router-stability-idea
 - llm-t2-zero-fsdp-sharding-idea
+- llm-t3-attention-sinks-streaming-details
 - llm-t3-bias-load-balancing-details
 - llm-t3-distilling-32b-dense-details
 - llm-t3-fp8-mixed-precision-details

@@ -13,6 +13,7 @@ prerequisites:
 - res-t4-single-example-memorization-eng
 - res-t4-toy-problems-and-ablations-eng
 leads_to:
+- res-t4-backward-from-bottleneck-eng
 - res-t4-quasi-random-search-bounds-eng
 cross_topic_links: []
 sources:

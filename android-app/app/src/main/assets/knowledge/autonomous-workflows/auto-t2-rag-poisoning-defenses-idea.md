@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-email-triage-state-machine-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-adversarial-eval-suites-idea
 - auto-t2-draft-review-commit-ux-idea
+- auto-t3-adversarial-eval-suites-details
 - auto-t3-draft-review-commit-ux-details
 - auto-t3-rag-poisoning-defenses-details
 cross_topic_links: []

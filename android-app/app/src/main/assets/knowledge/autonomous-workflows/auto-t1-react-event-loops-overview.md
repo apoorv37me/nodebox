@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - auto-t1-abstention-uncertainty-routing-overview
+- auto-t1-adversarial-eval-suites-overview
 - auto-t1-attachment-parser-sandboxes-overview
 - auto-t1-calendar-conflict-invariants-overview
 - auto-t1-cfg-pushdown-grammars-overview
@@ -30,6 +31,7 @@ leads_to:
 - auto-t1-tool-output-provenance-tags-overview
 - auto-t1-working-memory-scratchpads-overview
 - auto-t2-abstention-uncertainty-routing-idea
+- auto-t2-adversarial-eval-suites-idea
 - auto-t2-attachment-parser-sandboxes-idea
 - auto-t2-calendar-conflict-invariants-idea
 - auto-t2-cfg-pushdown-grammars-idea

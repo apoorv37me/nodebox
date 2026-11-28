@@ -24,6 +24,7 @@ leads_to:
 - mcp-t4-sampling-nested-llm-eng
 - mcp-t4-schema-hallucination-modes-eng
 - mcp-t4-schema-strict-additionalprops-eng
+- mcp-t4-search-before-read-pattern-eng
 - mcp-t4-secret-env-scoping-eng
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-structured-logging-eng
