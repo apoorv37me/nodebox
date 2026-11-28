@@ -14,8 +14,10 @@ prerequisites:
 - llm-t2-mqa-gqa-sharing-idea
 leads_to:
 - llm-t2-fine-grained-experts-idea
+- llm-t2-nanogpt-from-scratch-idea
 - llm-t3-fine-grained-experts-details
 - llm-t3-mla-decoupled-rope-details
+- llm-t3-nanogpt-from-scratch-details
 cross_topic_links:
 - res-t3-reading-tables-before-prose-details
 sources:

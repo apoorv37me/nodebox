@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-toy-problems-and-ablations-overview
 - res-t1-update-to-weight-ratios-overview
 leads_to:
+- res-t1-autograd-in-place-pitfalls-overview
 - res-t1-compute-matched-fairness-overview
+- res-t2-autograd-in-place-pitfalls-idea
 - res-t2-compute-matched-fairness-idea
 - res-t2-seed-variance-error-bars-idea
 cross_topic_links: []

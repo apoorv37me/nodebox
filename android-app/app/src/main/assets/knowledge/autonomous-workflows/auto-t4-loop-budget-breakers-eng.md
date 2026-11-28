@@ -13,6 +13,7 @@ prerequisites:
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-prompt-injection-and-messaging-eng
 leads_to:
+- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-observation-masking-compaction-eng
 cross_topic_links: []
 sources:

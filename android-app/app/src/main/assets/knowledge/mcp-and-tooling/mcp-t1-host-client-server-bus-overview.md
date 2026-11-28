@@ -14,6 +14,7 @@ leads_to:
 - mcp-t1-capability-feature-flags-overview
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-jsonrpc-envelope-rules-overview
+- mcp-t1-multi-server-namespacing-overview
 - mcp-t1-resource-subscriptions-overview
 - mcp-t1-sampling-nested-llm-overview
 - mcp-t1-schema-hallucination-modes-overview

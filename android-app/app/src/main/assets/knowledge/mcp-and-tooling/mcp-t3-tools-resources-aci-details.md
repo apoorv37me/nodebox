@@ -12,6 +12,7 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t3-aci-windowed-viewing-details
+- mcp-t3-argument-autocompletion-details
 - mcp-t3-cursor-pagination-details
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-idempotent-local-mutations-details
@@ -22,6 +23,7 @@ leads_to:
 - mcp-t3-tool-schema-contracts-details
 - mcp-t3-toolformer-self-supervision-details
 - mcp-t4-aci-windowed-viewing-eng
+- mcp-t4-argument-autocompletion-eng
 - mcp-t4-cursor-pagination-eng
 - mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-idempotent-local-mutations-eng

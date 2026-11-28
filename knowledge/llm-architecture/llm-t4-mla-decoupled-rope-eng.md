@@ -14,6 +14,7 @@ prerequisites:
 - llm-t4-mqa-gqa-sharing-eng
 leads_to:
 - llm-t4-fine-grained-experts-eng
+- llm-t4-nanogpt-from-scratch-eng
 cross_topic_links: []
 sources:
 - ref: 1

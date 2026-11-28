@@ -17,6 +17,7 @@ leads_to:
 - llm-t2-flashattention-tiling-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-mqa-gqa-sharing-idea
+- llm-t2-mu-parametrization-init-idea
 - llm-t2-multi-head-subspaces-idea
 - llm-t2-multi-token-prediction-idea
 - llm-t2-residual-highways-idea
@@ -31,6 +32,7 @@ leads_to:
 - llm-t3-flashattention-tiling-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
+- llm-t3-mu-parametrization-init-details
 - llm-t3-multi-head-subspaces-details
 - llm-t3-multi-token-prediction-details
 - llm-t3-residual-highways-details

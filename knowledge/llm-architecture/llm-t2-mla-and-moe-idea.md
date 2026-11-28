@@ -18,6 +18,7 @@ leads_to:
 - llm-t2-kaplan-scaling-laws-idea
 - llm-t2-kv-cache-bottleneck-idea
 - llm-t2-mla-decoupled-rope-idea
+- llm-t2-nanogpt-from-scratch-idea
 - llm-t2-online-softmax-rescaling-idea
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-context-extension-idea
@@ -29,6 +30,7 @@ leads_to:
 - llm-t3-kv-cache-bottleneck-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mla-decoupled-rope-details
+- llm-t3-nanogpt-from-scratch-details
 - llm-t3-online-softmax-rescaling-details
 - llm-t3-rmsnorm-mechanics-details
 - llm-t3-rope-context-extension-details

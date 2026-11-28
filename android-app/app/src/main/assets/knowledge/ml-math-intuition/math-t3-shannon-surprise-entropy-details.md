@@ -14,7 +14,9 @@ prerequisites:
 - math-t3-softmax-and-saturation-details
 leads_to:
 - math-t3-cross-entropy-coding-details
+- math-t3-kahan-fp32-accumulation-details
 - math-t4-cross-entropy-coding-eng
+- math-t4-kahan-fp32-accumulation-eng
 - math-t4-shannon-surprise-entropy-eng
 cross_topic_links: []
 sources:

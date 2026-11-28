@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-idempotent-message-dedup-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-json-repair-vs-constrained-overview
 - auto-t1-observation-masking-compaction-overview
+- auto-t2-json-repair-vs-constrained-idea
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-observation-masking-compaction-idea
 cross_topic_links: []

@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-client-roots-isolation-idea
 - mcp-t2-tools-resources-aci-idea
 leads_to:
+- mcp-t2-argument-autocompletion-idea
 - mcp-t2-sampling-nested-llm-idea
+- mcp-t3-argument-autocompletion-details
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-sampling-nested-llm-details
 cross_topic_links:

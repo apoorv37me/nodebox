@@ -12,6 +12,7 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
 - mcp-t2-aci-windowed-viewing-idea
+- mcp-t2-argument-autocompletion-idea
 - mcp-t2-cursor-pagination-idea
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-idempotent-local-mutations-idea
@@ -22,6 +23,7 @@ leads_to:
 - mcp-t2-tool-schema-contracts-idea
 - mcp-t2-toolformer-self-supervision-idea
 - mcp-t3-aci-windowed-viewing-details
+- mcp-t3-argument-autocompletion-details
 - mcp-t3-cursor-pagination-details
 - mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-idempotent-local-mutations-details

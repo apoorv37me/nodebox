@@ -14,6 +14,7 @@ prerequisites:
 - math-t4-softmax-and-saturation-eng
 leads_to:
 - math-t4-cross-entropy-coding-eng
+- math-t4-kahan-fp32-accumulation-eng
 cross_topic_links: []
 sources:
 - ref: 1

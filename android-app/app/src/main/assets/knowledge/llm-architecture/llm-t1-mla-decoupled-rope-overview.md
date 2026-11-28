@@ -11,8 +11,10 @@ prerequisites:
 - llm-t1-mqa-gqa-sharing-overview
 leads_to:
 - llm-t1-fine-grained-experts-overview
+- llm-t1-nanogpt-from-scratch-overview
 - llm-t2-fine-grained-experts-idea
 - llm-t2-mla-decoupled-rope-idea
+- llm-t2-nanogpt-from-scratch-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,7 +13,9 @@ prerequisites:
 - auto-t2-idempotent-message-dedup-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-json-repair-vs-constrained-idea
 - auto-t2-observation-masking-compaction-idea
+- auto-t3-json-repair-vs-constrained-details
 - auto-t3-loop-budget-breakers-details
 - auto-t3-observation-masking-compaction-details
 cross_topic_links: []

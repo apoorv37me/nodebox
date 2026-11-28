@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details
+- auto-t3-json-repair-vs-constrained-details
 - auto-t3-loop-budget-breakers-details
 - auto-t3-outbound-recipient-allowlists-details
 - auto-t3-periodic-memory-consolidation-details
@@ -23,6 +24,7 @@ leads_to:
 - auto-t3-subagent-context-isolation-details
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
+- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-outbound-recipient-allowlists-eng
 - auto-t4-periodic-memory-consolidation-eng

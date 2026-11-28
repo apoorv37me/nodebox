@@ -13,6 +13,7 @@ prerequisites:
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-tools-resources-aci-eng
 leads_to:
+- mcp-t4-argument-autocompletion-eng
 - mcp-t4-sampling-nested-llm-eng
 cross_topic_links: []
 sources:

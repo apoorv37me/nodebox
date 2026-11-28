@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t2-update-to-weight-ratios-idea
 leads_to:
+- res-t2-autograd-in-place-pitfalls-idea
 - res-t2-compute-matched-fairness-idea
+- res-t3-autograd-in-place-pitfalls-details
 - res-t3-compute-matched-fairness-details
 - res-t3-seed-variance-error-bars-details
 cross_topic_links: []

@@ -11,6 +11,7 @@ prerequisites:
 - res-t2-toy-problems-and-ablations-idea
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-autograd-in-place-pitfalls-details
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details
@@ -21,6 +22,7 @@ leads_to:
 - res-t3-reading-tables-before-prose-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details
+- res-t4-autograd-in-place-pitfalls-eng
 - res-t4-exploration-vs-exploitation-eng
 - res-t4-gradient-flow-histograms-eng
 - res-t4-input-independent-baselines-eng

@@ -13,6 +13,7 @@ prerequisites:
 leads_to:
 - auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
+- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-outbound-recipient-allowlists-eng
 - auto-t4-periodic-memory-consolidation-eng

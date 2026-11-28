@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-argument-autocompletion-overview
 - mcp-t1-sampling-nested-llm-overview
+- mcp-t2-argument-autocompletion-idea
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-sampling-nested-llm-idea
 cross_topic_links: []

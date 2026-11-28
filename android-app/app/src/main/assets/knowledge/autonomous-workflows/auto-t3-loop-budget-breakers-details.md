@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-idempotent-message-dedup-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-json-repair-vs-constrained-details
 - auto-t3-observation-masking-compaction-details
+- auto-t4-json-repair-vs-constrained-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-observation-masking-compaction-eng
 cross_topic_links: []
