@@ -9,6 +9,7 @@ read_time_mins: 5
 prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
+- math-t2-cross-entropy-coding-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-logsumexp-trick-idea
 - math-t2-matrix-multiply-views-idea

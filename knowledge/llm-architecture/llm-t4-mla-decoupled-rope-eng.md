@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-mqa-gqa-sharing-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-mqa-gqa-sharing-eng
-leads_to: []
+leads_to:
+- llm-t4-fine-grained-experts-eng
 cross_topic_links: []
 sources:
 - ref: 1

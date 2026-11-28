@@ -13,9 +13,11 @@ prerequisites:
 leads_to:
 - math-t3-kaiming-he-init-details
 - math-t3-scalar-vs-numerator-jacobian-details
+- math-t3-shannon-surprise-entropy-details
 - math-t3-upstream-local-gradients-details
 - math-t4-kaiming-he-init-eng
 - math-t4-scalar-vs-numerator-jacobian-eng
+- math-t4-shannon-surprise-entropy-eng
 - math-t4-softmax-and-saturation-eng
 - math-t4-upstream-local-gradients-eng
 cross_topic_links:

@@ -11,9 +11,11 @@ prerequisites:
 leads_to:
 - math-t1-kaiming-he-init-overview
 - math-t1-scalar-vs-numerator-jacobian-overview
+- math-t1-shannon-surprise-entropy-overview
 - math-t1-upstream-local-gradients-overview
 - math-t2-kaiming-he-init-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
+- math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-and-saturation-idea
 - math-t2-upstream-local-gradients-idea
 cross_topic_links: []

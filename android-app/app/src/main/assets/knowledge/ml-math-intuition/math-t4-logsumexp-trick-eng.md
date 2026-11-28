@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-logsumexp-trick-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng
-leads_to: []
+leads_to:
+- math-t4-shannon-surprise-entropy-eng
 cross_topic_links: []
 sources:
 - ref: 1

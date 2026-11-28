@@ -11,9 +11,11 @@ prerequisites:
 - mcp-t2-tools-resources-aci-idea
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t3-human-in-the-loop-consent-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
 - mcp-t3-tool-schema-contracts-details
+- mcp-t4-human-in-the-loop-consent-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng
 - mcp-t4-tool-schema-contracts-eng

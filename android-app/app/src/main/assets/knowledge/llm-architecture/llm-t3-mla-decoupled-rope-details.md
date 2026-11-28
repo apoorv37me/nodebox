@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
 leads_to:
+- llm-t3-fine-grained-experts-details
+- llm-t4-fine-grained-experts-eng
 - llm-t4-mla-decoupled-rope-eng
 cross_topic_links: []
 sources:

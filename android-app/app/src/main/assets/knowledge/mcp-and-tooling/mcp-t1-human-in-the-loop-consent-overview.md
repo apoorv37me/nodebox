@@ -9,7 +9,10 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-client-roots-isolation-overview
 - mcp-t1-tools-resources-aci-overview
-leads_to: []
+leads_to:
+- mcp-t1-sampling-nested-llm-overview
+- mcp-t2-human-in-the-loop-consent-idea
+- mcp-t2-sampling-nested-llm-idea
 cross_topic_links: []
 sources:
 - ref: 1

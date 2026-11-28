@@ -8,6 +8,7 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- math-t1-cross-entropy-coding-overview
 - math-t1-eigenvalues-conditioning-overview
 - math-t1-logsumexp-trick-overview
 - math-t1-matrix-multiply-views-overview
@@ -15,6 +16,7 @@ leads_to:
 - math-t1-softmax-and-saturation-overview
 - math-t1-vector-chain-rule-overview
 - math-t1-weight-tying-transposes-overview
+- math-t2-cross-entropy-coding-idea
 - math-t2-dot-products-and-variance-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-logsumexp-trick-idea

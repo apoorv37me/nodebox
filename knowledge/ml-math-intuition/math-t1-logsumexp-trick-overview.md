@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-eigenvalues-conditioning-overview
 leads_to:
+- math-t1-shannon-surprise-entropy-overview
 - math-t2-logsumexp-trick-idea
+- math-t2-shannon-surprise-entropy-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,6 +10,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t2-byte-bpe-tokenization-idea
+- llm-t2-fine-grained-experts-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-mqa-gqa-sharing-idea
 - llm-t2-multi-head-subspaces-idea
@@ -17,6 +18,7 @@ leads_to:
 - llm-t2-rope-rotary-positions-idea
 - llm-t2-swiglu-ffn-idea
 - llm-t3-byte-bpe-tokenization-details
+- llm-t3-fine-grained-experts-details
 - llm-t3-mla-and-moe-details
 - llm-t3-mqa-gqa-sharing-details
 - llm-t3-multi-head-subspaces-details

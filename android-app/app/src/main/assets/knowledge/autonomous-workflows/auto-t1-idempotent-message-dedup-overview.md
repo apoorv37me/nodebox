@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-cfg-pushdown-grammars-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-loop-budget-breakers-overview
 - auto-t2-idempotent-message-dedup-idea
+- auto-t2-loop-budget-breakers-idea
 cross_topic_links: []
 sources:
 - ref: 1

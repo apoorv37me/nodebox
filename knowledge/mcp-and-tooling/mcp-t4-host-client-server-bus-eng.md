@@ -13,6 +13,7 @@ leads_to:
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-resource-subscriptions-eng
+- mcp-t4-sampling-nested-llm-eng
 - mcp-t4-stdio-transport-framing-eng
 - mcp-t4-tool-error-self-repair-eng
 - mcp-t4-tools-resources-aci-eng

@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-human-in-the-loop-consent-idea
 - mcp-t3-client-roots-isolation-details
+- mcp-t3-human-in-the-loop-consent-details
 cross_topic_links: []
 sources:
 - ref: 1

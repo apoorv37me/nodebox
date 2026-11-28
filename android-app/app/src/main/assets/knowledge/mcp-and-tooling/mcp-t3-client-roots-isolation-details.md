@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t3-human-in-the-loop-consent-details
 - mcp-t4-client-roots-isolation-eng
+- mcp-t4-human-in-the-loop-consent-eng
 cross_topic_links: []
 sources:
 - ref: 1

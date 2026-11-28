@@ -1,12 +1,48 @@
 {
   "schema_version": 1,
-  "total_nodes": 265,
-  "total_edges": 914,
+  "total_nodes": 290,
+  "total_edges": 1021,
   "topics": [
     {
       "topic_slug": "llm-architecture",
       "title": "LLM Architecture",
       "subtitle": "Toy transformers, scaling laws, DeepSeek MLA/MoE, data decanting, and 32B post-training",
+      "total_nodes": 60,
+      "tier_counts": {
+        "1": 15,
+        "2": 15,
+        "3": 15,
+        "4": 15
+      }
+    },
+    {
+      "topic_slug": "mcp-and-tooling",
+      "title": "MCP & Tooling",
+      "subtitle": "Model Context Protocol specs, JSON-RPC client/server design, and safe local tool interfaces",
+      "total_nodes": 60,
+      "tier_counts": {
+        "1": 15,
+        "2": 15,
+        "3": 15,
+        "4": 15
+      }
+    },
+    {
+      "topic_slug": "ml-math-intuition",
+      "title": "ML Math Intuition",
+      "subtitle": "Motivation-first linear algebra, matrix calculus, information theory, and optimization stability",
+      "total_nodes": 58,
+      "tier_counts": {
+        "1": 15,
+        "2": 15,
+        "3": 14,
+        "4": 14
+      }
+    },
+    {
+      "topic_slug": "autonomous-workflows",
+      "title": "Autonomous Workflows",
+      "subtitle": "Event-driven agents, FSM structured outputs, OS-style memory tiers, and prompt-injection guardrails",
       "total_nodes": 56,
       "tier_counts": {
         "1": 14,
@@ -16,51 +52,15 @@
       }
     },
     {
-      "topic_slug": "mcp-and-tooling",
-      "title": "MCP & Tooling",
-      "subtitle": "Model Context Protocol specs, JSON-RPC client/server design, and safe local tool interfaces",
-      "total_nodes": 53,
-      "tier_counts": {
-        "1": 14,
-        "2": 13,
-        "3": 13,
-        "4": 13
-      }
-    },
-    {
-      "topic_slug": "ml-math-intuition",
-      "title": "ML Math Intuition",
-      "subtitle": "Motivation-first linear algebra, matrix calculus, information theory, and optimization stability",
-      "total_nodes": 52,
-      "tier_counts": {
-        "1": 13,
-        "2": 13,
-        "3": 13,
-        "4": 13
-      }
-    },
-    {
-      "topic_slug": "autonomous-workflows",
-      "title": "Autonomous Workflows",
-      "subtitle": "Event-driven agents, FSM structured outputs, OS-style memory tiers, and prompt-injection guardrails",
-      "total_nodes": 52,
-      "tier_counts": {
-        "1": 13,
-        "2": 13,
-        "3": 13,
-        "4": 13
-      }
-    },
-    {
       "topic_slug": "researcher-mindset",
       "title": "Researcher Mindset",
       "subtitle": "Empirical-first debugging, three-pass paper reading, toy ablations, and scaling hygiene",
-      "total_nodes": 52,
+      "total_nodes": 56,
       "tier_counts": {
-        "1": 13,
-        "2": 13,
-        "3": 13,
-        "4": 13
+        "1": 14,
+        "2": 14,
+        "3": 14,
+        "4": 14
       }
     }
   ],
@@ -118,6 +118,7 @@
       "prerequisites": [],
       "leads_to": [
         "llm-t1-byte-bpe-tokenization-overview",
+        "llm-t1-fine-grained-experts-overview",
         "llm-t1-mla-and-moe-overview",
         "llm-t1-mqa-gqa-sharing-overview",
         "llm-t1-multi-head-subspaces-overview",
@@ -125,6 +126,7 @@
         "llm-t1-rope-rotary-positions-overview",
         "llm-t1-swiglu-ffn-overview",
         "llm-t2-byte-bpe-tokenization-idea",
+        "llm-t2-fine-grained-experts-idea",
         "llm-t2-mla-and-moe-idea",
         "llm-t2-mqa-gqa-sharing-idea",
         "llm-t2-multi-head-subspaces-idea",
@@ -162,6 +164,7 @@
         "mcp-t1-client-roots-isolation-overview",
         "mcp-t1-jsonrpc-envelope-rules-overview",
         "mcp-t1-resource-subscriptions-overview",
+        "mcp-t1-sampling-nested-llm-overview",
         "mcp-t1-stdio-transport-framing-overview",
         "mcp-t1-tool-error-self-repair-overview",
         "mcp-t1-tools-resources-aci-overview",
@@ -170,6 +173,7 @@
         "mcp-t2-host-client-server-bus-idea",
         "mcp-t2-jsonrpc-envelope-rules-idea",
         "mcp-t2-resource-subscriptions-idea",
+        "mcp-t2-sampling-nested-llm-idea",
         "mcp-t2-stdio-transport-framing-idea",
         "mcp-t2-tool-error-self-repair-idea",
         "mcp-t2-tools-resources-aci-idea"
@@ -199,6 +203,7 @@
       "word_count": 1111,
       "prerequisites": [],
       "leads_to": [
+        "math-t1-cross-entropy-coding-overview",
         "math-t1-eigenvalues-conditioning-overview",
         "math-t1-logsumexp-trick-overview",
         "math-t1-matrix-multiply-views-overview",
@@ -206,6 +211,7 @@
         "math-t1-softmax-and-saturation-overview",
         "math-t1-vector-chain-rule-overview",
         "math-t1-weight-tying-transposes-overview",
+        "math-t2-cross-entropy-coding-idea",
         "math-t2-dot-products-and-variance-idea",
         "math-t2-eigenvalues-conditioning-idea",
         "math-t2-logsumexp-trick-idea",
@@ -283,9 +289,11 @@
         "auto-t1-react-event-loops-overview"
       ],
       "leads_to": [
+        "auto-t1-loop-budget-breakers-overview",
         "auto-t1-outbound-recipient-allowlists-overview",
         "auto-t1-privilege-separation-dual-llm-overview",
         "auto-t1-schema-semantic-drift-overview",
+        "auto-t2-loop-budget-breakers-idea",
         "auto-t2-outbound-recipient-allowlists-idea",
         "auto-t2-privilege-separation-dual-llm-idea",
         "auto-t2-prompt-injection-and-messaging-idea",
@@ -467,6 +475,7 @@
       ],
       "leads_to": [
         "llm-t2-byte-bpe-tokenization-idea",
+        "llm-t2-fine-grained-experts-idea",
         "llm-t2-mla-and-moe-idea",
         "llm-t2-mqa-gqa-sharing-idea",
         "llm-t2-multi-head-subspaces-idea",
@@ -474,6 +483,7 @@
         "llm-t2-rope-rotary-positions-idea",
         "llm-t2-swiglu-ffn-idea",
         "llm-t3-byte-bpe-tokenization-details",
+        "llm-t3-fine-grained-experts-details",
         "llm-t3-mla-and-moe-details",
         "llm-t3-mqa-gqa-sharing-details",
         "llm-t3-multi-head-subspaces-details",
@@ -496,7 +506,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -549,6 +559,7 @@
         "mcp-t1-prompt-templates-slash-overview",
         "mcp-t1-resource-uri-templates-overview",
         "mcp-t1-tool-schema-contracts-overview",
+        "mcp-t2-human-in-the-loop-consent-idea",
         "mcp-t2-prompt-templates-slash-idea",
         "mcp-t2-resource-uri-templates-idea",
         "mcp-t2-tool-schema-contracts-idea",
@@ -585,6 +596,7 @@
         "mcp-t2-client-roots-isolation-idea",
         "mcp-t2-jsonrpc-envelope-rules-idea",
         "mcp-t2-resource-subscriptions-idea",
+        "mcp-t2-sampling-nested-llm-idea",
         "mcp-t2-stdio-transport-framing-idea",
         "mcp-t2-tool-error-self-repair-idea",
         "mcp-t2-tools-resources-aci-idea",
@@ -593,6 +605,7 @@
         "mcp-t3-host-client-server-bus-details",
         "mcp-t3-jsonrpc-envelope-rules-details",
         "mcp-t3-resource-subscriptions-details",
+        "mcp-t3-sampling-nested-llm-details",
         "mcp-t3-stdio-transport-framing-details",
         "mcp-t3-tool-error-self-repair-details",
         "mcp-t3-tools-resources-aci-details"
@@ -610,7 +623,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -661,9 +674,11 @@
       "leads_to": [
         "math-t1-kaiming-he-init-overview",
         "math-t1-scalar-vs-numerator-jacobian-overview",
+        "math-t1-shannon-surprise-entropy-overview",
         "math-t1-upstream-local-gradients-overview",
         "math-t2-kaiming-he-init-idea",
         "math-t2-scalar-vs-numerator-jacobian-idea",
+        "math-t2-shannon-surprise-entropy-idea",
         "math-t2-softmax-and-saturation-idea",
         "math-t2-upstream-local-gradients-idea"
       ],
@@ -694,6 +709,7 @@
         "math-t1-dot-products-and-variance-overview"
       ],
       "leads_to": [
+        "math-t2-cross-entropy-coding-idea",
         "math-t2-eigenvalues-conditioning-idea",
         "math-t2-logsumexp-trick-idea",
         "math-t2-matrix-multiply-views-idea",
@@ -723,7 +739,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1100.0
+        "y_dp": 1250.0
       }
     },
     {
@@ -775,9 +791,11 @@
         "res-t1-exploration-vs-exploitation-overview",
         "res-t1-gradient-flow-histograms-overview",
         "res-t1-input-independent-baselines-overview",
+        "res-t1-seed-variance-error-bars-overview",
         "res-t2-exploration-vs-exploitation-idea",
         "res-t2-gradient-flow-histograms-idea",
         "res-t2-input-independent-baselines-idea",
+        "res-t2-seed-variance-error-bars-idea",
         "res-t2-toy-problems-and-ablations-idea"
       ],
       "cross_topic_links": [],
@@ -917,9 +935,11 @@
         "auto-t2-react-event-loops-idea"
       ],
       "leads_to": [
+        "auto-t2-loop-budget-breakers-idea",
         "auto-t2-outbound-recipient-allowlists-idea",
         "auto-t2-privilege-separation-dual-llm-idea",
         "auto-t2-schema-semantic-drift-idea",
+        "auto-t3-loop-budget-breakers-details",
         "auto-t3-outbound-recipient-allowlists-details",
         "auto-t3-privilege-separation-dual-llm-details",
         "auto-t3-prompt-injection-and-messaging-details",
@@ -1114,7 +1134,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1153,7 +1173,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1170,6 +1190,7 @@
       ],
       "leads_to": [
         "llm-t3-byte-bpe-tokenization-details",
+        "llm-t3-fine-grained-experts-details",
         "llm-t3-mla-and-moe-details",
         "llm-t3-mqa-gqa-sharing-details",
         "llm-t3-multi-head-subspaces-details",
@@ -1177,6 +1198,7 @@
         "llm-t3-rope-rotary-positions-details",
         "llm-t3-swiglu-ffn-details",
         "llm-t4-byte-bpe-tokenization-eng",
+        "llm-t4-fine-grained-experts-eng",
         "llm-t4-mla-and-moe-eng",
         "llm-t4-mqa-gqa-sharing-eng",
         "llm-t4-multi-head-subspaces-eng",
@@ -1196,7 +1218,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2110.0
+        "y_dp": 2410.0
       }
     },
     {
@@ -1296,7 +1318,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1314,9 +1336,11 @@
         "mcp-t2-host-client-server-bus-idea"
       ],
       "leads_to": [
+        "mcp-t2-human-in-the-loop-consent-idea",
         "mcp-t2-prompt-templates-slash-idea",
         "mcp-t2-resource-uri-templates-idea",
         "mcp-t2-tool-schema-contracts-idea",
+        "mcp-t3-human-in-the-loop-consent-details",
         "mcp-t3-prompt-templates-slash-details",
         "mcp-t3-resource-uri-templates-details",
         "mcp-t3-tool-schema-contracts-details",
@@ -1333,7 +1357,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1353,6 +1377,7 @@
         "mcp-t3-client-roots-isolation-details",
         "mcp-t3-jsonrpc-envelope-rules-details",
         "mcp-t3-resource-subscriptions-details",
+        "mcp-t3-sampling-nested-llm-details",
         "mcp-t3-stdio-transport-framing-details",
         "mcp-t3-tool-error-self-repair-details",
         "mcp-t3-tools-resources-aci-details",
@@ -1361,6 +1386,7 @@
         "mcp-t4-host-client-server-bus-eng",
         "mcp-t4-jsonrpc-envelope-rules-eng",
         "mcp-t4-resource-subscriptions-eng",
+        "mcp-t4-sampling-nested-llm-eng",
         "mcp-t4-stdio-transport-framing-eng",
         "mcp-t4-tool-error-self-repair-eng",
         "mcp-t4-tools-resources-aci-eng"
@@ -1376,7 +1402,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2110.0
+        "y_dp": 2410.0
       }
     },
     {
@@ -1476,7 +1502,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1496,9 +1522,11 @@
       "leads_to": [
         "math-t2-kaiming-he-init-idea",
         "math-t2-scalar-vs-numerator-jacobian-idea",
+        "math-t2-shannon-surprise-entropy-idea",
         "math-t2-upstream-local-gradients-idea",
         "math-t3-kaiming-he-init-details",
         "math-t3-scalar-vs-numerator-jacobian-details",
+        "math-t3-shannon-surprise-entropy-details",
         "math-t3-softmax-and-saturation-details",
         "math-t3-upstream-local-gradients-details"
       ],
@@ -1515,7 +1543,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1250.0
+        "y_dp": 1400.0
       }
     },
     {
@@ -1560,7 +1588,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2110.0
+        "y_dp": 2410.0
       }
     },
     {
@@ -1681,9 +1709,11 @@
         "res-t2-exploration-vs-exploitation-idea",
         "res-t2-gradient-flow-histograms-idea",
         "res-t2-input-independent-baselines-idea",
+        "res-t2-seed-variance-error-bars-idea",
         "res-t3-exploration-vs-exploitation-details",
         "res-t3-gradient-flow-histograms-details",
         "res-t3-input-independent-baselines-details",
+        "res-t3-seed-variance-error-bars-details",
         "res-t3-toy-problems-and-ablations-details"
       ],
       "cross_topic_links": [],
@@ -1923,9 +1953,11 @@
         "auto-t3-react-event-loops-details"
       ],
       "leads_to": [
+        "auto-t3-loop-budget-breakers-details",
         "auto-t3-outbound-recipient-allowlists-details",
         "auto-t3-privilege-separation-dual-llm-details",
         "auto-t3-schema-semantic-drift-details",
+        "auto-t4-loop-budget-breakers-eng",
         "auto-t4-outbound-recipient-allowlists-eng",
         "auto-t4-privilege-separation-dual-llm-eng",
         "auto-t4-prompt-injection-and-messaging-eng",
@@ -2142,7 +2174,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2181,7 +2213,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2216,7 +2248,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2257,7 +2289,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2274,6 +2306,7 @@
       ],
       "leads_to": [
         "llm-t4-byte-bpe-tokenization-eng",
+        "llm-t4-fine-grained-experts-eng",
         "llm-t4-mla-and-moe-eng",
         "llm-t4-mqa-gqa-sharing-eng",
         "llm-t4-multi-head-subspaces-eng",
@@ -2294,7 +2327,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3120.0
+        "y_dp": 3570.0
       }
     },
     {
@@ -2424,7 +2457,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2461,7 +2494,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2496,7 +2529,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2514,9 +2547,11 @@
         "mcp-t3-host-client-server-bus-details"
       ],
       "leads_to": [
+        "mcp-t3-human-in-the-loop-consent-details",
         "mcp-t3-prompt-templates-slash-details",
         "mcp-t3-resource-uri-templates-details",
         "mcp-t3-tool-schema-contracts-details",
+        "mcp-t4-human-in-the-loop-consent-eng",
         "mcp-t4-prompt-templates-slash-eng",
         "mcp-t4-resource-uri-templates-eng",
         "mcp-t4-tool-schema-contracts-eng",
@@ -2533,7 +2568,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2553,6 +2588,7 @@
         "mcp-t4-client-roots-isolation-eng",
         "mcp-t4-jsonrpc-envelope-rules-eng",
         "mcp-t4-resource-subscriptions-eng",
+        "mcp-t4-sampling-nested-llm-eng",
         "mcp-t4-stdio-transport-framing-eng",
         "mcp-t4-tool-error-self-repair-eng",
         "mcp-t4-tools-resources-aci-eng"
@@ -2568,7 +2604,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3120.0
+        "y_dp": 3570.0
       }
     },
     {
@@ -2696,7 +2732,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2733,7 +2769,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 1400.0
+        "y_dp": 1550.0
       }
     },
     {
@@ -2768,7 +2804,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2788,9 +2824,11 @@
       "leads_to": [
         "math-t3-kaiming-he-init-details",
         "math-t3-scalar-vs-numerator-jacobian-details",
+        "math-t3-shannon-surprise-entropy-details",
         "math-t3-upstream-local-gradients-details",
         "math-t4-kaiming-he-init-eng",
         "math-t4-scalar-vs-numerator-jacobian-eng",
+        "math-t4-shannon-surprise-entropy-eng",
         "math-t4-softmax-and-saturation-eng",
         "math-t4-upstream-local-gradients-eng"
       ],
@@ -2807,7 +2845,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2260.0
+        "y_dp": 2560.0
       }
     },
     {
@@ -2842,7 +2880,7 @@
         "row_count": 1,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3120.0
+        "y_dp": 3420.0
       }
     },
     {
@@ -3063,9 +3101,11 @@
         "res-t3-exploration-vs-exploitation-details",
         "res-t3-gradient-flow-histograms-details",
         "res-t3-input-independent-baselines-details",
+        "res-t3-seed-variance-error-bars-details",
         "res-t4-exploration-vs-exploitation-eng",
         "res-t4-gradient-flow-histograms-eng",
         "res-t4-input-independent-baselines-eng",
+        "res-t4-seed-variance-error-bars-eng",
         "res-t4-toy-problems-and-ablations-eng"
       ],
       "cross_topic_links": [
@@ -3168,7 +3208,9 @@
         "auto-t1-react-event-loops-overview"
       ],
       "leads_to": [
-        "auto-t2-idempotent-message-dedup-idea"
+        "auto-t1-loop-budget-breakers-overview",
+        "auto-t2-idempotent-message-dedup-idea",
+        "auto-t2-loop-budget-breakers-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -3406,6 +3448,7 @@
         "auto-t4-react-event-loops-eng"
       ],
       "leads_to": [
+        "auto-t4-loop-budget-breakers-eng",
         "auto-t4-outbound-recipient-allowlists-eng",
         "auto-t4-privilege-separation-dual-llm-eng",
         "auto-t4-schema-semantic-drift-eng"
@@ -3588,7 +3631,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -3619,7 +3662,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -3656,7 +3699,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -3689,7 +3732,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -3726,7 +3769,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -3758,7 +3801,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3270.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -3794,7 +3837,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3270.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -3812,7 +3855,8 @@
       ],
       "leads_to": [
         "mcp-t1-human-in-the-loop-consent-overview",
-        "mcp-t2-client-roots-isolation-idea"
+        "mcp-t2-client-roots-isolation-idea",
+        "mcp-t2-human-in-the-loop-consent-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -3926,7 +3970,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -3961,7 +4005,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -3992,7 +4036,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -4025,7 +4069,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -4062,7 +4106,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -4094,7 +4138,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3270.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -4112,6 +4156,7 @@
         "mcp-t4-host-client-server-bus-eng"
       ],
       "leads_to": [
+        "mcp-t4-human-in-the-loop-consent-eng",
         "mcp-t4-prompt-templates-slash-eng",
         "mcp-t4-resource-uri-templates-eng",
         "mcp-t4-tool-schema-contracts-eng"
@@ -4129,7 +4174,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3270.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -4146,7 +4191,9 @@
         "math-t1-eigenvalues-conditioning-overview"
       ],
       "leads_to": [
-        "math-t2-logsumexp-trick-idea"
+        "math-t1-shannon-surprise-entropy-overview",
+        "math-t2-logsumexp-trick-idea",
+        "math-t2-shannon-surprise-entropy-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -4260,7 +4307,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -4293,7 +4340,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -4328,7 +4375,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1550.0
+        "y_dp": 1700.0
       }
     },
     {
@@ -4361,7 +4408,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -4398,7 +4445,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 2410.0
+        "y_dp": 2710.0
       }
     },
     {
@@ -4430,7 +4477,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3270.0
+        "y_dp": 3570.0
       }
     },
     {
@@ -4450,6 +4497,7 @@
       "leads_to": [
         "math-t4-kaiming-he-init-eng",
         "math-t4-scalar-vs-numerator-jacobian-eng",
+        "math-t4-shannon-surprise-entropy-eng",
         "math-t4-upstream-local-gradients-eng"
       ],
       "cross_topic_links": [],
@@ -4463,7 +4511,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3270.0
+        "y_dp": 3570.0
       }
     },
     {
@@ -4523,10 +4571,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 4,
-        "col_index": 2,
+        "col_index": 1,
         "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 690.0
       }
     },
@@ -4544,6 +4592,8 @@
         "res-t1-three-pass-paper-reading-overview"
       ],
       "leads_to": [
+        "res-t1-seed-variance-error-bars-overview",
+        "res-t2-seed-variance-error-bars-idea",
         "res-t2-update-to-weight-ratios-idea"
       ],
       "cross_topic_links": [],
@@ -4553,10 +4603,10 @@
       "layout": {
         "tier_band": 1,
         "sub_rank": 4,
-        "col_index": 1,
+        "col_index": 2,
         "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 690.0
       }
     },
@@ -4782,7 +4832,8 @@
       "leads_to": [
         "res-t4-exploration-vs-exploitation-eng",
         "res-t4-gradient-flow-histograms-eng",
-        "res-t4-input-independent-baselines-eng"
+        "res-t4-input-independent-baselines-eng",
+        "res-t4-seed-variance-error-bars-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
@@ -4822,9 +4873,39 @@
         "tier_band": 1,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 840.0
+      }
+    },
+    {
+      "id": "auto-t1-loop-budget-breakers-overview",
+      "title": "Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers: The 30,000-ft Map",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1131,
+      "prerequisites": [
+        "auto-t1-idempotent-message-dedup-overview",
+        "auto-t1-prompt-injection-and-messaging-overview"
+      ],
+      "leads_to": [
+        "auto-t2-loop-budget-breakers-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t1-loop-budget-breakers-overview.md",
+      "topo_order": 136,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 840.0
       }
     },
@@ -4847,14 +4928,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t1-spotlighting-datamarking-overview.md",
-      "topo_order": 136,
+      "topo_order": 137,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 840.0
       }
     },
@@ -4884,7 +4965,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-email-triage-state-machine-idea.md",
-      "topo_order": 137,
+      "topo_order": 138,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -4912,12 +4993,14 @@
         "auto-t2-react-event-loops-idea"
       ],
       "leads_to": [
-        "auto-t3-idempotent-message-dedup-details"
+        "auto-t2-loop-budget-breakers-idea",
+        "auto-t3-idempotent-message-dedup-details",
+        "auto-t3-loop-budget-breakers-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-idempotent-message-dedup-idea.md",
-      "topo_order": 138,
+      "topo_order": 139,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -4952,7 +5035,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-schema-semantic-drift-idea.md",
-      "topo_order": 139,
+      "topo_order": 140,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -4985,7 +5068,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-fsm-guided-decoding-details.md",
-      "topo_order": 140,
+      "topo_order": 141,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5020,7 +5103,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-privilege-separation-dual-llm-details.md",
-      "topo_order": 141,
+      "topo_order": 142,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5057,7 +5140,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-cfg-pushdown-grammars-details.md",
-      "topo_order": 142,
+      "topo_order": 143,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5091,7 +5174,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-generative-memory-scoring-eng.md",
-      "topo_order": 143,
+      "topo_order": 144,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5122,7 +5205,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-memgpt-tiered-context-eng.md",
-      "topo_order": 144,
+      "topo_order": 145,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5147,12 +5230,14 @@
         "llm-t1-mqa-gqa-sharing-overview"
       ],
       "leads_to": [
+        "llm-t1-fine-grained-experts-overview",
+        "llm-t2-fine-grained-experts-idea",
         "llm-t2-mla-decoupled-rope-idea"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t1-mla-decoupled-rope-overview.md",
-      "topo_order": 145,
+      "topo_order": 146,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5182,7 +5267,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t1-rope-rotary-positions-overview.md",
-      "topo_order": 146,
+      "topo_order": 147,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5212,7 +5297,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t1-kv-cache-bottleneck-overview.md",
-      "topo_order": 147,
+      "topo_order": 148,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5247,7 +5332,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-mqa-gqa-sharing-idea.md",
-      "topo_order": 148,
+      "topo_order": 149,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5255,7 +5340,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5282,7 +5367,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-rmsnorm-mechanics-idea.md",
-      "topo_order": 149,
+      "topo_order": 150,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5290,7 +5375,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5317,7 +5402,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-swiglu-ffn-idea.md",
-      "topo_order": 150,
+      "topo_order": 151,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5325,7 +5410,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5354,7 +5439,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-residual-highways-details.md",
-      "topo_order": 151,
+      "topo_order": 152,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5362,7 +5447,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5387,7 +5472,7 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-causal-masking-details.md",
-      "topo_order": 152,
+      "topo_order": 153,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5395,7 +5480,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5422,7 +5507,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-rope-context-extension-details.md",
-      "topo_order": 153,
+      "topo_order": 154,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5430,7 +5515,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5453,7 +5538,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-embedding-geometry-eng.md",
-      "topo_order": 154,
+      "topo_order": 155,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5461,7 +5546,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3420.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -5487,7 +5572,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-multi-head-subspaces-eng.md",
-      "topo_order": 155,
+      "topo_order": 156,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5495,7 +5580,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3420.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -5511,11 +5596,15 @@
         "mcp-t1-client-roots-isolation-overview",
         "mcp-t1-tools-resources-aci-overview"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "mcp-t1-sampling-nested-llm-overview",
+        "mcp-t2-human-in-the-loop-consent-idea",
+        "mcp-t2-sampling-nested-llm-idea"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t1-human-in-the-loop-consent-overview.md",
-      "topo_order": 156,
+      "topo_order": 157,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5545,7 +5634,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t1-tool-error-self-repair-overview.md",
-      "topo_order": 157,
+      "topo_order": 158,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5575,7 +5664,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t1-prompt-templates-slash-overview.md",
-      "topo_order": 158,
+      "topo_order": 159,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
@@ -5603,12 +5692,14 @@
         "mcp-t2-host-client-server-bus-idea"
       ],
       "leads_to": [
-        "mcp-t3-client-roots-isolation-details"
+        "mcp-t2-human-in-the-loop-consent-idea",
+        "mcp-t3-client-roots-isolation-details",
+        "mcp-t3-human-in-the-loop-consent-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-client-roots-isolation-idea.md",
-      "topo_order": 159,
+      "topo_order": 160,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5616,7 +5707,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5643,7 +5734,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-tool-schema-contracts-idea.md",
-      "topo_order": 160,
+      "topo_order": 161,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5651,7 +5742,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5678,7 +5769,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-resource-subscriptions-idea.md",
-      "topo_order": 161,
+      "topo_order": 162,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5686,7 +5777,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5715,7 +5806,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-capability-feature-flags-details.md",
-      "topo_order": 162,
+      "topo_order": 163,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5723,7 +5814,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5750,7 +5841,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-resource-uri-templates-details.md",
-      "topo_order": 163,
+      "topo_order": 164,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5758,7 +5849,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5783,7 +5874,7 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-streamable-http-sse-details.md",
-      "topo_order": 164,
+      "topo_order": 165,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -5791,7 +5882,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -5814,7 +5905,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-lifecycle-handshake-eng.md",
-      "topo_order": 165,
+      "topo_order": 166,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5822,7 +5913,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3420.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -5848,7 +5939,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-stdio-transport-framing-eng.md",
-      "topo_order": 166,
+      "topo_order": 167,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -5856,7 +5947,39 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3420.0
+        "y_dp": 3870.0
+      }
+    },
+    {
+      "id": "math-t1-shannon-surprise-entropy-overview",
+      "title": "Self-Information (Surprise) & Shannon Entropy: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1084,
+      "prerequisites": [
+        "math-t1-logsumexp-trick-overview",
+        "math-t1-softmax-and-saturation-overview"
+      ],
+      "leads_to": [
+        "math-t1-cross-entropy-coding-overview",
+        "math-t2-cross-entropy-coding-idea",
+        "math-t2-shannon-surprise-entropy-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-shannon-surprise-entropy-overview.md",
+      "topo_order": 168,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 840.0
       }
     },
     {
@@ -5878,14 +6001,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t1-vector-chain-rule-overview.md",
-      "topo_order": 167,
+      "topo_order": 169,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 840.0
       }
     },
@@ -5908,14 +6031,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t1-kaiming-he-init-overview.md",
-      "topo_order": 168,
+      "topo_order": 170,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 840.0
       }
     },
@@ -5936,12 +6059,14 @@
         "math-t2-eigenvalues-conditioning-idea"
       ],
       "leads_to": [
-        "math-t3-logsumexp-trick-details"
+        "math-t2-shannon-surprise-entropy-idea",
+        "math-t3-logsumexp-trick-details",
+        "math-t3-shannon-surprise-entropy-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-logsumexp-trick-idea.md",
-      "topo_order": 169,
+      "topo_order": 171,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5949,7 +6074,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -5976,7 +6101,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-scalar-vs-numerator-jacobian-idea.md",
-      "topo_order": 170,
+      "topo_order": 172,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -5984,7 +6109,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -6013,7 +6138,7 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-weight-tying-transposes-idea.md",
-      "topo_order": 171,
+      "topo_order": 173,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -6021,7 +6146,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1700.0
+        "y_dp": 1850.0
       }
     },
     {
@@ -6050,7 +6175,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-eigenvalues-conditioning-details.md",
-      "topo_order": 172,
+      "topo_order": 174,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6058,7 +6183,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -6083,7 +6208,7 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-svd-low-rank-geometry-details.md",
-      "topo_order": 173,
+      "topo_order": 175,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6091,7 +6216,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -6118,7 +6243,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-upstream-local-gradients-details.md",
-      "topo_order": 174,
+      "topo_order": 176,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6126,7 +6251,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2560.0
+        "y_dp": 2860.0
       }
     },
     {
@@ -6149,7 +6274,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-norms-and-unit-spheres-eng.md",
-      "topo_order": 175,
+      "topo_order": 177,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6157,7 +6282,7 @@
         "row_count": 2,
         "x_norm": 0.25,
         "x_dp": -130.0,
-        "y_dp": 3420.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -6183,7 +6308,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-orthogonal-projections-eng.md",
-      "topo_order": 176,
+      "topo_order": 178,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6191,7 +6316,7 @@
         "row_count": 2,
         "x_norm": 0.75,
         "x_dp": 130.0,
-        "y_dp": 3420.0
+        "y_dp": 3720.0
       }
     },
     {
@@ -6213,14 +6338,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t1-gradient-flow-histograms-overview.md",
-      "topo_order": 177,
+      "topo_order": 179,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
         "y_dp": 840.0
       }
     },
@@ -6243,14 +6368,44 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t1-one-change-at-a-time-overview.md",
-      "topo_order": 178,
+      "topo_order": 180,
       "layout": {
         "tier_band": 1,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 840.0
+      }
+    },
+    {
+      "id": "res-t1-seed-variance-error-bars-overview",
+      "title": "Multi-Seed Variance vs Fake 0.2% Leaderboard Gains: The 30,000-ft Map",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1096,
+      "prerequisites": [
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t1-update-to-weight-ratios-overview"
+      ],
+      "leads_to": [
+        "res-t2-seed-variance-error-bars-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t1-seed-variance-error-bars-overview.md",
+      "topo_order": 181,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 5,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 840.0
       }
     },
@@ -6278,7 +6433,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-single-example-memorization-idea.md",
-      "topo_order": 179,
+      "topo_order": 182,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
@@ -6313,14 +6468,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-exploration-vs-exploitation-idea.md",
-      "topo_order": 180,
+      "topo_order": 183,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
-        "col_index": 2,
+        "col_index": 1,
         "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 1700.0
       }
     },
@@ -6341,19 +6496,21 @@
         "res-t2-three-pass-paper-reading-idea"
       ],
       "leads_to": [
+        "res-t2-seed-variance-error-bars-idea",
+        "res-t3-seed-variance-error-bars-details",
         "res-t3-update-to-weight-ratios-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-update-to-weight-ratios-idea.md",
-      "topo_order": 181,
+      "topo_order": 184,
       "layout": {
         "tier_band": 2,
         "sub_rank": 4,
-        "col_index": 1,
+        "col_index": 2,
         "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 1700.0
       }
     },
@@ -6379,7 +6536,7 @@
       ],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-degradation-paradox-resnet-details.md",
-      "topo_order": 182,
+      "topo_order": 185,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6414,7 +6571,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-input-independent-baselines-details.md",
-      "topo_order": 183,
+      "topo_order": 186,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6451,7 +6608,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-mathiness-vs-explanation-details.md",
-      "topo_order": 184,
+      "topo_order": 187,
       "layout": {
         "tier_band": 3,
         "sub_rank": 3,
@@ -6485,7 +6642,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-analytic-zero-step-loss-eng.md",
-      "topo_order": 185,
+      "topo_order": 188,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6516,7 +6673,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-inspect-data-with-eyes-eng.md",
-      "topo_order": 186,
+      "topo_order": 189,
       "layout": {
         "tier_band": 4,
         "sub_rank": 2,
@@ -6549,14 +6706,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-outbound-recipient-allowlists-idea.md",
-      "topo_order": 187,
+      "topo_order": 190,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 1850.0
+      }
+    },
+    {
+      "id": "auto-t2-loop-budget-breakers-idea",
+      "title": "Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers: Core Intuition & Why It Exists",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 967,
+      "prerequisites": [
+        "auto-t1-idempotent-message-dedup-overview",
+        "auto-t1-loop-budget-breakers-overview",
+        "auto-t1-prompt-injection-and-messaging-overview",
+        "auto-t2-idempotent-message-dedup-idea",
+        "auto-t2-prompt-injection-and-messaging-idea"
+      ],
+      "leads_to": [
+        "auto-t3-loop-budget-breakers-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t2-loop-budget-breakers-idea.md",
+      "topo_order": 191,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 1850.0
       }
     },
@@ -6582,14 +6772,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t2-spotlighting-datamarking-idea.md",
-      "topo_order": 188,
+      "topo_order": 192,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 1850.0
       }
     },
@@ -6619,7 +6809,7 @@
       ],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-email-triage-state-machine-details.md",
-      "topo_order": 189,
+      "topo_order": 193,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6647,12 +6837,14 @@
         "auto-t3-react-event-loops-details"
       ],
       "leads_to": [
-        "auto-t4-idempotent-message-dedup-eng"
+        "auto-t3-loop-budget-breakers-details",
+        "auto-t4-idempotent-message-dedup-eng",
+        "auto-t4-loop-budget-breakers-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-idempotent-message-dedup-details.md",
-      "topo_order": 190,
+      "topo_order": 194,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6687,7 +6879,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-schema-semantic-drift-details.md",
-      "topo_order": 191,
+      "topo_order": 195,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6716,7 +6908,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-fsm-guided-decoding-eng.md",
-      "topo_order": 192,
+      "topo_order": 196,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -6749,7 +6941,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-privilege-separation-dual-llm-eng.md",
-      "topo_order": 193,
+      "topo_order": 197,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -6783,7 +6975,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-cfg-pushdown-grammars-eng.md",
-      "topo_order": 194,
+      "topo_order": 198,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -6792,6 +6984,36 @@
         "x_norm": 0.8333,
         "x_dp": 260.0,
         "y_dp": 3570.0
+      }
+    },
+    {
+      "id": "llm-t1-fine-grained-experts-overview",
+      "title": "Fine-Grained & Always-On Shared Experts: The 30,000-ft Map",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1086,
+      "prerequisites": [
+        "llm-t1-mla-decoupled-rope-overview",
+        "llm-t1-scaled-attention-overview"
+      ],
+      "leads_to": [
+        "llm-t2-fine-grained-experts-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t1-fine-grained-experts-overview.md",
+      "topo_order": 199,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 990.0
       }
     },
     {
@@ -6811,12 +7033,14 @@
         "llm-t2-mqa-gqa-sharing-idea"
       ],
       "leads_to": [
+        "llm-t2-fine-grained-experts-idea",
+        "llm-t3-fine-grained-experts-details",
         "llm-t3-mla-decoupled-rope-details"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-mla-decoupled-rope-idea.md",
-      "topo_order": 195,
+      "topo_order": 200,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -6824,7 +7048,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 1850.0
+        "y_dp": 2000.0
       }
     },
     {
@@ -6851,7 +7075,7 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-rope-rotary-positions-idea.md",
-      "topo_order": 196,
+      "topo_order": 201,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -6859,7 +7083,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 1850.0
+        "y_dp": 2000.0
       }
     },
     {
@@ -6884,7 +7108,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t2-kv-cache-bottleneck-idea.md",
-      "topo_order": 197,
+      "topo_order": 202,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
@@ -6892,7 +7116,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 1850.0
+        "y_dp": 2000.0
       }
     },
     {
@@ -6919,7 +7143,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-mqa-gqa-sharing-details.md",
-      "topo_order": 198,
+      "topo_order": 203,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6927,7 +7151,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -6954,7 +7178,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-rmsnorm-mechanics-details.md",
-      "topo_order": 199,
+      "topo_order": 204,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6962,7 +7186,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -6991,7 +7215,7 @@
       ],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-swiglu-ffn-details.md",
-      "topo_order": 200,
+      "topo_order": 205,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -6999,7 +7223,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7025,7 +7249,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-residual-highways-eng.md",
-      "topo_order": 201,
+      "topo_order": 206,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7033,7 +7257,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -7054,7 +7278,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-causal-masking-eng.md",
-      "topo_order": 202,
+      "topo_order": 207,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7062,7 +7286,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -7087,7 +7311,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rope-context-extension-eng.md",
-      "topo_order": 203,
+      "topo_order": 208,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7095,7 +7319,72 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
+      }
+    },
+    {
+      "id": "mcp-t1-sampling-nested-llm-overview",
+      "title": "Client-Mediated Sampling & Recursive Budget Limits: The 30,000-ft Map",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1084,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview",
+        "mcp-t1-human-in-the-loop-consent-overview"
+      ],
+      "leads_to": [
+        "mcp-t2-sampling-nested-llm-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t1-sampling-nested-llm-overview.md",
+      "topo_order": 209,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "mcp-t2-human-in-the-loop-consent-idea",
+      "title": "Explicit User Consent & Destructive Tool Annotations: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 941,
+      "prerequisites": [
+        "mcp-t1-client-roots-isolation-overview",
+        "mcp-t1-human-in-the-loop-consent-overview",
+        "mcp-t1-tools-resources-aci-overview",
+        "mcp-t2-client-roots-isolation-idea",
+        "mcp-t2-tools-resources-aci-idea"
+      ],
+      "leads_to": [
+        "mcp-t2-sampling-nested-llm-idea",
+        "mcp-t3-human-in-the-loop-consent-details",
+        "mcp-t3-sampling-nested-llm-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-human-in-the-loop-consent-idea.md",
+      "topo_order": 210,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7122,15 +7411,15 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-tool-error-self-repair-idea.md",
-      "topo_order": 204,
+      "topo_order": 211,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1850.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7155,15 +7444,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t2-prompt-templates-slash-idea.md",
-      "topo_order": 205,
+      "topo_order": 212,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1850.0
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7183,12 +7472,14 @@
         "mcp-t3-host-client-server-bus-details"
       ],
       "leads_to": [
-        "mcp-t4-client-roots-isolation-eng"
+        "mcp-t3-human-in-the-loop-consent-details",
+        "mcp-t4-client-roots-isolation-eng",
+        "mcp-t4-human-in-the-loop-consent-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-client-roots-isolation-details.md",
-      "topo_order": 206,
+      "topo_order": 213,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7196,7 +7487,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7223,7 +7514,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-tool-schema-contracts-details.md",
-      "topo_order": 207,
+      "topo_order": 214,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7231,7 +7522,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7260,7 +7551,7 @@
       ],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-resource-subscriptions-details.md",
-      "topo_order": 208,
+      "topo_order": 215,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7268,7 +7559,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7294,7 +7585,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-capability-feature-flags-eng.md",
-      "topo_order": 209,
+      "topo_order": 216,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7302,7 +7593,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -7327,7 +7618,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-resource-uri-templates-eng.md",
-      "topo_order": 210,
+      "topo_order": 217,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7335,7 +7626,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -7356,7 +7647,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-streamable-http-sse-eng.md",
-      "topo_order": 211,
+      "topo_order": 218,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7364,7 +7655,71 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3570.0
+        "y_dp": 4020.0
+      }
+    },
+    {
+      "id": "math-t1-cross-entropy-coding-overview",
+      "title": "Cross-Entropy as Wrong-Codebook Bit Penalty: The 30,000-ft Map",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 1,
+      "depth_label": "Overview",
+      "read_time_mins": 6,
+      "word_count": 1087,
+      "prerequisites": [
+        "math-t1-dot-products-and-variance-overview",
+        "math-t1-shannon-surprise-entropy-overview"
+      ],
+      "leads_to": [
+        "math-t2-cross-entropy-coding-idea"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t1-cross-entropy-coding-overview.md",
+      "topo_order": 219,
+      "layout": {
+        "tier_band": 1,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 990.0
+      }
+    },
+    {
+      "id": "math-t2-shannon-surprise-entropy-idea",
+      "title": "Self-Information (Surprise) & Shannon Entropy: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 922,
+      "prerequisites": [
+        "math-t1-logsumexp-trick-overview",
+        "math-t1-shannon-surprise-entropy-overview",
+        "math-t1-softmax-and-saturation-overview",
+        "math-t2-logsumexp-trick-idea",
+        "math-t2-softmax-and-saturation-idea"
+      ],
+      "leads_to": [
+        "math-t2-cross-entropy-coding-idea",
+        "math-t3-shannon-surprise-entropy-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-shannon-surprise-entropy-idea.md",
+      "topo_order": 220,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7389,15 +7744,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-vector-chain-rule-idea.md",
-      "topo_order": 212,
+      "topo_order": 221,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 1850.0
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7422,15 +7777,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t2-kaiming-he-init-idea.md",
-      "topo_order": 213,
+      "topo_order": 222,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 1850.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 2000.0
       }
     },
     {
@@ -7450,12 +7805,14 @@
         "math-t3-eigenvalues-conditioning-details"
       ],
       "leads_to": [
-        "math-t4-logsumexp-trick-eng"
+        "math-t3-shannon-surprise-entropy-details",
+        "math-t4-logsumexp-trick-eng",
+        "math-t4-shannon-surprise-entropy-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-logsumexp-trick-details.md",
-      "topo_order": 214,
+      "topo_order": 223,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7463,7 +7820,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7490,7 +7847,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-scalar-vs-numerator-jacobian-details.md",
-      "topo_order": 215,
+      "topo_order": 224,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7498,7 +7855,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7527,7 +7884,7 @@
       ],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-weight-tying-transposes-details.md",
-      "topo_order": 216,
+      "topo_order": 225,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7535,7 +7892,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2710.0
+        "y_dp": 3010.0
       }
     },
     {
@@ -7561,7 +7918,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-eigenvalues-conditioning-eng.md",
-      "topo_order": 217,
+      "topo_order": 226,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7569,7 +7926,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3570.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -7590,7 +7947,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-svd-low-rank-geometry-eng.md",
-      "topo_order": 218,
+      "topo_order": 227,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7598,7 +7955,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3570.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -7623,7 +7980,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-upstream-local-gradients-eng.md",
-      "topo_order": 219,
+      "topo_order": 228,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7631,7 +7988,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3570.0
+        "y_dp": 3870.0
       }
     },
     {
@@ -7656,14 +8013,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-gradient-flow-histograms-idea.md",
-      "topo_order": 220,
+      "topo_order": 229,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
         "y_dp": 1850.0
       }
     },
@@ -7689,14 +8046,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t2-one-change-at-a-time-idea.md",
-      "topo_order": 221,
+      "topo_order": 230,
       "layout": {
         "tier_band": 2,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 1850.0
+      }
+    },
+    {
+      "id": "res-t2-seed-variance-error-bars-idea",
+      "title": "Multi-Seed Variance vs Fake 0.2% Leaderboard Gains: Core Intuition & Why It Exists",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 944,
+      "prerequisites": [
+        "res-t1-seed-variance-error-bars-overview",
+        "res-t1-toy-problems-and-ablations-overview",
+        "res-t1-update-to-weight-ratios-overview",
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t2-update-to-weight-ratios-idea"
+      ],
+      "leads_to": [
+        "res-t3-seed-variance-error-bars-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t2-seed-variance-error-bars-idea.md",
+      "topo_order": 231,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 5,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 1850.0
       }
     },
@@ -7726,7 +8116,7 @@
       ],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-single-example-memorization-details.md",
-      "topo_order": 222,
+      "topo_order": 232,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
@@ -7761,14 +8151,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-exploration-vs-exploitation-details.md",
-      "topo_order": 223,
+      "topo_order": 233,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
-        "col_index": 2,
+        "col_index": 1,
         "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 2710.0
       }
     },
@@ -7789,19 +8179,21 @@
         "res-t3-three-pass-paper-reading-details"
       ],
       "leads_to": [
+        "res-t3-seed-variance-error-bars-details",
+        "res-t4-seed-variance-error-bars-eng",
         "res-t4-update-to-weight-ratios-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-update-to-weight-ratios-details.md",
-      "topo_order": 224,
+      "topo_order": 234,
       "layout": {
         "tier_band": 3,
         "sub_rank": 4,
-        "col_index": 1,
+        "col_index": 2,
         "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 2710.0
       }
     },
@@ -7823,7 +8215,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-degradation-paradox-resnet-eng.md",
-      "topo_order": 225,
+      "topo_order": 235,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7856,7 +8248,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-input-independent-baselines-eng.md",
-      "topo_order": 226,
+      "topo_order": 236,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7890,7 +8282,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-mathiness-vs-explanation-eng.md",
-      "topo_order": 227,
+      "topo_order": 237,
       "layout": {
         "tier_band": 4,
         "sub_rank": 3,
@@ -7923,14 +8315,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-outbound-recipient-allowlists-details.md",
-      "topo_order": 228,
+      "topo_order": 238,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 2860.0
+      }
+    },
+    {
+      "id": "auto-t3-loop-budget-breakers-details",
+      "title": "Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers: Mechanics, Math & Worked Trace",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1064,
+      "prerequisites": [
+        "auto-t2-idempotent-message-dedup-idea",
+        "auto-t2-loop-budget-breakers-idea",
+        "auto-t2-prompt-injection-and-messaging-idea",
+        "auto-t3-idempotent-message-dedup-details",
+        "auto-t3-prompt-injection-and-messaging-details"
+      ],
+      "leads_to": [
+        "auto-t4-loop-budget-breakers-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t3-loop-budget-breakers-details.md",
+      "topo_order": 239,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 2860.0
       }
     },
@@ -7956,14 +8381,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t3-spotlighting-datamarking-details.md",
-      "topo_order": 229,
+      "topo_order": 240,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 2860.0
       }
     },
@@ -7989,7 +8414,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-email-triage-state-machine-eng.md",
-      "topo_order": 230,
+      "topo_order": 241,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8016,11 +8441,13 @@
         "auto-t4-cfg-pushdown-grammars-eng",
         "auto-t4-react-event-loops-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "auto-t4-loop-budget-breakers-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-idempotent-message-dedup-eng.md",
-      "topo_order": 231,
+      "topo_order": 242,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8053,7 +8480,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-schema-semantic-drift-eng.md",
-      "topo_order": 232,
+      "topo_order": 243,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8062,6 +8489,39 @@
         "x_norm": 0.8333,
         "x_dp": 260.0,
         "y_dp": 3720.0
+      }
+    },
+    {
+      "id": "llm-t2-fine-grained-experts-idea",
+      "title": "Fine-Grained & Always-On Shared Experts: Core Intuition & Why It Exists",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 921,
+      "prerequisites": [
+        "llm-t1-fine-grained-experts-overview",
+        "llm-t1-mla-decoupled-rope-overview",
+        "llm-t1-scaled-attention-overview",
+        "llm-t2-mla-decoupled-rope-idea",
+        "llm-t2-why-sqrt-dk"
+      ],
+      "leads_to": [
+        "llm-t3-fine-grained-experts-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t2-fine-grained-experts-idea.md",
+      "topo_order": 244,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2150.0
       }
     },
     {
@@ -8081,12 +8541,14 @@
         "llm-t3-mqa-gqa-sharing-details"
       ],
       "leads_to": [
+        "llm-t3-fine-grained-experts-details",
+        "llm-t4-fine-grained-experts-eng",
         "llm-t4-mla-decoupled-rope-eng"
       ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-mla-decoupled-rope-details.md",
-      "topo_order": 233,
+      "topo_order": 245,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -8094,7 +8556,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 2860.0
+        "y_dp": 3160.0
       }
     },
     {
@@ -8119,7 +8581,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-rope-rotary-positions-details.md",
-      "topo_order": 234,
+      "topo_order": 246,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -8127,7 +8589,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 2860.0
+        "y_dp": 3160.0
       }
     },
     {
@@ -8152,7 +8614,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t3-kv-cache-bottleneck-details.md",
-      "topo_order": 235,
+      "topo_order": 247,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
@@ -8160,7 +8622,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 2860.0
+        "y_dp": 3160.0
       }
     },
     {
@@ -8185,7 +8647,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-mqa-gqa-sharing-eng.md",
-      "topo_order": 236,
+      "topo_order": 248,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8193,7 +8655,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
       }
     },
     {
@@ -8218,7 +8680,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rmsnorm-mechanics-eng.md",
-      "topo_order": 237,
+      "topo_order": 249,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8226,7 +8688,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
       }
     },
     {
@@ -8251,7 +8713,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-swiglu-ffn-eng.md",
-      "topo_order": 238,
+      "topo_order": 250,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8259,7 +8721,75 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
+      }
+    },
+    {
+      "id": "mcp-t2-sampling-nested-llm-idea",
+      "title": "Client-Mediated Sampling & Recursive Budget Limits: Core Intuition & Why It Exists",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 6,
+      "word_count": 1080,
+      "prerequisites": [
+        "mcp-t1-host-client-server-bus-overview",
+        "mcp-t1-human-in-the-loop-consent-overview",
+        "mcp-t1-sampling-nested-llm-overview",
+        "mcp-t2-host-client-server-bus-idea",
+        "mcp-t2-human-in-the-loop-consent-idea"
+      ],
+      "leads_to": [
+        "mcp-t3-sampling-nested-llm-details"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t2-sampling-nested-llm-idea.md",
+      "topo_order": 251,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "mcp-t3-human-in-the-loop-consent-details",
+      "title": "Explicit User Consent & Destructive Tool Annotations: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1068,
+      "prerequisites": [
+        "mcp-t2-client-roots-isolation-idea",
+        "mcp-t2-human-in-the-loop-consent-idea",
+        "mcp-t2-tools-resources-aci-idea",
+        "mcp-t3-client-roots-isolation-details",
+        "mcp-t3-tools-resources-aci-details"
+      ],
+      "leads_to": [
+        "mcp-t3-sampling-nested-llm-details",
+        "mcp-t4-human-in-the-loop-consent-eng",
+        "mcp-t4-sampling-nested-llm-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-human-in-the-loop-consent-details.md",
+      "topo_order": 252,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8284,15 +8814,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-tool-error-self-repair-details.md",
-      "topo_order": 239,
+      "topo_order": 253,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2860.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8317,15 +8847,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t3-prompt-templates-slash-details.md",
-      "topo_order": 240,
+      "topo_order": 254,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2860.0
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8344,11 +8874,13 @@
         "mcp-t4-capability-feature-flags-eng",
         "mcp-t4-host-client-server-bus-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "mcp-t4-human-in-the-loop-consent-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-client-roots-isolation-eng.md",
-      "topo_order": 241,
+      "topo_order": 255,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8356,7 +8888,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
       }
     },
     {
@@ -8381,7 +8913,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-tool-schema-contracts-eng.md",
-      "topo_order": 242,
+      "topo_order": 256,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8389,7 +8921,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
       }
     },
     {
@@ -8414,7 +8946,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-resource-subscriptions-eng.md",
-      "topo_order": 243,
+      "topo_order": 257,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8422,7 +8954,71 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3720.0
+        "y_dp": 4170.0
+      }
+    },
+    {
+      "id": "math-t2-cross-entropy-coding-idea",
+      "title": "Cross-Entropy as Wrong-Codebook Bit Penalty: Core Intuition & Why It Exists",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 2,
+      "depth_label": "Idea",
+      "read_time_mins": 5,
+      "word_count": 920,
+      "prerequisites": [
+        "math-t1-cross-entropy-coding-overview",
+        "math-t1-dot-products-and-variance-overview",
+        "math-t1-shannon-surprise-entropy-overview",
+        "math-t2-dot-products-and-variance-idea",
+        "math-t2-shannon-surprise-entropy-idea"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t2-cross-entropy-coding-idea.md",
+      "topo_order": 258,
+      "layout": {
+        "tier_band": 2,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2150.0
+      }
+    },
+    {
+      "id": "math-t3-shannon-surprise-entropy-details",
+      "title": "Self-Information (Surprise) & Shannon Entropy: Mechanics, Math & Worked Trace",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1054,
+      "prerequisites": [
+        "math-t2-logsumexp-trick-idea",
+        "math-t2-shannon-surprise-entropy-idea",
+        "math-t2-softmax-and-saturation-idea",
+        "math-t3-logsumexp-trick-details",
+        "math-t3-softmax-and-saturation-details"
+      ],
+      "leads_to": [
+        "math-t4-shannon-surprise-entropy-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t3-shannon-surprise-entropy-details.md",
+      "topo_order": 259,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8447,15 +9043,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-vector-chain-rule-details.md",
-      "topo_order": 244,
+      "topo_order": 260,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 2860.0
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8480,15 +9076,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t3-kaiming-he-init-details.md",
-      "topo_order": 245,
+      "topo_order": 261,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 2860.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 3160.0
       }
     },
     {
@@ -8507,11 +9103,13 @@
         "math-t4-dot-products-and-variance-eng",
         "math-t4-eigenvalues-conditioning-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "math-t4-shannon-surprise-entropy-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-logsumexp-trick-eng.md",
-      "topo_order": 246,
+      "topo_order": 262,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8519,7 +9117,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3720.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -8544,7 +9142,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-scalar-vs-numerator-jacobian-eng.md",
-      "topo_order": 247,
+      "topo_order": 263,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8552,7 +9150,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3720.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -8577,7 +9175,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-weight-tying-transposes-eng.md",
-      "topo_order": 248,
+      "topo_order": 264,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8585,7 +9183,7 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3720.0
+        "y_dp": 4020.0
       }
     },
     {
@@ -8610,14 +9208,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-gradient-flow-histograms-details.md",
-      "topo_order": 249,
+      "topo_order": 265,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
         "y_dp": 2860.0
       }
     },
@@ -8643,14 +9241,47 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t3-one-change-at-a-time-details.md",
-      "topo_order": 250,
+      "topo_order": 266,
       "layout": {
         "tier_band": 3,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 2860.0
+      }
+    },
+    {
+      "id": "res-t3-seed-variance-error-bars-details",
+      "title": "Multi-Seed Variance vs Fake 0.2% Leaderboard Gains: Mechanics, Math & Worked Trace",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1071,
+      "prerequisites": [
+        "res-t2-seed-variance-error-bars-idea",
+        "res-t2-toy-problems-and-ablations-idea",
+        "res-t2-update-to-weight-ratios-idea",
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t3-update-to-weight-ratios-details"
+      ],
+      "leads_to": [
+        "res-t4-seed-variance-error-bars-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t3-seed-variance-error-bars-details.md",
+      "topo_order": 267,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 5,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 2860.0
       }
     },
@@ -8676,7 +9307,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-single-example-memorization-eng.md",
-      "topo_order": 251,
+      "topo_order": 268,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
@@ -8709,14 +9340,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-exploration-vs-exploitation-eng.md",
-      "topo_order": 252,
+      "topo_order": 269,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
-        "col_index": 2,
+        "col_index": 1,
         "row_count": 3,
-        "x_norm": 0.8333,
-        "x_dp": 260.0,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 3720.0
       }
     },
@@ -8736,18 +9367,20 @@
         "res-t4-mathiness-vs-explanation-eng",
         "res-t4-three-pass-paper-reading-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "res-t4-seed-variance-error-bars-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-update-to-weight-ratios-eng.md",
-      "topo_order": 253,
+      "topo_order": 270,
       "layout": {
         "tier_band": 4,
         "sub_rank": 4,
-        "col_index": 1,
+        "col_index": 2,
         "row_count": 3,
-        "x_norm": 0.5,
-        "x_dp": 0.0,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 3720.0
       }
     },
@@ -8771,14 +9404,45 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-outbound-recipient-allowlists-eng.md",
-      "topo_order": 254,
+      "topo_order": 271,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 3870.0
+      }
+    },
+    {
+      "id": "auto-t4-loop-budget-breakers-eng",
+      "title": "Step Budgets, Token Ceilings & Repeated-Action Circuit Breakers: Production Systems & Edge Cases",
+      "topic": "Autonomous Workflows",
+      "topic_slug": "autonomous-workflows",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1010,
+      "prerequisites": [
+        "auto-t3-idempotent-message-dedup-details",
+        "auto-t3-loop-budget-breakers-details",
+        "auto-t3-prompt-injection-and-messaging-details",
+        "auto-t4-idempotent-message-dedup-eng",
+        "auto-t4-prompt-injection-and-messaging-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "autonomous-workflows/auto-t4-loop-budget-breakers-eng.md",
+      "topo_order": 272,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 3870.0
       }
     },
@@ -8802,15 +9466,48 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "autonomous-workflows/auto-t4-spotlighting-datamarking-eng.md",
-      "topo_order": 255,
+      "topo_order": 273,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
         "y_dp": 3870.0
+      }
+    },
+    {
+      "id": "llm-t3-fine-grained-experts-details",
+      "title": "Fine-Grained & Always-On Shared Experts: Mechanics, Math & Worked Trace",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1040,
+      "prerequisites": [
+        "llm-t2-fine-grained-experts-idea",
+        "llm-t2-mla-decoupled-rope-idea",
+        "llm-t2-why-sqrt-dk",
+        "llm-t3-mla-decoupled-rope-details",
+        "llm-t3-scaled-attention-details"
+      ],
+      "leads_to": [
+        "llm-t4-fine-grained-experts-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t3-fine-grained-experts-details.md",
+      "topo_order": 274,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3310.0
       }
     },
     {
@@ -8829,11 +9526,13 @@
         "llm-t4-mla-and-moe-eng",
         "llm-t4-mqa-gqa-sharing-eng"
       ],
-      "leads_to": [],
+      "leads_to": [
+        "llm-t4-fine-grained-experts-eng"
+      ],
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-mla-decoupled-rope-eng.md",
-      "topo_order": 256,
+      "topo_order": 275,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -8841,7 +9540,7 @@
         "row_count": 3,
         "x_norm": 0.1667,
         "x_dp": -260.0,
-        "y_dp": 3870.0
+        "y_dp": 4320.0
       }
     },
     {
@@ -8864,7 +9563,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-rope-rotary-positions-eng.md",
-      "topo_order": 257,
+      "topo_order": 276,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -8872,7 +9571,7 @@
         "row_count": 3,
         "x_norm": 0.5,
         "x_dp": 0.0,
-        "y_dp": 3870.0
+        "y_dp": 4320.0
       }
     },
     {
@@ -8895,7 +9594,7 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "llm-architecture/llm-t4-kv-cache-bottleneck-eng.md",
-      "topo_order": 258,
+      "topo_order": 277,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
@@ -8903,7 +9602,73 @@
         "row_count": 3,
         "x_norm": 0.8333,
         "x_dp": 260.0,
-        "y_dp": 3870.0
+        "y_dp": 4320.0
+      }
+    },
+    {
+      "id": "mcp-t3-sampling-nested-llm-details",
+      "title": "Client-Mediated Sampling & Recursive Budget Limits: Mechanics, Math & Worked Trace",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 3,
+      "depth_label": "Details",
+      "read_time_mins": 6,
+      "word_count": 1027,
+      "prerequisites": [
+        "mcp-t2-host-client-server-bus-idea",
+        "mcp-t2-human-in-the-loop-consent-idea",
+        "mcp-t2-sampling-nested-llm-idea",
+        "mcp-t3-host-client-server-bus-details",
+        "mcp-t3-human-in-the-loop-consent-details"
+      ],
+      "leads_to": [
+        "mcp-t4-sampling-nested-llm-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t3-sampling-nested-llm-details.md",
+      "topo_order": 278,
+      "layout": {
+        "tier_band": 3,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 3310.0
+      }
+    },
+    {
+      "id": "mcp-t4-human-in-the-loop-consent-eng",
+      "title": "Explicit User Consent & Destructive Tool Annotations: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 995,
+      "prerequisites": [
+        "mcp-t3-client-roots-isolation-details",
+        "mcp-t3-human-in-the-loop-consent-details",
+        "mcp-t3-tools-resources-aci-details",
+        "mcp-t4-client-roots-isolation-eng",
+        "mcp-t4-tools-resources-aci-eng"
+      ],
+      "leads_to": [
+        "mcp-t4-sampling-nested-llm-eng"
+      ],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-human-in-the-loop-consent-eng.md",
+      "topo_order": 279,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 4320.0
       }
     },
     {
@@ -8926,15 +9691,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-tool-error-self-repair-eng.md",
-      "topo_order": 259,
+      "topo_order": 280,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 3870.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 4320.0
       }
     },
     {
@@ -8957,15 +9722,46 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "mcp-and-tooling/mcp-t4-prompt-templates-slash-eng.md",
-      "topo_order": 260,
+      "topo_order": 281,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 4320.0
+      }
+    },
+    {
+      "id": "math-t4-shannon-surprise-entropy-eng",
+      "title": "Self-Information (Surprise) & Shannon Entropy: Production Systems & Edge Cases",
+      "topic": "ML Math Intuition",
+      "topic_slug": "ml-math-intuition",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 975,
+      "prerequisites": [
+        "math-t3-logsumexp-trick-details",
+        "math-t3-shannon-surprise-entropy-details",
+        "math-t3-softmax-and-saturation-details",
+        "math-t4-logsumexp-trick-eng",
+        "math-t4-softmax-and-saturation-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "ml-math-intuition/math-t4-shannon-surprise-entropy-eng.md",
+      "topo_order": 282,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 3870.0
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
+        "y_dp": 4170.0
       }
     },
     {
@@ -8988,15 +9784,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-vector-chain-rule-eng.md",
-      "topo_order": 261,
+      "topo_order": 283,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
-        "y_dp": 3870.0
+        "col_index": 1,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 4170.0
       }
     },
     {
@@ -9019,15 +9815,15 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "ml-math-intuition/math-t4-kaiming-he-init-eng.md",
-      "topo_order": 262,
+      "topo_order": 284,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
-        "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
-        "y_dp": 3870.0
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 4170.0
       }
     },
     {
@@ -9050,14 +9846,14 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-gradient-flow-histograms-eng.md",
-      "topo_order": 263,
+      "topo_order": 285,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 0,
-        "row_count": 2,
-        "x_norm": 0.25,
-        "x_dp": -130.0,
+        "row_count": 3,
+        "x_norm": 0.1667,
+        "x_dp": -260.0,
         "y_dp": 3870.0
       }
     },
@@ -9081,15 +9877,108 @@
       "cross_topic_links": [],
       "source_count": 3,
       "rel_path": "researcher-mindset/res-t4-one-change-at-a-time-eng.md",
-      "topo_order": 264,
+      "topo_order": 286,
       "layout": {
         "tier_band": 4,
         "sub_rank": 5,
         "col_index": 1,
-        "row_count": 2,
-        "x_norm": 0.75,
-        "x_dp": 130.0,
+        "row_count": 3,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
         "y_dp": 3870.0
+      }
+    },
+    {
+      "id": "res-t4-seed-variance-error-bars-eng",
+      "title": "Multi-Seed Variance vs Fake 0.2% Leaderboard Gains: Production Systems & Edge Cases",
+      "topic": "Researcher Mindset",
+      "topic_slug": "researcher-mindset",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 1024,
+      "prerequisites": [
+        "res-t3-seed-variance-error-bars-details",
+        "res-t3-toy-problems-and-ablations-details",
+        "res-t3-update-to-weight-ratios-details",
+        "res-t4-toy-problems-and-ablations-eng",
+        "res-t4-update-to-weight-ratios-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "researcher-mindset/res-t4-seed-variance-error-bars-eng.md",
+      "topo_order": 287,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 5,
+        "col_index": 2,
+        "row_count": 3,
+        "x_norm": 0.8333,
+        "x_dp": 260.0,
+        "y_dp": 3870.0
+      }
+    },
+    {
+      "id": "llm-t4-fine-grained-experts-eng",
+      "title": "Fine-Grained & Always-On Shared Experts: Production Systems & Edge Cases",
+      "topic": "LLM Architecture",
+      "topic_slug": "llm-architecture",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 985,
+      "prerequisites": [
+        "llm-t3-fine-grained-experts-details",
+        "llm-t3-mla-decoupled-rope-details",
+        "llm-t3-scaled-attention-details",
+        "llm-t4-mla-decoupled-rope-eng",
+        "llm-t4-scaled-attention-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "llm-architecture/llm-t4-fine-grained-experts-eng.md",
+      "topo_order": 288,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 4470.0
+      }
+    },
+    {
+      "id": "mcp-t4-sampling-nested-llm-eng",
+      "title": "Client-Mediated Sampling & Recursive Budget Limits: Production Systems & Edge Cases",
+      "topic": "MCP & Tooling",
+      "topic_slug": "mcp-and-tooling",
+      "depth_tier": 4,
+      "depth_label": "Engineering",
+      "read_time_mins": 6,
+      "word_count": 976,
+      "prerequisites": [
+        "mcp-t3-host-client-server-bus-details",
+        "mcp-t3-human-in-the-loop-consent-details",
+        "mcp-t3-sampling-nested-llm-details",
+        "mcp-t4-host-client-server-bus-eng",
+        "mcp-t4-human-in-the-loop-consent-eng"
+      ],
+      "leads_to": [],
+      "cross_topic_links": [],
+      "source_count": 3,
+      "rel_path": "mcp-and-tooling/mcp-t4-sampling-nested-llm-eng.md",
+      "topo_order": 289,
+      "layout": {
+        "tier_band": 4,
+        "sub_rank": 6,
+        "col_index": 0,
+        "row_count": 1,
+        "x_norm": 0.5,
+        "x_dp": 0.0,
+        "y_dp": 4470.0
       }
     }
   ]

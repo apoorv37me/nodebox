@@ -12,6 +12,7 @@ prerequisites:
 leads_to:
 - mcp-t1-human-in-the-loop-consent-overview
 - mcp-t2-client-roots-isolation-idea
+- mcp-t2-human-in-the-loop-consent-idea
 cross_topic_links: []
 sources:
 - ref: 1

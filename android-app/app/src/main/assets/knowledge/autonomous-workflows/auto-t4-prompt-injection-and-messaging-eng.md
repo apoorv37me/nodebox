@@ -11,6 +11,7 @@ prerequisites:
 - auto-t3-react-event-loops-details
 - auto-t4-react-event-loops-eng
 leads_to:
+- auto-t4-loop-budget-breakers-eng
 - auto-t4-outbound-recipient-allowlists-eng
 - auto-t4-privilege-separation-dual-llm-eng
 - auto-t4-schema-semantic-drift-eng

@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-mathiness-vs-explanation-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-seed-variance-error-bars-overview
+- res-t2-seed-variance-error-bars-idea
 - res-t2-update-to-weight-ratios-idea
 cross_topic_links: []
 sources:
