@@ -11,6 +11,7 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 - res-t4-three-pass-paper-reading-eng
 leads_to:
+- res-t4-analytic-zero-step-loss-eng
 - res-t4-inspect-data-with-eyes-eng
 cross_topic_links: []
 sources:

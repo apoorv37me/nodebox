@@ -11,7 +11,9 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-analytic-zero-step-loss-details
 - res-t3-inspect-data-with-eyes-details
+- res-t4-analytic-zero-step-loss-eng
 - res-t4-inspect-data-with-eyes-eng
 - res-t4-silent-bugs-in-ml-eng
 cross_topic_links: []

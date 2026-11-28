@@ -13,8 +13,11 @@ prerequisites:
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-causal-masking-idea
+- llm-t3-causal-masking-details
 - llm-t3-multi-head-subspaces-details
-cross_topic_links: []
+cross_topic_links:
+- math-t3-svd-low-rank-geometry-details
 sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)

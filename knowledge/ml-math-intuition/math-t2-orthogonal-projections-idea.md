@@ -12,7 +12,10 @@ prerequisites:
 - math-t1-orthogonal-projections-overview
 - math-t2-dot-products-and-variance-idea
 - math-t2-matrix-multiply-views-idea
-leads_to: []
+leads_to:
+- math-t2-svd-low-rank-geometry-idea
+- math-t3-orthogonal-projections-details
+- math-t3-svd-low-rank-geometry-details
 cross_topic_links: []
 sources:
 - ref: 1

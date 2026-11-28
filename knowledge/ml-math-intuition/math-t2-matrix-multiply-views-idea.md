@@ -15,6 +15,7 @@ leads_to:
 - math-t2-orthogonal-projections-idea
 - math-t3-matrix-multiply-views-details
 - math-t3-norms-and-unit-spheres-details
+- math-t3-orthogonal-projections-details
 cross_topic_links: []
 sources:
 - ref: 1

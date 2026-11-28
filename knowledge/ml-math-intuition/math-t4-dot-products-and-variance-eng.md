@@ -10,6 +10,7 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 leads_to:
 - math-t4-matrix-multiply-views-eng
+- math-t4-orthogonal-projections-eng
 - math-t4-softmax-and-saturation-eng
 cross_topic_links: []
 sources:

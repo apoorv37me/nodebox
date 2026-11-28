@@ -8,8 +8,10 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- res-t1-analytic-zero-step-loss-overview
 - res-t1-silent-bugs-in-ml-overview
 - res-t1-toy-problems-and-ablations-overview
+- res-t2-analytic-zero-step-loss-idea
 - res-t2-silent-bugs-in-ml-idea
 - res-t2-three-pass-paper-reading-idea
 - res-t2-toy-problems-and-ablations-idea

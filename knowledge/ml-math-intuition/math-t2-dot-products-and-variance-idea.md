@@ -14,6 +14,7 @@ leads_to:
 - math-t2-softmax-and-saturation-idea
 - math-t3-dot-products-and-variance-details
 - math-t3-matrix-multiply-views-details
+- math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
 cross_topic_links:
 - llm-t2-why-sqrt-dk

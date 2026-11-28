@@ -12,6 +12,7 @@ prerequisites:
 - math-t4-dot-products-and-variance-eng
 leads_to:
 - math-t4-norms-and-unit-spheres-eng
+- math-t4-orthogonal-projections-eng
 cross_topic_links: []
 sources:
 - ref: 1

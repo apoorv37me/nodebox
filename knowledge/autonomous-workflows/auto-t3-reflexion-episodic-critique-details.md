@@ -11,7 +11,9 @@ prerequisites:
 - auto-t2-reflexion-episodic-critique-idea
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-generative-memory-scoring-details
 - auto-t3-memgpt-tiered-context-details
+- auto-t4-generative-memory-scoring-eng
 - auto-t4-memgpt-tiered-context-eng
 - auto-t4-reflexion-episodic-critique-eng
 cross_topic_links: []

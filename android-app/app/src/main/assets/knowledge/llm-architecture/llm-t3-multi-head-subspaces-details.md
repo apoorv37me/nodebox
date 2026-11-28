@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-causal-masking-details
+- llm-t4-causal-masking-eng
 - llm-t4-multi-head-subspaces-eng
 cross_topic_links: []
 sources:

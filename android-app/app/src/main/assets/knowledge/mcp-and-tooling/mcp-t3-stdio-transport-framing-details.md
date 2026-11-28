@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-jsonrpc-envelope-rules-details
 leads_to:
+- mcp-t3-streamable-http-sse-details
 - mcp-t4-stdio-transport-framing-eng
+- mcp-t4-streamable-http-sse-eng
 cross_topic_links: []
 sources:
 - ref: 1

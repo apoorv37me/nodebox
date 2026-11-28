@@ -12,7 +12,8 @@ prerequisites:
 - mcp-t2-jsonrpc-envelope-rules-idea
 leads_to:
 - mcp-t3-lifecycle-handshake-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-fsm-guided-decoding-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Lifecycle & Capability Negotiation'

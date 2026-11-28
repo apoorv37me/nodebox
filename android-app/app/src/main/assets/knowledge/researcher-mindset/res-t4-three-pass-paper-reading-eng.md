@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t4-analytic-zero-step-loss-eng
 - res-t4-silent-bugs-in-ml-eng
 - res-t4-toy-problems-and-ablations-eng
 cross_topic_links:

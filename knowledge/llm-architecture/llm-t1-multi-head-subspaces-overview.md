@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-byte-bpe-tokenization-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-causal-masking-overview
+- llm-t2-causal-masking-idea
 - llm-t2-multi-head-subspaces-idea
 cross_topic_links: []
 sources:

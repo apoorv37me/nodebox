@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-matrix-multiply-views-overview
 leads_to:
+- math-t1-svd-low-rank-geometry-overview
 - math-t2-orthogonal-projections-idea
+- math-t2-svd-low-rank-geometry-idea
 cross_topic_links: []
 sources:
 - ref: 1

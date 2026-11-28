@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 - mcp-t1-jsonrpc-envelope-rules-overview
 leads_to:
+- mcp-t1-streamable-http-sse-overview
 - mcp-t2-stdio-transport-framing-idea
+- mcp-t2-streamable-http-sse-idea
 cross_topic_links: []
 sources:
 - ref: 1
