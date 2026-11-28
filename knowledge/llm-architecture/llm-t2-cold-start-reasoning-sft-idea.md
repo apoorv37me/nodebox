@@ -14,7 +14,8 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-cold-start-reasoning-sft-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-distribution-shift-slices-details
 sources:
 - ref: 1
   title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (DeepSeek-AI, 2025)'

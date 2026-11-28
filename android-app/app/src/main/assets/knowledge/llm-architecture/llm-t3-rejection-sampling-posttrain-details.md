@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-distilling-32b-dense-details
 - llm-t3-scaled-attention-details
 leads_to:
+- llm-t3-speculative-draft-verify-details
 - llm-t4-rejection-sampling-posttrain-eng
+- llm-t4-speculative-draft-verify-eng
 cross_topic_links:
 - math-t2-calibration-brier-ece-idea
 sources:

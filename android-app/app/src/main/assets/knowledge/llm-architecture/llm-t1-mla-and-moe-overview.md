@@ -24,6 +24,7 @@ leads_to:
 - llm-t1-reward-bradley-terry-overview
 - llm-t1-rmsnorm-mechanics-overview
 - llm-t1-rope-context-extension-overview
+- llm-t1-speculative-draft-verify-overview
 - llm-t1-z-loss-router-stability-overview
 - llm-t1-zero-fsdp-sharding-overview
 - llm-t2-bias-load-balancing-idea
@@ -42,6 +43,7 @@ leads_to:
 - llm-t2-reward-bradley-terry-idea
 - llm-t2-rmsnorm-mechanics-idea
 - llm-t2-rope-context-extension-idea
+- llm-t2-speculative-draft-verify-idea
 - llm-t2-z-loss-router-stability-idea
 - llm-t2-zero-fsdp-sharding-idea
 cross_topic_links: []

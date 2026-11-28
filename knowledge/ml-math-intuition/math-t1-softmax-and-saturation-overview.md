@@ -18,6 +18,7 @@ leads_to:
 - math-t1-kaiming-he-init-overview
 - math-t1-kl-divergence-asymmetry-overview
 - math-t1-momentum-exponential-averaging-overview
+- math-t1-mutual-information-bottleneck-overview
 - math-t1-rank-one-outer-updates-overview
 - math-t1-rotational-orthogonal-matrices-overview
 - math-t1-saddle-points-high-dim-overview
@@ -35,6 +36,7 @@ leads_to:
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea
 - math-t2-momentum-exponential-averaging-idea
+- math-t2-mutual-information-bottleneck-idea
 - math-t2-rank-one-outer-updates-idea
 - math-t2-rotational-orthogonal-matrices-idea
 - math-t2-saddle-points-high-dim-idea

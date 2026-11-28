@@ -13,7 +13,9 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-saddle-points-high-dim-idea
 leads_to:
+- math-t2-mutual-information-bottleneck-idea
 - math-t3-calibration-brier-ece-details
+- math-t3-mutual-information-bottleneck-details
 cross_topic_links:
 - llm-t3-rejection-sampling-posttrain-details
 sources:

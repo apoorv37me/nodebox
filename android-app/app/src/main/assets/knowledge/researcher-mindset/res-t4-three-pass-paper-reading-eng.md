@@ -15,6 +15,7 @@ leads_to:
 - res-t4-cherry-picked-qualitative-eng
 - res-t4-compute-bottleneck-profiling-eng
 - res-t4-compute-matched-fairness-eng
+- res-t4-distribution-shift-slices-eng
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-floating-point-determinism-eng
 - res-t4-loss-curve-forensics-eng

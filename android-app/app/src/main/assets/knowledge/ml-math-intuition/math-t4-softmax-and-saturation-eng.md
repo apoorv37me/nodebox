@@ -20,6 +20,7 @@ leads_to:
 - math-t4-kaiming-he-init-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-momentum-exponential-averaging-eng
+- math-t4-mutual-information-bottleneck-eng
 - math-t4-rank-one-outer-updates-eng
 - math-t4-rotational-orthogonal-matrices-eng
 - math-t4-saddle-points-high-dim-eng

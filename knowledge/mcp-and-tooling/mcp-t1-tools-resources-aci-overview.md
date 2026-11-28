@@ -21,6 +21,7 @@ leads_to:
 - mcp-t1-resource-uri-templates-overview
 - mcp-t1-rug-pull-dynamic-lists-overview
 - mcp-t1-sqlite-readonly-mcp-server-overview
+- mcp-t1-stateful-session-handles-overview
 - mcp-t1-symlink-escape-prevention-overview
 - mcp-t1-timeout-backpressure-overview
 - mcp-t1-tool-description-token-budget-overview
@@ -38,6 +39,7 @@ leads_to:
 - mcp-t2-resource-uri-templates-idea
 - mcp-t2-rug-pull-dynamic-lists-idea
 - mcp-t2-sqlite-readonly-mcp-server-idea
+- mcp-t2-stateful-session-handles-idea
 - mcp-t2-symlink-escape-prevention-idea
 - mcp-t2-timeout-backpressure-idea
 - mcp-t2-tool-description-token-budget-idea

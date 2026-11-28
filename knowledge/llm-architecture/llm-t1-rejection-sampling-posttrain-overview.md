@@ -10,7 +10,9 @@ prerequisites:
 - llm-t1-distilling-32b-dense-overview
 - llm-t1-scaled-attention-overview
 leads_to:
+- llm-t1-speculative-draft-verify-overview
 - llm-t2-rejection-sampling-posttrain-idea
+- llm-t2-speculative-draft-verify-idea
 cross_topic_links: []
 sources:
 - ref: 1

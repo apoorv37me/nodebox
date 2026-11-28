@@ -10,6 +10,7 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t1-canary-tokens-tripwires-overview
+- auto-t1-cost-latency-routing-tiers-overview
 - auto-t1-cron-vs-reactive-triggers-overview
 - auto-t1-dead-letter-audit-trails-overview
 - auto-t1-event-queue-backpressure-overview
@@ -27,6 +28,7 @@ leads_to:
 - auto-t1-schema-semantic-drift-overview
 - auto-t1-subagent-context-isolation-overview
 - auto-t2-canary-tokens-tripwires-idea
+- auto-t2-cost-latency-routing-tiers-idea
 - auto-t2-cron-vs-reactive-triggers-idea
 - auto-t2-dead-letter-audit-trails-idea
 - auto-t2-event-queue-backpressure-idea

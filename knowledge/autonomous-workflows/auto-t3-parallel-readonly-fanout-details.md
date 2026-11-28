@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-hybrid-episodic-recall-details
 - auto-t3-react-event-loops-details
-leads_to: []
+leads_to:
+- auto-t3-cost-latency-routing-tiers-details
+- auto-t4-cost-latency-routing-tiers-eng
+- auto-t4-parallel-readonly-fanout-eng
 cross_topic_links:
 - mcp-t2-confused-deputy-oauth-idea
 sources:

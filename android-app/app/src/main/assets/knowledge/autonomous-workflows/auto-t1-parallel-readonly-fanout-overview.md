@@ -10,6 +10,8 @@ prerequisites:
 - auto-t1-hybrid-episodic-recall-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-cost-latency-routing-tiers-overview
+- auto-t2-cost-latency-routing-tiers-idea
 - auto-t2-parallel-readonly-fanout-idea
 cross_topic_links: []
 sources:

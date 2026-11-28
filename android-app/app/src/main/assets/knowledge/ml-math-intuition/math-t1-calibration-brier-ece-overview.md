@@ -10,7 +10,9 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 - math-t1-saddle-points-high-dim-overview
 leads_to:
+- math-t1-mutual-information-bottleneck-overview
 - math-t2-calibration-brier-ece-idea
+- math-t2-mutual-information-bottleneck-idea
 cross_topic_links: []
 sources:
 - ref: 1

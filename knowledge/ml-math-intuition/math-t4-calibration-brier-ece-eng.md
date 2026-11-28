@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-saddle-points-high-dim-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-saddle-points-high-dim-eng
-leads_to: []
+leads_to:
+- math-t4-mutual-information-bottleneck-eng
 cross_topic_links: []
 sources:
 - ref: 1

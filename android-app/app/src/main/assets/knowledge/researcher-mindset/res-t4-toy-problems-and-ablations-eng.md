@@ -26,6 +26,7 @@ leads_to:
 - res-t4-reading-tables-before-prose-eng
 - res-t4-regularization-last-discipline-eng
 - res-t4-seed-variance-error-bars-eng
+- res-t4-simplicity-bias-occams-razor-eng
 - res-t4-synthetic-probe-tasks-eng
 - res-t4-tokenizer-boundary-artifacts-eng
 cross_topic_links: []

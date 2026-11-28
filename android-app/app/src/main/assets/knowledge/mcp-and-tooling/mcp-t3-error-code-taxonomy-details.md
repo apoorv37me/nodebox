@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-deterministic-unit-mocking-details
 - mcp-t3-host-client-server-bus-details
 leads_to:
+- mcp-t3-stateful-session-handles-details
 - mcp-t4-error-code-taxonomy-eng
+- mcp-t4-stateful-session-handles-eng
 cross_topic_links:
 - auto-t2-parallel-readonly-fanout-idea
 sources:

@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-toy-problems-and-ablations-details
 - res-t4-nan-inf-anomaly-hunting-eng
 - res-t4-toy-problems-and-ablations-eng
-leads_to: []
+leads_to:
+- res-t4-distribution-shift-slices-eng
 cross_topic_links: []
 sources:
 - ref: 1

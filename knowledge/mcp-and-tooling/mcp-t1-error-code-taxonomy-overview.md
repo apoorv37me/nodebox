@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-deterministic-unit-mocking-overview
 - mcp-t1-host-client-server-bus-overview
 leads_to:
+- mcp-t1-stateful-session-handles-overview
 - mcp-t2-error-code-taxonomy-idea
+- mcp-t2-stateful-session-handles-idea
 cross_topic_links: []
 sources:
 - ref: 1

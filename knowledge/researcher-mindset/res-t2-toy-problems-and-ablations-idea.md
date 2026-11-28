@@ -26,6 +26,7 @@ leads_to:
 - res-t2-reading-tables-before-prose-idea
 - res-t2-regularization-last-discipline-idea
 - res-t2-seed-variance-error-bars-idea
+- res-t2-simplicity-bias-occams-razor-idea
 - res-t2-synthetic-probe-tasks-idea
 - res-t2-tokenizer-boundary-artifacts-idea
 - res-t3-ablation-additive-vs-subtractive-details
@@ -43,6 +44,7 @@ leads_to:
 - res-t3-reading-tables-before-prose-details
 - res-t3-regularization-last-discipline-details
 - res-t3-seed-variance-error-bars-details
+- res-t3-simplicity-bias-occams-razor-details
 - res-t3-synthetic-probe-tasks-details
 - res-t3-tokenizer-boundary-artifacts-details
 - res-t3-toy-problems-and-ablations-details

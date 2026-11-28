@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-distilling-32b-dense-idea
 - llm-t2-why-sqrt-dk
 leads_to:
+- llm-t2-speculative-draft-verify-idea
 - llm-t3-rejection-sampling-posttrain-details
+- llm-t3-speculative-draft-verify-details
 cross_topic_links: []
 sources:
 - ref: 1

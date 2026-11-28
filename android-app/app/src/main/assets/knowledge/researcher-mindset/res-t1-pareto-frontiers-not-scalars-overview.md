@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-nan-inf-anomaly-hunting-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-distribution-shift-slices-overview
+- res-t2-distribution-shift-slices-idea
 - res-t2-pareto-frontiers-not-scalars-idea
 cross_topic_links: []
 sources:

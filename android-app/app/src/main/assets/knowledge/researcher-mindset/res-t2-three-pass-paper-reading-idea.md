@@ -15,6 +15,7 @@ leads_to:
 - res-t2-cherry-picked-qualitative-idea
 - res-t2-compute-bottleneck-profiling-idea
 - res-t2-compute-matched-fairness-idea
+- res-t2-distribution-shift-slices-idea
 - res-t2-eval-train-mode-bugs-idea
 - res-t2-floating-point-determinism-idea
 - res-t2-loss-curve-forensics-idea
@@ -35,6 +36,7 @@ leads_to:
 - res-t3-cherry-picked-qualitative-details
 - res-t3-compute-bottleneck-profiling-details
 - res-t3-compute-matched-fairness-details
+- res-t3-distribution-shift-slices-details
 - res-t3-eval-train-mode-bugs-details
 - res-t3-floating-point-determinism-details
 - res-t3-loss-curve-forensics-details

@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - auto-t3-parallel-readonly-fanout-details
 - auto-t4-hybrid-episodic-recall-eng
+- auto-t4-parallel-readonly-fanout-eng
 cross_topic_links: []
 sources:
 - ref: 1

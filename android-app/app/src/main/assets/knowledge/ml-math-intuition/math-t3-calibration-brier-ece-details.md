@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-saddle-points-high-dim-details
 leads_to:
+- math-t3-mutual-information-bottleneck-details
 - math-t4-calibration-brier-ece-eng
+- math-t4-mutual-information-bottleneck-eng
 cross_topic_links:
 - llm-t2-distilling-32b-dense-idea
 sources:

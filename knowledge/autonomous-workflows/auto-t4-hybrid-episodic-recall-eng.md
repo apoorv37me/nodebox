@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t4-plan-act-verify-separation-eng
 - auto-t4-prompt-injection-and-messaging-eng
-leads_to: []
+leads_to:
+- auto-t4-parallel-readonly-fanout-eng
 cross_topic_links: []
 sources:
 - ref: 1

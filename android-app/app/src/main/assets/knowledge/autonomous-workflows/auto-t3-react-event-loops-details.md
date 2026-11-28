@@ -43,6 +43,7 @@ leads_to:
 - auto-t4-idempotent-message-dedup-eng
 - auto-t4-logit-bias-distortion-eng
 - auto-t4-observation-masking-compaction-eng
+- auto-t4-parallel-readonly-fanout-eng
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-react-event-loops-eng
 - auto-t4-reflexion-episodic-critique-eng

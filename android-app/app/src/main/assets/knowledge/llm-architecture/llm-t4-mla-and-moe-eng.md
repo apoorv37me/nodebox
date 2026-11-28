@@ -26,6 +26,7 @@ leads_to:
 - llm-t4-reward-bradley-terry-eng
 - llm-t4-rmsnorm-mechanics-eng
 - llm-t4-rope-context-extension-eng
+- llm-t4-speculative-draft-verify-eng
 - llm-t4-z-loss-router-stability-eng
 - llm-t4-zero-fsdp-sharding-eng
 cross_topic_links:

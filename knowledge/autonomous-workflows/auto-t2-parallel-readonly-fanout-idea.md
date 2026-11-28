@@ -13,6 +13,8 @@ prerequisites:
 - auto-t2-hybrid-episodic-recall-idea
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t2-cost-latency-routing-tiers-idea
+- auto-t3-cost-latency-routing-tiers-details
 - auto-t3-parallel-readonly-fanout-details
 cross_topic_links:
 - mcp-t3-error-code-taxonomy-details

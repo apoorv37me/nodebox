@@ -23,6 +23,7 @@ leads_to:
 - mcp-t4-resource-uri-templates-eng
 - mcp-t4-rug-pull-dynamic-lists-eng
 - mcp-t4-sqlite-readonly-mcp-server-eng
+- mcp-t4-stateful-session-handles-eng
 - mcp-t4-symlink-escape-prevention-eng
 - mcp-t4-timeout-backpressure-eng
 - mcp-t4-tool-description-token-budget-eng
