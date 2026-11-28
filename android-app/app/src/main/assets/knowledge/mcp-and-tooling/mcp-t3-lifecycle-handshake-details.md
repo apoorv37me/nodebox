@@ -11,6 +11,8 @@ prerequisites:
 - mcp-t2-lifecycle-handshake-idea
 - mcp-t3-jsonrpc-envelope-rules-details
 leads_to:
+- mcp-t3-capability-feature-flags-details
+- mcp-t4-capability-feature-flags-eng
 - mcp-t4-lifecycle-handshake-eng
 cross_topic_links: []
 sources:

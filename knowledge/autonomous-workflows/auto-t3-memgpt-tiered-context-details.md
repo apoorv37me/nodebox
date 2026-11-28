@@ -11,6 +11,8 @@ prerequisites:
 - auto-t2-reflexion-episodic-critique-idea
 - auto-t3-reflexion-episodic-critique-details
 leads_to:
+- auto-t3-cfg-pushdown-grammars-details
+- auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-memgpt-tiered-context-eng
 cross_topic_links: []
 sources:

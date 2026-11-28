@@ -9,10 +9,12 @@ read_time_mins: 6
 prerequisites:
 - math-t2-dot-products-and-variance-idea
 leads_to:
+- math-t3-eigenvalues-conditioning-details
 - math-t3-matrix-multiply-views-details
 - math-t3-orthogonal-projections-details
 - math-t3-softmax-and-saturation-details
 - math-t4-dot-products-and-variance-eng
+- math-t4-eigenvalues-conditioning-eng
 - math-t4-matrix-multiply-views-eng
 - math-t4-orthogonal-projections-eng
 - math-t4-softmax-and-saturation-eng

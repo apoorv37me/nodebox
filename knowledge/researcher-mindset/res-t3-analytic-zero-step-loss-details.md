@@ -13,7 +13,9 @@ prerequisites:
 - res-t3-silent-bugs-in-ml-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-degradation-paradox-resnet-details
 - res-t4-analytic-zero-step-loss-eng
+- res-t4-degradation-paradox-resnet-eng
 cross_topic_links: []
 sources:
 - ref: 1

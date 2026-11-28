@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - auto-t1-reflexion-episodic-critique-overview
 leads_to:
+- auto-t1-cfg-pushdown-grammars-overview
+- auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-memgpt-tiered-context-idea
 cross_topic_links: []
 sources:

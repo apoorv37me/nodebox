@@ -8,9 +8,11 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites: []
 leads_to:
+- mcp-t1-capability-feature-flags-overview
 - mcp-t1-jsonrpc-envelope-rules-overview
 - mcp-t1-stdio-transport-framing-overview
 - mcp-t1-tools-resources-aci-overview
+- mcp-t2-capability-feature-flags-idea
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-stdio-transport-framing-idea

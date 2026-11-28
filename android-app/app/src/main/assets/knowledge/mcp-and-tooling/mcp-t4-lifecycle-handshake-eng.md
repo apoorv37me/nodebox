@@ -10,7 +10,8 @@ prerequisites:
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-lifecycle-handshake-details
 - mcp-t4-jsonrpc-envelope-rules-eng
-leads_to: []
+leads_to:
+- mcp-t4-capability-feature-flags-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -11,7 +11,9 @@ prerequisites:
 - res-t1-silent-bugs-in-ml-overview
 - res-t2-silent-bugs-in-ml-idea
 leads_to:
+- res-t2-mathiness-vs-explanation-idea
 - res-t3-inspect-data-with-eyes-details
+- res-t3-mathiness-vs-explanation-details
 cross_topic_links: []
 sources:
 - ref: 1

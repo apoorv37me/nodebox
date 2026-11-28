@@ -11,9 +11,11 @@ leads_to:
 - llm-t1-byte-bpe-tokenization-overview
 - llm-t1-mla-and-moe-overview
 - llm-t1-multi-head-subspaces-overview
+- llm-t1-residual-highways-overview
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
 - llm-t2-multi-head-subspaces-idea
+- llm-t2-residual-highways-idea
 - llm-t2-why-sqrt-dk
 cross_topic_links: []
 sources:

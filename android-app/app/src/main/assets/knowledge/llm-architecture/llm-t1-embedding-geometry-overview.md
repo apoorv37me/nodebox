@@ -9,7 +9,9 @@ read_time_mins: 6
 prerequisites:
 - llm-t1-byte-bpe-tokenization-overview
 leads_to:
+- llm-t1-residual-highways-overview
 - llm-t2-embedding-geometry-idea
+- llm-t2-residual-highways-idea
 cross_topic_links: []
 sources:
 - ref: 1

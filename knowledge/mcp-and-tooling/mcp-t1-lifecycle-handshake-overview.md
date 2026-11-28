@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - mcp-t1-jsonrpc-envelope-rules-overview
 leads_to:
+- mcp-t1-capability-feature-flags-overview
+- mcp-t2-capability-feature-flags-idea
 - mcp-t2-lifecycle-handshake-idea
 cross_topic_links: []
 sources:

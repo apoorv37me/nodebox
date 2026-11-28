@@ -10,7 +10,8 @@ prerequisites:
 - auto-t3-memgpt-tiered-context-details
 - auto-t3-reflexion-episodic-critique-details
 - auto-t4-reflexion-episodic-critique-eng
-leads_to: []
+leads_to:
+- auto-t4-cfg-pushdown-grammars-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -12,7 +12,8 @@ prerequisites:
 - auto-t3-reflexion-episodic-critique-details
 - auto-t4-react-event-loops-eng
 - auto-t4-reflexion-episodic-critique-eng
-leads_to: []
+leads_to:
+- auto-t4-fsm-guided-decoding-eng
 cross_topic_links: []
 sources:
 - ref: 1

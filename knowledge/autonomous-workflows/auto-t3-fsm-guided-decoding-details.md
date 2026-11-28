@@ -10,7 +10,8 @@ prerequisites:
 - auto-t2-fsm-guided-decoding-idea
 - auto-t2-generative-memory-scoring-idea
 - auto-t3-generative-memory-scoring-details
-leads_to: []
+leads_to:
+- auto-t4-fsm-guided-decoding-eng
 cross_topic_links:
 - mcp-t2-lifecycle-handshake-idea
 sources:

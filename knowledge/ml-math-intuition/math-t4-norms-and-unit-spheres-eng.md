@@ -10,7 +10,8 @@ prerequisites:
 - math-t3-matrix-multiply-views-details
 - math-t3-norms-and-unit-spheres-details
 - math-t4-matrix-multiply-views-eng
-leads_to: []
+leads_to:
+- math-t4-eigenvalues-conditioning-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -11,8 +11,11 @@ prerequisites:
 - llm-t1-embedding-geometry-overview
 - llm-t2-byte-bpe-tokenization-idea
 leads_to:
+- llm-t2-residual-highways-idea
 - llm-t3-embedding-geometry-details
-cross_topic_links: []
+- llm-t3-residual-highways-details
+cross_topic_links:
+- res-t3-degradation-paradox-resnet-details
 sources:
 - ref: 1
   title: Attention Is All You Need (Vaswani et al., 2017)

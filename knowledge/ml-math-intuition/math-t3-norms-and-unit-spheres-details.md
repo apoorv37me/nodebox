@@ -11,6 +11,8 @@ prerequisites:
 - math-t2-norms-and-unit-spheres-idea
 - math-t3-matrix-multiply-views-details
 leads_to:
+- math-t3-eigenvalues-conditioning-details
+- math-t4-eigenvalues-conditioning-eng
 - math-t4-norms-and-unit-spheres-eng
 cross_topic_links: []
 sources:

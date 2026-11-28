@@ -12,6 +12,7 @@ leads_to:
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-mla-and-moe-eng
 - llm-t4-multi-head-subspaces-eng
+- llm-t4-residual-highways-eng
 cross_topic_links:
 - res-t3-toy-problems-and-ablations-details
 sources:

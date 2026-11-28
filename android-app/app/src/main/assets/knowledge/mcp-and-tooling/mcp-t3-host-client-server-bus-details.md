@@ -9,9 +9,11 @@ read_time_mins: 6
 prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t3-capability-feature-flags-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-stdio-transport-framing-details
 - mcp-t3-tools-resources-aci-details
+- mcp-t4-capability-feature-flags-eng
 - mcp-t4-host-client-server-bus-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-stdio-transport-framing-eng

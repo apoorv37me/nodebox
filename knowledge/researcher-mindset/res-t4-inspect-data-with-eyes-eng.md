@@ -10,7 +10,8 @@ prerequisites:
 - res-t3-inspect-data-with-eyes-details
 - res-t3-silent-bugs-in-ml-details
 - res-t4-silent-bugs-in-ml-eng
-leads_to: []
+leads_to:
+- res-t4-mathiness-vs-explanation-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,7 +10,8 @@ prerequisites:
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-embedding-geometry-details
 - llm-t4-byte-bpe-tokenization-eng
-leads_to: []
+leads_to:
+- llm-t4-residual-highways-eng
 cross_topic_links: []
 sources:
 - ref: 1

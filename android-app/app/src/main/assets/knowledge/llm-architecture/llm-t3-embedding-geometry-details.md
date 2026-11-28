@@ -11,7 +11,9 @@ prerequisites:
 - llm-t2-embedding-geometry-idea
 - llm-t3-byte-bpe-tokenization-details
 leads_to:
+- llm-t3-residual-highways-details
 - llm-t4-embedding-geometry-eng
+- llm-t4-residual-highways-eng
 cross_topic_links: []
 sources:
 - ref: 1

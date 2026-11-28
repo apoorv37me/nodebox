@@ -14,6 +14,7 @@ prerequisites:
 - auto-t3-reflexion-episodic-critique-details
 leads_to:
 - auto-t3-fsm-guided-decoding-details
+- auto-t4-fsm-guided-decoding-eng
 - auto-t4-generative-memory-scoring-eng
 cross_topic_links: []
 sources:

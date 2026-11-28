@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - math-t1-matrix-multiply-views-overview
 leads_to:
+- math-t1-eigenvalues-conditioning-overview
+- math-t2-eigenvalues-conditioning-idea
 - math-t2-norms-and-unit-spheres-idea
 cross_topic_links: []
 sources:
