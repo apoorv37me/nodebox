@@ -10,6 +10,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-bias-load-balancing-overview
+- llm-t1-distilling-32b-dense-overview
 - llm-t1-fp8-mixed-precision-overview
 - llm-t1-grpo-critic-free-rl-overview
 - llm-t1-heuristic-quality-filters-overview
@@ -26,6 +27,7 @@ leads_to:
 - llm-t1-z-loss-router-stability-overview
 - llm-t1-zero-fsdp-sharding-overview
 - llm-t2-bias-load-balancing-idea
+- llm-t2-distilling-32b-dense-idea
 - llm-t2-fp8-mixed-precision-idea
 - llm-t2-grpo-critic-free-rl-idea
 - llm-t2-heuristic-quality-filters-idea

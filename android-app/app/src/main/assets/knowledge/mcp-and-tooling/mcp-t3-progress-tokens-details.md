@@ -13,7 +13,9 @@ prerequisites:
 - mcp-t3-cancellation-notifications-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-deterministic-unit-mocking-details
 - mcp-t3-structured-logging-details
+- mcp-t4-deterministic-unit-mocking-eng
 - mcp-t4-progress-tokens-eng
 - mcp-t4-structured-logging-eng
 cross_topic_links: []

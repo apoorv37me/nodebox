@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t1-cancellation-notifications-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-deterministic-unit-mocking-overview
 - mcp-t1-structured-logging-overview
+- mcp-t2-deterministic-unit-mocking-idea
 - mcp-t2-progress-tokens-idea
 - mcp-t2-structured-logging-idea
 cross_topic_links: []

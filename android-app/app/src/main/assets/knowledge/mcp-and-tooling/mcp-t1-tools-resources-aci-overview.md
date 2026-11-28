@@ -12,6 +12,7 @@ leads_to:
 - mcp-t1-aci-windowed-viewing-overview
 - mcp-t1-argument-autocompletion-overview
 - mcp-t1-cursor-pagination-overview
+- mcp-t1-deterministic-unit-mocking-overview
 - mcp-t1-graceful-shutdown-sigterm-overview
 - mcp-t1-human-in-the-loop-consent-overview
 - mcp-t1-idempotent-local-mutations-overview
@@ -28,6 +29,7 @@ leads_to:
 - mcp-t2-aci-windowed-viewing-idea
 - mcp-t2-argument-autocompletion-idea
 - mcp-t2-cursor-pagination-idea
+- mcp-t2-deterministic-unit-mocking-idea
 - mcp-t2-graceful-shutdown-sigterm-idea
 - mcp-t2-human-in-the-loop-consent-idea
 - mcp-t2-idempotent-local-mutations-idea

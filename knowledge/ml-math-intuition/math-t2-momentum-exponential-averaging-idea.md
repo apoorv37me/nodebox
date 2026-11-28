@@ -14,6 +14,7 @@ prerequisites:
 - math-t2-softmax-and-saturation-idea
 leads_to:
 - math-t2-adaptive-second-moments-idea
+- math-t2-saddle-points-high-dim-idea
 - math-t3-adaptive-second-moments-details
 - math-t3-momentum-exponential-averaging-details
 cross_topic_links: []

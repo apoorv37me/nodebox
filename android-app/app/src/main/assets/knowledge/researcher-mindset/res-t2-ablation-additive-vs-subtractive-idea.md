@@ -13,7 +13,9 @@ prerequisites:
 - res-t2-checkpoint-divergence-restarts-idea
 - res-t2-toy-problems-and-ablations-idea
 leads_to:
+- res-t2-paper-reimplementation-traps-idea
 - res-t3-ablation-additive-vs-subtractive-details
+- res-t3-paper-reimplementation-traps-details
 cross_topic_links: []
 sources:
 - ref: 1

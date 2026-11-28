@@ -20,6 +20,7 @@ leads_to:
 - res-t4-loss-curve-forensics-eng
 - res-t4-mathiness-vs-explanation-eng
 - res-t4-one-change-at-a-time-eng
+- res-t4-paper-reimplementation-traps-eng
 - res-t4-quasi-random-search-bounds-eng
 - res-t4-reproducing-minimal-core-eng
 - res-t4-sanity-checking-masks-eng

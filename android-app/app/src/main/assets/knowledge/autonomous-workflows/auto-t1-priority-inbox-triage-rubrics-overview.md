@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-attachment-parser-sandboxes-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-working-memory-scratchpads-overview
 - auto-t2-priority-inbox-triage-rubrics-idea
+- auto-t2-working-memory-scratchpads-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -22,6 +22,7 @@ leads_to:
 - math-t2-momentum-exponential-averaging-idea
 - math-t2-rank-one-outer-updates-idea
 - math-t2-rotational-orthogonal-matrices-idea
+- math-t2-saddle-points-high-dim-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-ce-fused-gradient-idea

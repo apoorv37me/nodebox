@@ -12,6 +12,7 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-bias-load-balancing-details
+- llm-t3-distilling-32b-dense-details
 - llm-t3-fp8-mixed-precision-details
 - llm-t3-grpo-critic-free-rl-details
 - llm-t3-heuristic-quality-filters-details
@@ -28,6 +29,7 @@ leads_to:
 - llm-t3-z-loss-router-stability-details
 - llm-t3-zero-fsdp-sharding-details
 - llm-t4-bias-load-balancing-eng
+- llm-t4-distilling-32b-dense-eng
 - llm-t4-fp8-mixed-precision-eng
 - llm-t4-grpo-critic-free-rl-eng
 - llm-t4-heuristic-quality-filters-eng

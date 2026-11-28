@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-block-matrix-partitioning-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-lipschitz-smoothness-step-overview
+- math-t2-lipschitz-smoothness-step-idea
 - math-t2-rank-one-outer-updates-idea
 cross_topic_links: []
 sources:

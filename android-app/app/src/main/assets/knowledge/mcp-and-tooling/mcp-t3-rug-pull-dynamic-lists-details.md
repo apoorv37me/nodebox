@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-tool-poisoning-descriptions-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-confused-deputy-oauth-details
+- mcp-t4-confused-deputy-oauth-eng
 - mcp-t4-rug-pull-dynamic-lists-eng
 cross_topic_links: []
 sources:

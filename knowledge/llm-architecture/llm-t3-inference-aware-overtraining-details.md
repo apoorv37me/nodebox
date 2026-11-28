@@ -13,7 +13,9 @@ prerequisites:
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-mla-and-moe-details
 leads_to:
+- llm-t3-distilling-32b-dense-details
 - llm-t3-flashattention-tiling-details
+- llm-t4-distilling-32b-dense-eng
 - llm-t4-flashattention-tiling-eng
 - llm-t4-inference-aware-overtraining-eng
 cross_topic_links: []

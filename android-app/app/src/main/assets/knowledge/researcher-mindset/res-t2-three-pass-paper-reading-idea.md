@@ -20,6 +20,7 @@ leads_to:
 - res-t2-loss-curve-forensics-idea
 - res-t2-mathiness-vs-explanation-idea
 - res-t2-one-change-at-a-time-idea
+- res-t2-paper-reimplementation-traps-idea
 - res-t2-quasi-random-search-bounds-idea
 - res-t2-reproducing-minimal-core-idea
 - res-t2-sanity-checking-masks-idea
@@ -39,6 +40,7 @@ leads_to:
 - res-t3-loss-curve-forensics-details
 - res-t3-mathiness-vs-explanation-details
 - res-t3-one-change-at-a-time-details
+- res-t3-paper-reimplementation-traps-details
 - res-t3-quasi-random-search-bounds-details
 - res-t3-reproducing-minimal-core-details
 - res-t3-sanity-checking-masks-details

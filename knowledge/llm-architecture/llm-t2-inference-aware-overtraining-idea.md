@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-mla-and-moe-idea
 leads_to:
+- llm-t2-distilling-32b-dense-idea
 - llm-t2-flashattention-tiling-idea
+- llm-t3-distilling-32b-dense-details
 - llm-t3-flashattention-tiling-details
 - llm-t3-inference-aware-overtraining-details
 cross_topic_links:

@@ -28,6 +28,7 @@ leads_to:
 - auto-t2-spotlighting-datamarking-idea
 - auto-t2-temporal-fact-invalidation-idea
 - auto-t2-tool-output-provenance-tags-idea
+- auto-t2-working-memory-scratchpads-idea
 - auto-t3-abstention-uncertainty-routing-details
 - auto-t3-attachment-parser-sandboxes-details
 - auto-t3-calendar-conflict-invariants-details
@@ -48,6 +49,7 @@ leads_to:
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
 - auto-t3-tool-output-provenance-tags-details
+- auto-t3-working-memory-scratchpads-details
 cross_topic_links:
 - mcp-t2-host-client-server-bus-idea
 sources:

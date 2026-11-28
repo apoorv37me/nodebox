@@ -10,7 +10,9 @@ prerequisites:
 - res-t1-checkpoint-divergence-restarts-overview
 - res-t1-toy-problems-and-ablations-overview
 leads_to:
+- res-t1-paper-reimplementation-traps-overview
 - res-t2-ablation-additive-vs-subtractive-idea
+- res-t2-paper-reimplementation-traps-idea
 cross_topic_links: []
 sources:
 - ref: 1

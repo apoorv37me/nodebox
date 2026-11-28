@@ -13,6 +13,7 @@ prerequisites:
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-mla-and-moe-eng
 leads_to:
+- llm-t4-distilling-32b-dense-eng
 - llm-t4-flashattention-tiling-eng
 cross_topic_links: []
 sources:

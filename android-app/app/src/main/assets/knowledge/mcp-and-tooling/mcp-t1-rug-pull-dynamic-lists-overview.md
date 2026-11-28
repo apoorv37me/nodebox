@@ -11,6 +11,7 @@ prerequisites:
 - mcp-t1-tools-resources-aci-overview
 leads_to:
 - mcp-t1-confused-deputy-oauth-overview
+- mcp-t2-confused-deputy-oauth-idea
 - mcp-t2-rug-pull-dynamic-lists-idea
 cross_topic_links: []
 sources:

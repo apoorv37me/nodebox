@@ -20,6 +20,7 @@ leads_to:
 - math-t1-momentum-exponential-averaging-overview
 - math-t1-rank-one-outer-updates-overview
 - math-t1-rotational-orthogonal-matrices-overview
+- math-t1-saddle-points-high-dim-overview
 - math-t1-scalar-vs-numerator-jacobian-overview
 - math-t1-shannon-surprise-entropy-overview
 - math-t1-softmax-ce-fused-gradient-overview
@@ -36,6 +37,7 @@ leads_to:
 - math-t2-momentum-exponential-averaging-idea
 - math-t2-rank-one-outer-updates-idea
 - math-t2-rotational-orthogonal-matrices-idea
+- math-t2-saddle-points-high-dim-idea
 - math-t2-scalar-vs-numerator-jacobian-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t2-softmax-and-saturation-idea

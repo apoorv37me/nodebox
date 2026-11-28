@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-attachment-parser-sandboxes-details
 - auto-t3-prompt-injection-and-messaging-details
 leads_to:
+- auto-t3-working-memory-scratchpads-details
 - auto-t4-priority-inbox-triage-rubrics-eng
+- auto-t4-working-memory-scratchpads-eng
 cross_topic_links: []
 sources:
 - ref: 1

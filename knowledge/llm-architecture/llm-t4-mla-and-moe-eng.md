@@ -12,6 +12,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-bias-load-balancing-eng
+- llm-t4-distilling-32b-dense-eng
 - llm-t4-fp8-mixed-precision-eng
 - llm-t4-grpo-critic-free-rl-eng
 - llm-t4-heuristic-quality-filters-eng

@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-block-matrix-partitioning-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-lipschitz-smoothness-step-idea
+- math-t3-lipschitz-smoothness-step-details
 - math-t3-rank-one-outer-updates-details
 cross_topic_links: []
 sources:
