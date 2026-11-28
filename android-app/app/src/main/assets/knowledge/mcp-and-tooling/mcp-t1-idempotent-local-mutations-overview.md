@@ -9,7 +9,8 @@ read_time_mins: 7
 prerequisites:
 - mcp-t1-schema-hallucination-modes-overview
 - mcp-t1-tools-resources-aci-overview
-leads_to: []
+leads_to:
+- mcp-t2-idempotent-local-mutations-idea
 cross_topic_links: []
 sources:
 - ref: 1

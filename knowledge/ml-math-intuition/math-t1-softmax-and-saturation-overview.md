@@ -10,6 +10,7 @@ prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
 - math-t1-adam-bias-correction-overview
+- math-t1-cosine-warmup-geometry-overview
 - math-t1-kaiming-he-init-overview
 - math-t1-kl-divergence-asymmetry-overview
 - math-t1-momentum-exponential-averaging-overview
@@ -18,6 +19,7 @@ leads_to:
 - math-t1-softmax-ce-fused-gradient-overview
 - math-t1-upstream-local-gradients-overview
 - math-t2-adam-bias-correction-idea
+- math-t2-cosine-warmup-geometry-idea
 - math-t2-kaiming-he-init-idea
 - math-t2-kl-divergence-asymmetry-idea
 - math-t2-momentum-exponential-averaging-idea

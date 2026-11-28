@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-dead-letter-audit-trails-overview
 - auto-t1-event-queue-backpressure-overview
 - auto-t1-loop-budget-breakers-overview
 - auto-t1-outbound-recipient-allowlists-overview
@@ -17,6 +18,7 @@ leads_to:
 - auto-t1-privilege-separation-dual-llm-overview
 - auto-t1-rag-poisoning-defenses-overview
 - auto-t1-schema-semantic-drift-overview
+- auto-t2-dead-letter-audit-trails-idea
 - auto-t2-event-queue-backpressure-idea
 - auto-t2-loop-budget-breakers-idea
 - auto-t2-outbound-recipient-allowlists-idea

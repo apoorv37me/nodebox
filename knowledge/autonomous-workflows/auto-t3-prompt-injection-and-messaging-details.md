@@ -11,6 +11,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-dead-letter-audit-trails-details
 - auto-t3-event-queue-backpressure-details
 - auto-t3-loop-budget-breakers-details
 - auto-t3-outbound-recipient-allowlists-details
@@ -19,6 +20,7 @@ leads_to:
 - auto-t3-privilege-separation-dual-llm-details
 - auto-t3-rag-poisoning-defenses-details
 - auto-t3-schema-semantic-drift-details
+- auto-t4-dead-letter-audit-trails-eng
 - auto-t4-event-queue-backpressure-eng
 - auto-t4-loop-budget-breakers-eng
 - auto-t4-outbound-recipient-allowlists-eng

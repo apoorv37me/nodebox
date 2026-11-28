@@ -13,6 +13,7 @@ leads_to:
 - math-t2-adaptive-second-moments-idea
 - math-t2-cross-entropy-coding-idea
 - math-t2-eigenvalues-conditioning-idea
+- math-t2-gradient-norm-clipping-idea
 - math-t2-logsumexp-trick-idea
 - math-t2-matrix-multiply-views-idea
 - math-t2-mle-to-nll-equivalence-idea

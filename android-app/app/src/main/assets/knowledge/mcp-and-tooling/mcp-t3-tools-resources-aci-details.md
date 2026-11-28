@@ -14,6 +14,7 @@ leads_to:
 - mcp-t3-aci-windowed-viewing-details
 - mcp-t3-cursor-pagination-details
 - mcp-t3-human-in-the-loop-consent-details
+- mcp-t3-idempotent-local-mutations-details
 - mcp-t3-progress-tokens-details
 - mcp-t3-prompt-templates-slash-details
 - mcp-t3-resource-uri-templates-details
@@ -22,6 +23,7 @@ leads_to:
 - mcp-t4-aci-windowed-viewing-eng
 - mcp-t4-cursor-pagination-eng
 - mcp-t4-human-in-the-loop-consent-eng
+- mcp-t4-idempotent-local-mutations-eng
 - mcp-t4-progress-tokens-eng
 - mcp-t4-prompt-templates-slash-eng
 - mcp-t4-resource-uri-templates-eng

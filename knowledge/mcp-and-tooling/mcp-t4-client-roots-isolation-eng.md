@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-host-client-server-bus-eng
 leads_to:
 - mcp-t4-human-in-the-loop-consent-eng
+- mcp-t4-secret-env-scoping-eng
 cross_topic_links: []
 sources:
 - ref: 1

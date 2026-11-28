@@ -21,6 +21,7 @@ leads_to:
 - llm-t2-residual-highways-idea
 - llm-t2-rope-rotary-positions-idea
 - llm-t2-swiglu-ffn-idea
+- llm-t2-web-crawl-deduplication-idea
 - llm-t3-activation-recomputation-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
@@ -34,6 +35,7 @@ leads_to:
 - llm-t3-rope-rotary-positions-details
 - llm-t3-scaled-attention-details
 - llm-t3-swiglu-ffn-details
+- llm-t3-web-crawl-deduplication-details
 cross_topic_links:
 - math-t2-dot-products-and-variance-idea
 - math-t2-softmax-and-saturation-idea

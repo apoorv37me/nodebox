@@ -11,6 +11,7 @@ prerequisites:
 - mcp-t1-toolformer-self-supervision-overview
 leads_to:
 - mcp-t1-idempotent-local-mutations-overview
+- mcp-t2-idempotent-local-mutations-idea
 - mcp-t2-schema-hallucination-modes-idea
 cross_topic_links: []
 sources:

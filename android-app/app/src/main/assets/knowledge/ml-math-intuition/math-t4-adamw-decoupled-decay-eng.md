@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t4-adam-bias-correction-eng
 - math-t4-dot-products-and-variance-eng
-leads_to: []
+leads_to:
+- math-t4-cosine-warmup-geometry-eng
 cross_topic_links: []
 sources:
 - ref: 1

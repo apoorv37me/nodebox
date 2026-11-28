@@ -13,6 +13,8 @@ prerequisites:
 - res-t2-metric-loss-misalignment-idea
 - res-t2-three-pass-paper-reading-idea
 leads_to:
+- res-t2-negative-results-lab-notebook-idea
+- res-t3-negative-results-lab-notebook-details
 - res-t3-quasi-random-search-bounds-details
 cross_topic_links: []
 sources:

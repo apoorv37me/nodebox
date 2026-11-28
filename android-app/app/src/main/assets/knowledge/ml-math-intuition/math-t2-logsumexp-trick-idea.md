@@ -13,6 +13,7 @@ prerequisites:
 - math-t2-dot-products-and-variance-idea
 - math-t2-eigenvalues-conditioning-idea
 leads_to:
+- math-t2-gradient-norm-clipping-idea
 - math-t2-shannon-surprise-entropy-idea
 - math-t3-logsumexp-trick-details
 - math-t3-shannon-surprise-entropy-details

@@ -11,8 +11,10 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
 - mcp-t1-human-in-the-loop-consent-overview
+- mcp-t1-secret-env-scoping-overview
 - mcp-t2-client-roots-isolation-idea
 - mcp-t2-human-in-the-loop-consent-idea
+- mcp-t2-secret-env-scoping-idea
 cross_topic_links: []
 sources:
 - ref: 1

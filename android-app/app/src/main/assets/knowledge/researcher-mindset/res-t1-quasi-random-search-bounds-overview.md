@@ -10,6 +10,8 @@ prerequisites:
 - res-t1-metric-loss-misalignment-overview
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-negative-results-lab-notebook-overview
+- res-t2-negative-results-lab-notebook-idea
 - res-t2-quasi-random-search-bounds-idea
 cross_topic_links: []
 sources:

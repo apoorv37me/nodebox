@@ -16,6 +16,7 @@ leads_to:
 - res-t2-input-independent-baselines-idea
 - res-t2-metric-loss-misalignment-idea
 - res-t2-nan-inf-anomaly-hunting-idea
+- res-t2-negative-results-lab-notebook-idea
 - res-t2-reading-tables-before-prose-idea
 - res-t2-seed-variance-error-bars-idea
 - res-t2-synthetic-probe-tasks-idea
@@ -24,6 +25,7 @@ leads_to:
 - res-t3-input-independent-baselines-details
 - res-t3-metric-loss-misalignment-details
 - res-t3-nan-inf-anomaly-hunting-details
+- res-t3-negative-results-lab-notebook-details
 - res-t3-reading-tables-before-prose-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details

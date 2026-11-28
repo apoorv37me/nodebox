@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t3-human-in-the-loop-consent-details
+- mcp-t3-secret-env-scoping-details
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-human-in-the-loop-consent-eng
+- mcp-t4-secret-env-scoping-eng
 cross_topic_links: []
 sources:
 - ref: 1

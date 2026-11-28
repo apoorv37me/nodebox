@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 - mcp-t2-toolformer-self-supervision-idea
 leads_to:
+- mcp-t2-idempotent-local-mutations-idea
+- mcp-t3-idempotent-local-mutations-details
 - mcp-t3-schema-hallucination-modes-details
 cross_topic_links: []
 sources:

@@ -21,6 +21,7 @@ leads_to:
 - mcp-t2-aci-windowed-viewing-idea
 - mcp-t2-cursor-pagination-idea
 - mcp-t2-human-in-the-loop-consent-idea
+- mcp-t2-idempotent-local-mutations-idea
 - mcp-t2-progress-tokens-idea
 - mcp-t2-prompt-templates-slash-idea
 - mcp-t2-resource-uri-templates-idea
