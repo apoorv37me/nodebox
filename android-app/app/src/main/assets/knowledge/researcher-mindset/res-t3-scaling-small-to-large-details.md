@@ -13,6 +13,8 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 - res-t3-update-to-weight-ratios-details
 leads_to:
+- res-t3-optimizer-epsilon-betas-details
+- res-t4-optimizer-epsilon-betas-eng
 - res-t4-scaling-small-to-large-eng
 cross_topic_links: []
 sources:

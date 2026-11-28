@@ -12,7 +12,8 @@ prerequisites:
 - res-t3-update-to-weight-ratios-details
 - res-t4-three-pass-paper-reading-eng
 - res-t4-update-to-weight-ratios-eng
-leads_to: []
+leads_to:
+- res-t4-optimizer-epsilon-betas-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -13,6 +13,8 @@ prerequisites:
 - math-t3-gradient-norm-clipping-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-catastrophic-cancellation-details
+- math-t4-catastrophic-cancellation-eng
 - math-t4-floating-point-mantissa-eng
 cross_topic_links:
 - llm-t2-web-crawl-deduplication-idea

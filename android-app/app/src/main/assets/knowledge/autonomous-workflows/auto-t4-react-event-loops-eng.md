@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t4-abstention-uncertainty-routing-eng
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng

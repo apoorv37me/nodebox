@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 leads_to:
 - mcp-t4-aci-linter-gated-edits-eng
+- mcp-t4-binary-blob-chunking-eng
 - mcp-t4-cancellation-notifications-eng
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng

@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - res-t1-analytic-zero-step-loss-overview
+- res-t1-batch-size-lr-coupling-overview
 - res-t1-compute-matched-fairness-overview
 - res-t1-eval-train-mode-bugs-overview
 - res-t1-loss-curve-forensics-overview
@@ -22,6 +23,7 @@ leads_to:
 - res-t1-toy-problems-and-ablations-overview
 - res-t1-update-to-weight-ratios-overview
 - res-t2-analytic-zero-step-loss-idea
+- res-t2-batch-size-lr-coupling-idea
 - res-t2-compute-matched-fairness-idea
 - res-t2-eval-train-mode-bugs-idea
 - res-t2-loss-curve-forensics-idea

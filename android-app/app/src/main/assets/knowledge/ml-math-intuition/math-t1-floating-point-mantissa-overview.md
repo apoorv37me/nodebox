@@ -10,6 +10,8 @@ prerequisites:
 - math-t1-gradient-norm-clipping-overview
 - math-t1-softmax-and-saturation-overview
 leads_to:
+- math-t1-catastrophic-cancellation-overview
+- math-t2-catastrophic-cancellation-idea
 - math-t2-floating-point-mantissa-idea
 cross_topic_links: []
 sources:

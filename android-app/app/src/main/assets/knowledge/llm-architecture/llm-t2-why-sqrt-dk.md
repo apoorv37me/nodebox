@@ -12,6 +12,7 @@ leads_to:
 - llm-t2-activation-recomputation-idea
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-chinchilla-compute-optimal-idea
+- llm-t2-domain-annealing-idea
 - llm-t2-fine-grained-experts-idea
 - llm-t2-flashattention-tiling-idea
 - llm-t2-mla-and-moe-idea
@@ -25,6 +26,7 @@ leads_to:
 - llm-t3-activation-recomputation-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
+- llm-t3-domain-annealing-details
 - llm-t3-fine-grained-experts-details
 - llm-t3-flashattention-tiling-details
 - llm-t3-mla-and-moe-details

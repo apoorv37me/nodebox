@@ -12,7 +12,8 @@ prerequisites:
 - llm-t3-web-crawl-deduplication-details
 - llm-t4-mla-and-moe-eng
 - llm-t4-web-crawl-deduplication-eng
-leads_to: []
+leads_to:
+- llm-t4-domain-annealing-eng
 cross_topic_links: []
 sources:
 - ref: 1

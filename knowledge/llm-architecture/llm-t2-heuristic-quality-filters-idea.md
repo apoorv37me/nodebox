@@ -13,6 +13,8 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 - llm-t2-web-crawl-deduplication-idea
 leads_to:
+- llm-t2-domain-annealing-idea
+- llm-t3-domain-annealing-details
 - llm-t3-heuristic-quality-filters-details
 cross_topic_links: []
 sources:

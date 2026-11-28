@@ -31,6 +31,7 @@ leads_to:
 - auto-t4-prompt-injection-and-messaging-eng
 - auto-t4-rag-poisoning-defenses-eng
 - auto-t4-schema-semantic-drift-eng
+- auto-t4-subagent-context-isolation-eng
 cross_topic_links: []
 sources:
 - ref: 1

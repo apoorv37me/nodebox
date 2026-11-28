@@ -10,6 +10,8 @@ prerequisites:
 - mcp-t1-secret-env-scoping-overview
 - mcp-t1-tools-resources-aci-overview
 leads_to:
+- mcp-t1-binary-blob-chunking-overview
+- mcp-t2-binary-blob-chunking-idea
 - mcp-t2-symlink-escape-prevention-idea
 cross_topic_links: []
 sources:

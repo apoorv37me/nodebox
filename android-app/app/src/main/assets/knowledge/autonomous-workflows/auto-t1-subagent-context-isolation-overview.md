@@ -10,6 +10,8 @@ prerequisites:
 - auto-t1-exponential-retry-jitter-overview
 - auto-t1-prompt-injection-and-messaging-overview
 leads_to:
+- auto-t1-abstention-uncertainty-routing-overview
+- auto-t2-abstention-uncertainty-routing-idea
 - auto-t2-subagent-context-isolation-idea
 cross_topic_links: []
 sources:

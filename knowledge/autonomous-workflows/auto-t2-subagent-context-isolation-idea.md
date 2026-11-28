@@ -13,6 +13,8 @@ prerequisites:
 - auto-t2-exponential-retry-jitter-idea
 - auto-t2-prompt-injection-and-messaging-idea
 leads_to:
+- auto-t2-abstention-uncertainty-routing-idea
+- auto-t3-abstention-uncertainty-routing-details
 - auto-t3-subagent-context-isolation-details
 cross_topic_links:
 - mcp-t3-symlink-escape-prevention-details

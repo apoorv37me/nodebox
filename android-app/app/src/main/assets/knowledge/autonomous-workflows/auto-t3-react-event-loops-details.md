@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
+- auto-t3-abstention-uncertainty-routing-details
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details
@@ -22,6 +23,7 @@ leads_to:
 - auto-t3-spotlighting-datamarking-details
 - auto-t3-temporal-fact-invalidation-details
 - auto-t3-tool-output-provenance-tags-details
+- auto-t4-abstention-uncertainty-routing-eng
 - auto-t4-cfg-pushdown-grammars-eng
 - auto-t4-deterministic-router-first-eng
 - auto-t4-draft-review-commit-ux-eng

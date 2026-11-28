@@ -10,6 +10,8 @@ prerequisites:
 - llm-t1-mla-and-moe-overview
 - llm-t1-web-crawl-deduplication-overview
 leads_to:
+- llm-t1-domain-annealing-overview
+- llm-t2-domain-annealing-idea
 - llm-t2-heuristic-quality-filters-idea
 cross_topic_links: []
 sources:

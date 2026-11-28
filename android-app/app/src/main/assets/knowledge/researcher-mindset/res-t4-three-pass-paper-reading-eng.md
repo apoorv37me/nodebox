@@ -10,6 +10,7 @@ prerequisites:
 - res-t3-three-pass-paper-reading-details
 leads_to:
 - res-t4-analytic-zero-step-loss-eng
+- res-t4-batch-size-lr-coupling-eng
 - res-t4-compute-matched-fairness-eng
 - res-t4-eval-train-mode-bugs-eng
 - res-t4-loss-curve-forensics-eng

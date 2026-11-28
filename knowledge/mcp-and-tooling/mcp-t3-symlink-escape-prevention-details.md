@@ -13,6 +13,8 @@ prerequisites:
 - mcp-t3-secret-env-scoping-details
 - mcp-t3-tools-resources-aci-details
 leads_to:
+- mcp-t3-binary-blob-chunking-details
+- mcp-t4-binary-blob-chunking-eng
 - mcp-t4-symlink-escape-prevention-eng
 cross_topic_links:
 - auto-t2-subagent-context-isolation-idea

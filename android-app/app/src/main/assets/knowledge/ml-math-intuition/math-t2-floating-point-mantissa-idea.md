@@ -13,6 +13,8 @@ prerequisites:
 - math-t2-gradient-norm-clipping-idea
 - math-t2-softmax-and-saturation-idea
 leads_to:
+- math-t2-catastrophic-cancellation-idea
+- math-t3-catastrophic-cancellation-details
 - math-t3-floating-point-mantissa-details
 cross_topic_links:
 - llm-t3-heuristic-quality-filters-details

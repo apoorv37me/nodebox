@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - mcp-t1-aci-linter-gated-edits-overview
+- mcp-t1-binary-blob-chunking-overview
 - mcp-t1-cancellation-notifications-overview
 - mcp-t1-capability-feature-flags-overview
 - mcp-t1-client-roots-isolation-overview
@@ -22,6 +23,7 @@ leads_to:
 - mcp-t1-tool-error-self-repair-overview
 - mcp-t1-tools-resources-aci-overview
 - mcp-t2-aci-linter-gated-edits-idea
+- mcp-t2-binary-blob-chunking-idea
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-client-roots-isolation-idea

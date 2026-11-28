@@ -10,6 +10,7 @@ prerequisites:
 - mcp-t2-host-client-server-bus-idea
 leads_to:
 - mcp-t3-aci-linter-gated-edits-details
+- mcp-t3-binary-blob-chunking-details
 - mcp-t3-cancellation-notifications-details
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
@@ -23,6 +24,7 @@ leads_to:
 - mcp-t3-tool-error-self-repair-details
 - mcp-t3-tools-resources-aci-details
 - mcp-t4-aci-linter-gated-edits-eng
+- mcp-t4-binary-blob-chunking-eng
 - mcp-t4-cancellation-notifications-eng
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng

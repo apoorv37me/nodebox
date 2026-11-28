@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - math-t2-adamw-decoupled-decay-idea
 - math-t2-adaptive-second-moments-idea
+- math-t2-catastrophic-cancellation-idea
 - math-t2-cross-entropy-coding-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-gradient-norm-clipping-idea
@@ -24,6 +25,7 @@ leads_to:
 - math-t2-weight-tying-transposes-idea
 - math-t3-adamw-decoupled-decay-details
 - math-t3-adaptive-second-moments-details
+- math-t3-catastrophic-cancellation-details
 - math-t3-cross-entropy-coding-details
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details

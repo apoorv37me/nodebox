@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - auto-t3-subagent-context-isolation-details
 - auto-t4-exponential-retry-jitter-eng
+- auto-t4-subagent-context-isolation-eng
 cross_topic_links: []
 sources:
 - ref: 1

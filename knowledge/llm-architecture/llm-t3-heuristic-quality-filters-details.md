@@ -13,6 +13,8 @@ prerequisites:
 - llm-t3-mla-and-moe-details
 - llm-t3-web-crawl-deduplication-details
 leads_to:
+- llm-t3-domain-annealing-details
+- llm-t4-domain-annealing-eng
 - llm-t4-heuristic-quality-filters-eng
 cross_topic_links:
 - math-t2-floating-point-mantissa-idea

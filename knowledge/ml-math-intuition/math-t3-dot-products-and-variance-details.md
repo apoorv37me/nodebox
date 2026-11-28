@@ -11,6 +11,7 @@ prerequisites:
 leads_to:
 - math-t3-adamw-decoupled-decay-details
 - math-t3-adaptive-second-moments-details
+- math-t3-catastrophic-cancellation-details
 - math-t3-cross-entropy-coding-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-gradient-norm-clipping-details
@@ -24,6 +25,7 @@ leads_to:
 - math-t3-weight-tying-transposes-details
 - math-t4-adamw-decoupled-decay-eng
 - math-t4-adaptive-second-moments-eng
+- math-t4-catastrophic-cancellation-eng
 - math-t4-cross-entropy-coding-eng
 - math-t4-dot-products-and-variance-eng
 - math-t4-eigenvalues-conditioning-eng

@@ -12,7 +12,10 @@ prerequisites:
 - auto-t2-subagent-context-isolation-idea
 - auto-t3-exponential-retry-jitter-details
 - auto-t3-prompt-injection-and-messaging-details
-leads_to: []
+leads_to:
+- auto-t3-abstention-uncertainty-routing-details
+- auto-t4-abstention-uncertainty-routing-eng
+- auto-t4-subagent-context-isolation-eng
 cross_topic_links:
 - mcp-t2-idempotent-local-mutations-idea
 sources:

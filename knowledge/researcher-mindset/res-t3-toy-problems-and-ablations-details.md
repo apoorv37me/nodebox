@@ -17,6 +17,7 @@ leads_to:
 - res-t3-metric-loss-misalignment-details
 - res-t3-nan-inf-anomaly-hunting-details
 - res-t3-negative-results-lab-notebook-details
+- res-t3-optimizer-epsilon-betas-details
 - res-t3-reading-tables-before-prose-details
 - res-t3-seed-variance-error-bars-details
 - res-t3-synthetic-probe-tasks-details
@@ -26,6 +27,7 @@ leads_to:
 - res-t4-metric-loss-misalignment-eng
 - res-t4-nan-inf-anomaly-hunting-eng
 - res-t4-negative-results-lab-notebook-eng
+- res-t4-optimizer-epsilon-betas-eng
 - res-t4-reading-tables-before-prose-eng
 - res-t4-seed-variance-error-bars-eng
 - res-t4-synthetic-probe-tasks-eng

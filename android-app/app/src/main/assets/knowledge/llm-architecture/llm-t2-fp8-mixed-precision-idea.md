@@ -14,7 +14,8 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 leads_to:
 - llm-t3-fp8-mixed-precision-details
-cross_topic_links: []
+cross_topic_links:
+- res-t3-optimizer-epsilon-betas-details
 sources:
 - ref: 1
   title: DeepSeek-V3 Technical Report (DeepSeek-AI, 2024)
