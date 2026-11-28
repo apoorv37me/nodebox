@@ -12,8 +12,10 @@ prerequisites:
 - llm-t3-scaled-attention-details
 leads_to:
 - llm-t3-embedding-geometry-details
+- llm-t3-multi-head-subspaces-details
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-embedding-geometry-eng
+- llm-t4-multi-head-subspaces-eng
 cross_topic_links: []
 sources:
 - ref: 1

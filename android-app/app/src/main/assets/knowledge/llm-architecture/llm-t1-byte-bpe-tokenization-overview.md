@@ -10,8 +10,10 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t1-embedding-geometry-overview
+- llm-t1-multi-head-subspaces-overview
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-embedding-geometry-idea
+- llm-t2-multi-head-subspaces-idea
 cross_topic_links: []
 sources:
 - ref: 1

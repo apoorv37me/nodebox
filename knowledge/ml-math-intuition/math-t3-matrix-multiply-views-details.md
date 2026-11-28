@@ -11,7 +11,9 @@ prerequisites:
 - math-t2-matrix-multiply-views-idea
 - math-t3-dot-products-and-variance-details
 leads_to:
+- math-t3-norms-and-unit-spheres-details
 - math-t4-matrix-multiply-views-eng
+- math-t4-norms-and-unit-spheres-eng
 cross_topic_links: []
 sources:
 - ref: 1

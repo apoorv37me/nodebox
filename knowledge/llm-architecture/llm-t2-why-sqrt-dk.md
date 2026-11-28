@@ -11,8 +11,10 @@ prerequisites:
 leads_to:
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-mla-and-moe-idea
+- llm-t2-multi-head-subspaces-idea
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-mla-and-moe-details
+- llm-t3-multi-head-subspaces-details
 - llm-t3-scaled-attention-details
 cross_topic_links:
 - math-t2-dot-products-and-variance-idea

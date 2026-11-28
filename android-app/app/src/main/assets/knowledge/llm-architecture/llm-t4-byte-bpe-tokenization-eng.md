@@ -12,6 +12,7 @@ prerequisites:
 - llm-t4-scaled-attention-eng
 leads_to:
 - llm-t4-embedding-geometry-eng
+- llm-t4-multi-head-subspaces-eng
 cross_topic_links: []
 sources:
 - ref: 1

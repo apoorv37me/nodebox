@@ -8,7 +8,8 @@ depth_label: Overview
 read_time_mins: 6
 prerequisites:
 - mcp-t1-jsonrpc-envelope-rules-overview
-leads_to: []
+leads_to:
+- mcp-t2-lifecycle-handshake-idea
 cross_topic_links: []
 sources:
 - ref: 1

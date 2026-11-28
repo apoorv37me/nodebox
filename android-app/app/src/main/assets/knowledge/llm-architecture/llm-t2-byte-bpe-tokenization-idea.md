@@ -12,8 +12,10 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t2-embedding-geometry-idea
+- llm-t2-multi-head-subspaces-idea
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-embedding-geometry-details
+- llm-t3-multi-head-subspaces-details
 cross_topic_links: []
 sources:
 - ref: 1

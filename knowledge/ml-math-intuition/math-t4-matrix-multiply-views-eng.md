@@ -10,7 +10,8 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-matrix-multiply-views-details
 - math-t4-dot-products-and-variance-eng
-leads_to: []
+leads_to:
+- math-t4-norms-and-unit-spheres-eng
 cross_topic_links: []
 sources:
 - ref: 1

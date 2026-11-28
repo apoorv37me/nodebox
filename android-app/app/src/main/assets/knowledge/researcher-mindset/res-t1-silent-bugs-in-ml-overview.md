@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - res-t1-three-pass-paper-reading-overview
 leads_to:
+- res-t1-inspect-data-with-eyes-overview
+- res-t2-inspect-data-with-eyes-idea
 - res-t2-silent-bugs-in-ml-idea
 cross_topic_links: []
 sources:

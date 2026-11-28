@@ -10,7 +10,10 @@ prerequisites:
 - mcp-t1-host-client-server-bus-overview
 leads_to:
 - mcp-t1-lifecycle-handshake-overview
+- mcp-t1-stdio-transport-framing-overview
 - mcp-t2-jsonrpc-envelope-rules-idea
+- mcp-t2-lifecycle-handshake-idea
+- mcp-t2-stdio-transport-framing-idea
 cross_topic_links: []
 sources:
 - ref: 1

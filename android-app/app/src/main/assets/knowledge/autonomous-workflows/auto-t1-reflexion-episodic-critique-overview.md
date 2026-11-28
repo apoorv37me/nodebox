@@ -9,6 +9,8 @@ read_time_mins: 6
 prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-memgpt-tiered-context-overview
+- auto-t2-memgpt-tiered-context-idea
 - auto-t2-reflexion-episodic-critique-idea
 cross_topic_links: []
 sources:

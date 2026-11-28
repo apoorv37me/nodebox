@@ -10,7 +10,8 @@ prerequisites:
 - res-t3-silent-bugs-in-ml-details
 - res-t3-three-pass-paper-reading-details
 - res-t4-three-pass-paper-reading-eng
-leads_to: []
+leads_to:
+- res-t4-inspect-data-with-eyes-eng
 cross_topic_links: []
 sources:
 - ref: 1

@@ -10,7 +10,9 @@ prerequisites:
 - mcp-t3-host-client-server-bus-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t4-host-client-server-bus-eng
-leads_to: []
+leads_to:
+- mcp-t4-lifecycle-handshake-eng
+- mcp-t4-stdio-transport-framing-eng
 cross_topic_links: []
 sources:
 - ref: 1

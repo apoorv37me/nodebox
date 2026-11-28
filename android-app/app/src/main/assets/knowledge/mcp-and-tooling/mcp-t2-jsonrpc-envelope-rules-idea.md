@@ -11,7 +11,11 @@ prerequisites:
 - mcp-t1-jsonrpc-envelope-rules-overview
 - mcp-t2-host-client-server-bus-idea
 leads_to:
+- mcp-t2-lifecycle-handshake-idea
+- mcp-t2-stdio-transport-framing-idea
 - mcp-t3-jsonrpc-envelope-rules-details
+- mcp-t3-lifecycle-handshake-details
+- mcp-t3-stdio-transport-framing-details
 cross_topic_links: []
 sources:
 - ref: 1

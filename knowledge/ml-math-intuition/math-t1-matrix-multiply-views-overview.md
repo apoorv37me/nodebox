@@ -9,7 +9,11 @@ read_time_mins: 6
 prerequisites:
 - math-t1-dot-products-and-variance-overview
 leads_to:
+- math-t1-norms-and-unit-spheres-overview
+- math-t1-orthogonal-projections-overview
 - math-t2-matrix-multiply-views-idea
+- math-t2-norms-and-unit-spheres-idea
+- math-t2-orthogonal-projections-idea
 cross_topic_links: []
 sources:
 - ref: 1
