@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 pipeline/.venv/
+pwa_dist/
 
 # Pipeline transient caches (keep blocked_sources.json, sources_manifest.json, rag.sqlite, checkpoint)
 data/cache/
