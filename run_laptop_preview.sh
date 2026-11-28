@@ -10,7 +10,9 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 
 AVD_NAME="nodebox_pixel"
-SYS_IMAGE="system-images;android-34;default;arm64-v8a"
+# cmdline-tools 23+ (android sdk) uses slash paths on install, while avdmanager uses semicolons
+SYS_IMAGE_INSTALL="system-images/android-34/default/arm64-v8a"
+SYS_IMAGE_AVD="system-images;android-34;default;arm64-v8a"
 
 # 1. Build APK if missing
 if [[ ! -f "$APK_PATH" ]]; then
@@ -20,9 +22,11 @@ fi
 
 # 2. Install Apple Silicon emulator + lightweight AOSP arm64 image if missing
 if [[ ! -x "$ANDROID_HOME/emulator/emulator" ]] || [[ ! -d "$ANDROID_HOME/system-images/android-34/default/arm64-v8a" ]]; then
-  echo "[nodebox] Installing Android Emulator + arm64 system image (one-time setup)..."
+  echo "[nodebox] Downloading Android Emulator + arm64 system image (~1.4 GB one-time download)..."
   yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
-  sdkmanager --sdk_root="$ANDROID_HOME" "emulator" "$SYS_IMAGE"
+  "$ANDROID_HOME/cmdline-tools/latest/bin/android" sdk install --sdk_root="$ANDROID_HOME" \
+    "emulator" \
+    "$SYS_IMAGE_INSTALL"
 fi
 
 # 3. Create Pixel 7 AVD if missing
@@ -31,7 +35,7 @@ if ! "$ANDROID_HOME/emulator/emulator" -list-avds | grep -qx "$AVD_NAME"; then
   echo "no" | avdmanager create avd \
     --force \
     --name "$AVD_NAME" \
-    --package "$SYS_IMAGE" \
+    --package "$SYS_IMAGE_AVD" \
     --device "pixel_7"
 fi
 
@@ -58,7 +62,6 @@ for _ in {1..90}; do
   sleep 2
 done
 
-# Unlock lockscreen if needed
 adb shell input keyevent 82 >/dev/null 2>&1 || true
 
 # 6. Install & launch nodebox
