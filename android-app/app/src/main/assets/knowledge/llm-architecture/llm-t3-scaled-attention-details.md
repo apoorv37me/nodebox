@@ -10,6 +10,7 @@ prerequisites:
 - llm-t2-why-sqrt-dk
 leads_to:
 - llm-t3-activation-recomputation-details
+- llm-t3-all-to-all-ep-comm-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-domain-annealing-details
@@ -25,6 +26,7 @@ leads_to:
 - llm-t3-swiglu-ffn-details
 - llm-t3-web-crawl-deduplication-details
 - llm-t4-activation-recomputation-eng
+- llm-t4-all-to-all-ep-comm-eng
 - llm-t4-byte-bpe-tokenization-eng
 - llm-t4-chinchilla-compute-optimal-eng
 - llm-t4-domain-annealing-eng

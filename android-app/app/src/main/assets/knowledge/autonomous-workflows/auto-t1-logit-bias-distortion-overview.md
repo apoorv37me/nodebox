@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-json-repair-vs-constrained-overview
 - auto-t1-react-event-loops-overview
 leads_to:
+- auto-t1-pii-redaction-boundaries-overview
 - auto-t2-logit-bias-distortion-idea
+- auto-t2-pii-redaction-boundaries-idea
 cross_topic_links: []
 sources:
 - ref: 1

@@ -14,6 +14,7 @@ leads_to:
 - mcp-t3-cancellation-notifications-details
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
+- mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-multi-server-namespacing-details
 - mcp-t3-resource-subscriptions-details
@@ -30,6 +31,7 @@ leads_to:
 - mcp-t4-capability-feature-flags-eng
 - mcp-t4-client-roots-isolation-eng
 - mcp-t4-host-client-server-bus-eng
+- mcp-t4-jsonrpc-batching-concurrency-eng
 - mcp-t4-jsonrpc-envelope-rules-eng
 - mcp-t4-multi-server-namespacing-eng
 - mcp-t4-resource-subscriptions-eng

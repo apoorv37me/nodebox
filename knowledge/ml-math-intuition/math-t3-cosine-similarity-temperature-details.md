@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-dot-products-and-variance-details
 - math-t3-kahan-fp32-accumulation-details
 leads_to:
+- math-t3-jensen-inequality-convexity-details
 - math-t4-cosine-similarity-temperature-eng
+- math-t4-jensen-inequality-convexity-eng
 cross_topic_links: []
 sources:
 - ref: 1

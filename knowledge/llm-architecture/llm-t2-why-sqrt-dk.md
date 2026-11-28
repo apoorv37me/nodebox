@@ -10,6 +10,7 @@ prerequisites:
 - llm-t1-scaled-attention-overview
 leads_to:
 - llm-t2-activation-recomputation-idea
+- llm-t2-all-to-all-ep-comm-idea
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-domain-annealing-idea
@@ -25,6 +26,7 @@ leads_to:
 - llm-t2-swiglu-ffn-idea
 - llm-t2-web-crawl-deduplication-idea
 - llm-t3-activation-recomputation-details
+- llm-t3-all-to-all-ep-comm-details
 - llm-t3-byte-bpe-tokenization-details
 - llm-t3-chinchilla-compute-optimal-details
 - llm-t3-domain-annealing-details

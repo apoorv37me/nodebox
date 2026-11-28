@@ -12,6 +12,7 @@ prerequisites:
 - res-t2-three-pass-paper-reading-idea
 leads_to:
 - res-t2-autograd-in-place-pitfalls-idea
+- res-t2-confounded-multi-trick-bundles-idea
 - res-t2-exploration-vs-exploitation-idea
 - res-t2-gradient-flow-histograms-idea
 - res-t2-input-independent-baselines-idea
@@ -23,6 +24,7 @@ leads_to:
 - res-t2-seed-variance-error-bars-idea
 - res-t2-synthetic-probe-tasks-idea
 - res-t3-autograd-in-place-pitfalls-details
+- res-t3-confounded-multi-trick-bundles-details
 - res-t3-exploration-vs-exploitation-details
 - res-t3-gradient-flow-histograms-details
 - res-t3-input-independent-baselines-details

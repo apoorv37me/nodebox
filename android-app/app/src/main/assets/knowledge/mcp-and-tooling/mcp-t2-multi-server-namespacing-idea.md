@@ -16,7 +16,8 @@ leads_to:
 - mcp-t2-tool-description-token-budget-idea
 - mcp-t3-multi-server-namespacing-details
 - mcp-t3-tool-description-token-budget-details
-cross_topic_links: []
+cross_topic_links:
+- auto-t3-calendar-conflict-invariants-details
 sources:
 - ref: 1
   title: 'Model Context Protocol Specification: Architecture & Design Principles'

@@ -13,6 +13,7 @@ prerequisites:
 - auto-t3-prompt-injection-and-messaging-details
 - auto-t3-schema-semantic-drift-details
 leads_to:
+- auto-t3-calendar-conflict-invariants-details
 - auto-t3-temporal-fact-invalidation-details
 - auto-t4-periodic-memory-consolidation-eng
 - auto-t4-temporal-fact-invalidation-eng

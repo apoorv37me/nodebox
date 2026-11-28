@@ -14,7 +14,8 @@ prerequisites:
 - llm-t2-mu-parametrization-init-idea
 leads_to:
 - llm-t3-z-loss-router-stability-details
-cross_topic_links: []
+cross_topic_links:
+- math-t3-importance-sampling-ratios-details
 sources:
 - ref: 1
   title: 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (DeepSeek-AI, 2024)'

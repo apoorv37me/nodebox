@@ -13,6 +13,7 @@ prerequisites:
 - math-t4-scalar-vs-numerator-jacobian-eng
 - math-t4-softmax-and-saturation-eng
 leads_to:
+- math-t4-importance-sampling-ratios-eng
 - math-t4-mle-to-nll-equivalence-eng
 cross_topic_links: []
 sources:

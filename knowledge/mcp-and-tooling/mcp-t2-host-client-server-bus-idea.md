@@ -14,6 +14,7 @@ leads_to:
 - mcp-t2-cancellation-notifications-idea
 - mcp-t2-capability-feature-flags-idea
 - mcp-t2-client-roots-isolation-idea
+- mcp-t2-jsonrpc-batching-concurrency-idea
 - mcp-t2-jsonrpc-envelope-rules-idea
 - mcp-t2-multi-server-namespacing-idea
 - mcp-t2-resource-subscriptions-idea
@@ -30,6 +31,7 @@ leads_to:
 - mcp-t3-capability-feature-flags-details
 - mcp-t3-client-roots-isolation-details
 - mcp-t3-host-client-server-bus-details
+- mcp-t3-jsonrpc-batching-concurrency-details
 - mcp-t3-jsonrpc-envelope-rules-details
 - mcp-t3-multi-server-namespacing-details
 - mcp-t3-resource-subscriptions-details

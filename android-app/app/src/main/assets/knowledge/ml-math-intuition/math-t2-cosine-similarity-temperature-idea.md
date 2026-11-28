@@ -15,6 +15,7 @@ prerequisites:
 leads_to:
 - math-t2-jensen-inequality-convexity-idea
 - math-t3-cosine-similarity-temperature-details
+- math-t3-jensen-inequality-convexity-details
 cross_topic_links: []
 sources:
 - ref: 1

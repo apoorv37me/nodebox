@@ -14,6 +14,7 @@ prerequisites:
 - mcp-t4-tools-resources-aci-eng
 leads_to:
 - mcp-t4-aci-linter-gated-edits-eng
+- mcp-t4-jsonrpc-batching-concurrency-eng
 cross_topic_links: []
 sources:
 - ref: 1

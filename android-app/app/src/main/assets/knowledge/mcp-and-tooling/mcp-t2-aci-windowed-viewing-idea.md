@@ -14,8 +14,10 @@ prerequisites:
 - mcp-t2-tools-resources-aci-idea
 leads_to:
 - mcp-t2-aci-linter-gated-edits-idea
+- mcp-t2-jsonrpc-batching-concurrency-idea
 - mcp-t3-aci-linter-gated-edits-details
 - mcp-t3-aci-windowed-viewing-details
+- mcp-t3-jsonrpc-batching-concurrency-details
 cross_topic_links: []
 sources:
 - ref: 1

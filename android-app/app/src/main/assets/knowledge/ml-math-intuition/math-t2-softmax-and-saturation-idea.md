@@ -26,6 +26,7 @@ leads_to:
 - math-t3-adam-bias-correction-details
 - math-t3-cosine-warmup-geometry-details
 - math-t3-floating-point-mantissa-details
+- math-t3-jensen-inequality-convexity-details
 - math-t3-kahan-fp32-accumulation-details
 - math-t3-kaiming-he-init-details
 - math-t3-kl-divergence-asymmetry-details

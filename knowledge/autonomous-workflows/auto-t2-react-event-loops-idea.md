@@ -10,6 +10,7 @@ prerequisites:
 - auto-t1-react-event-loops-overview
 leads_to:
 - auto-t2-abstention-uncertainty-routing-idea
+- auto-t2-calendar-conflict-invariants-idea
 - auto-t2-cfg-pushdown-grammars-idea
 - auto-t2-deterministic-router-first-idea
 - auto-t2-draft-review-commit-ux-idea
@@ -25,6 +26,7 @@ leads_to:
 - auto-t2-temporal-fact-invalidation-idea
 - auto-t2-tool-output-provenance-tags-idea
 - auto-t3-abstention-uncertainty-routing-details
+- auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details

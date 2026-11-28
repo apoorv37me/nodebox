@@ -13,7 +13,9 @@ prerequisites:
 - llm-t2-mla-and-moe-idea
 - llm-t2-rmsnorm-mechanics-idea
 leads_to:
+- llm-t2-all-to-all-ep-comm-idea
 - llm-t2-multi-token-prediction-idea
+- llm-t3-all-to-all-ep-comm-details
 - llm-t3-bias-load-balancing-details
 - llm-t3-multi-token-prediction-details
 cross_topic_links: []

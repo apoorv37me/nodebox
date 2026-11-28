@@ -12,7 +12,8 @@ prerequisites:
 - math-t1-softmax-and-saturation-overview
 - math-t2-cosine-similarity-temperature-idea
 - math-t2-softmax-and-saturation-idea
-leads_to: []
+leads_to:
+- math-t3-jensen-inequality-convexity-details
 cross_topic_links: []
 sources:
 - ref: 1

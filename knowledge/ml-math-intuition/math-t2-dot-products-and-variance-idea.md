@@ -16,6 +16,7 @@ leads_to:
 - math-t2-cross-entropy-coding-idea
 - math-t2-eigenvalues-conditioning-idea
 - math-t2-gradient-norm-clipping-idea
+- math-t2-importance-sampling-ratios-idea
 - math-t2-logsumexp-trick-idea
 - math-t2-matrix-multiply-views-idea
 - math-t2-mle-to-nll-equivalence-idea
@@ -32,6 +33,7 @@ leads_to:
 - math-t3-dot-products-and-variance-details
 - math-t3-eigenvalues-conditioning-details
 - math-t3-gradient-norm-clipping-details
+- math-t3-importance-sampling-ratios-details
 - math-t3-logsumexp-trick-details
 - math-t3-matrix-multiply-views-details
 - math-t3-mle-to-nll-equivalence-details

@@ -13,7 +13,9 @@ prerequisites:
 - auto-t3-json-repair-vs-constrained-details
 - auto-t3-react-event-loops-details
 leads_to:
+- auto-t3-pii-redaction-boundaries-details
 - auto-t4-logit-bias-distortion-eng
+- auto-t4-pii-redaction-boundaries-eng
 cross_topic_links: []
 sources:
 - ref: 1

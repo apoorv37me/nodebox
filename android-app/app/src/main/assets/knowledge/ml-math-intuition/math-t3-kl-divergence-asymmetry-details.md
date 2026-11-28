@@ -13,7 +13,9 @@ prerequisites:
 - math-t3-scalar-vs-numerator-jacobian-details
 - math-t3-softmax-and-saturation-details
 leads_to:
+- math-t3-importance-sampling-ratios-details
 - math-t3-mle-to-nll-equivalence-details
+- math-t4-importance-sampling-ratios-eng
 - math-t4-kl-divergence-asymmetry-eng
 - math-t4-mle-to-nll-equivalence-eng
 cross_topic_links:

@@ -10,7 +10,9 @@ prerequisites:
 - auto-t1-prompt-injection-and-messaging-overview
 - auto-t1-schema-semantic-drift-overview
 leads_to:
+- auto-t1-calendar-conflict-invariants-overview
 - auto-t1-temporal-fact-invalidation-overview
+- auto-t2-calendar-conflict-invariants-idea
 - auto-t2-periodic-memory-consolidation-idea
 - auto-t2-temporal-fact-invalidation-idea
 cross_topic_links: []

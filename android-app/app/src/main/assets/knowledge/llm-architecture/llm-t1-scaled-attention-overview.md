@@ -9,6 +9,7 @@ read_time_mins: 6
 prerequisites: []
 leads_to:
 - llm-t1-activation-recomputation-overview
+- llm-t1-all-to-all-ep-comm-overview
 - llm-t1-byte-bpe-tokenization-overview
 - llm-t1-chinchilla-compute-optimal-overview
 - llm-t1-domain-annealing-overview
@@ -24,6 +25,7 @@ leads_to:
 - llm-t1-swiglu-ffn-overview
 - llm-t1-web-crawl-deduplication-overview
 - llm-t2-activation-recomputation-idea
+- llm-t2-all-to-all-ep-comm-idea
 - llm-t2-byte-bpe-tokenization-idea
 - llm-t2-chinchilla-compute-optimal-idea
 - llm-t2-domain-annealing-idea

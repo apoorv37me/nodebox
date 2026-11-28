@@ -10,6 +10,7 @@ prerequisites:
 - auto-t2-react-event-loops-idea
 leads_to:
 - auto-t3-abstention-uncertainty-routing-details
+- auto-t3-calendar-conflict-invariants-details
 - auto-t3-cfg-pushdown-grammars-details
 - auto-t3-deterministic-router-first-details
 - auto-t3-draft-review-commit-ux-details

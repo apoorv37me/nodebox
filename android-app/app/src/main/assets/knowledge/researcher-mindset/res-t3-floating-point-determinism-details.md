@@ -13,6 +13,8 @@ prerequisites:
 - res-t3-autograd-in-place-pitfalls-details
 - res-t3-three-pass-paper-reading-details
 leads_to:
+- res-t3-confounded-multi-trick-bundles-details
+- res-t4-confounded-multi-trick-bundles-eng
 - res-t4-floating-point-determinism-eng
 cross_topic_links: []
 sources:

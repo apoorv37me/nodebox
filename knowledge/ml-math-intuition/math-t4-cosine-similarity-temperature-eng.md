@@ -12,7 +12,8 @@ prerequisites:
 - math-t3-kahan-fp32-accumulation-details
 - math-t4-dot-products-and-variance-eng
 - math-t4-kahan-fp32-accumulation-eng
-leads_to: []
+leads_to:
+- math-t4-jensen-inequality-convexity-eng
 cross_topic_links: []
 sources:
 - ref: 1
